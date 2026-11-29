@@ -165,7 +165,7 @@ Artefactos: `results/runs/c7f1063c88f3268f.json` (15m baseline, OOS), `results/r
 | Informe | Qué es | Guard hoy |
 |---|---|---|
 | `gate2_scoring.md` | capa estadística v2 (G1-G10) | **OK** |
-| `gate_calibration_report.md` | calibración nula del gate | **OK** |
+| `gate_calibration_report.md` | calibración nula y potencia; sección final v2.2d con artefacto `4dc1c78cfb732fac` (verify 0, conjunta deflada 0,0 bajo 1.486 trials) | **OK (strict)** |
 | `methodology_audit_2026-10-25.md` | auditoría de metodología | REFUSED (narrativa) |
 | `repo_reaudit_2026-10-25.md` | re-auditoría del repo | REFUSED (narrativa) |
 | `doc_audit_2026-10-29.md` | auditoría de documentos | **OK** |
