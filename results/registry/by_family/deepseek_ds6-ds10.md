@@ -3,10 +3,10 @@
 
 | # | TF | Estrategia | Ret declarado | Ret costo cero | Ret 11bps RT | PF | n | maxDD | Ventana (años) | Veredicto | run_id |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 1h | ds7 | 44.97 | — | — | 1.108 | 296 | -45.98 | — | SIN VEREDICTO | b898dfed4e6f2395 |
-| 2 | 1h | ds7 | 43.69 | — | — | 1.031 | 889 | -58.32 | — | SIN VEREDICTO | b5c18361f8cb3659 |
-| 3 | 1h | ds7 | 39.46 | — | — | 1.022 | 1110 | -67.17 | — | SIN VEREDICTO | de5a02eb67f6100a |
-| 4 | 1h | ds7 | 32.66 | — | — | 1.021 | 1023 | -61.38 | — | SIN VEREDICTO | d9bab10e9203cd71 |
+| 1 | 1h | ds7 | 1469.22 | — | — | 1.232 | 1111 | -33.0 | — | SIN VEREDICTO | 1cefcebb085c9ff7 |
+| 2 | 1h | ds7 | 1123.27 | — | — | 1.213 | 1024 | -42.58 | — | SIN VEREDICTO | 13d765e0040aac5a |
+| 3 | 1h | ds7 | 869.64 | — | — | 1.218 | 892 | -38.87 | — | SIN VEREDICTO | 66ce9aeb25348c43 |
+| 4 | 1h | ds7 | 178.13 | — | — | 1.316 | 296 | -36.45 | — | SIN VEREDICTO | 4033d47849c78897 |
 | 5 | 1h | ds7 | -17.61 | — | — | 0.96 | 474 | -62.73 | — | SIN VEREDICTO | 253c4211be5684cf |
 | 6 | 1h | ds7 | -25.09 | — | — | 0.965 | 1081 | -47.29 | — | SIN VEREDICTO | 2e7b513e56bae8d9 |
 | 7 | 1h | ds7 | -27.14 | — | — | 0.802 | 234 | -36.55 | — | SIN VEREDICTO | b852eb4fb2f1501f |

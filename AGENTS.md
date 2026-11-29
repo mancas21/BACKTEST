@@ -480,6 +480,61 @@ cualquier agente:**
 
 ## Current kills (from STATUS.md — read it for the full list)
 
+- **TrendSpider Marketplace Strategies-100 (2026-11-27 store sweep; adapter
+  `tspider`, 80 portable cells of the 97-strategy store catalog): KILLED —
+  zero cells pass the standard battery, all eighty verdicts FAIL with
+  guard OK strict.** Source of record `code/tspider100_specs/`
+  (specs.json = the store's own condition-DSL text for all ninety-seven
+  strategies, fetched from the detail pages; matrix.json = the declared
+  triage; cells.json = the reviewed registry; MANIFEST shas). Eighty
+  strategies are PORTABLE / PORTABLE_DECL over standard indicators;
+  thirteen are declared NOT PORTABLE (TrendSpider-custom indicators whose
+  internals are not published — the CHATS family of thirteen cards is
+  entirely inside this class, plus Weinstein, WVF-strat, Breakout&Fakeout,
+  Pullback, MAVP — and the five paid black boxes: the two "ML slope
+  probability" engines, anchored VWAP, ADF-Z, Golden); two need an
+  earnings calendar (NO DATA); two are forex/futures (no data source).
+  Engine `code/tspider_engine.py`: DSL condition-tree parser (fails loudly
+  on anything unrecognized) + declared TrendSpider conventions over the
+  audited p100 Book — RTH session-anchored intraday grid derived from the
+  5m Alpaca base (every campaign tf is a multiple of 5 minutes from the
+  9:30 open), entry next open, close-based exits fill at the trigger
+  close, unsuffixed TP/SL are intrabar level orders stop-first with gap
+  fills, close-anchored trailing, timeouts, 1x-equity sizing (TrendSpider
+  publishes no sizing), equities 1.2 bps RT declared (eqpack regime) with
+  the repo 11 bps RT and zero-cost controls measured inside every
+  artifact, BTCUSDT 1d book on repo klines + funding at real settlements.
+  Data acquired for the campaign: Alpaca SIP daily for thirty-eight
+  symbols (2016-01-04..2026-11-25) and Alpaca SIP 5m RTH for thirty
+  symbols (2019-01..2026-11-25, `data/ALPACA_5M_IMPORT.json`) with
+  15m/30m/60m/65m/120m/240m derived and datachecked
+  (`data/ALPACA_TF_IMPORT.json`, zero issues; the derived-vs-native Alpaca
+  15m alignment check passes). Audit `code/_tspider_audit.py` 43/43 PASS
+  (TA-Lib parity on the decayed tails for SMA/EMA/RSI/MACD/ATR/SAR/BB/
+  WILLR/HT_TRENDLINE/MAMA/DEMA/TEMA, hand-known operator semantics, both-
+  direction exit machinery incl. short-side fees, level-vs-gap trail
+  fills, timeouts, sizing identity, Turtle + ORB-3R declared
+  reconstructions, multi-tf daily ffill, perp funding sign both sides);
+  it caught a real engine bug pre-market (the short-side intrabar TP was
+  unreachable when no stop level existed) plus a trailing-offset
+  assignment bug and a hundred-x cost-unit bug. Pre-flight
+  `code/_tspider_preflight.py` 80/80 ok. Battery: all eighty cells FAIL
+  (`bt.py one`, REGLA 1 — one cell one verdict); the typical failure
+  pattern is sample (daily MA-cross books with one to five trades),
+  concentration (the TSLA 8/21 EMA cross compounds +2615% on sixty-three
+  trades yet dies on OOS PF 0.76 and top-five concentration 181.8%, net
+  without them −2138.76%) and cost on the intraday books. The best
+  gross-but-not-valid cases: TSLA 1d 8/21 EMA cross
+  `d61fced997dd126e` (net +2615.00%, PF 1.59, OOS PF 0.76 — KILLED),
+  FIX 1d SuperTrend+SMA150 `44c5ead1279f8ff4`, SPY 1d 50/200 SMA cross
+  `6aff7b71ece2bf50` (net +123.57% on four trades, PF 19.8, B&H +350.8%
+  — wins by staying invested less). Report
+  `results/tspider_report_2026-11-27.md` (guard OK strict, eighty run_ids
+  cited; all eighty artifacts verify bit-for-bit, zero STALE). Note for
+  the future: the store's free listings expose complete rule text, but a
+  store catalog is a set of author-written condition groups — measured
+  here as declared, never as TrendSpider's own tester output.
+
 - **9-21 EMA crossover (2026-11-17 attachment; adapter `ema921`, 101 cells: 8 at 1m, 10 at 5m, 35 at 15m, 37 at 1h, 11 at 1d): KILLED — zero cells pass the battery, and the loss pattern is turnover, not a misplaced constant.** Source of record `code/ema921_source.py` byte-identical to the attachment (sha `8be0020d…`); port `code/ema921_engine.py` keeps the source's rules verbatim (EMA9/21 SMA-seeded, signal on close, next-open entry, 10-bar swing stop, 2R target, slow-EMA cross exit, 1% risk, 5x cap) and adds only the repo regime (11 bps RT, funding at real settlements, window trimmed to the funded span at both ends, `eq[-1]−INIT == sum(pnl)` asserted inside every artifact, zero-cost and no-funding controls measured inside each artifact). Audit `code/_ema921_audit.py` 46/46 PASS in both directions (it caught a real pandas-3 unit bug pre-market: the index came back in µs, `asi8 // 1e6` produced SECONDS, and the funding trim ate 62,686 of 62,687 bars); parity `code/_ema921_parity.py` 4/4 cells bit-identical (BTC 1h, ETH 15m, SUI 5m, XRP 1d) under the source's own 4/1 bps with funding off. Grid via `code/_ema921_matrix.py`; 101 artifacts verify bit-for-bit. **Only two cells reach full-window PF>1.2 with n ≥ 30 and both die on significance and on B&H:** LABUSDT 1h `dfab81a68433a1fd` net +28.44%, PF 1.270, OOS PF 1.558, thirds 3/3, bootstrap CI [−1.950, 18.696], B&H −83.22% (wins by losing less); ZECUSDT 1h `d620f41a9ece082a` net +33.06%, PF 1.262, OOS PF 1.324, CI [−1.297, 18.243], B&H +2884.79%. The zero-cost control shows the gross edge is real but tiny and the turnover eats it: at 1m ONE of eight cells is above 1.0 before costs (SPXUSDT `67d8a9a9cd843510`, 1.022) and ETHUSDT 1m `1e231a62c3ecc4d9` runs PF 0.134 on 83475 trades; 5m 6 of 10 above 1.0 and none at 1.2; 15m 15 of 35 above 1.0, none at 1.2; 1h 25 of 37 above 1.0 and 5 at 1.2. BTCUSDT 1h `61da2863c36f44da` pays 14588.02 USDT in fees on 2812 trades (PF 0.891 with costs vs 1.082 without); SOLUSDT 15m `abc036cc36e2849c` pays 39109.08. Funding is charged everywhere (`funding_covers_bars` true on all 101; largest drag AVAXUSDT 1h `24b242051b5957a7` −1.97 pp; some shorts RECEIVE, LABUSDT 1h −11.99) and never changes a verdict. **1d is NO VERDICT, not a win**: the daily files start in 2026 by construction, no cell reaches thirty trades. Report `results/ema921_report_2026-11-17.md` (guard OK strict, 101 run_ids cited), matrix `results/ema921_matrix_2026-11-17.json`, registry family `trend_ema_crossover`. Registry bookkeeping fix shipped with it: `code/_top100_rank.py` now drops sub-10-trade artifacts BEFORE the per-cell dedupe (a zero-trade pre-fix run had return 0.0 and shadowed the real 2812-trade BTC 1h cell).
 
 - **External "hermes" HMA(34) Trend pack (2026-11-14; adapter `hmatrend`, 12 pairs 1h from a foreign CLI session's scratch JSONs): KILLED — zero of 11 measurable cells pass the screen battery, AND the external claim is UNREPRODUCIBLE FROM ITS OWN OUTPUTS.** The source engine's code did NOT survive (only output JSONs, byte-identical in `code/hma_trend_sources/` with MANIFEST, all sha-bound into every run_id). MEASURED from its own trades: next-open fills (247/247), stop = entry − 3.0×ATR(14 Wilder @ signal bar) exact (18/18), ZERO fees, ZERO funding on perps, long-only, full-equity compounding, pct-weighted PF (money-weighted 2.1709 vs published 2.2533), one ~38-day OOS slice per pair (NVDA/SPCX shifted windows), 5 of 12 pairs already losing to B&H at zero cost. DECLARED (not recoverable): the exact exit predicate — no candidate family separates the 229 exit bars from the 2970 hold bars; frozen spec = entry HMA(34) rising, exit HMA falling, the pack's own label. On the pack's OWN bytes the declared book reproduces the trade count (292 vs 247) and hold profile (12.7 vs 12.9 bars) but NOT the return (+86.4% vs the claimed +890.5%, PF 1.18 vs 2.25). Repo battery (full history, 11 bps RT, funding at real settlements, zero-cost control inside each artifact): PF ex-cost 0.6883–1.0128, OOS PF 0.7470–1.1074, bootstrap CI negative on all eleven cells; JUPUSDT `30ef63651b4760db` net −69.26% PF 0.9056 (912 trades) with zero-cost −20.09% PF 0.9798 — the signal loses at zero cost too (antipredictive on the full window, not a cost kill); funding_paid is NEGATIVE −206.76 (the long book RECEIVES: JUP funding ran negative over 2026). XAUUSDT NO DATA (no file anywhere under data/). Report `results/hmatrend_report_2026-11-14.md` (guard OK strict, 22 artifacts verify bit-for-bit, `results/_hmatrend_verify.txt`); claim + parity numbers carried INSIDE the hermes artifacts (`claim_*`, `parity_*`) so the report cites only artifact-backed numbers. Engine audit `code/_hma_trend_audit.py` 16/16 PASS (caught two real engine defects pre-market: ATR-warmup self-stop, entry-fee pnl basis); parity `code/_hma_trend_parity.py` 12/12 PASS. Adapter registered with `card_from_symbol` (engine reads `card`), PEPE 1h resolved from the taker dir by `_hmatrend_input`.

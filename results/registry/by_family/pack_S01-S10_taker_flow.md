@@ -3,116 +3,116 @@
 
 | # | TF | Estrategia | Ret declarado | Ret costo cero | Ret 11bps RT | PF | n | maxDD | Ventana (años) | Veredicto | run_id |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 1h | S02 Donchian + Flow Breakout | 190.62 | — | — | 1.634 | 223 | -26.71 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 90ad4a5727379013 |
-| 2 | 1h | S10 Vol-Targeted Time-Series Momentum | 184.18 | — | — | 1.831 | 168 | -20.71 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 90ad4a5727379013 |
-| 3 | 1h | S10 Vol-Targeted Time-Series Momentum | 74.77 | — | — | 1.645 | 172 | -21.44 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 0c8732e7a5562c2e |
+| 1 | 1h | S02 Donchian + Flow Breakout | 245.11 | — | — | 1.783 | 225 | -20.99 | 2.03 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 6e6a14675e66d42b |
+| 2 | 1h | S10 Vol-Targeted Time-Series Momentum | 201.23 | — | — | 1.875 | 173 | -18.68 | 2.03 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 6e6a14675e66d42b |
+| 3 | 1h | S10 Vol-Targeted Time-Series Momentum | 86.25 | — | — | 1.725 | 176 | -20.43 | 2.03 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 30cf4a07c3814ec6 |
 | 4 | 1h | S02 Donchian + Flow Breakout | 57.17 | — | — | 1.325 | 226 | -18.88 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 10eba614697a8f9c |
-| 5 | 15m | S10 Vol-Targeted Time-Series Momentum | 37.08 | — | — | 1.065 | 681 | -31.27 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 6f6268b058c7ae16 |
-| 6 | 1h | S02 Donchian + Flow Breakout | 36.04 | — | — | 1.201 | 237 | -24.06 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 507151e1db6eda7e |
-| 7 | 1h | S03 Squeeze Release | 28.4 | — | — | 1.188 | 196 | -12.04 | 2.03 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 2e93a59efb8170b0 |
-| 8 | 1h | S02 Donchian + Flow Breakout | 28.05 | — | — | 1.15 | 249 | -24.63 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 610f32bd0e580fbd |
-| 9 | 1h | S02 Donchian + Flow Breakout | 28.0 | — | — | 1.177 | 237 | -17.04 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 0b1e2730fa8c12b8 |
-| 10 | 1h | S09 Liquidity Sweep Reversal | 26.92 | — | — | 1.191 | 214 | -11.89 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 10eba614697a8f9c |
-| 11 | 1h | S10 Vol-Targeted Time-Series Momentum | 26.18 | — | — | 1.224 | 181 | -15.74 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 610f32bd0e580fbd |
-| 12 | 1d | S02 Donchian + Flow Breakout | 25.4 | — | — | 2.203 | 39 | -9.76 | 7.45 | KILLED 0/7 (QQQ; ninguna bate B&H) | ae70a3dabb96d042 |
-| 13 | 1d | S01 Taker-Flow Drift Bands | 24.44 | — | — | 1.433 | 81 | -6.13 | 7.45 | KILLED 0/7 (QQQ; ninguna bate B&H) | ae70a3dabb96d042 |
-| 14 | 15m | S07 Funding Extreme Fade | 23.81 | — | — | 1.313 | 115 | -13.33 | 1.38 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 5b493f43c891073d |
-| 15 | 1d | S05 HTF Trend Pullback (RSI-2) | 22.18 | — | — | 1.783 | 103 | -4.73 | 7.45 | KILLED 0/7 (QQQ; ninguna bate B&H) | 7f204f1a85300b6a |
-| 16 | 1h | S02 Donchian + Flow Breakout | 21.7 | — | — | 1.125 | 249 | -27.68 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 2d4b2a301d098ef6 |
-| 17 | 1d | S10 Vol-Targeted Time-Series Momentum | 21.57 | — | — | 6.368 | 10 | -6.67 | 7.45 | KILLED 0/7 (QQQ; ninguna bate B&H) | ae70a3dabb96d042 |
-| 18 | 1h | S02 Donchian + Flow Breakout | 20.49 | — | — | 1.198 | 171 | -16.58 | 1.38 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 9a2c952d550ad410 |
-| 19 | 15m | S10 Vol-Targeted Time-Series Momentum | 16.55 | — | — | 1.031 | 721 | -50.47 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 2477e973a25e9f52 |
-| 20 | 1h | S03 Squeeze Release | 16.32 | — | — | 1.129 | 172 | -16.54 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 10eba614697a8f9c |
-| 21 | 1h | S02 Donchian + Flow Breakout | 15.89 | — | — | 1.085 | 263 | -26.73 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 0c8732e7a5562c2e |
-| 22 | 1d | S10 Vol-Targeted Time-Series Momentum | 15.78 | — | — | 2.935 | 14 | -8.76 | 7.45 | KILLED 0/7 (QQQ; ninguna bate B&H) | 7f204f1a85300b6a |
-| 23 | 15m | S10 Vol-Targeted Time-Series Momentum | 15.14 | — | — | 1.026 | 709 | -42.98 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | b6dc3abb12963368 |
-| 24 | 1h | S10 Vol-Targeted Time-Series Momentum | 12.99 | — | — | 1.133 | 167 | -20.81 | 2.03 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | c1f3df39b37c1d2b |
-| 25 | 1h | S10 Vol-Targeted Time-Series Momentum | 11.91 | — | — | 1.111 | 172 | -17.41 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 10eba614697a8f9c |
-| 26 | 1d | S05 HTF Trend Pullback (RSI-2) | 11.86 | — | — | 1.427 | 99 | -3.68 | 7.45 | KILLED 0/7 (QQQ; ninguna bate B&H) | ae70a3dabb96d042 |
-| 27 | 1d | S01 Taker-Flow Drift Bands | 11.58 | — | — | 1.236 | 70 | -11.9 | 7.45 | KILLED 0/7 (QQQ; ninguna bate B&H) | 7f204f1a85300b6a |
-| 28 | 1h | S10 Vol-Targeted Time-Series Momentum | 11.25 | — | — | 1.16 | 119 | -20.93 | 1.38 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 9a2c952d550ad410 |
-| 29 | 1h | S07 Funding Extreme Fade | 9.53 | — | — | 1.598 | 27 | -7.78 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 0c8732e7a5562c2e |
-| 30 | 1h | S01 Taker-Flow Drift Bands | 8.76 | — | — | 1.045 | 292 | -16.02 | 2.03 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | c1f3df39b37c1d2b |
-| 31 | 1h | S03 Squeeze Release | 7.27 | — | — | 1.061 | 169 | -16.02 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 0b1e2730fa8c12b8 |
-| 32 | 1h | S03 Squeeze Release | 7.14 | — | — | 1.092 | 111 | -18.52 | 1.41 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 44f6ae02bb2fe93c |
-| 33 | 1d | S02 Donchian + Flow Breakout | 6.24 | — | — | 1.218 | 47 | -13.39 | 7.45 | KILLED 0/7 (QQQ; ninguna bate B&H) | 7f204f1a85300b6a |
-| 34 | 1h | S10 Vol-Targeted Time-Series Momentum | 6.19 | — | — | 1.058 | 177 | -17.51 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 2d35be46c23947b6 |
-| 35 | 1h | S04 VWAP Fade (range regime only) | 5.47 | — | — | 1.052 | 189 | -21.43 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 10eba614697a8f9c |
-| 36 | 1h | S09 Liquidity Sweep Reversal | 3.7 | — | — | 1.028 | 210 | -12.53 | 2.03 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | c1f3df39b37c1d2b |
-| 37 | 1d | S05 HTF Trend Pullback (RSI-2) | 3.52 | — | — | 8.765 | 10 | -0.93 | 0.87 | KILLED 0/7 (QQQ; ninguna bate B&H) | a06ea5a8ef03e373 |
-| 38 | 15m | S02 Donchian + Flow Breakout | 3.43 | — | — | 1.006 | 654 | -55.72 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 2477e973a25e9f52 |
-| 39 | 15m | S10 Vol-Targeted Time-Series Momentum | 3.13 | — | — | 1.006 | 720 | -53.45 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 37aaf1d3abdad552 |
-| 40 | 1h | S07 Funding Extreme Fade | 2.71 | — | — | 1.126 | 34 | -5.3 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 2e823fa306c91366 |
-| 41 | 1d | S09 Liquidity Sweep Reversal | 1.25 | — | — | 1.14 | 13 | -5.2 | 7.45 | KILLED 0/7 (QQQ; ninguna bate B&H) | ae70a3dabb96d042 |
-| 42 | 1h | S03 Squeeze Release | 1.13 | — | — | 1.01 | 172 | -16.95 | 2.03 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 49d5af5c0f2c0259 |
-| 43 | 1d | S05 HTF Trend Pullback (RSI-2) | 1.1 | — | — | 2.085 | 10 | -1.0 | 0.87 | KILLED 0/7 (QQQ; ninguna bate B&H) | 774d76a4d1bfb0cc |
-| 44 | 1h | S07 Funding Extreme Fade | 0.99 | — | — | 1.036 | 40 | -9.75 | 2.03 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | c1f3df39b37c1d2b |
-| 45 | 1d | S05 HTF Trend Pullback (RSI-2) | -1.47 | — | — | 0.508 | 10 | -2.58 | 0.87 | KILLED 0/7 (QQQ; ninguna bate B&H) | 9935f847764ca31f |
-| 46 | 1h | S01 Taker-Flow Drift Bands | -1.6 | — | — | 0.993 | 325 | -19.45 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 2d4b2a301d098ef6 |
-| 47 | 1h | S04 VWAP Fade (range regime only) | -2.83 | — | — | 0.968 | 169 | -14.61 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 610f32bd0e580fbd |
-| 48 | 1h | S01 Taker-Flow Drift Bands | -2.92 | — | — | 0.983 | 278 | -22.61 | 2.03 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 2e93a59efb8170b0 |
-| 49 | 1h | S04 VWAP Fade (range regime only) | -3.11 | — | — | 0.954 | 129 | -11.2 | 1.41 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 44f6ae02bb2fe93c |
-| 50 | 1h | S07 Funding Extreme Fade | -3.7 | — | — | 0.85 | 35 | -10.92 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 10eba614697a8f9c |
-| 51 | 15m | S07 Funding Extreme Fade | -4.06 | — | — | 0.953 | 116 | -20.47 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 08a4f5bf32043d15 |
-| 52 | 1d | S04 VWAP Fade (range regime only) | -6.43 | — | — | 0.828 | 57 | -14.04 | 7.45 | KILLED 0/7 (QQQ; ninguna bate B&H) | ae70a3dabb96d042 |
-| 53 | 1h | S04 VWAP Fade (range regime only) | -7.42 | — | — | 0.924 | 198 | -18.76 | 2.03 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 49d5af5c0f2c0259 |
-| 54 | 1h | S03 Squeeze Release | -8.1 | — | — | 0.938 | 211 | -26.15 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 2e823fa306c91366 |
-| 55 | 1h | S07 Funding Extreme Fade | -8.16 | — | — | 0.694 | 38 | -14.6 | 1.38 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 9a2c952d550ad410 |
-| 56 | 1h | S04 VWAP Fade (range regime only) | -9.86 | — | — | 0.888 | 177 | -19.06 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 2d4b2a301d098ef6 |
-| 57 | 1h | S07 Funding Extreme Fade | -12.12 | — | — | 0.548 | 35 | -15.63 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 10f3696f3f726a90 |
-| 58 | 1d | S04 VWAP Fade (range regime only) | -13.1 | — | — | 0.619 | 50 | -16.07 | 7.45 | KILLED 0/7 (QQQ; ninguna bate B&H) | 7f204f1a85300b6a |
-| 59 | 1h | S07 Funding Extreme Fade | -13.52 | — | — | 0.614 | 48 | -17.43 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 2d4b2a301d098ef6 |
-| 60 | 1h | S07 Funding Extreme Fade | -13.71 | — | — | 0.543 | 41 | -16.0 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 13c4f7e196bc27a0 |
-| 61 | 15m | S10 Vol-Targeted Time-Series Momentum | -13.88 | — | — | 0.97 | 751 | -43.41 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 08a4f5bf32043d15 |
-| 62 | 1h | S03 Squeeze Release | -13.98 | — | — | 0.89 | 202 | -23.69 | 2.03 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | c1f3df39b37c1d2b |
-| 63 | 5m | S07 Funding Extreme Fade | -14.21 | — | — | 0.934 | 291 | -35.14 | 1.38 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 27eed74ea2276ce1 |
-| 64 | 15m | S07 Funding Extreme Fade | -14.21 | — | — | 0.811 | 101 | -23.99 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | b6dc3abb12963368 |
-| 65 | 15m | S04 VWAP Fade (range regime only) | -14.69 | — | — | 0.96 | 641 | -34.47 | 1.38 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | ff5e05876de4f879 |
-| 66 | 1h | S05 HTF Trend Pullback (RSI-2) | -16.12 | — | — | 0.89 | 616 | -21.36 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 10eba614697a8f9c |
-| 67 | 1h | S05 HTF Trend Pullback (RSI-2) | -17.32 | — | — | 0.883 | 591 | -23.88 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 507151e1db6eda7e |
-| 68 | 1h | S06 Session Range Breakout (UTC) | -17.65 | — | — | 0.921 | 534 | -30.85 | 2.03 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | c1f3df39b37c1d2b |
-| 69 | 1h | S06 Session Range Breakout (UTC) | -18.08 | — | — | 0.93 | 533 | -35.73 | 2.03 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 2e93a59efb8170b0 |
-| 70 | 15m | S02 Donchian + Flow Breakout | -18.47 | — | — | 0.962 | 672 | -58.83 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 37aaf1d3abdad552 |
-| 71 | 1h | S05 HTF Trend Pullback (RSI-2) | -19.27 | — | — | 0.819 | 417 | -24.39 | 1.41 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 44f6ae02bb2fe93c |
-| 72 | 1h | S01 Taker-Flow Drift Bands | -20.85 | — | — | 0.89 | 302 | -22.95 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 10eba614697a8f9c |
-| 73 | 1h | S04 VWAP Fade (range regime only) | -20.91 | — | — | 0.766 | 179 | -27.95 | 2.03 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | c1f3df39b37c1d2b |
-| 74 | 15m | S07 Funding Extreme Fade | -21.43 | — | — | 0.723 | 116 | -23.6 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 2477e973a25e9f52 |
-| 75 | 1h | S05 HTF Trend Pullback (RSI-2) | -21.54 | — | — | 0.85 | 581 | -26.53 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 90ad4a5727379013 |
-| 76 | 5m | S07 Funding Extreme Fade | -22.06 | — | — | 0.875 | 261 | -34.76 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 0b5e67a9b389575a |
-| 77 | 1h | S06 Session Range Breakout (UTC) | -22.41 | — | — | 0.909 | 583 | -26.97 | 2.03 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 49d5af5c0f2c0259 |
-| 78 | 1h | S10 Vol-Targeted Time-Series Momentum | -22.54 | — | — | 0.754 | 174 | -31.68 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 0b1e2730fa8c12b8 |
-| 79 | 15m | S07 Funding Extreme Fade | -23.16 | — | — | 0.69 | 106 | -28.35 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 37aaf1d3abdad552 |
-| 80 | 1h | S04 VWAP Fade (range regime only) | -24.21 | — | — | 0.746 | 189 | -27.85 | 2.05 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | de5e832e962d8d9f |
-| 81 | 1h | S05 HTF Trend Pullback (RSI-2) | -24.76 | — | — | 0.838 | 594 | -32.22 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 0b1e2730fa8c12b8 |
-| 82 | 1h | S01 Taker-Flow Drift Bands | -25.28 | — | — | 0.808 | 216 | -34.65 | 1.38 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 584efbc6ab8f52bc |
-| 83 | 15m | S02 Donchian + Flow Breakout | -25.45 | — | — | 0.944 | 677 | -49.21 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | b6dc3abb12963368 |
-| 84 | 1h | S03 Squeeze Release | -26.53 | — | — | 0.775 | 192 | -39.83 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 2d4b2a301d098ef6 |
-| 85 | 1h | S05 HTF Trend Pullback (RSI-2) | -26.58 | — | — | 0.822 | 625 | -30.25 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 0c8732e7a5562c2e |
-| 86 | 15m | S10 Vol-Targeted Time-Series Momentum | -29.01 | — | — | 0.887 | 481 | -44.42 | 1.38 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 5b493f43c891073d |
-| 87 | 1h | S05 HTF Trend Pullback (RSI-2) | -29.79 | — | — | 0.778 | 591 | -31.11 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 2e823fa306c91366 |
-| 88 | 1h | S09 Liquidity Sweep Reversal | -30.15 | — | — | 0.759 | 217 | -34.53 | 2.03 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 2e93a59efb8170b0 |
-| 89 | 1h | S04 VWAP Fade (range regime only) | -30.33 | — | — | 0.656 | 177 | -33.75 | 2.03 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 2e93a59efb8170b0 |
-| 90 | 15m | S02 Donchian + Flow Breakout | -31.03 | — | — | 0.878 | 480 | -42.34 | 1.38 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 5b493f43c891073d |
-| 91 | 15m | S02 Donchian + Flow Breakout | -31.4 | — | — | 0.937 | 641 | -54.08 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 08a4f5bf32043d15 |
-| 92 | 1h | S06 Session Range Breakout (UTC) | -33.84 | — | — | 0.862 | 508 | -46.91 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 10eba614697a8f9c |
-| 93 | 1h | S06 Session Range Breakout (UTC) | -34.73 | — | — | 0.753 | 389 | -37.55 | 1.38 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 9a2c952d550ad410 |
-| 94 | 1h | S06 Session Range Breakout (UTC) | -34.96 | — | — | 0.844 | 586 | -44.25 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 610f32bd0e580fbd |
-| 95 | 1h | S09 Liquidity Sweep Reversal | -35.65 | — | — | 0.717 | 225 | -43.34 | 2.03 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 49d5af5c0f2c0259 |
-| 96 | 1h | S09 Liquidity Sweep Reversal | -35.75 | — | — | 0.715 | 227 | -40.22 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 610f32bd0e580fbd |
-| 97 | 1h | S09 Liquidity Sweep Reversal | -36.0 | — | — | 0.696 | 217 | -41.76 | 2.05 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | de5e832e962d8d9f |
-| 98 | 1h | S06 Session Range Breakout (UTC) | -36.02 | — | — | 0.832 | 530 | -40.63 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 0b1e2730fa8c12b8 |
-| 99 | 15m | S05 HTF Trend Pullback (RSI-2) | -36.5 | — | — | 0.866 | 1305 | -39.66 | 1.38 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 5b493f43c891073d |
-| 100 | 15m | S06 Session Range Breakout (UTC) | -36.74 | — | — | 0.908 | 696 | -49.06 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 37aaf1d3abdad552 |
-| 101 | 1h | S01 Taker-Flow Drift Bands | -36.97 | — | — | 0.795 | 305 | -42.67 | 2.05 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | de5e832e962d8d9f |
-| 102 | 15m | S03 Squeeze Release | -41.82 | — | — | 0.838 | 462 | -50.7 | 1.38 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 5b493f43c891073d |
-| 103 | 1h | S01 Taker-Flow Drift Bands | -42.6 | — | — | 0.773 | 314 | -49.83 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 610f32bd0e580fbd |
-| 104 | 1h | S09 Liquidity Sweep Reversal | -43.09 | — | — | 0.666 | 233 | -44.93 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 2d35be46c23947b6 |
-| 105 | 1h | S05 HTF Trend Pullback (RSI-2) | -44.17 | — | — | 0.671 | 597 | -45.43 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 2d35be46c23947b6 |
-| 106 | 15m | S10 Vol-Targeted Time-Series Momentum | -44.45 | — | — | 0.911 | 753 | -63.88 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 42d90e8afc9b7eca |
-| 107 | 5m | S07 Funding Extreme Fade | -44.72 | — | — | 0.708 | 252 | -48.89 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 29a2e5f494b11a14 |
-| 108 | 5m | S07 Funding Extreme Fade | -46.86 | — | — | 0.727 | 282 | -50.17 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | c9ddbff5134e423a |
-| 109 | 1h | S09 Liquidity Sweep Reversal | -47.71 | — | — | 0.493 | 157 | -51.65 | 1.41 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 44f6ae02bb2fe93c |
-| 110 | 1h | S01 Taker-Flow Drift Bands | -48.34 | — | — | 0.738 | 339 | -49.35 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 0c8732e7a5562c2e |
+| 5 | 1h | S03 Squeeze Release | 56.91 | — | — | 1.372 | 196 | -9.4 | 2.03 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 6e6a14675e66d42b |
+| 6 | 1h | S02 Donchian + Flow Breakout | 51.48 | — | — | 1.272 | 249 | -22.36 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 82e522ce0d3b6bfd |
+| 7 | 1h | S02 Donchian + Flow Breakout | 49.92 | — | — | 1.273 | 240 | -21.67 | 2.03 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 5228fb785c9a334e |
+| 8 | 1h | S10 Vol-Targeted Time-Series Momentum | 38.2 | — | — | 1.331 | 181 | -13.98 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 82e522ce0d3b6bfd |
+| 9 | 15m | S10 Vol-Targeted Time-Series Momentum | 37.08 | — | — | 1.065 | 681 | -31.27 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 6f6268b058c7ae16 |
+| 10 | 1h | S02 Donchian + Flow Breakout | 29.53 | — | — | 1.15 | 269 | -23.9 | 2.03 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 30cf4a07c3814ec6 |
+| 11 | 1h | S02 Donchian + Flow Breakout | 28.0 | — | — | 1.177 | 237 | -17.04 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 0b1e2730fa8c12b8 |
+| 12 | 1h | S01 Taker-Flow Drift Bands | 27.68 | — | — | 1.141 | 292 | -13.22 | 2.03 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 5228fb785c9a334e |
+| 13 | 1h | S09 Liquidity Sweep Reversal | 26.92 | — | — | 1.191 | 214 | -11.89 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 10eba614697a8f9c |
+| 14 | 1h | S06 Session Range Breakout (UTC) | 26.4 | — | — | 1.093 | 533 | -18.23 | 2.03 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 6e6a14675e66d42b |
+| 15 | 1d | S02 Donchian + Flow Breakout | 25.4 | — | — | 2.203 | 39 | -9.76 | 7.45 | KILLED 0/7 (QQQ; ninguna bate B&H) | ac49d9c266a49e83 |
+| 16 | 1d | S01 Taker-Flow Drift Bands | 24.44 | — | — | 1.433 | 81 | -6.13 | 7.45 | KILLED 0/7 (QQQ; ninguna bate B&H) | ac49d9c266a49e83 |
+| 17 | 15m | S07 Funding Extreme Fade | 23.81 | — | — | 1.313 | 115 | -13.33 | 1.38 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 5b493f43c891073d |
+| 18 | 1d | S05 HTF Trend Pullback (RSI-2) | 22.18 | — | — | 1.783 | 103 | -4.73 | 7.45 | KILLED 0/7 (QQQ; ninguna bate B&H) | 7f204f1a85300b6a |
+| 19 | 1h | S02 Donchian + Flow Breakout | 21.7 | — | — | 1.125 | 249 | -27.68 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 2d4b2a301d098ef6 |
+| 20 | 1d | S10 Vol-Targeted Time-Series Momentum | 21.57 | — | — | 6.368 | 10 | -6.67 | 7.45 | KILLED 0/7 (QQQ; ninguna bate B&H) | ac49d9c266a49e83 |
+| 21 | 1h | S02 Donchian + Flow Breakout | 21.11 | — | — | 1.195 | 177 | -15.75 | 1.41 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 5d377f62df2be150 |
+| 22 | 1h | S01 Taker-Flow Drift Bands | 21.08 | — | — | 1.119 | 278 | -16.55 | 2.03 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 6e6a14675e66d42b |
+| 23 | 1h | S10 Vol-Targeted Time-Series Momentum | 19.11 | — | — | 1.198 | 167 | -20.05 | 2.03 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 5228fb785c9a334e |
+| 24 | 1h | S03 Squeeze Release | 18.58 | — | — | 1.169 | 170 | -9.84 | 2.03 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 30cf4a07c3814ec6 |
+| 25 | 1h | S06 Session Range Breakout (UTC) | 18.54 | — | — | 1.068 | 583 | -15.75 | 2.03 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 30cf4a07c3814ec6 |
+| 26 | 1h | S09 Liquidity Sweep Reversal | 18.52 | — | — | 1.143 | 210 | -9.91 | 2.03 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 5228fb785c9a334e |
+| 27 | 15m | S10 Vol-Targeted Time-Series Momentum | 16.55 | — | — | 1.031 | 721 | -50.47 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 2477e973a25e9f52 |
+| 28 | 1h | S03 Squeeze Release | 16.32 | — | — | 1.129 | 172 | -16.54 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 10eba614697a8f9c |
+| 29 | 1d | S10 Vol-Targeted Time-Series Momentum | 15.78 | — | — | 2.935 | 14 | -8.76 | 7.45 | KILLED 0/7 (QQQ; ninguna bate B&H) | 7f204f1a85300b6a |
+| 30 | 15m | S10 Vol-Targeted Time-Series Momentum | 15.14 | — | — | 1.026 | 709 | -42.98 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | b6dc3abb12963368 |
+| 31 | 1h | S03 Squeeze Release | 13.89 | — | — | 1.183 | 111 | -15.46 | 1.41 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 5d377f62df2be150 |
+| 32 | 1h | S10 Vol-Targeted Time-Series Momentum | 13.59 | — | — | 1.193 | 121 | -19.92 | 1.41 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 5d377f62df2be150 |
+| 33 | 1h | S03 Squeeze Release | 12.67 | — | — | 1.098 | 211 | -21.45 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 82e522ce0d3b6bfd |
+| 34 | 1h | S06 Session Range Breakout (UTC) | 11.94 | — | — | 1.047 | 586 | -17.66 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 82e522ce0d3b6bfd |
+| 35 | 1h | S10 Vol-Targeted Time-Series Momentum | 11.91 | — | — | 1.111 | 172 | -17.41 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 10eba614697a8f9c |
+| 36 | 1d | S05 HTF Trend Pullback (RSI-2) | 11.86 | — | — | 1.427 | 99 | -3.68 | 7.45 | KILLED 0/7 (QQQ; ninguna bate B&H) | ac49d9c266a49e83 |
+| 37 | 1d | S01 Taker-Flow Drift Bands | 11.58 | — | — | 1.236 | 70 | -11.9 | 7.45 | KILLED 0/7 (QQQ; ninguna bate B&H) | 7f204f1a85300b6a |
+| 38 | 1h | S06 Session Range Breakout (UTC) | 11.46 | — | — | 1.048 | 534 | -19.4 | 2.03 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 5228fb785c9a334e |
+| 39 | 1h | S05 HTF Trend Pullback (RSI-2) | 10.63 | — | — | 1.067 | 593 | -9.13 | 2.03 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 6e6a14675e66d42b |
+| 40 | 1h | S07 Funding Extreme Fade | 9.53 | — | — | 1.598 | 27 | -7.78 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 0c8732e7a5562c2e |
+| 41 | 1h | S03 Squeeze Release | 7.27 | — | — | 1.061 | 169 | -16.02 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 0b1e2730fa8c12b8 |
+| 42 | 1d | S02 Donchian + Flow Breakout | 6.24 | — | — | 1.218 | 47 | -13.39 | 7.45 | KILLED 0/7 (QQQ; ninguna bate B&H) | 7f204f1a85300b6a |
+| 43 | 1h | S10 Vol-Targeted Time-Series Momentum | 6.19 | — | — | 1.058 | 177 | -17.51 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 2d35be46c23947b6 |
+| 44 | 1h | S04 VWAP Fade (range regime only) | 5.47 | — | — | 1.052 | 189 | -21.43 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 10eba614697a8f9c |
+| 45 | 1h | S05 HTF Trend Pullback (RSI-2) | 5.22 | — | — | 1.033 | 600 | -15.25 | 2.03 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 5228fb785c9a334e |
+| 46 | 1h | S07 Funding Extreme Fade | 4.6 | — | — | 1.225 | 34 | -4.98 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | b1a2c9c0e325a6c9 |
+| 47 | 1h | S04 VWAP Fade (range regime only) | 4.14 | — | — | 1.047 | 169 | -13.12 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 82e522ce0d3b6bfd |
+| 48 | 1h | S05 HTF Trend Pullback (RSI-2) | 3.65 | — | — | 1.022 | 637 | -12.88 | 2.03 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 30cf4a07c3814ec6 |
+| 49 | 1d | S05 HTF Trend Pullback (RSI-2) | 3.52 | — | — | 8.765 | 10 | -0.93 | 0.87 | KILLED 0/7 (QQQ; ninguna bate B&H) | a06ea5a8ef03e373 |
+| 50 | 15m | S02 Donchian + Flow Breakout | 3.43 | — | — | 1.006 | 654 | -55.72 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 2477e973a25e9f52 |
+| 51 | 15m | S10 Vol-Targeted Time-Series Momentum | 3.13 | — | — | 1.006 | 720 | -53.45 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 37aaf1d3abdad552 |
+| 52 | 1h | S05 HTF Trend Pullback (RSI-2) | 3.03 | — | — | 1.021 | 591 | -11.79 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 82e522ce0d3b6bfd |
+| 53 | 1h | S07 Funding Extreme Fade | 2.27 | — | — | 1.085 | 40 | -9.07 | 2.03 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 595b81ffc1f6877c |
+| 54 | 1d | S09 Liquidity Sweep Reversal | 1.25 | — | — | 1.14 | 13 | -5.2 | 7.45 | KILLED 0/7 (QQQ; ninguna bate B&H) | ac49d9c266a49e83 |
+| 55 | 1d | S05 HTF Trend Pullback (RSI-2) | 1.1 | — | — | 2.085 | 10 | -1.0 | 0.87 | KILLED 0/7 (QQQ; ninguna bate B&H) | 774d76a4d1bfb0cc |
+| 56 | 1h | S04 VWAP Fade (range regime only) | 0.62 | — | — | 1.009 | 129 | -9.23 | 1.41 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 5d377f62df2be150 |
+| 57 | 1h | S04 VWAP Fade (range regime only) | -0.9 | — | — | 0.991 | 198 | -15.35 | 2.03 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 30cf4a07c3814ec6 |
+| 58 | 1d | S05 HTF Trend Pullback (RSI-2) | -1.47 | — | — | 0.508 | 10 | -2.58 | 0.87 | KILLED 0/7 (QQQ; ninguna bate B&H) | 9935f847764ca31f |
+| 59 | 1h | S01 Taker-Flow Drift Bands | -1.6 | — | — | 0.993 | 325 | -19.45 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 2d4b2a301d098ef6 |
+| 60 | 1h | S07 Funding Extreme Fade | -3.7 | — | — | 0.85 | 35 | -10.92 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 10eba614697a8f9c |
+| 61 | 1h | S03 Squeeze Release | -3.77 | — | — | 0.97 | 202 | -19.03 | 2.03 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 5228fb785c9a334e |
+| 62 | 15m | S07 Funding Extreme Fade | -4.06 | — | — | 0.953 | 116 | -20.47 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 08a4f5bf32043d15 |
+| 63 | 1h | S05 HTF Trend Pullback (RSI-2) | -4.19 | — | — | 0.961 | 417 | -17.69 | 1.41 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 5d377f62df2be150 |
+| 64 | 1d | S04 VWAP Fade (range regime only) | -6.43 | — | — | 0.828 | 57 | -14.04 | 7.45 | KILLED 0/7 (QQQ; ninguna bate B&H) | ac49d9c266a49e83 |
+| 65 | 1h | S07 Funding Extreme Fade | -8.16 | — | — | 0.694 | 38 | -14.6 | 1.38 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 9a2c952d550ad410 |
+| 66 | 1h | S04 VWAP Fade (range regime only) | -9.86 | — | — | 0.888 | 177 | -19.06 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 2d4b2a301d098ef6 |
+| 67 | 1h | S07 Funding Extreme Fade | -12.12 | — | — | 0.548 | 35 | -15.63 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 10f3696f3f726a90 |
+| 68 | 1d | S04 VWAP Fade (range regime only) | -13.1 | — | — | 0.619 | 50 | -16.07 | 7.45 | KILLED 0/7 (QQQ; ninguna bate B&H) | 7f204f1a85300b6a |
+| 69 | 1h | S07 Funding Extreme Fade | -13.52 | — | — | 0.614 | 48 | -17.43 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 2d4b2a301d098ef6 |
+| 70 | 1h | S07 Funding Extreme Fade | -13.71 | — | — | 0.543 | 41 | -16.0 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 13c4f7e196bc27a0 |
+| 71 | 15m | S10 Vol-Targeted Time-Series Momentum | -13.88 | — | — | 0.97 | 751 | -43.41 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 08a4f5bf32043d15 |
+| 72 | 1h | S09 Liquidity Sweep Reversal | -14.13 | — | — | 0.886 | 217 | -20.65 | 2.03 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 6e6a14675e66d42b |
+| 73 | 5m | S07 Funding Extreme Fade | -14.21 | — | — | 0.934 | 291 | -35.14 | 1.38 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 27eed74ea2276ce1 |
+| 74 | 15m | S07 Funding Extreme Fade | -14.21 | — | — | 0.811 | 101 | -23.99 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | b6dc3abb12963368 |
+| 75 | 15m | S04 VWAP Fade (range regime only) | -14.69 | — | — | 0.96 | 641 | -34.47 | 1.38 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | ff5e05876de4f879 |
+| 76 | 1h | S05 HTF Trend Pullback (RSI-2) | -16.12 | — | — | 0.89 | 616 | -21.36 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 10eba614697a8f9c |
+| 77 | 1h | S04 VWAP Fade (range regime only) | -16.63 | — | — | 0.812 | 179 | -24.93 | 2.03 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 5228fb785c9a334e |
+| 78 | 15m | S02 Donchian + Flow Breakout | -18.47 | — | — | 0.962 | 672 | -58.83 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 37aaf1d3abdad552 |
+| 79 | 1h | S01 Taker-Flow Drift Bands | -19.04 | — | — | 0.86 | 223 | -30.81 | 1.41 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 5d377f62df2be150 |
+| 80 | 1h | S09 Liquidity Sweep Reversal | -20.03 | — | — | 0.839 | 227 | -28.67 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 82e522ce0d3b6bfd |
+| 81 | 1h | S01 Taker-Flow Drift Bands | -20.41 | — | — | 0.896 | 314 | -32.98 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 82e522ce0d3b6bfd |
+| 82 | 1h | S06 Session Range Breakout (UTC) | -20.49 | — | — | 0.861 | 401 | -22.97 | 1.41 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 5d377f62df2be150 |
+| 83 | 1h | S01 Taker-Flow Drift Bands | -20.85 | — | — | 0.89 | 302 | -22.95 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 10eba614697a8f9c |
+| 84 | 15m | S07 Funding Extreme Fade | -21.43 | — | — | 0.723 | 116 | -23.6 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 2477e973a25e9f52 |
+| 85 | 1h | S09 Liquidity Sweep Reversal | -21.92 | — | — | 0.825 | 225 | -34.02 | 2.03 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 30cf4a07c3814ec6 |
+| 86 | 5m | S07 Funding Extreme Fade | -22.06 | — | — | 0.875 | 261 | -34.76 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 0b5e67a9b389575a |
+| 87 | 1h | S10 Vol-Targeted Time-Series Momentum | -22.54 | — | — | 0.754 | 174 | -31.68 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 0b1e2730fa8c12b8 |
+| 88 | 15m | S07 Funding Extreme Fade | -23.16 | — | — | 0.69 | 106 | -28.35 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 37aaf1d3abdad552 |
+| 89 | 1h | S04 VWAP Fade (range regime only) | -24.21 | — | — | 0.746 | 189 | -27.85 | 2.05 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | de5e832e962d8d9f |
+| 90 | 1h | S05 HTF Trend Pullback (RSI-2) | -24.76 | — | — | 0.838 | 594 | -32.22 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 0b1e2730fa8c12b8 |
+| 91 | 1h | S04 VWAP Fade (range regime only) | -25.24 | — | — | 0.71 | 177 | -29.91 | 2.03 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 6e6a14675e66d42b |
+| 92 | 15m | S02 Donchian + Flow Breakout | -25.45 | — | — | 0.944 | 677 | -49.21 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | b6dc3abb12963368 |
+| 93 | 1h | S03 Squeeze Release | -26.53 | — | — | 0.775 | 192 | -39.83 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 2d4b2a301d098ef6 |
+| 94 | 15m | S10 Vol-Targeted Time-Series Momentum | -29.01 | — | — | 0.887 | 481 | -44.42 | 1.38 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 5b493f43c891073d |
+| 95 | 15m | S02 Donchian + Flow Breakout | -31.03 | — | — | 0.878 | 480 | -42.34 | 1.38 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 5b493f43c891073d |
+| 96 | 15m | S02 Donchian + Flow Breakout | -31.4 | — | — | 0.937 | 641 | -54.08 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 08a4f5bf32043d15 |
+| 97 | 1h | S06 Session Range Breakout (UTC) | -33.84 | — | — | 0.862 | 508 | -46.91 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 10eba614697a8f9c |
+| 98 | 1h | S01 Taker-Flow Drift Bands | -34.43 | — | — | 0.82 | 342 | -40.18 | 2.03 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 30cf4a07c3814ec6 |
+| 99 | 1h | S09 Liquidity Sweep Reversal | -36.0 | — | — | 0.696 | 217 | -41.76 | 2.05 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | de5e832e962d8d9f |
+| 100 | 1h | S06 Session Range Breakout (UTC) | -36.02 | — | — | 0.832 | 530 | -40.63 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 0b1e2730fa8c12b8 |
+| 101 | 15m | S05 HTF Trend Pullback (RSI-2) | -36.5 | — | — | 0.866 | 1305 | -39.66 | 1.38 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 5b493f43c891073d |
+| 102 | 15m | S06 Session Range Breakout (UTC) | -36.74 | — | — | 0.908 | 696 | -49.06 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 37aaf1d3abdad552 |
+| 103 | 1h | S01 Taker-Flow Drift Bands | -36.97 | — | — | 0.795 | 305 | -42.67 | 2.05 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | de5e832e962d8d9f |
+| 104 | 1h | S09 Liquidity Sweep Reversal | -41.22 | — | — | 0.551 | 157 | -45.8 | 1.41 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 5d377f62df2be150 |
+| 105 | 15m | S03 Squeeze Release | -41.82 | — | — | 0.838 | 462 | -50.7 | 1.38 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 5b493f43c891073d |
+| 106 | 1h | S09 Liquidity Sweep Reversal | -43.09 | — | — | 0.666 | 233 | -44.93 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 2d35be46c23947b6 |
+| 107 | 1h | S05 HTF Trend Pullback (RSI-2) | -44.17 | — | — | 0.671 | 597 | -45.43 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 2d35be46c23947b6 |
+| 108 | 15m | S10 Vol-Targeted Time-Series Momentum | -44.45 | — | — | 0.911 | 753 | -63.88 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 42d90e8afc9b7eca |
+| 109 | 5m | S07 Funding Extreme Fade | -44.72 | — | — | 0.708 | 252 | -48.89 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 29a2e5f494b11a14 |
+| 110 | 5m | S07 Funding Extreme Fade | -46.86 | — | — | 0.727 | 282 | -50.17 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | c9ddbff5134e423a |
 | 111 | 15m | S03 Squeeze Release | -48.71 | — | — | 0.849 | 656 | -55.45 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 6f6268b058c7ae16 |
 | 112 | 15m | S07 Funding Extreme Fade | -51.54 | — | — | 0.421 | 137 | -53.62 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 42d90e8afc9b7eca |
 | 113 | 15m | S06 Session Range Breakout (UTC) | -52.84 | — | — | 0.783 | 500 | -59.63 | 1.38 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | ff5e05876de4f879 |

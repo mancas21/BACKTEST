@@ -4,13 +4,13 @@
 | # | TF | Estrategia | Ret declarado | Ret costo cero | Ret 11bps RT | PF | n | maxDD | Ventana (años) | Veredicto | run_id |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | 15m | botstrat | 54.3 | — | — | 1.424 | 583 | -24.3 | — | SIN VEREDICTO (15m = duplicado del 1h: engine hardcodea 1h) | 4c6b3e46b4ab1533 |
-| 2 | 1h | botstrat | 51.41 | — | — | 1.525 | 146 | -21.47 | — | SIN VEREDICTO (15m = duplicado del 1h: engine hardcodea 1h) | 80ed06ac9997dd63 |
-| 3 | 1h | botstrat | 50.56 | — | — | 1.833 | 149 | -16.93 | — | SIN VEREDICTO (15m = duplicado del 1h: engine hardcodea 1h) | 79cb2fba8cfc251c |
-| 4 | 1h | botstrat | 38.72 | — | — | 3.079 | 31 | -4.17 | — | SIN VEREDICTO (15m = duplicado del 1h: engine hardcodea 1h) | f2aa1050b118e54f |
-| 5 | 1h | botstrat | 38.19 | — | — | 1.452 | 133 | -9.86 | — | SIN VEREDICTO (15m = duplicado del 1h: engine hardcodea 1h) | 40c1a07e484e0205 |
+| 2 | 1h | botstrat | 52.14 | — | — | 1.531 | 147 | -20.73 | — | SIN VEREDICTO (15m = duplicado del 1h: engine hardcodea 1h) | d669e0c0ba73f283 |
+| 3 | 1h | botstrat | 52.01 | — | — | 1.859 | 150 | -16.4 | — | SIN VEREDICTO (15m = duplicado del 1h: engine hardcodea 1h) | d4811a881d4f0aae |
+| 4 | 1h | botstrat | 39.05 | — | — | 3.11 | 31 | -4.13 | — | SIN VEREDICTO (15m = duplicado del 1h: engine hardcodea 1h) | 69c9ed8891988006 |
+| 5 | 1h | botstrat | 38.98 | — | — | 1.461 | 134 | -9.78 | — | SIN VEREDICTO (15m = duplicado del 1h: engine hardcodea 1h) | 7a080ed866c97b16 |
 | 6 | 15m | botstrat | 33.61 | — | — | 1.24 | 606 | -8.34 | — | SIN VEREDICTO (15m = duplicado del 1h: engine hardcodea 1h) | 118526bf08e1de28 |
 | 7 | 1h | botstrat | 28.58 | — | — | 1.481 | 135 | -8.53 | — | SIN VEREDICTO (15m = duplicado del 1h: engine hardcodea 1h) | aa84bbc564f36008 |
-| 8 | 1h | botstrat | 20.27 | — | — | 1.409 | 154 | -4.96 | — | SIN VEREDICTO (15m = duplicado del 1h: engine hardcodea 1h) | 03ccd1e99e274c87 |
+| 8 | 1h | botstrat | 21.44 | — | — | 1.435 | 156 | -4.65 | — | SIN VEREDICTO (15m = duplicado del 1h: engine hardcodea 1h) | ced9488099cac1ed |
 | 9 | 1h | botstrat | 9.55 | — | — | 1.137 | 143 | -12.86 | — | SIN VEREDICTO (15m = duplicado del 1h: engine hardcodea 1h) | 9e6e85ff95700ef5 |
 | 10 | 15m | botstrat | 7.85 | — | — | 1.079 | 641 | -19.23 | — | SIN VEREDICTO (15m = duplicado del 1h: engine hardcodea 1h) | 962abff991a2470d |
 | 11 | 1h | botstrat | 7.32 | — | — | 1.144 | 166 | -23.28 | — | SIN VEREDICTO (15m = duplicado del 1h: engine hardcodea 1h) | f063bb055aa6daaa |

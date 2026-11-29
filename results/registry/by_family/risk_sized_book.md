@@ -3,149 +3,149 @@
 
 | # | TF | Estrategia | Ret declarado | Ret costo cero | Ret 11bps RT | PF | n | maxDD | Ventana (años) | Veredicto | run_id |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 1h | QS-029 Breakout with retest confirmation | 78.05 | — | — | 1.389 | 351 | -15.54 | 2.03 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | e2cf2e0aae688a2c |
-| 2 | 1h | QS-022 Bollinger Band squeeze breakout | 62.55 | — | — | 1.569 | 121 | -14.08 | 1.41 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 5c2128e5190aa4b7 |
-| 3 | 1h | QS-022 Bollinger Band squeeze breakout | 60.56 | — | — | 1.49 | 165 | -19.96 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | b59bf7e6e53987ac |
-| 4 | 15m | QS-026 NR7 range expansion | 59.28 | — | — | 1.343 | 197 | -25.05 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 31582c354b9a0b20 |
-| 5 | 1h | QS-004 Donchian channel breakout | 54.21 | — | — | 1.847 | 91 | -11.53 | 2.03 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | ce79a657509de5cb |
-| 6 | 1h | QS-025 Donchian breakout with volume confirmation | 53.3 | — | — | 1.399 | 240 | -15.34 | 2.03 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 829abb112d6b3564 |
-| 7 | 1h | QS-039 Multi-timeframe structural alignment | 48.32 | — | — | 1.94 | 110 | -7.23 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | aea9b2b6c8af346a |
-| 8 | 1h | QS-005 Time-series momentum | 47.37 | — | — | 1.992 | 62 | -13.26 | 2.03 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 1736fef5a3db08ce |
-| 9 | 1h | QS-005 Time-series momentum | 47.1 | — | — | 2.435 | 46 | -9.84 | 1.41 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 0c4c7e142677ffe8 |
-| 10 | 1h | QS-037 Compression inside a prior range | 46.13 | — | — | 1.728 | 122 | -13.23 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 21f1495a22c44230 |
-| 11 | 1h | QS-036 Breakout retest (pivot level + higher low) | 45.2 | — | — | 1.323 | 225 | -19.04 | 2.03 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 0d65a259126d4d0f |
-| 12 | 1h | QS-030 Breakout filtered by higher-timeframe regime | 43.44 | — | — | 1.448 | 118 | -15.13 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | e174928decd9b917 |
-| 13 | 1h | QS-035 Range sweep and reversal | 35.94 | — | — | 1.29 | 137 | -14.83 | 2.03 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 3fe037783fb12904 |
-| 14 | 1h | QS-004 Donchian channel breakout | 34.65 | — | — | 1.262 | 199 | -18.31 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | b0f0dd415c07b181 |
-| 15 | 1h | QS-009 Volatility-adjusted momentum | 33.01 | — | — | 1.226 | 361 | -16.26 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | e9b57c54c33ff99a |
-| 16 | 1h | QS-033 Confirmed change-of-character reversal | 32.07 | — | — | 1.399 | 180 | -11.86 | 2.03 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 53c79260fac01e20 |
-| 17 | 1h | QS-006 ADX-filtered directional continuation | 30.7 | — | — | 1.248 | 279 | -16.48 | 2.03 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 18b85d60df5c1846 |
-| 18 | 1h | QS-006 ADX-filtered directional continuation | 29.61 | — | — | 1.369 | 138 | -14.25 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 72dbbae9805ec7f1 |
-| 19 | 1h | QS-030 Breakout filtered by higher-timeframe regime | 28.1 | — | — | 1.779 | 45 | -9.34 | 1.41 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 638bcc430aab5a89 |
-| 20 | 1h | QS-025 Donchian breakout with volume confirmation | 27.45 | — | — | 1.46 | 73 | -12.15 | 1.41 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 59a171bfcc44772c |
-| 21 | 1h | QS-040 Price displacement with continuation | 27.33 | — | — | 2.389 | 50 | -5.01 | 2.03 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 2f21db59610c9249 |
-| 22 | 1h | QS-009 Volatility-adjusted momentum | 26.63 | — | — | 1.137 | 363 | -22.76 | 2.03 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 454e3e81dfa2e59c |
-| 23 | 1h | QS-021 ATR compression followed by expansion | 26.34 | — | — | 1.7 | 46 | -16.85 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 8258a554356c82e4 |
-| 24 | 1h | QS-006 ADX-filtered directional continuation | 26.13 | — | — | 1.395 | 131 | -17.26 | 2.03 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 211926931b35f476 |
-| 25 | 1h | QS-029 Breakout with retest confirmation | 26.02 | — | — | 1.137 | 268 | -25.11 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 5e7437e527e0ab54 |
-| 26 | 1h | QS-023 Realized-volatility regime breakout | 25.89 | — | — | 1.688 | 50 | -12.11 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | f3a22e459849e2f4 |
-| 27 | 1h | QS-039 Multi-timeframe structural alignment | 25.7 | — | — | 1.833 | 74 | -10.52 | 1.41 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 8d7abe9d10a2e0cc |
-| 28 | 1h | QS-002 EMA alignment with volatility confirmation | 24.95 | — | — | 1.505 | 80 | -8.92 | 1.41 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 2e11749ccdc9d13b |
-| 29 | 5m | QS-023 Realized-volatility regime breakout | 24.95 | — | — | 1.207 | 161 | -25.11 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | c403a294e46f89e5 |
-| 30 | 1h | QS-030 Breakout filtered by higher-timeframe regime | 23.7 | — | — | 1.347 | 138 | -16.01 | 2.03 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 00915ec321531a5d |
-| 31 | 15m | QS-030 Breakout filtered by higher-timeframe regime | 23.57 | — | — | 1.097 | 595 | -18.29 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 7b0022b3bbf0a0f7 |
-| 32 | 1h | QS-004 Donchian channel breakout | 23.53 | — | — | 1.528 | 75 | -9.66 | 1.41 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 5a6215ec7e78da46 |
-| 33 | 15m | QS-030 Breakout filtered by higher-timeframe regime | 23.22 | — | — | 1.167 | 274 | -19.88 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | eb779038cf96353e |
-| 34 | 1h | QS-006 ADX-filtered directional continuation | 22.66 | — | — | 1.293 | 144 | -13.57 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | ae0e834526e9b5bc |
-| 35 | 15m | QS-023 Realized-volatility regime breakout | 22.6 | — | — | 1.639 | 48 | -12.17 | 1.38 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 6f2253d3fe503627 |
-| 36 | 1h | QS-003 Supertrend continuation | 21.86 | — | — | 1.142 | 312 | -21.03 | 2.03 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 3b96223ce8785aa0 |
-| 37 | 15m | QS-001 Moving-average trend continuation | 21.08 | — | — | 1.191 | 181 | -25.05 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 21b17af04bcb5ec2 |
-| 38 | 1h | QS-031 Confirmed swing-high/swing-low breakout | 21.05 | — | — | 1.229 | 212 | -15.12 | 2.03 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 595413017ab9e6f5 |
-| 39 | 1h | QS-006 ADX-filtered directional continuation | 20.82 | — | — | 1.387 | 106 | -14.21 | 1.41 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 2004f74a0e4fc2cc |
-| 40 | 1h | QS-022 Bollinger Band squeeze breakout | 20.59 | — | — | 1.22 | 177 | -19.54 | 2.03 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 1531130936c7e113 |
-| 41 | 1h | QS-001 Moving-average trend continuation | 20.17 | — | — | 1.521 | 72 | -9.64 | 1.41 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 41ae8c79fe005541 |
-| 42 | 1h | QS-023 Realized-volatility regime breakout | 20.01 | — | — | 2.01 | 28 | -8.5 | 1.41 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 59d218f9854585de |
-| 43 | 15m | QS-040 Price displacement with continuation | 19.89 | — | — | 1.461 | 89 | -7.93 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 7a87657cbd8a6f53 |
-| 44 | 5m | QS-030 Breakout filtered by higher-timeframe regime | 19.54 | — | — | 1.075 | 431 | -25.0 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | e63b3a81499c0c76 |
-| 45 | 15m | QS-011 RSI oversold reversal (V1 event) | 19.5 | — | — | 1.073 | 471 | -25.2 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 36567d2821be4afb |
-| 46 | 15m | QS-011V2 RSI oversold reversal (V2 persistent) | 19.5 | — | — | 1.073 | 471 | -25.2 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | b01020e4f9a579f6 |
-| 47 | 1h | QS-025 Donchian breakout with volume confirmation | 18.8 | — | — | 1.226 | 226 | -18.53 | 2.03 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | de77151964899879 |
-| 48 | 1h | QS-003 Supertrend continuation | 18.75 | — | — | 1.115 | 318 | -16.11 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 519054c6475ea611 |
-| 49 | 1h | QS-007 Higher-timeframe trend, lower-timeframe entries | 18.6 | — | — | 1.49 | 54 | -11.14 | 1.41 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 085ba095b4823ab8 |
-| 50 | 15m | QS-001 Moving-average trend continuation | 17.68 | — | — | 1.141 | 285 | -22.3 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 3b0d21798b2c02f2 |
-| 51 | 1h | QS-033 Confirmed change-of-character reversal | 17.68 | — | — | 1.29 | 155 | -12.01 | 2.03 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | ea9d8bbda925b7ef |
-| 52 | 1h | QS-004 Donchian channel breakout | 17.46 | — | — | 1.217 | 228 | -21.1 | 2.03 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 1138f99c7c8da7b2 |
-| 53 | 1h | QS-028 Failed breakout reversal | 17.15 | — | — | 1.19 | 156 | -22.37 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 859af638421ee616 |
-| 54 | 1h | QS-027 Chandelier stop-and-reverse | 16.97 | — | — | 1.245 | 130 | -25.16 | 2.03 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | c7616fd46d2b4b9e |
-| 55 | 1h | QS-011 RSI oversold reversal (V1 event) | 16.67 | — | — | 1.309 | 81 | -8.77 | 2.03 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 6df5df81357b57b3 |
-| 56 | 1h | QS-011V2 RSI oversold reversal (V2 persistent) | 16.67 | — | — | 1.309 | 81 | -8.77 | 2.03 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | da693d38d4bc9011 |
-| 57 | 1h | QS-021 ATR compression followed by expansion | 16.66 | — | — | 1.392 | 51 | -17.31 | 2.03 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 7a7bd74f7f402e07 |
-| 58 | 1h | QS-033 Confirmed change-of-character reversal | 16.58 | — | — | 1.724 | 64 | -11.62 | 1.41 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 57c6d6f827921e73 |
-| 59 | 15m | QS-023 Realized-volatility regime breakout | 16.56 | — | — | 1.374 | 69 | -19.26 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | b8b08ef84e7ce196 |
-| 60 | 15m | QS-001 Moving-average trend continuation | 16.29 | — | — | 1.188 | 191 | -25.08 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 0726c6ee30c1bc68 |
-| 61 | 1h | QS-005 Time-series momentum | 16.02 | — | — | 1.333 | 76 | -20.17 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 2200a7034cd5c879 |
-| 62 | 15m | QS-022 Bollinger Band squeeze breakout | 15.91 | — | — | 1.098 | 354 | -23.12 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | fbe36d5d0fb630d4 |
-| 63 | 1h | QS-003 Supertrend continuation | 15.62 | — | — | 1.124 | 340 | -22.77 | 2.03 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 4f39cf4deaaf88ab |
-| 64 | 1h | QS-031 Confirmed swing-high/swing-low breakout | 15.56 | — | — | 1.1 | 366 | -15.11 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 7891ba697c8b55af |
-| 65 | 1h | QS-040 Price displacement with continuation | 14.79 | — | — | 1.597 | 57 | -6.12 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 48bbf8b6e6ada97f |
-| 66 | 15m | QS-030 Breakout filtered by higher-timeframe regime | 14.73 | — | — | 1.06 | 571 | -17.85 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 5b40bea28abe5ad9 |
-| 67 | 15m | QS-004 Donchian channel breakout | 14.72 | — | — | 1.09 | 457 | -16.11 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 21279f104dbb17ae |
-| 68 | 15m | QS-001 Moving-average trend continuation | 14.65 | — | — | 1.205 | 178 | -21.97 | 1.38 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | e946971c70f618e5 |
-| 69 | 1h | QS-039 Multi-timeframe structural alignment | 13.94 | — | — | 1.136 | 234 | -22.97 | 2.03 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | cae06c339ca696d7 |
-| 70 | 1h | QS-025 Donchian breakout with volume confirmation | 13.37 | — | — | 1.106 | 277 | -18.25 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | cdbed9c0749e2dee |
-| 71 | 15m | QS-006 ADX-filtered directional continuation | 13.16 | — | — | 1.061 | 586 | -21.08 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 69d7c9d2c10b4bd7 |
-| 72 | 1h | QS-023 Realized-volatility regime breakout | 12.51 | — | — | 1.999 | 17 | -11.34 | 2.03 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 0b5afb49810e5f1e |
-| 73 | 1h | QS-030 Breakout filtered by higher-timeframe regime | 12.51 | — | — | 1.27 | 58 | -14.2 | 2.03 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | d7f16bbb7392b8f1 |
-| 74 | 5m | QS-049 Volume absorption with price-only confirmation | 11.68 | — | — | 2.061 | 17 | -5.42 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | bd138f716573c90e |
-| 75 | 1h | QS-023 Realized-volatility regime breakout | 11.13 | — | — | 1.859 | 19 | -11.25 | 2.03 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | d49c956fb644e2d9 |
-| 76 | 1h | QS-009 Volatility-adjusted momentum | 11.11 | — | — | 1.081 | 381 | -20.29 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 6582f0c10ce3f827 |
-| 77 | 5m | QS-037 Compression inside a prior range | 11.09 | — | — | 1.078 | 291 | -25.06 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 44b55670e7fb0ff4 |
-| 78 | 15m | QS-011 RSI oversold reversal (V1 event) | 10.68 | — | — | 1.063 | 313 | -18.93 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 43b167e59c20a508 |
-| 79 | 15m | QS-011V2 RSI oversold reversal (V2 persistent) | 10.68 | — | — | 1.063 | 313 | -18.93 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 51d554ef5cd014c4 |
-| 80 | 1h | QS-031 Confirmed swing-high/swing-low breakout | 10.64 | — | — | 1.167 | 154 | -14.91 | 1.41 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | dee711960639dc16 |
-| 81 | 1h | QS-002 EMA alignment with volatility confirmation | 10.53 | — | — | 1.148 | 240 | -20.1 | 2.03 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 2ffb98de756c54b8 |
-| 82 | 1h | QS-002 EMA alignment with volatility confirmation | 10.44 | — | — | 1.105 | 238 | -20.06 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | b36807a0d0b2face |
-| 83 | 1h | QS-015 VWAP deviation, ATR-normalized | 9.64 | — | — | 1.189 | 175 | -7.43 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 6b7a546288253180 |
-| 84 | 1h | QS-007 Higher-timeframe trend, lower-timeframe entries | 9.41 | — | — | 1.143 | 102 | -14.93 | 2.03 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 100a72a352b2ed4c |
-| 85 | 1h | QS-005 Time-series momentum | 9.36 | — | — | 1.213 | 68 | -14.78 | 2.03 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 09cc771c12475c5f |
-| 86 | 15m | QS-002 EMA alignment with volatility confirmation | 9.08 | — | — | 1.082 | 360 | -24.02 | 1.38 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 17717f635b546e5a |
-| 87 | 5m | QS-001 Moving-average trend continuation | 9.03 | — | — | 1.056 | 460 | -25.1 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 5549a39c1cc2dd74 |
-| 88 | 1h | QS-029 Breakout with retest confirmation | 8.93 | — | — | 1.158 | 114 | -23.22 | 1.41 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | f63ee39aedd7937a |
-| 89 | 1h | QS-032 Trend structure continuation | 8.78 | — | — | 1.077 | 199 | -18.51 | 2.03 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | ccff24de952452f7 |
-| 90 | 15m | QS-037 Compression inside a prior range | 8.6 | — | — | 1.062 | 359 | -25.01 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | d16cf5428d8ca01d |
-| 91 | 15m | QS-009 Volatility-adjusted momentum | 8.46 | — | — | 1.049 | 460 | -25.11 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 2979c6814c30fa32 |
-| 92 | 15m | QS-018 Volatility-expansion fade | 8.19 | — | — | 1.642 | 47 | -4.66 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | cf5025e43dc25bc3 |
-| 93 | 5m | QS-029 Breakout with retest confirmation | 7.92 | — | — | 1.085 | 142 | -25.12 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | d9967351f855e7c1 |
-| 94 | 15m | QS-030 Breakout filtered by higher-timeframe regime | 7.86 | — | — | 1.089 | 221 | -22.19 | 1.38 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 3f3e22e27e26315b |
-| 95 | 1h | QS-004 Donchian channel breakout | 7.29 | — | — | 1.084 | 212 | -18.51 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 59384c79e117aa2d |
-| 96 | 1h | QS-031 Confirmed swing-high/swing-low breakout | 7.28 | — | — | 1.052 | 384 | -21.41 | 2.03 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 1cc6f7489bcaa85a |
-| 97 | 1h | QS-034 Support/resistance rejection | 6.53 | — | — | 1.125 | 70 | -14.66 | 1.41 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 420d404f7603fc55 |
-| 98 | 1h | QS-001 Moving-average trend continuation | 6.25 | — | — | 1.151 | 64 | -13.59 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 88038882d1e60422 |
-| 99 | 1h | QS-028 Failed breakout reversal | 6.12 | — | — | 1.208 | 53 | -25.33 | 1.41 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 9a7204289700092d |
-| 100 | 1h | QS-011 RSI oversold reversal (V1 event) | 6.08 | — | — | 1.21 | 45 | -6.9 | 1.41 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 2414d8ad47ab3a58 |
-| 101 | 1h | QS-011V2 RSI oversold reversal (V2 persistent) | 6.08 | — | — | 1.21 | 45 | -6.9 | 1.41 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 82983b1c3676311a |
-| 102 | 15m | QS-029 Breakout with retest confirmation | 5.92 | — | — | 1.152 | 74 | -25.16 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | d20d2d4a2e6fa4e8 |
-| 103 | 5m | QS-025 Donchian breakout with volume confirmation | 5.91 | — | — | 1.035 | 311 | -25.03 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 177a598c398080b5 |
-| 104 | 1h | QS-040 Price displacement with continuation | 5.89 | — | — | 2.425 | 16 | -3.47 | 1.41 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | ee7b02240f99be07 |
-| 105 | 5m | QS-028 Failed breakout reversal | 5.81 | — | — | 1.055 | 248 | -25.0 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 6738cdaccbb558de |
-| 106 | 15m | QS-025 Donchian breakout with volume confirmation | 5.78 | — | — | 1.03 | 510 | -24.95 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 21f78ce657de0945 |
-| 107 | 1h | QS-013 Z-score deviation reversion | 5.5 | — | — | 1.141 | 69 | -5.73 | 1.41 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 273c2a4da5240282 |
-| 108 | 1h | QS-039 Multi-timeframe structural alignment | 5.41 | — | — | 1.127 | 94 | -13.8 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 952ac17fa1317658 |
-| 109 | 5m | QS-038 Momentum exhaustion reversal | 5.4 | — | — | 1.253 | 33 | -12.84 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 73a2506159a85ad4 |
-| 110 | 1h | QS-093 VWAP plus trade-flow confluence | 5.29 | — | — | 1.245 | 89 | -6.3 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 3630fe2670e70f15 |
-| 111 | 1h | QS-039 Multi-timeframe structural alignment | 5.12 | — | — | 1.122 | 118 | -11.11 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 8c71ba5537e0d631 |
-| 112 | 1h | QS-037 Compression inside a prior range | 4.66 | — | — | 1.247 | 43 | -5.86 | 1.41 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 869eee36662e39a2 |
-| 113 | 1h | QS-009 Volatility-adjusted momentum | 4.51 | — | — | 1.043 | 386 | -17.98 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 1da15fff0e091afd |
-| 114 | 1h | QS-034 Support/resistance rejection | 4.3 | — | — | 1.06 | 197 | -22.52 | 2.03 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 7efc035fd52a8911 |
-| 115 | 1h | QS-019 OU-process spread reversion (BTC/ETH) | 4.18 | — | — | 1.098 | 34 | -21.28 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 051325c35f095703 |
-| 116 | 1h | QS-022 Bollinger Band squeeze breakout | 3.96 | — | — | 1.112 | 84 | -15.28 | 2.03 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 49a6811ff892309b |
-| 117 | 1h | QS-044 Cumulative volume delta divergence | 3.94 | — | — | 1.178 | 77 | -13.07 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 33b5ebf842446f36 |
-| 118 | 1h | QS-033 Confirmed change-of-character reversal | 3.88 | — | — | 1.114 | 84 | -17.3 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 1ed3402c177b3e74 |
-| 119 | 1h | QS-003 Supertrend continuation | 3.84 | — | — | 1.074 | 131 | -12.83 | 1.41 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 433a1aeb0b1376f5 |
-| 120 | 1h | QS-040 Price displacement with continuation | 3.67 | — | — | 1.187 | 45 | -12.56 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 543c494de5456a23 |
-| 121 | 1h | QS-007 Higher-timeframe trend, lower-timeframe entries | 3.64 | — | — | 1.073 | 114 | -15.46 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 39a492d7646eea88 |
-| 122 | 1h | QS-014 Anchored VWAP reversion (day anchor) | 3.45 | — | — | 1.131 | 118 | -5.99 | 1.41 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 1781436b722d8429 |
-| 123 | 1h | QS-012 Bollinger Band reversion | 3.33 | — | — | 1.062 | 173 | -8.03 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 38c3ddbf0c68237a |
-| 124 | 1h | QS-020 Liquidity-dislocation wick fade | 3.13 | — | — | 1.458 | 20 | -2.15 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 5265f1af9510182e |
-| 125 | 1h | QS-016 Displacement-candle fade | 3.1 | — | — | 1.064 | 81 | -9.93 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 664875f434390562 |
-| 126 | 15m | QS-036 Breakout retest (pivot level + higher low) | 3.05 | — | — | 1.072 | 82 | -25.13 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 50bba6b5da0e9f14 |
-| 127 | 15m | QS-023 Realized-volatility regime breakout | 2.91 | — | — | 1.07 | 77 | -20.2 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | cd3546ca776ad295 |
-| 128 | 1h | QS-016 Displacement-candle fade | 2.81 | — | — | 1.059 | 87 | -11.16 | 2.03 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | d06704fcf32bbd5c |
-| 129 | 15m | QS-019 OU-process spread reversion (BTC/ETH) | 2.78 | — | — | 1.032 | 153 | -21.23 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 222c713810f25548 |
-| 130 | 5m | QS-024 Opening-range breakout (UTC 00:00 anchor) | 2.7 | — | — | 1.05 | 161 | -25.09 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | e4c6cb94e0f93e58 |
-| 131 | 1h | QS-028 Failed breakout reversal | 2.62 | — | — | 1.029 | 152 | -25.05 | 2.03 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | f12bf23e1042d8c9 |
-| 132 | 15m | QS-038 Momentum exhaustion reversal | 2.62 | — | — | 1.44 | 11 | -3.79 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | be7f215afc8f36ae |
-| 133 | 1h | QS-014W Anchored VWAP reversion (week anchor) | 2.5 | — | — | 1.067 | 82 | -10.27 | 1.41 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 5e73bac085446a04 |
-| 134 | 1h | QS-012 Bollinger Band reversion | 2.49 | — | — | 1.037 | 203 | -9.6 | 2.03 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 340cc709bc4aeee9 |
-| 135 | 15m | QS-014W Anchored VWAP reversion (week anchor) | 2.46 | — | — | 1.011 | 325 | -25.04 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 28c0994cdbf23f38 |
-| 136 | 15m | QS-005 Time-series momentum | 2.44 | — | — | 1.034 | 215 | -25.17 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 74d23ad6423ea942 |
-| 137 | 15m | QS-011V2 RSI oversold reversal (V2 persistent) | 2.23 | — | — | 1.011 | 268 | -25.05 | 2.0 | fila REJECT (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 16b83bafe5ed4f67 |
-| 138 | 15m | QS-011 RSI oversold reversal (V1 event) | 2.23 | — | — | 1.011 | 268 | -25.05 | 2.0 | fila REJECT (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 54b08fba5644209c |
-| 139 | 15m | QS-048 Trade-flow exhaustion | 2.0 | — | — | 1.259 | 24 | -5.88 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 2fc72235cd262dc2 |
-| 140 | 15m | QS-020 Liquidity-dislocation wick fade | 1.96 | — | — | 1.262 | 24 | -3.08 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 93ca2a42eb151b7f |
-| 141 | 15m | QS-050 Trade-flow and price-displacement divergence | 1.95 | — | — | 1.503 | 20 | -2.82 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 3dc3afb33f763732 |
-| 142 | 1h | QS-050 Trade-flow and price-displacement divergence | 1.6 | — | — | 1.678 | 10 | -1.88 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 244636f1593b29b6 |
-| 143 | 1h | QS-044 Cumulative volume delta divergence | 1.6 | — | — | 1.024 | 247 | -18.81 | 2.03 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 93735ee1e6277fda |
+| 1 | 5m | QS-001 Moving-average trend continuation | 119.89 | — | — | 1.311 | 489 | -25.0 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 35580b18a43c357b |
+| 2 | 1h | QS-029 Breakout with retest confirmation | 78.05 | — | — | 1.389 | 351 | -15.54 | 2.03 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | e2cf2e0aae688a2c |
+| 3 | 1h | QS-022 Bollinger Band squeeze breakout | 62.55 | — | — | 1.569 | 121 | -14.08 | 1.41 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 5c2128e5190aa4b7 |
+| 4 | 1h | QS-022 Bollinger Band squeeze breakout | 60.56 | — | — | 1.49 | 165 | -19.96 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | b59bf7e6e53987ac |
+| 5 | 1h | QS-006 ADX-filtered directional continuation | 60.21 | — | — | 1.379 | 279 | -16.11 | 2.03 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 88b366e2e7b1add9 |
+| 6 | 1h | QS-009 Volatility-adjusted momentum | 59.84 | — | — | 1.373 | 379 | -17.24 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 46611f80126dd193 |
+| 7 | 15m | QS-026 NR7 range expansion | 59.28 | — | — | 1.343 | 197 | -25.05 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 31582c354b9a0b20 |
+| 8 | 1h | QS-004 Donchian channel breakout | 56.31 | — | — | 1.373 | 199 | -17.16 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | d504de1ef687ba01 |
+| 9 | 1h | QS-004 Donchian channel breakout | 54.21 | — | — | 1.847 | 91 | -11.53 | 2.03 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | ce79a657509de5cb |
+| 10 | 1h | QS-009 Volatility-adjusted momentum | 54.15 | — | — | 1.232 | 364 | -19.23 | 2.03 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | c0760989624cde8d |
+| 11 | 1h | QS-009 Volatility-adjusted momentum | 54.01 | — | — | 1.279 | 372 | -16.45 | 2.05 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | d40e7af48a7b2b7c |
+| 12 | 1h | QS-025 Donchian breakout with volume confirmation | 53.3 | — | — | 1.399 | 240 | -15.34 | 2.03 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 829abb112d6b3564 |
+| 13 | 1h | QS-039 Multi-timeframe structural alignment | 48.32 | — | — | 1.94 | 110 | -7.23 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | aea9b2b6c8af346a |
+| 14 | 1h | QS-005 Time-series momentum | 47.37 | — | — | 1.992 | 62 | -13.26 | 2.03 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 1736fef5a3db08ce |
+| 15 | 1h | QS-005 Time-series momentum | 47.1 | — | — | 2.435 | 46 | -9.84 | 1.41 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 0c4c7e142677ffe8 |
+| 16 | 1h | QS-037 Compression inside a prior range | 46.13 | — | — | 1.728 | 122 | -13.23 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 21f1495a22c44230 |
+| 17 | 1h | QS-036 Breakout retest (pivot level + higher low) | 45.2 | — | — | 1.323 | 225 | -19.04 | 2.03 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 0d65a259126d4d0f |
+| 18 | 15m | QS-001 Moving-average trend continuation | 44.89 | — | — | 1.294 | 252 | -20.7 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 15a86e9f500f2612 |
+| 19 | 15m | QS-001 Moving-average trend continuation | 43.65 | — | — | 1.286 | 203 | -25.05 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 6cef67892f5c1402 |
+| 20 | 1h | QS-030 Breakout filtered by higher-timeframe regime | 43.44 | — | — | 1.448 | 118 | -15.13 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | e174928decd9b917 |
+| 21 | 1h | QS-006 ADX-filtered directional continuation | 41.78 | — | — | 1.231 | 283 | -14.95 | 2.05 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 5968f86e7e392aa7 |
+| 22 | 15m | QS-002 EMA alignment with volatility confirmation | 39.34 | — | — | 1.264 | 356 | -19.35 | 1.38 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | bc53ded2edf08db5 |
+| 23 | 1h | QS-006 ADX-filtered directional continuation | 38.17 | — | — | 1.301 | 283 | -16.11 | 2.03 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | b62406519f892a25 |
+| 24 | 1h | QS-003 Supertrend continuation | 36.87 | — | — | 1.219 | 311 | -20.62 | 2.03 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | f33be5852a602f60 |
+| 25 | 1h | QS-035 Range sweep and reversal | 35.94 | — | — | 1.29 | 137 | -14.83 | 2.03 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 3fe037783fb12904 |
+| 26 | 15m | QS-001 Moving-average trend continuation | 35.47 | — | — | 1.252 | 313 | -21.88 | 1.38 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 5fcd43b88a1d6abf |
+| 27 | 1h | QS-003 Supertrend continuation | 35.03 | — | — | 1.199 | 324 | -15.52 | 2.05 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 4d53d6a930b924f4 |
+| 28 | 1h | QS-006 ADX-filtered directional continuation | 34.55 | — | — | 1.324 | 194 | -13.77 | 1.41 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 4e4caba793b91376 |
+| 29 | 1h | QS-003 Supertrend continuation | 32.92 | — | — | 1.232 | 340 | -22.43 | 2.03 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 3829df669e17a50b |
+| 30 | 1h | QS-033 Confirmed change-of-character reversal | 32.07 | — | — | 1.399 | 180 | -11.86 | 2.03 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 53c79260fac01e20 |
+| 31 | 1h | QS-005 Time-series momentum | 29.49 | — | — | 1.33 | 140 | -20.1 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | de05613646c7d9f6 |
+| 32 | 1h | QS-006 ADX-filtered directional continuation | 28.77 | — | — | 1.302 | 292 | -16.58 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | ce371a0bc5f65615 |
+| 33 | 1h | QS-004 Donchian channel breakout | 28.25 | — | — | 1.315 | 228 | -19.95 | 2.03 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 314e1dad56a74613 |
+| 34 | 1h | QS-030 Breakout filtered by higher-timeframe regime | 28.1 | — | — | 1.779 | 45 | -9.34 | 1.41 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 638bcc430aab5a89 |
+| 35 | 1h | QS-001 Moving-average trend continuation | 27.79 | — | — | 1.736 | 72 | -7.58 | 1.41 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 1b8a119240535015 |
+| 36 | 1h | QS-025 Donchian breakout with volume confirmation | 27.45 | — | — | 1.46 | 73 | -12.15 | 1.41 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 59a171bfcc44772c |
+| 37 | 1h | QS-009 Volatility-adjusted momentum | 27.35 | — | — | 1.205 | 385 | -16.79 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 5cb4f21b0e672270 |
+| 38 | 1h | QS-040 Price displacement with continuation | 27.33 | — | — | 2.389 | 50 | -5.01 | 2.03 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 2f21db59610c9249 |
+| 39 | 1h | QS-021 ATR compression followed by expansion | 26.34 | — | — | 1.7 | 46 | -16.85 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 8258a554356c82e4 |
+| 40 | 1h | QS-029 Breakout with retest confirmation | 26.02 | — | — | 1.137 | 268 | -25.11 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 5e7437e527e0ab54 |
+| 41 | 1h | QS-023 Realized-volatility regime breakout | 25.89 | — | — | 1.688 | 50 | -12.11 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | f3a22e459849e2f4 |
+| 42 | 1h | QS-039 Multi-timeframe structural alignment | 25.7 | — | — | 1.833 | 74 | -10.52 | 1.41 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 8d7abe9d10a2e0cc |
+| 43 | 1h | QS-002 EMA alignment with volatility confirmation | 24.95 | — | — | 1.505 | 80 | -8.92 | 1.41 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 2e11749ccdc9d13b |
+| 44 | 5m | QS-023 Realized-volatility regime breakout | 24.95 | — | — | 1.207 | 161 | -25.11 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | c403a294e46f89e5 |
+| 45 | 1h | QS-030 Breakout filtered by higher-timeframe regime | 23.7 | — | — | 1.347 | 138 | -16.01 | 2.03 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 00915ec321531a5d |
+| 46 | 1h | QS-002 EMA alignment with volatility confirmation | 23.65 | — | — | 1.294 | 240 | -19.52 | 2.03 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 5f1b8101c21825c5 |
+| 47 | 15m | QS-030 Breakout filtered by higher-timeframe regime | 23.57 | — | — | 1.097 | 595 | -18.29 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 7b0022b3bbf0a0f7 |
+| 48 | 1h | QS-004 Donchian channel breakout | 23.53 | — | — | 1.528 | 75 | -9.66 | 1.41 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 5a6215ec7e78da46 |
+| 49 | 15m | QS-030 Breakout filtered by higher-timeframe regime | 23.22 | — | — | 1.167 | 274 | -19.88 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | eb779038cf96353e |
+| 50 | 15m | QS-023 Realized-volatility regime breakout | 22.6 | — | — | 1.639 | 48 | -12.17 | 1.38 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 6f2253d3fe503627 |
+| 51 | 1h | QS-044 Cumulative volume delta divergence | 21.87 | — | — | 1.318 | 247 | -16.6 | 2.03 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 9b05e75173045ed4 |
+| 52 | 1h | QS-007 Higher-timeframe trend, lower-timeframe entries | 21.28 | — | — | 1.307 | 101 | -14.43 | 2.03 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | cda3153b5d6ef3c7 |
+| 53 | 1h | QS-031 Confirmed swing-high/swing-low breakout | 21.05 | — | — | 1.229 | 212 | -15.12 | 2.03 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 595413017ab9e6f5 |
+| 54 | 1h | QS-022 Bollinger Band squeeze breakout | 20.59 | — | — | 1.22 | 177 | -19.54 | 2.03 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 1531130936c7e113 |
+| 55 | 1h | QS-007 Higher-timeframe trend, lower-timeframe entries | 20.09 | — | — | 1.388 | 75 | -10.67 | 1.41 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 1eef58cfca0b933f |
+| 56 | 1h | QS-023 Realized-volatility regime breakout | 20.01 | — | — | 2.01 | 28 | -8.5 | 1.41 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 59d218f9854585de |
+| 57 | 1h | QS-002 EMA alignment with volatility confirmation | 19.91 | — | — | 1.184 | 241 | -18.69 | 2.05 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 5740a5c4b14e7bd9 |
+| 58 | 15m | QS-040 Price displacement with continuation | 19.89 | — | — | 1.461 | 89 | -7.93 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 7a87657cbd8a6f53 |
+| 59 | 5m | QS-030 Breakout filtered by higher-timeframe regime | 19.54 | — | — | 1.075 | 431 | -25.0 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | e63b3a81499c0c76 |
+| 60 | 15m | QS-011 RSI oversold reversal (V1 event) | 19.5 | — | — | 1.073 | 471 | -25.2 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 36567d2821be4afb |
+| 61 | 15m | QS-011V2 RSI oversold reversal (V2 persistent) | 19.5 | — | — | 1.073 | 471 | -25.2 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | b01020e4f9a579f6 |
+| 62 | 1h | QS-025 Donchian breakout with volume confirmation | 18.8 | — | — | 1.226 | 226 | -18.53 | 2.03 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | de77151964899879 |
+| 63 | 15m | QS-001 Moving-average trend continuation | 17.68 | — | — | 1.141 | 285 | -22.3 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 3b0d21798b2c02f2 |
+| 64 | 1h | QS-033 Confirmed change-of-character reversal | 17.68 | — | — | 1.29 | 155 | -12.01 | 2.03 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | ea9d8bbda925b7ef |
+| 65 | 1h | QS-028 Failed breakout reversal | 17.15 | — | — | 1.19 | 156 | -22.37 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 859af638421ee616 |
+| 66 | 1h | QS-027 Chandelier stop-and-reverse | 16.97 | — | — | 1.245 | 130 | -25.16 | 2.03 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | c7616fd46d2b4b9e |
+| 67 | 1h | QS-004 Donchian channel breakout | 16.85 | — | — | 1.17 | 215 | -16.75 | 2.05 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | b29726f28a5c0b9e |
+| 68 | 1h | QS-011 RSI oversold reversal (V1 event) | 16.67 | — | — | 1.309 | 81 | -8.77 | 2.03 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 6df5df81357b57b3 |
+| 69 | 1h | QS-011V2 RSI oversold reversal (V2 persistent) | 16.67 | — | — | 1.309 | 81 | -8.77 | 2.03 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | da693d38d4bc9011 |
+| 70 | 1h | QS-021 ATR compression followed by expansion | 16.66 | — | — | 1.392 | 51 | -17.31 | 2.03 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 7a7bd74f7f402e07 |
+| 71 | 1h | QS-033 Confirmed change-of-character reversal | 16.58 | — | — | 1.724 | 64 | -11.62 | 1.41 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 57c6d6f827921e73 |
+| 72 | 15m | QS-023 Realized-volatility regime breakout | 16.56 | — | — | 1.374 | 69 | -19.26 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | b8b08ef84e7ce196 |
+| 73 | 15m | QS-022 Bollinger Band squeeze breakout | 15.91 | — | — | 1.098 | 354 | -23.12 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | fbe36d5d0fb630d4 |
+| 74 | 1h | QS-031 Confirmed swing-high/swing-low breakout | 15.56 | — | — | 1.1 | 366 | -15.11 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 7891ba697c8b55af |
+| 75 | 1h | QS-040 Price displacement with continuation | 14.79 | — | — | 1.597 | 57 | -6.12 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 48bbf8b6e6ada97f |
+| 76 | 15m | QS-030 Breakout filtered by higher-timeframe regime | 14.73 | — | — | 1.06 | 571 | -17.85 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 5b40bea28abe5ad9 |
+| 77 | 15m | QS-004 Donchian channel breakout | 14.72 | — | — | 1.09 | 457 | -16.11 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 21279f104dbb17ae |
+| 78 | 1h | QS-039 Multi-timeframe structural alignment | 13.94 | — | — | 1.136 | 234 | -22.97 | 2.03 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | cae06c339ca696d7 |
+| 79 | 1h | QS-007 Higher-timeframe trend, lower-timeframe entries | 13.57 | — | — | 1.239 | 114 | -15.16 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 2332b967e16116c5 |
+| 80 | 1h | QS-025 Donchian breakout with volume confirmation | 13.37 | — | — | 1.106 | 277 | -18.25 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | cdbed9c0749e2dee |
+| 81 | 15m | QS-006 ADX-filtered directional continuation | 13.16 | — | — | 1.061 | 586 | -21.08 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 69d7c9d2c10b4bd7 |
+| 82 | 1h | QS-093 VWAP plus trade-flow confluence | 12.64 | — | — | 1.591 | 95 | -5.39 | 2.05 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 3329b4466ab7b15b |
+| 83 | 1h | QS-023 Realized-volatility regime breakout | 12.51 | — | — | 1.999 | 17 | -11.34 | 2.03 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 0b5afb49810e5f1e |
+| 84 | 1h | QS-030 Breakout filtered by higher-timeframe regime | 12.51 | — | — | 1.27 | 58 | -14.2 | 2.03 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | d7f16bbb7392b8f1 |
+| 85 | 5m | QS-049 Volume absorption with price-only confirmation | 11.68 | — | — | 2.061 | 17 | -5.42 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | bd138f716573c90e |
+| 86 | 1h | QS-023 Realized-volatility regime breakout | 11.13 | — | — | 1.859 | 19 | -11.25 | 2.03 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | d49c956fb644e2d9 |
+| 87 | 5m | QS-037 Compression inside a prior range | 11.09 | — | — | 1.078 | 291 | -25.06 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 44b55670e7fb0ff4 |
+| 88 | 15m | QS-011 RSI oversold reversal (V1 event) | 10.68 | — | — | 1.063 | 313 | -18.93 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 43b167e59c20a508 |
+| 89 | 15m | QS-011V2 RSI oversold reversal (V2 persistent) | 10.68 | — | — | 1.063 | 313 | -18.93 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 51d554ef5cd014c4 |
+| 90 | 1h | QS-031 Confirmed swing-high/swing-low breakout | 10.64 | — | — | 1.167 | 154 | -14.91 | 1.41 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | dee711960639dc16 |
+| 91 | 1h | QS-001 Moving-average trend continuation | 9.89 | — | — | 1.154 | 117 | -17.08 | 2.05 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | ab0fe922464903c6 |
+| 92 | 1h | QS-015 VWAP deviation, ATR-normalized | 9.64 | — | — | 1.189 | 175 | -7.43 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 6b7a546288253180 |
+| 93 | 1h | QS-005 Time-series momentum | 9.36 | — | — | 1.213 | 68 | -14.78 | 2.03 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 09cc771c12475c5f |
+| 94 | 1h | QS-029 Breakout with retest confirmation | 8.93 | — | — | 1.158 | 114 | -23.22 | 1.41 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | f63ee39aedd7937a |
+| 95 | 1h | QS-032 Trend structure continuation | 8.78 | — | — | 1.077 | 199 | -18.51 | 2.03 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | ccff24de952452f7 |
+| 96 | 15m | QS-037 Compression inside a prior range | 8.6 | — | — | 1.062 | 359 | -25.01 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | d16cf5428d8ca01d |
+| 97 | 15m | QS-009 Volatility-adjusted momentum | 8.46 | — | — | 1.049 | 460 | -25.11 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 2979c6814c30fa32 |
+| 98 | 15m | QS-018 Volatility-expansion fade | 8.19 | — | — | 1.642 | 47 | -4.66 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | cf5025e43dc25bc3 |
+| 99 | 5m | QS-029 Breakout with retest confirmation | 7.92 | — | — | 1.085 | 142 | -25.12 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | d9967351f855e7c1 |
+| 100 | 15m | QS-030 Breakout filtered by higher-timeframe regime | 7.86 | — | — | 1.089 | 221 | -22.19 | 1.38 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 3f3e22e27e26315b |
+| 101 | 1h | QS-031 Confirmed swing-high/swing-low breakout | 7.28 | — | — | 1.052 | 384 | -21.41 | 2.03 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 1cc6f7489bcaa85a |
+| 102 | 1h | QS-034 Support/resistance rejection | 6.53 | — | — | 1.125 | 70 | -14.66 | 1.41 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 420d404f7603fc55 |
+| 103 | 1h | QS-028 Failed breakout reversal | 6.12 | — | — | 1.208 | 53 | -25.33 | 1.41 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 9a7204289700092d |
+| 104 | 1h | QS-011 RSI oversold reversal (V1 event) | 6.08 | — | — | 1.21 | 45 | -6.9 | 1.41 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 2414d8ad47ab3a58 |
+| 105 | 1h | QS-011V2 RSI oversold reversal (V2 persistent) | 6.08 | — | — | 1.21 | 45 | -6.9 | 1.41 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 82983b1c3676311a |
+| 106 | 15m | QS-029 Breakout with retest confirmation | 5.92 | — | — | 1.152 | 74 | -25.16 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | d20d2d4a2e6fa4e8 |
+| 107 | 5m | QS-025 Donchian breakout with volume confirmation | 5.91 | — | — | 1.035 | 311 | -25.03 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 177a598c398080b5 |
+| 108 | 1h | QS-040 Price displacement with continuation | 5.89 | — | — | 2.425 | 16 | -3.47 | 1.41 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | ee7b02240f99be07 |
+| 109 | 5m | QS-028 Failed breakout reversal | 5.81 | — | — | 1.055 | 248 | -25.0 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 6738cdaccbb558de |
+| 110 | 15m | QS-025 Donchian breakout with volume confirmation | 5.78 | — | — | 1.03 | 510 | -24.95 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 21f78ce657de0945 |
+| 111 | 1h | QS-013 Z-score deviation reversion | 5.5 | — | — | 1.141 | 69 | -5.73 | 1.41 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 273c2a4da5240282 |
+| 112 | 1h | QS-039 Multi-timeframe structural alignment | 5.41 | — | — | 1.127 | 94 | -13.8 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 952ac17fa1317658 |
+| 113 | 5m | QS-038 Momentum exhaustion reversal | 5.4 | — | — | 1.253 | 33 | -12.84 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 73a2506159a85ad4 |
+| 114 | 1h | QS-039 Multi-timeframe structural alignment | 5.12 | — | — | 1.122 | 118 | -11.11 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 8c71ba5537e0d631 |
+| 115 | 1h | QS-037 Compression inside a prior range | 4.66 | — | — | 1.247 | 43 | -5.86 | 1.41 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 869eee36662e39a2 |
+| 116 | 1h | QS-034 Support/resistance rejection | 4.3 | — | — | 1.06 | 197 | -22.52 | 2.03 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 7efc035fd52a8911 |
+| 117 | 1h | QS-019 OU-process spread reversion (BTC/ETH) | 4.18 | — | — | 1.098 | 34 | -21.28 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 051325c35f095703 |
+| 118 | 1h | QS-022 Bollinger Band squeeze breakout | 3.96 | — | — | 1.112 | 84 | -15.28 | 2.03 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 49a6811ff892309b |
+| 119 | 1h | QS-044 Cumulative volume delta divergence | 3.94 | — | — | 1.178 | 77 | -13.07 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 33b5ebf842446f36 |
+| 120 | 1h | QS-033 Confirmed change-of-character reversal | 3.88 | — | — | 1.114 | 84 | -17.3 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 1ed3402c177b3e74 |
+| 121 | 1h | QS-003 Supertrend continuation | 3.84 | — | — | 1.074 | 131 | -12.83 | 1.41 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 433a1aeb0b1376f5 |
+| 122 | 1h | QS-040 Price displacement with continuation | 3.67 | — | — | 1.187 | 45 | -12.56 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 543c494de5456a23 |
+| 123 | 1h | QS-014 Anchored VWAP reversion (day anchor) | 3.45 | — | — | 1.131 | 118 | -5.99 | 1.41 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 1781436b722d8429 |
+| 124 | 1h | QS-012 Bollinger Band reversion | 3.33 | — | — | 1.062 | 173 | -8.03 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 38c3ddbf0c68237a |
+| 125 | 1h | QS-020 Liquidity-dislocation wick fade | 3.13 | — | — | 1.458 | 20 | -2.15 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 5265f1af9510182e |
+| 126 | 1h | QS-016 Displacement-candle fade | 3.1 | — | — | 1.064 | 81 | -9.93 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 664875f434390562 |
+| 127 | 15m | QS-036 Breakout retest (pivot level + higher low) | 3.05 | — | — | 1.072 | 82 | -25.13 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 50bba6b5da0e9f14 |
+| 128 | 15m | QS-023 Realized-volatility regime breakout | 2.91 | — | — | 1.07 | 77 | -20.2 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | cd3546ca776ad295 |
+| 129 | 1h | QS-016 Displacement-candle fade | 2.81 | — | — | 1.059 | 87 | -11.16 | 2.03 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | d06704fcf32bbd5c |
+| 130 | 15m | QS-019 OU-process spread reversion (BTC/ETH) | 2.78 | — | — | 1.032 | 153 | -21.23 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 222c713810f25548 |
+| 131 | 5m | QS-024 Opening-range breakout (UTC 00:00 anchor) | 2.7 | — | — | 1.05 | 161 | -25.09 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | e4c6cb94e0f93e58 |
+| 132 | 1h | QS-028 Failed breakout reversal | 2.62 | — | — | 1.029 | 152 | -25.05 | 2.03 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | f12bf23e1042d8c9 |
+| 133 | 15m | QS-038 Momentum exhaustion reversal | 2.62 | — | — | 1.44 | 11 | -3.79 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | be7f215afc8f36ae |
+| 134 | 1h | QS-014W Anchored VWAP reversion (week anchor) | 2.5 | — | — | 1.067 | 82 | -10.27 | 1.41 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 5e73bac085446a04 |
+| 135 | 1h | QS-012 Bollinger Band reversion | 2.49 | — | — | 1.037 | 203 | -9.6 | 2.03 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 340cc709bc4aeee9 |
+| 136 | 15m | QS-014W Anchored VWAP reversion (week anchor) | 2.46 | — | — | 1.011 | 325 | -25.04 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 28c0994cdbf23f38 |
+| 137 | 15m | QS-005 Time-series momentum | 2.44 | — | — | 1.034 | 215 | -25.17 | 2.0 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 74d23ad6423ea942 |
+| 138 | 15m | QS-011V2 RSI oversold reversal (V2 persistent) | 2.23 | — | — | 1.011 | 268 | -25.05 | 2.0 | fila REJECT (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 16b83bafe5ed4f67 |
+| 139 | 15m | QS-011 RSI oversold reversal (V1 event) | 2.23 | — | — | 1.011 | 268 | -25.05 | 2.0 | fila REJECT (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 54b08fba5644209c |
+| 140 | 15m | QS-048 Trade-flow exhaustion | 2.0 | — | — | 1.259 | 24 | -5.88 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 2fc72235cd262dc2 |
+| 141 | 15m | QS-020 Liquidity-dislocation wick fade | 1.96 | — | — | 1.262 | 24 | -3.08 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 93ca2a42eb151b7f |
+| 142 | 15m | QS-050 Trade-flow and price-displacement divergence | 1.95 | — | — | 1.503 | 20 | -2.82 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 3dc3afb33f763732 |
+| 143 | 1h | QS-050 Trade-flow and price-displacement divergence | 1.6 | — | — | 1.678 | 10 | -1.88 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 244636f1593b29b6 |
 | 144 | 15m | QS-004 Donchian channel breakout | 1.47 | — | — | 1.02 | 294 | -25.01 | 2.0 | fila REJECT (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 4ea655b424614d5e |
 | 145 | 1h | QS-037 Compression inside a prior range | 1.41 | — | — | 1.029 | 145 | -17.62 | 2.03 | fila FAIL (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 694b8e7e1b64e88c |
 | 146 | 15m | QS-023 Realized-volatility regime breakout | 1.36 | — | — | 1.048 | 83 | -16.52 | 2.0 | fila INCONCLUSIVE (pack 0/10 + 0/8 + 0/12 + 0/10 + 0/10) | 778f5b56944884de |

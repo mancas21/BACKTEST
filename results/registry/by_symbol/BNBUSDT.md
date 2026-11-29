@@ -5,7 +5,7 @@
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | 1h | ds1 | 248.78 | 248.78 | -51.93 | 1.212 | 2031 | -20.88 | — | medido a 11 bps RT: -51.9% | f68de1cf973c8037 |
 | 2 | 1h | ds3 | 91.61 | 91.61 | -7.9 | 1.042 | 320 | -72.43 | — | medido a 11 bps RT: -7.9% | 621aad7cc886dd58 |
-| 3 | 1h | botstrat | 50.56 | — | — | 1.833 | 149 | -16.93 | — | SIN VEREDICTO (15m = duplicado del 1h: engine hardcodea 1h) | 79cb2fba8cfc251c |
+| 3 | 1h | botstrat | 52.01 | — | — | 1.859 | 150 | -16.4 | — | SIN VEREDICTO (15m = duplicado del 1h: engine hardcodea 1h) | d4811a881d4f0aae |
 | 4 | 1h | cvrmd | 8.92 | — | — | 1.22 | 85 | -6.71 | — | FRAGILE/SUSPENDED (PF ~1.02 historia completa) | 1e6d5ad221e0b6eb |
 | 5 | 1h | smqe | 6.12 | 16.4 | — | 1.141 | 86 | 7.29 | 6.7 | SUSPENDED (sin OOS posible) | 4f31584e29761698 |
 | 6 | 1h | ds5 | -4.3 | — | — | 0.991 | 1355 | -35.01 | — | SIN MEDIR A COSTOS REPO (preset author = costo cero) | f9b16b6a52d55e03 |

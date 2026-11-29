@@ -3,15 +3,15 @@
 
 | # | TF | Estrategia | Ret declarado | Ret costo cero | Ret 11bps RT | PF | n | maxDD | Ventana (años) | Veredicto | run_id |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 15m | 13_vwap_fade | 405901.02 | 133170540805962.6 | — | 1.077 | 17850 | -76.34 | 6.15 | SIN VEREDICTO | 44a23ab194b621be |
-| 2 | 1h | 17_atr_vol_breakout | 882.14 | 1403.76 | — | 1.586 | 388 | -25.14 | 6.93 | SIN VEREDICTO | 3aaf8d34f49f1187 |
-| 3 | 1h | 16_ttm_squeeze | 488.3 | 24536.48 | — | 1.048 | 3396 | -74.33 | 6.82 | SIN VEREDICTO | ea426bb3fb821132 |
+| 1 | 15m | 13_vwap_fade | 420868.95 | 148147893492045.8 | — | 1.079 | 17914 | -76.34 | 6.17 | SIN VEREDICTO | a476deaab7cb77bc |
+| 2 | 1h | 17_atr_vol_breakout | 882.14 | 1403.76 | — | 1.586 | 388 | -25.14 | 6.93 | SIN VEREDICTO | 0ca2a5d7e3b371ce |
+| 3 | 1h | 16_ttm_squeeze | 488.3 | 24536.48 | — | 1.048 | 3396 | -74.33 | 6.82 | SIN VEREDICTO | 9406b8db586b5a2e |
 | 4 | 1h | 17_atr_vol_breakout | 331.12 | 541.29 | — | 1.209 | 361 | -61.22 | 6.82 | SIN VEREDICTO | 0d78d36f19b8f49f |
-| 5 | 1h | 15_squeeze_rank_breakout | 89.98 | 302.79 | — | 1.076 | 684 | -33.71 | 6.13 | SIN VEREDICTO | bd9100c8bd70d366 |
+| 5 | 1h | 15_squeeze_rank_breakout | 89.98 | 302.79 | — | 1.076 | 684 | -33.71 | 6.13 | SIN VEREDICTO | 22e79f14c85cf270 |
 | 6 | 1h | 10_rsi2_connors | 64.32 | 2142.54 | — | 1.014 | 2374 | -69.29 | 6.13 | SIN VEREDICTO | aa6c9d276a9a0c03 |
 | 7 | 1h | 17_atr_vol_breakout | 33.91 | 115.9 | — | 1.063 | 434 | -44.77 | 7.15 | SIN VEREDICTO | 6aa3e550b74655a9 |
 | 8 | 15m | 01_liq_fvg | 29.67 | 38.69 | — | 1.332 | 61 | -13.77 | 6.15 | SIN VEREDICTO | 280e88028bd44e31 |
-| 9 | 1h | 02_order_block | 27.77 | 311.44 | — | 1.007 | 1062 | -81.13 | 6.82 | SIN VEREDICTO | b40c0d432705fc83 |
+| 9 | 1h | 02_order_block | 27.77 | 311.44 | — | 1.007 | 1062 | -81.13 | 6.82 | SIN VEREDICTO | ac61810d94b4b3e1 |
 | 10 | 15m | 13_vwap_fade | 25.62 | 70107557800.95 | — | 1.002 | 18320 | -93.33 | 6.84 | SIN VEREDICTO | 310b62e31caa2c3d |
 | 11 | 1h | 01_liq_fvg | 25.5 | 51.68 | — | 1.094 | 172 | -29.66 | 6.82 | SIN VEREDICTO | 52677740cad35881 |
 | 12 | 1h | 01_liq_fvg | 18.29 | 21.18 | — | 1.739 | 22 | -6.6 | 6.93 | SIN VEREDICTO | b53e09eca6c7f39f |
@@ -19,7 +19,7 @@
 | 14 | 1h | 01_liq_fvg | 4.33 | 8.62 | — | 1.046 | 36 | -35.94 | 6.13 | SIN VEREDICTO | ddb39cfadb02ce59 |
 | 15 | 15m | 01_liq_fvg | -3.52 | 0.81 | — | 0.886 | 40 | -15.11 | 7.17 | SIN VEREDICTO | e3090b19ffd21369 |
 | 16 | 1h | 01_liq_fvg | -5.53 | -3.42 | — | 0.775 | 20 | -17.11 | 7.15 | SIN VEREDICTO | 1531e20d46b7a317 |
-| 17 | 1h | 09_macd_momentum | -6.86 | 1450.43 | — | 0.999 | 2554 | -85.57 | 6.13 | SIN VEREDICTO | 757d37d023ee71b4 |
+| 17 | 1h | 09_macd_momentum | -6.86 | 1450.43 | — | 0.999 | 2554 | -85.57 | 6.13 | SIN VEREDICTO | 5ace3bfa0286fe88 |
 | 18 | 1h | 16_ttm_squeeze | -11.18 | 1206.22 | — | 0.995 | 2443 | -67.73 | 6.13 | SIN VEREDICTO | c1f4091c72dc2e6f |
 | 19 | 1d | 16_ttm_squeeze | -11.26 | -9.14 | — | 0.805 | 21 | -20.97 | 0.87 | SIN VEREDICTO | cfd438edc535bbb6 |
 | 20 | 1d | 16_ttm_squeeze | -14.74 | -13.09 | — | 0.545 | 17 | -19.2 | 0.87 | SIN VEREDICTO | e4d91ece5266a40d |
@@ -31,13 +31,13 @@
 | 26 | 1d | 16_ttm_squeeze | -27.9 | -26.89 | — | 0.322 | 12 | -27.9 | 0.87 | SIN VEREDICTO | 0ce59401c8d0efbf |
 | 27 | 1d | 16_ttm_squeeze | -28.36 | -27.29 | — | 0.14 | 13 | -28.36 | 0.87 | SIN VEREDICTO | aad2259e13128112 |
 | 28 | 1h | 15_squeeze_rank_breakout | -30.67 | 43.3 | — | 0.945 | 661 | -39.6 | 6.82 | SIN VEREDICTO | d2167d697439c667 |
-| 29 | 1h | 08_donchian_turtle | -45.31 | 205.34 | — | 0.981 | 1559 | -83.44 | 6.93 | SIN VEREDICTO | c864a85d90a4bd41 |
+| 29 | 1h | 08_donchian_turtle | -45.31 | 205.34 | — | 0.981 | 1559 | -83.44 | 6.93 | SIN VEREDICTO | 9921dd925f262c74 |
 | 30 | 1h | 06_ema_pullback | -51.11 | 57.25 | — | 0.948 | 1062 | -72.56 | 6.93 | SIN VEREDICTO | 414b8ca1310fa479 |
 | 31 | 1h | 10_rsi2_connors | -52.46 | 702.3 | — | 0.972 | 2568 | -78.56 | 6.82 | SIN VEREDICTO | c096c32622c34efc |
 | 32 | 1h | 15_squeeze_rank_breakout | -53.65 | 2.83 | — | 0.914 | 723 | -74.63 | 6.93 | SIN VEREDICTO | 1ede87f668fb58bb |
 | 33 | 1h | 09_macd_momentum | -54.83 | 1025.52 | — | 0.981 | 2921 | -75.48 | 6.93 | SIN VEREDICTO | 5c61546e40ee84aa |
 | 34 | 1h | 06_ema_pullback | -61.18 | 8.89 | — | 0.929 | 936 | -74.07 | 6.13 | SIN VEREDICTO | 28e28b634abf8183 |
-| 35 | 1h | 18_logreg_walkforward | -64.9 | 4975.98 | — | 0.993 | 4520 | -96.75 | 6.13 | SIN VEREDICTO | 2977c4fd05502f38 |
+| 35 | 1h | 18_logreg_walkforward | -64.9 | 4975.98 | — | 0.993 | 4520 | -96.75 | 6.13 | SIN VEREDICTO | 189104d2e1548020 |
 | 36 | 1h | 08_donchian_turtle | -66.66 | 95.02 | — | 0.957 | 1602 | -88.71 | 7.15 | SIN VEREDICTO | 5330a894a50d1f7a |
 | 37 | 1h | 09_macd_momentum | -70.08 | 676.48 | — | 0.973 | 2958 | -89.68 | 7.15 | SIN VEREDICTO | 9f2a75aed71e7c1b |
 | 38 | 1h | 17_atr_vol_breakout | -70.29 | -55.06 | — | 0.766 | 374 | -83.19 | 6.13 | SIN VEREDICTO | 2f34c2bd38e00c7e |
@@ -48,7 +48,7 @@
 | 43 | 15m | 17_atr_vol_breakout | -75.0 | 87.84 | — | 0.909 | 1830 | -87.17 | 7.17 | SIN VEREDICTO | 3b0a621b534ee533 |
 | 44 | 15m | 04_pdh_sweep | -79.44 | 547.31 | — | 0.966 | 3135 | -92.0 | 6.95 | SIN VEREDICTO | 0d42eef92b4d8e32 |
 | 45 | 1h | 09_macd_momentum | -80.97 | 407.93 | — | 0.974 | 2983 | -92.66 | 6.82 | SIN VEREDICTO | 1e7322b01550a519 |
-| 46 | 1h | 07_adx_di_trend | -81.83 | -3.14 | — | 0.922 | 1517 | -91.57 | 6.93 | SIN VEREDICTO | 89ea8eceb1b1e7c4 |
+| 46 | 1h | 07_adx_di_trend | -81.83 | -3.14 | — | 0.922 | 1517 | -91.57 | 6.93 | SIN VEREDICTO | 02552a673cacdc71 |
 | 47 | 15m | 13_vwap_fade | -82.26 | 76339592023.72 | — | 0.987 | 20181 | -96.47 | 6.95 | SIN VEREDICTO | 8f439fcd474da502 |
 | 48 | 1h | 12_zscore_fade | -82.48 | -42.71 | — | 0.818 | 1076 | -91.39 | 6.93 | SIN VEREDICTO | 89b9229415c78cdf |
 | 49 | 1h | 07_adx_di_trend | -82.94 | 0.04 | — | 0.874 | 1606 | -88.23 | 7.15 | SIN VEREDICTO | 913f39c159503a79 |
@@ -90,7 +90,7 @@
 | 85 | 1h | 19_hmm_regime_switch | -98.48 | -93.01 | — | 0.857 | 1379 | -99.5 | 6.13 | SIN VEREDICTO | 94f2c064054e9eea |
 | 86 | 1h | 18_logreg_walkforward | -98.64 | 1043.01 | — | 0.925 | 6121 | -99.17 | 6.82 | SIN VEREDICTO | 8a67e318f11d0ac3 |
 | 87 | 15m | 04_pdh_sweep | -98.67 | -48.5 | — | 0.821 | 3324 | -98.96 | 7.17 | SIN VEREDICTO | adce4e5de5e663c4 |
-| 88 | 1h | 11_bb_mean_revert | -98.89 | -71.25 | — | 0.942 | 2960 | -99.71 | 6.13 | SIN VEREDICTO | ee47f05c4e8ea3e4 |
+| 88 | 1h | 11_bb_mean_revert | -98.89 | -71.25 | — | 0.942 | 2960 | -99.71 | 6.13 | SIN VEREDICTO | 2ccd2a8923bc0ab4 |
 | 89 | 1h | 03_breaker_block | -98.9 | -67.03 | — | 0.86 | 3089 | -99.26 | 6.93 | SIN VEREDICTO | d3db5012edcf3c4b |
 | 90 | 1h | 14_ou_stationary_fade | -98.9 | -97.57 | — | 0.625 | 718 | -99.04 | 6.13 | SIN VEREDICTO | 8fd71461b1ea5198 |
 | 91 | 1h | 03_breaker_block | -98.91 | -66.17 | — | 0.78 | 3123 | -98.94 | 7.15 | SIN VEREDICTO | cd6ee5f71198232c |

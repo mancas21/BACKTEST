@@ -5,50 +5,50 @@
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | 30m | P05 Ichimoku Kumo breakout | 446.06 | — | — | — | 1971 | 70.56 | 2.0 | KILLED 0/48 | 24702522793f8fe0 |
 | 2 | 1h | 168-bar breakout | 367.97 | — | — | 2.545 | — | -21.4 | 7.14 | KILLED (screen 2026-10-29) | 2c92741c86a3605a |
-| 3 | 1h | P08 Keltner breakout | 115.02 | — | — | — | 522 | 31.8 | 2.0 | KILLED 0/48 | cdce9bf5c26d097f |
+| 3 | 1h | P08 Keltner breakout | 287.92 | — | — | — | 522 | 26.15 | 2.0 | KILLED 0/48 | 50268b8b42f8b857 |
 | 4 | 1h | Donchian breakout | 113.71 | — | — | 1.371 | — | -21.39 | 7.14 | KILLED (screen 2026-10-29) | 5bab921c9169c282 |
-| 5 | 1h | C43-1h Donchian(55) + volatility filter | 92.46 | — | — | — | 151 | 70.1 | 2.03 | KILLED 0/100 | 72028900e5397e7c |
-| 6 | 30m | D04 Ichimoku cloud breakout | 82.93 | 1418.19 | — | 1.038 | 1512 | 58.73 | 1.38 | KILLED 0/46 | a40038eeccf8b222 |
-| 7 | 1h | D51-1h relative-strength-vs-BTC (long) | 78.63 | — | — | — | 307 | 49.58 | 2.03 | KILLED 0/100 | 6cdb8b713a67d05e |
-| 8 | 1d | ETH/BTC dominance proxy | 73.36 | — | — | 4.803 | 24 | 12.81 | 2.0 | KILLED 0/48 | 343b1530beb9f479 |
-| 9 | 4h | ATR-expansion breakout | 64.91 | 84.58 | — | 1.093 | 94 | 56.22 | 2.03 | KILLED 0/48 | a7393f703e992b6b |
-| 10 | 15m | F74-15m market-structure HH/HL trend | 57.39 | — | — | — | 38 | 70.84 | 1.38 | KILLED 0/100 | 3223187f21cf6708 |
-| 11 | 1h | B17-1h EMA 20/50 trend + EMA200 filter (long) | 53.73 | — | — | — | 77 | 37.46 | 1.41 | KILLED 0/100 | 0e0d2501a65f1a81 |
-| 12 | 1d | weekend-gap fade | 53.63 | 59.84 | — | 1.765 | 34 | 29.17 | 0.87 | KILLED 0/48 | 3586a215c95d6d87 |
-| 13 | 5m | P28 momentum ignition | 53.18 | — | — | — | 266 | 12.8 | 2.0 | KILLED 0/48 | 45ca1c5757341ad0 |
-| 14 | 5m | F74-5m market-structure HH/HL trend | 50.05 | — | — | — | 72 | 70.39 | 1.38 | KILLED 0/100 | 889dbba043307b30 |
-| 15 | 1h | Hour-of-day filter | 41.76 | — | — | 1.876 | — | -14.59 | 2.0 | KILLED (screen 2026-10-29) | 87d05e23be45b524 |
-| 16 | 1h | Keltner con RSI | 40.31 | — | — | 1.602 | — | -9.87 | 1.42 | KILLED (screen 2026-10-29) | 4f8dc290e5089b0f |
-| 17 | 1h | D05 TTM squeeze release | 39.8 | 120.85 | — | 1.073 | 328 | 48.67 | 2.03 | KILLED 0/46 | 6b6ba8b42fce4efe |
-| 18 | 1h | Sunday-to-Monday reversion | 37.53 | — | — | 1.453 | — | -20.05 | 6.92 | KILLED (screen 2026-10-29) | 7045caa816d5517e |
-| 19 | 1h | C44-1h fractal breakout | 29.25 | — | — | — | 381 | 65.91 | 2.0 | KILLED 0/100 | 4eed428adc7d4237 |
-| 20 | 4h | P06 Supertrend + RSI pullback | 28.78 | — | — | — | 15 | 18.4 | 2.0 | KILLED 0/48 | 3bb1691c2447fc38 |
-| 21 | 1h | weekend-gap fade | 26.68 | 36.12 | — | 1.303 | 60 | 30.16 | 2.0 | KILLED 0/48 | 1b13cbd18f8b00eb |
-| 22 | 1h | P24 52-bar high, long-only | 20.56 | — | — | — | 169 | 45.03 | 1.41 | KILLED 0/48 | 2f8c28d0cdc329bf |
-| 23 | 4h | Heikin-Ashi trend | 16.11 | 44.69 | — | 1.077 | 110 | 52.53 | 2.03 | KILLED 0/48 | 8321c904af22c0ad |
-| 24 | 1h | B27-1h Aroon(25) trend (long) | 14.51 | — | — | — | 348 | 55.78 | 2.03 | KILLED 0/100 | 1e07f32125c7ee75 |
-| 25 | 15m | A01-15m RSI14 L/S mean-reversion | 13.83 | — | — | — | 237 | 27.4 | 0.28 | KILLED 0/100 | 0b4ac2680e4c5f0e |
-| 26 | 30m | D13 Fibonacci pullback | 13.11 | 32.47 | — | 1.099 | 113 | 18.99 | 2.0 | KILLED 0/46 | 0010a45b99243376 |
-| 27 | 15m | A09-15m MFI+RSI oversold (long) | 12.43 | — | — | — | 761 | 53.03 | 2.0 | KILLED 0/100 | 6b43c03b6c71fe23 |
-| 28 | 4h | Donchian-55 breakout | 12.41 | — | — | 1.148 | 53 | 23.73 | 2.0 | KILLED 0/48 | 245680f774f9975e |
-| 29 | 1d | P27 20-day high, Chandelier | 12.35 | — | — | — | 13 | 36.53 | 2.0 | KILLED 0/48 | a9003311251ef79b |
-| 30 | 15m | A15-15m EMA(50) overextension reversion | 12.28 | — | — | — | 229 | 40.51 | 0.28 | KILLED 0/100 | 8389ecb85a1a8d1a |
-| 31 | 1h | P44 weekend gap fade | 11.98 | — | — | — | 76 | 22.63 | 2.03 | KILLED 0/48 | 0dce64b53b22b009 |
-| 32 | 15m | F75-15m equal-highs liquidity grab (short) | 11.9 | — | — | — | 388 | 16.59 | 2.0 | KILLED 0/100 | 213714abb98e9fcb |
-| 33 | 1h | F75-1h equal-highs liquidity grab (short) | 11.66 | — | — | — | 50 | 8.25 | 2.03 | KILLED 0/100 | 30f67b5380bcd458 |
-| 34 | 1h | E61-1h delta-proxy momentum (long) | 11.64 | — | — | — | 144 | 19.8 | 2.0 | KILLED 0/100 | 1bff1c41937b6c73 |
-| 35 | 1d | weekend-gap fade | 10.89 | 12.35 | — | 1.98 | 11 | 7.99 | 0.48 | KILLED 0/48 | d00c72b58dc3b80e |
-| 36 | 4h | time-series momentum 90d | 10.56 | — | — | 1.147 | 21 | 41.85 | 2.0 | KILLED 0/48 | 2b26abb1dd31c997 |
-| 37 | 1d | Heikin-Ashi trend | 7.96 | 10.14 | — | 1.223 | 10 | 24.11 | 0.87 | KILLED 0/48 | f323e2e155fc8270 |
-| 38 | 1h | P26 squeeze release | 7.17 | — | — | — | 114 | 18.67 | 2.0 | KILLED 0/48 | 8995c6db53ed9425 |
-| 39 | 4h | P01 Supertrend + EMA200 | 6.75 | — | — | — | 30 | 16.53 | 2.0 | KILLED 0/48 | 54aef3bd10027404 |
-| 40 | 15m | D23 daily pivot bounce | 4.75 | 18.33 | — | 1.065 | 87 | 21.24 | 2.0 | KILLED 0/46 | 1791e653a68abc30 |
-| 41 | 4h | HYPE/BTC beta-neutral | 4.54 | — | — | 1.151 | 28 | 12.42 | 1.38 | KILLED 0/48 | 97e41efcaf7b8076 |
-| 42 | 1h | D53-1h True Strength Index (long) | 3.3 | — | — | — | 233 | 22.48 | 2.0 | KILLED 0/100 | 85ca846eef50178c |
-| 43 | 15m | B20-15m ADX + DI crossover (long) | 2.46 | — | — | — | 14 | 6.57 | 2.0 | KILLED 0/100 | 3a568e0ea9a0083d |
-| 44 | 1h | G82-1h weekend effect (long) | 2.29 | — | — | — | 104 | 17.11 | 2.0 | KILLED 0/100 | 71850d500d90e1c9 |
-| 45 | 1h | B25-1h Keltner breakout (long) | 1.93 | — | — | — | 183 | 31.36 | 2.03 | KILLED 0/100 | 05c8d58ae410682e |
-| 46 | 1h | F74-1h market-structure HH/HL trend | 1.01 | — | — | — | 37 | 75.6 | 1.41 | KILLED 0/100 | 6ab39e80e1230277 |
+| 5 | 1h | C44-1h fractal breakout | 103.4 | — | — | — | 381 | 61.52 | 2.0 | KILLED 0/100 | 2a5af8f7aed9ac76 |
+| 6 | 1h | C43-1h Donchian(55) + volatility filter | 92.46 | — | — | — | 151 | 70.1 | 2.03 | KILLED 0/100 | 72028900e5397e7c |
+| 7 | 15m | F74-15m market-structure HH/HL trend | 87.23 | — | — | — | 38 | 66.9 | 1.38 | KILLED 0/100 | 6d0076ef99310982 |
+| 8 | 30m | D04 Ichimoku cloud breakout | 82.93 | 1418.19 | — | 1.038 | 1512 | 58.73 | 1.38 | KILLED 0/46 | fcd9d45747711567 |
+| 9 | 1h | D51-1h relative-strength-vs-BTC (long) | 78.63 | — | — | — | 307 | 49.58 | 2.03 | KILLED 0/100 | 6cdb8b713a67d05e |
+| 10 | 1h | B17-1h EMA 20/50 trend + EMA200 filter (long) | 74.15 | — | — | — | 77 | 36.74 | 1.41 | KILLED 0/100 | aad389671aaf3115 |
+| 11 | 1d | ETH/BTC dominance proxy | 73.36 | — | — | 4.803 | 24 | 12.81 | 2.0 | KILLED 0/48 | 343b1530beb9f479 |
+| 12 | 15m | F75-15m equal-highs liquidity grab (short) | 70.92 | — | — | — | 388 | 8.41 | 2.0 | KILLED 0/100 | 4951f4ee7bee5e40 |
+| 13 | 4h | ATR-expansion breakout | 64.91 | 84.58 | — | 1.093 | 94 | 56.22 | 2.03 | KILLED 0/48 | 36581f107346f80f |
+| 14 | 1d | weekend-gap fade | 53.63 | 59.84 | — | 1.765 | 34 | 29.17 | 0.87 | KILLED 0/48 | 3586a215c95d6d87 |
+| 15 | 5m | P28 momentum ignition | 53.18 | — | — | — | 266 | 12.8 | 2.0 | KILLED 0/48 | 45ca1c5757341ad0 |
+| 16 | 5m | F74-5m market-structure HH/HL trend | 50.05 | — | — | — | 72 | 70.39 | 1.38 | KILLED 0/100 | 889dbba043307b30 |
+| 17 | 15m | A01-15m RSI14 L/S mean-reversion | 47.66 | — | — | — | 237 | 21.41 | 0.28 | KILLED 0/100 | eb017a535c69cc11 |
+| 18 | 4h | Heikin-Ashi trend | 46.71 | 46.71 | — | 1.218 | 110 | 46.49 | 2.03 | KILLED 0/48 | 02795d4eab8bb655 |
+| 19 | 1h | Hour-of-day filter | 41.76 | — | — | 1.876 | — | -14.59 | 2.0 | KILLED (screen 2026-10-29) | 87d05e23be45b524 |
+| 20 | 1h | Keltner con RSI | 40.31 | — | — | 1.602 | — | -9.87 | 1.42 | KILLED (screen 2026-10-29) | 4f8dc290e5089b0f |
+| 21 | 1h | D05 TTM squeeze release | 39.8 | 120.85 | — | 1.073 | 328 | 48.67 | 2.03 | KILLED 0/46 | 6b6ba8b42fce4efe |
+| 22 | 1h | Sunday-to-Monday reversion | 37.53 | — | — | 1.453 | — | -20.05 | 6.92 | KILLED (screen 2026-10-29) | 7045caa816d5517e |
+| 23 | 1h | weekend-gap fade | 36.13 | 36.13 | — | 1.411 | 60 | 28.33 | 2.0 | KILLED 0/48 | 34903e14ed65eec3 |
+| 24 | 4h | P06 Supertrend + RSI pullback | 28.78 | — | — | — | 15 | 18.4 | 2.0 | KILLED 0/48 | 3bb1691c2447fc38 |
+| 25 | 1h | B25-1h Keltner breakout (long) | 27.86 | — | — | — | 183 | 26.8 | 2.03 | KILLED 0/100 | 244be1e23b4045a1 |
+| 26 | 1h | P24 52-bar high, long-only | 20.56 | — | — | — | 169 | 45.03 | 1.41 | KILLED 0/48 | 2f8c28d0cdc329bf |
+| 27 | 1h | G82-1h weekend effect (long) | 18.2 | — | — | — | 104 | 14.89 | 2.0 | KILLED 0/100 | 3d1888c2df77572b |
+| 28 | 1h | F74-1h market-structure HH/HL trend | 18.15 | — | — | — | 37 | 72.39 | 1.41 | KILLED 0/100 | 711122410123d4f9 |
+| 29 | 1h | F75-1h equal-highs liquidity grab (short) | 17.85 | — | — | — | 50 | 7.93 | 2.03 | KILLED 0/100 | d6c388d65446d6f2 |
+| 30 | 1h | B27-1h Aroon(25) trend (long) | 14.51 | — | — | — | 348 | 55.78 | 2.03 | KILLED 0/100 | 1e07f32125c7ee75 |
+| 31 | 30m | D13 Fibonacci pullback | 13.11 | 32.47 | — | 1.099 | 113 | 18.99 | 2.0 | KILLED 0/46 | 0010a45b99243376 |
+| 32 | 15m | A09-15m MFI+RSI oversold (long) | 12.43 | — | — | — | 761 | 53.03 | 2.0 | KILLED 0/100 | 6b43c03b6c71fe23 |
+| 33 | 4h | Donchian-55 breakout | 12.41 | — | — | 1.148 | 53 | 23.73 | 2.0 | KILLED 0/48 | 245680f774f9975e |
+| 34 | 1d | P27 20-day high, Chandelier | 12.35 | — | — | — | 13 | 36.53 | 2.0 | KILLED 0/48 | a9003311251ef79b |
+| 35 | 15m | A15-15m EMA(50) overextension reversion | 12.28 | — | — | — | 229 | 40.51 | 0.28 | KILLED 0/100 | 8389ecb85a1a8d1a |
+| 36 | 1h | P44 weekend gap fade | 11.98 | — | — | — | 76 | 22.63 | 2.03 | KILLED 0/48 | 0dce64b53b22b009 |
+| 37 | 1h | E61-1h delta-proxy momentum (long) | 11.64 | — | — | — | 144 | 19.8 | 2.0 | KILLED 0/100 | 1bff1c41937b6c73 |
+| 38 | 1d | weekend-gap fade | 10.89 | 12.35 | — | 1.98 | 11 | 7.99 | 0.48 | KILLED 0/48 | d00c72b58dc3b80e |
+| 39 | 4h | time-series momentum 90d | 10.56 | — | — | 1.147 | 21 | 41.85 | 2.0 | KILLED 0/48 | 2b26abb1dd31c997 |
+| 40 | 1d | Heikin-Ashi trend | 7.96 | 10.14 | — | 1.223 | 10 | 24.11 | 0.87 | KILLED 0/48 | f323e2e155fc8270 |
+| 41 | 1h | P26 squeeze release | 7.17 | — | — | — | 114 | 18.67 | 2.0 | KILLED 0/48 | 8995c6db53ed9425 |
+| 42 | 4h | P01 Supertrend + EMA200 | 6.75 | — | — | — | 30 | 16.53 | 2.0 | KILLED 0/48 | 54aef3bd10027404 |
+| 43 | 15m | D23 daily pivot bounce | 4.75 | 18.33 | — | 1.065 | 87 | 21.24 | 2.0 | KILLED 0/46 | 1791e653a68abc30 |
+| 44 | 4h | HYPE/BTC beta-neutral | 4.54 | — | — | 1.151 | 28 | 12.42 | 1.38 | KILLED 0/48 | 97e41efcaf7b8076 |
+| 45 | 1h | D53-1h True Strength Index (long) | 3.3 | — | — | — | 233 | 22.48 | 2.0 | KILLED 0/100 | 85ca846eef50178c |
+| 46 | 15m | B20-15m ADX + DI crossover (long) | 2.46 | — | — | — | 14 | 6.57 | 2.0 | KILLED 0/100 | 3a568e0ea9a0083d |
 | 47 | 1h | A06-1h Stochastic(14,3,3) reversion | -0.37 | — | — | — | 712 | 65.72 | 1.79 | KILLED 0/100 | 0c29bf1a131c0dc6 |
 | 48 | 4h | Hull MA trend | -0.4 | — | — | 0.999 | 140 | 65.32 | 2.0 | KILLED 0/48 | 0f725fc3a817c61a |
 | 49 | 1h | daily-level bounce | -1.51 | — | — | 0.988 | 114 | 33.09 | 2.03 | KILLED 0/48 | 93e523512bba996c |

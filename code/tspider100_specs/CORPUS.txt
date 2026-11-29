@@ -1,0 +1,1584 @@
+====================================================================================================
+SLUG: bullish-bollinger-breakout-long-1-hour-strategy  |  price: free  |  shared_id: 6436e24ad0dc7a00157ccb65
+TITLE: Bollinger Band Breakout Long 1-Hour Strategy
+DEV: None
+OVERVIEW: Tailored for long positions using AMD, this strategy employs a 1-hour timeframe. It focuses on breakouts through the upper Bollinger Band when the 20-day SMA trends above the 50-day SMA, setting a high risk/reward exit. Developed for a stock in an unspecified sector, it may be effective for other stocks with similar market behaviors.
+  [Entry Conditions]
+    All of the following: # "Echo"
+      60min Chart Break Through 60min Bollinger Bands ® (20, 2, 2, 0, close), Up
+      60min Exponential Moving Average (20, 0, close) > 60min Exponential Moving Average (50, 0, close)
+  [EXIT] Take Profit: Exit if gained more than 15%.
+  [EXIT] Stop Loss: Exit if lost more than 3%.
+
+====================================================================================================
+SLUG: macd-crossover-long-1-hour-strategy  |  price: free  |  shared_id: 64974bd24d85120015310282
+TITLE: MACD Crossover Long 1-Hour Strategy
+DEV: None
+OVERVIEW: Built on SHOP for long positions, this strategy operates on a 1-hour timeframe and is tested over 7,000 candles. It generates trade signals based on the Moving Average Convergence Divergence crossover. Originating from the Software – Application industry within the Technology sector, it may be applicable to other stocks in similar fields.
+  [Entry Conditions]
+    All of the following: # "X-ray"
+      D MACD (12, 26, 9, close), MACD Crosses ↗ D MACD (12, 26, 9, close), Signal
+  [EXIT] Take Profit: Exit if gained more than 21% (after candle closes).
+  [EXIT] Stop Loss: Exit if lost more than 7% (after candle closes).
+
+====================================================================================================
+SLUG: dema-crossover-long-30-min-strategy  |  price: free  |  shared_id: 64b69fb54d85120015310a65
+TITLE: DEMA Crossover Long 30-Min Strategy
+DEV: None
+OVERVIEW: Built for long positions using QQQ, this strategy operates on a 30-minute timeframe and is tested over 3,000 candles. It involves a crossover of Double Exponential Moving Averages, suggesting buy and sell signals based on the 25 and 50 period DEMA movements. Developed for an ETF, it may also be effective for similar trading products.
+  [Entry Conditions]
+    All of the following: # "Lima"
+      30min Exponential Moving Average, Double (25, 0, close) Crosses ↗ 30min Exponential Moving Average, Double (50, 0, close)
+  [Exit Conditions]
+    All of the following: # "Delta"
+      30min Exponential Moving Average, Double (25, 0, close) Crosses ↘ 30min Exponential Moving Average, Double (50, 0, close)
+
+====================================================================================================
+SLUG: hammer-candlestick-reversal-long-1-hour-strategy  |  price: free  |  shared_id: 64828b644d8512001530fd1c
+TITLE: Hammer Candlestick Reversal Long 1-Hour Strategy
+DEV: None
+OVERVIEW: Developed for long positions on OXY, this strategy employs a 1-hour timeframe and is backtested over 7000 candles. It identifies potential bullish reversals using hammer candlestick patterns combined with trailing stops. Created for a stock in the Oil & Gas industry, part of the Energy sector, it could be effective for other related stocks.
+  [Entry Conditions]
+    All of the following: # "Quebec"
+      60min Chart(close) (3 candles ago) < 60min Chart(open) (3 candles ago)
+      60min Chart(close) (2 candles ago) < 60min Chart(open) (2 candles ago)
+      60min Hammer Evolves (1 candles ago)
+      60min Chart(close) > 60min Chart(high) (1 candles ago)
+  [EXIT] # Candles Passed: Exit after 10 candles, for any PnL.
+  [EXIT] Trailing Stop: Trailing stop at 2%.
+
+====================================================================================================
+SLUG: williams-r-reversal-long-daily-strategy  |  price: free  |  shared_id: 64974e6d4d85120015310283
+TITLE: Williams %R Reversal Long Daily Strategy
+DEV: None
+OVERVIEW: Developed for long positions using META, this strategy employs a daily timeframe and has been backtested over 3,000 candles. It involves buying when the Williams %R is below -90 and selling above -20. As it’s tested with stocks in the Internet Content & Information industry, part of the Communication Services sector, it might be suitable for similar stocks.
+  [Entry Conditions]
+    All of the following: # "Alpha"
+      D Williams %R (14, -20, -80) > -25
+  [Exit Conditions]
+    All of the following: # "Sierra"
+      D Williams %R (14, -20, -80) < -75
+
+====================================================================================================
+SLUG: 68bf4f-turtle-trader-long-daily-both-systems  |  price: unknown  |  shared_id: None
+TITLE: Turtle Trader Long Daily (Both Systems)
+DEV: None
+OVERVIEW: This strategy fully implements the original Turtle Trading long entry rules with built-in ATR-based risk management on ES1! daily. It goes long when either: 
+ 
+ System 1 Entry: Price breaks above the 20-day high. 
+ System 2 Entry: Price breaks above the 55-day high. 
+ 
+ Trades are closed when any of the following exit conditions are met: 
+ 
+ ATR stop loss is triggered. 
+ Price breaks below the 10-
+  [Entry Conditions]
+    Any of the following: # X-ray
+      All of the following: # System 1 Entry
+          D Turtle Trading Strategy (Long-Only) (yes, yes, yes, yes, 2), System 1 Entry Signal emerged
+      All of the following: # System 2 Entry
+          D Turtle Trading Strategy (Long-Only) (yes, yes, yes, yes, 2), System 2 Entry Signal emerged
+  [Exit Conditions]
+    Any of the following: # Tango
+      All of the following: # ATR Stop Hit
+          D Turtle Trading Strategy (Long-Only) (yes, yes, yes, yes, 2), ATR Stop Exit Signal emerged
+      All of the following: # System 1 Exit
+          D Turtle Trading Strategy (Long-Only) (yes, yes, yes, yes, 2), System 1 Exit Signal emerged
+      All of the following: # System 2 Exit
+          D Turtle Trading Strategy (Long-Only) (yes, yes, yes, yes, 2), System 2 Exit Signal emerged
+
+====================================================================================================
+SLUG: 683755-5-20-ema-bull-cross-long-1-hour  |  price: unknown  |  shared_id: None
+TITLE: 5/20 EMA Bull Cross Long 1-Hour Strategy
+DEV: None
+OVERVIEW: This strategy was developed on SPY using a 1-hour timeframe, and is designed to capture short-term trend shifts using a fast EMA crossover setup. It goes long when the 5-period EMA crosses above the 20-period EMA, and the current candle also closes above both moving averages, confirming strong intraday momentum.  
+ The position is exited on a +3% profit target or a -1.5% stop loss, making it a cle
+  [Entry Conditions]
+    All of the following: # "Lima"
+      60min Exponential Moving Average (5, 0, close) Crosses ↗ 60min Exponential Moving Average (20, 0, close)
+      All of the following:
+          60min Chart(close) > 60min Exponential Moving Average (5, 0, close)
+          All of the following:
+              60min Chart(close) > 60min Exponential Moving Average (20, 0, close)
+  [EXIT] Take Profit: Exit if gained more than 3%.
+  [EXIT] Stop Loss: Exit if lost more than 1.5%.
+
+====================================================================================================
+SLUG: 683750-turtle-traders-long-daily  |  price: unknown  |  shared_id: None
+TITLE: Turtle Traders Long Daily Strategy
+DEV: None
+OVERVIEW: This strategy was developed on AVGO using a daily timeframe and is modeled after the classic Turtle Trading system, designed to capture major trend breakouts. It enters a long position when price breaks above the 20-day or 55-day Donchian Channel high, signaling strong upward momentum. 
+ The trade exits when price closes below either the 10-day or 20-day low, helping to lock in gains while protect
+  [Entry Conditions]
+    Any of the following: # Turtle Traders Long
+      All of the following:
+          D Chart Break Through D Donchian Channels (20, 0), Up (1 candles ago)
+          D Chart(open) < D Donchian Channels (20, 0), Up (1 candles ago)
+      All of the following:
+          D Chart Break Through D Donchian Channels (55, 0), Up (1 candles ago)
+          D Chart(open) < D Donchian Channels (55, 0), Up (1 candles ago)
+  [Exit Conditions]
+    Any of the following: # "Golf"
+      D Chart(low) < D Range (10, 0), Low (1 candles ago)
+      D Chart(low) < D Range (20, 0), Low (1 candles ago)
+
+====================================================================================================
+SLUG: 68374c-macd-cross-long-daily  |  price: unknown  |  shared_id: None
+TITLE: MACD Cross Long Daily Strategy
+DEV: None
+OVERVIEW: This strategy was developed on TSLA using the daily timeframe. It enters long when the MACD line crosses above the signal line, signaling a shift toward bullish momentum. The position is closed when the MACD line crosses back below the signal line, suggesting a possible trend reversal. This simple, momentum-based strategy is designed to capture medium-term moves with minimal complexity.
+  [Entry Conditions]
+    All of the following: # Mike
+      D MACD (12, 26, 9, close) Crosses ↗ D MACD (12, 26, 9, close)
+  [Exit Conditions]
+    All of the following: # X-ray
+      D MACD (12, 26, 9, close), MACD Crosses ↘ D MACD (12, 26, 9, close), Signal
+
+====================================================================================================
+SLUG: 68375d-chats-dip-buy-long-15-min  |  price: unknown  |  shared_id: None
+TITLE: CHATS Dip Buy Long 15-Min Strategy
+DEV: None
+OVERVIEW: This strategy was developed on QQQ using a 15-minute timeframe and is designed to capture sharp intraday reversals from extreme oversold conditions. It enters a long position when the Chande Absolute Trend Strength (CHATS) Index drops below -70, signaling deeply negative trend pressure that may be poised for a bounce. 
+ The position is exited either on a +10% gain or a close below the 50-candle ra
+  [Entry Conditions]
+    All of the following: # Whiskey
+      15min Chande Absolute Trend Strength Lower (70), Index < -70
+  [Exit Conditions]
+    All of the following: # India
+      15min Chart(close) < 15min Range (50, 0), Low (1 candles ago)
+  [EXIT] Take Profit: Exit if gained more than 10% (after candle closes).
+
+====================================================================================================
+SLUG: 69e37d-daily-stock-pick-tqqq-long-term-winner  |  price: unknown  |  shared_id: None
+TITLE: Daily Stock Pick – $TQQQ long term winner
+DEV: None
+OVERVIEW: This is a long term strategy for $TQQQ that identifies strong entries and weaker exits. It uses the 9 EMA as confirmation to trade it.  
+ Back testing over 6 years as of April 2026 produces a 75% win rate with an average win of 112%.
+  [Entry Conditions]
+    All of the following: # Closing price above 50-week SMA and 9-week SMA turns positive
+      W Chart(close) > W SMA(50,bars)
+      W SMA(9,bars) > W SMA(9,bars) (1 candles ago)
+  [Exit Conditions]
+    All of the following: # Price closes below 50 SMA and 9 SMA turns negative
+      W Chart(close) < W SMA(50,bars)
+      W SMA(9,bars) < W SMA(9,bars) (1 candles ago)
+
+====================================================================================================
+SLUG: 6912fb-btc_ml_slope  |  price: paid  |  shared_id: None
+TITLE: BTC ML Probability Trend Engine (1H)
+DEV: None
+OVERVIEW: BTC ML Probability Trend Engine (1H)  
+  Multi-Horizon Machine Learning Probability Trend Strategy  
+ Overview 
+  BTC ML Probability Trend Engine  is a machine-learning–driven  trend-following strategy  designed for  Bitcoin (BTCUSDT)  on the  1-hour timeframe . 
+ The strategy is built on the  AI Momentum Slope Probability indicator , which forecasts the  future strength and persistence of Bitcoin
+  [Entry Conditions]
+    All of the following: # Charlie
+      60min BTC_slope_prob (yes, yes, yes, yes, 0.99, 0.01, 0.99, 0.01, 0.99, 0.01, 0.99, 0.01, 0, 1, 2, 3, yes), Slope BUY 4h > 0.9
+      60min BTC_slope_prob (yes, yes, yes, yes, 0.99, 0.01, 0.99, 0.01, 0.99, 0.01, 0.99, 0.01, 0, 1, 2, 3, yes), P (12h) > 0.8
+      60min BTC_slope_prob (yes, yes, yes, yes, 0.99, 0.01, 0.99, 0.01, 0.99, 0.01, 0.99, 0.01, 0, 1, 2, 3, yes), P (24h) > 0.7
+      All of the following:
+          60min BTC_slope_prob (yes, yes, yes, yes, 0.99, 0.01, 0.99, 0.01, 0.99, 0.01, 0.99, 0.01, 0, 1, 2, 3, yes), P (60h) > 0.6
+  [Exit Conditions]
+    All of the following: # Romeo
+      All of the following:
+          60min BTC_slope_prob (1, 1, 1, 1, 0.99, 0.01, 0.99, 0.01, 0.99, 0.01, 0.99, 0.01, 0, 1, 2, 3, 1), P (4h) < 0.65
+          60min BTC_slope_prob (1, 1, 1, 1, 0.99, 0.01, 0.99, 0.01, 0.99, 0.01, 0.99, 0.01, 0, 1, 2, 3, 1), P (12h) < 0.5
+
+====================================================================================================
+SLUG: 69e37c-daily-stock-pick-buy-the-dip-from-goldman-sachs  |  price: unknown  |  shared_id: None
+TITLE: Daily Stock Pick – BUY THE DIP FROM GOLDMAN SACHS
+DEV: None
+OVERVIEW: A few years ago, Goldman Sachs put out a not about "Buy the S&P anytime it's 5% or more under the 50 day SMA". This strategy sets up that buy. While this is a long term strategy – the exit is set up for 63 days later.  
+ 100% win rate going back to March 2023 as of publishing this strategy.
+  [Entry Conditions]
+    All of the following: # Zulu
+      D Chart(close) ≤ D Range (50, 0), High by at least 5 %
+  [EXIT] # Candles Passed: Exit after 63 candles, for any PnL.
+
+====================================================================================================
+SLUG: 69527b-eth-btc-cross-trend-alpha-strategy-1h  |  price: paid  |  shared_id: None
+TITLE: ETH–BTC Cross Trend Alpha Strategy (1H)
+DEV: None
+OVERVIEW: ETH–BTC Cross Trend Alpha Strategy (1H)  
+  Dual-Probability Crypto Trend Strategy  
+ Overview 
+  ETH–BTC Cross Trend Alpha Strategy  is a quantitative, probability-based  trend-following strategy  that trades  Ethereum (ETHUSDT)  using  cross-confirmation from both Ethereum and Bitcoin trend probabilities . 
+ The strategy activates positions  only when trend acceleration is statistically confirme
+  [Entry Conditions]
+    All of the following: # Quebec
+      60min ETH_slope_prob (yes, yes, yes, yes, 0.99, 0.01, 0.99, 0.01, 0.99, 0.01, 0.99, 0.01, 0, 1, 2, 3, yes), P (24h) > 0.7
+      60min BTC_slope_prob (yes, yes, yes, yes, 0.99, 0.01, 0.99, 0.01, 0.99, 0.01, 0.99, 0.01, 0, 1, 2, 3, yes), P (24h) > 0.8
+      60min ETH_slope_prob (yes, yes, yes, yes, 0.99, 0.01, 0.99, 0.01, 0.99, 0.01, 0.99, 0.01, 0, 1, 2, 3, yes), P (4h) > 60min BTC_slope_prob (yes, yes, yes, yes, 0.99, 0.01, 0.99, 0.01, 0.99, 0.01, 0.99, 0.01, 0, 1, 2, 3, yes), P (4h)
+  [Exit Conditions]
+    All of the following: # Bravo
+      60min ETH_slope_prob (yes, yes, yes, yes, 0.99, 0.01, 0.99, 0.01, 0.99, 0.01, 0.99, 0.01, 0, 1, 2, 3, yes), P (24h) < 0.6
+      60min ETH_slope_prob (yes, yes, yes, yes, 0.99, 0.01, 0.99, 0.01, 0.99, 0.01, 0.99, 0.01, 0, 1, 2, 3, yes), P (4h) > 0.6
+
+====================================================================================================
+SLUG: 69dfe3-daily-stock-pick-vwap-strategy  |  price: unknown  |  shared_id: None
+TITLE: Daily Stock Pick VWAP Strategy
+DEV: None
+OVERVIEW: VWAP strategy – I like the entry and would use it as a scanner.
+  [Entry Conditions]
+    All of the following: # "Charlie"
+      D Chart(close) < D Volume Weighted Average Price (14, 0, hlc3)
+  [Exit Conditions]
+    Any of the following: # Echo
+      D RSI (14, 70, 30, close) > 60
+
+====================================================================================================
+SLUG: 69d806-time-based-anchored-vwap-strategy  |  price: paid  |  shared_id: None
+TITLE: Time Based Anchored VWAP Strategy
+DEV: None
+OVERVIEW: Time Based Anchored VWAP Strategy  is a trend-following strategy built to capture continuation opportunities when price reclaims a meaningful time-based value area and begins to re-establish directional control. 
+ Rather than treating VWAP as a simple intraday reference, this strategy uses a higher-context anchored framework to focus on situations where price is attempting to regain acceptance abo
+  [Entry Conditions]
+    All of the following: # Alpha
+      All of the following:
+          60min Strategy_Time Based Anchored VWAP (4, 14, yes), Entry Long Signal emerged
+  [Exit Conditions]
+    All of the following: # Romeo
+      All of the following:
+          60min Strategy_Time Based Anchored VWAP (4, 14, yes), Exit Long Signal emerged
+
+====================================================================================================
+SLUG: 69dfe4-daily-stock-pick-tesla-strategy-daily  |  price: unknown  |  shared_id: None
+TITLE: Daily Stock Pick – Tesla Strategy Daily
+DEV: None
+OVERVIEW: A Tesla daily strategy from a Twitter post that at the time was an excellent back test.
+  [Entry Conditions]
+    All of the following: # Quebec
+      D RSI (14, 70, 30, close) > 50
+      D MACD (12, 26, 9, close) Increased
+  [Exit Conditions]
+    All of the following: # Foxtrot
+      D RSI (14, 70, 30, close) < 50
+      D MACD (12, 26, 9, close) Decreased
+
+====================================================================================================
+SLUG: 6851c4-udow-15-min-money-maker  |  price: unknown  |  shared_id: None
+TITLE: UDOW 15 Min Money Maker
+DEV: None
+OVERVIEW: Trade the DOW (UDOW) at a quick timeframe, looking for quick ins and outs using the candlesticks that tracked the best in this instance
+  [Entry Conditions]
+    Any of the following: # Kevin In Candles
+      All of the following: # Engulf IN
+          15min Engulfing Bullish Evolves
+          15min Relative Volume (20, SMA, 1) ≥ 0.66
+          All of the following: # Everything BAD
+              15min MACD (12, 26, 9, close), MACD > 15min MACD (12, 26, 9, close), Signal
+      All of the following: # ENTER-Kicker
+          15min Kicker Bullish Evolves
+          15min Relative Volume (20, SMA, 1) > 1.25
+          All of the following: # Everything BAD
+              15min MACD (12, 26, 9, close), MACD > 15min MACD (12, 26, 9, close), Signal
+              15min Simple Moving Average (20, 0, close) > 15min Simple Moving Average (50, 0, close)
+      All of the following: # ENTER-Tweezer
+          15min Tweezer Bottom Evolves
+          15min RSI with Bollinger Bands® (14, 20, 2, 2, close), RSI ≤ 65
+          All of the following: # Everything BAD
+              15min MACD (12, 26, 9, close), MACD > 15min MACD (12, 26, 9, close), Signal
+              15min Simple Moving Average (20, 0, close) > 15min Simple Moving Average (50, 0, close)
+    All of the following: # dragon
+      15min Dragon Fly Doji Evolves
+      All of the following: # Everything BAD
+          15min MACD (12, 26, 9, close), MACD > 15min MACD (12, 26, 9, close), Signal
+          15min Simple Moving Average (20, 0, close) > 15min Simple Moving Average (50, 0, close)
+    All of the following: # 01Enter-4hr
+      15min MACD (12, 26, 9, close), MACD Crosses ↗ 15min MACD (12, 26, 9, close), Signal
+      All of the following: # Everything BAD
+          15min Exponential Moving Average (8, 0, close) > 15min Simple Moving Average (20, 0, close)
+          15min Simple Moving Average (20, 0, close) > 15min Simple Moving Average (50, 0, close)
+          15min Simple Moving Average (50, 0, close) > 15min Simple Moving Average (200, 0, close)
+  [Exit Conditions]
+    Any of the following: # Kevins Bears
+      All of the following: # Exit-Harami
+          15min Harami Bearish Evolves
+      All of the following: # Exit-Kicker
+          15min Kicker Bearish Evolves
+          15min Relative Volume (20, SMA, 1) > 0.75
+      All of the following: # Tweez Out
+          15min Tweezer Top Evolves
+          15min RSI with Bollinger Bands® (14, 20, 2, 2, close), RSI ≥ 50
+      All of the following: # Hanging Man
+          15min Hanging Man Evolves
+    All of the following: # Everything BAD
+      15min Exponential Moving Average (8, 0, close) < 15min Simple Moving Average (20, 0, close)
+      15min Simple Moving Average (20, 0, close) < 15min Simple Moving Average (50, 0, close)
+      15min MACD (12, 26, 9, close), MACD Crosses ↘ 15min MACD (12, 26, 9, close), Signal
+    All of the following: # To the GRAVE
+      15min Gravestone Doji Evolves
+      15min Relative Strength Index (14, 70, 30, close) > 60
+  [EXIT] Take Profit: Exit if gained more than 9% (after candle closes).
+  [EXIT] Stop Loss: Exit if lost more than 3%.
+
+====================================================================================================
+SLUG: 69dfe3-daily-stock-pick-liberation-day-weekly-strategy  |  price: unknown  |  shared_id: None
+TITLE: Daily Stock Pick – Liberation Day Weekly Strategy
+DEV: None
+OVERVIEW: I backtested this strategy all the way back to 1/1/2018 for $VOO. It doesn't beat "buy and hold" but the entries are solid on this one with a 60% win rate.
+  [Entry Conditions]
+    All of the following: # X-ray
+      W Chart(close) > W Simple Moving Average (15, 0, close) (2 candles ago)
+  [Exit Conditions]
+    All of the following: # Tango
+      W Chart(close) < W Simple Moving Average (21, 0, close)
+      W MACD (12, 26, 9, close) Decreased
+      W RSI (14, 70, 30, close) < 60
+
+====================================================================================================
+SLUG: 69ca94-auto-segmented-anchored-william-vix-fix-strategy  |  price: paid  |  shared_id: None
+TITLE: Auto Segmented Anchored William Vix Fix Strategy
+DEV: None
+OVERVIEW: Auto Segmented Anchored William Vix Fix Strategy is an adaptive volatility-based strategy designed to identify higher-quality reversal opportunities through a more selective, structure-aware framework. 
+ Rather than treating volatility signals in a static way, this strategy is built to adapt to changing market behavior and focus on situations where downside pressure may be reaching exhaustion with
+  [Entry Conditions]
+    All of the following: # Oscar
+      All of the following:
+          D Auto Seg. Anch. WVF Strat (10, 10, 10, 2, 8, 2, yes), Entry: Long Signal emerged
+  [EXIT] Trailing Stop: Trailing stop at 4xATR(7) (after candle closes).
+
+====================================================================================================
+SLUG: 69ca94-standard-william-vix-fix-strategy  |  price: unknown  |  shared_id: None
+TITLE: Standard William Vix Fix Strategy
+DEV: None
+OVERVIEW: Standard William Vix Fix Strategy is a simplified volatility-based entry strategy built to identify potential reversal zones after volatility expansion. 
+ The strategy tracks William Vix Fix conditions and generates a long entry when the signal cluster ends, aiming to capture the early recovery phase after panic-style downside pressure. 
+ It is best suited for testing mean reversion and rebound be
+  [Entry Conditions]
+    All of the following: # Mike
+      All of the following:
+          D Std. Anch. WVF Strat (22, 20, 2, 50, 0.85, 1.01, no, yes), Entry: Long Signal emerged
+  [EXIT] Trailing Stop: Trailing stop at 4xATR(7) (after candle closes).
+
+====================================================================================================
+SLUG: 682e15-weinstein-stage-2-breakout-long-weekly-strategy  |  price: unknown  |  shared_id: None
+TITLE: Weinstein Stage 2 Breakout Long Weekly Strategy
+DEV: None
+OVERVIEW: This strategy centered around Stan Weinstein’s classic Stage Analysis framework, designed to capture major uptrends and exit before significant downturns. Developed on $SPOT, it uses the custom Weinstein Stage Analysis Indicator to identify key transitions between market stages. 
+ The strategy enters a long position when a Stage 2 (Advancing) breakout is confirmed. It then monitors for signs of a 
+  [Entry Conditions]
+    All of the following: # Oscar
+      W Weinstein Stage Analysis (30, 5, sma), Stage 2 Signal emerged
+  [Exit Conditions]
+    All of the following: # Hotel
+      W Weinstein Stage Analysis (30, 5, sma), Stage 3 Signal active
+
+====================================================================================================
+SLUG: 68374d-8-21-ema-cross-long-daily  |  price: unknown  |  shared_id: None
+TITLE: 8/21 EMA Cross Long Daily Strategy
+DEV: None
+OVERVIEW: This strategy was developed on Tesla (TSLA) using a daily timeframe and a fast-moving EMA crossover system to capture short- to medium-term trends. It enters a long position when the 8-day Exponential Moving Average (EMA) crosses above the 21-day EMA, signaling upward momentum. 
+ The position is closed when the 8 EMA crosses back below the 21 EMA, helping to preserve gains and limit drawdowns as t
+  [Entry Conditions]
+    All of the following: # "Delta"
+      D Exponential Moving Average (8, 0, close) Crosses ↗ D Exponential Moving Average (21, 0, close)
+  [Exit Conditions]
+    All of the following: # "Oscar"
+      D Exponential Moving Average (8, 0, close) Crosses ↘ D Exponential Moving Average (21, 0, close)
+
+====================================================================================================
+SLUG: 68371a-orb-long-15-min  |  price: unknown  |  shared_id: None
+TITLE: ORB Long 15-Min
+DEV: None
+OVERVIEW: The  Opening Range Breakout (ORB)  strategy is a simple, rules-based day trading strategy designed to capture early-session momentum. 
+ This strategy defines the opening range as the high of the first 15-minute candle after the market opens. A long trade is triggered when price closes above the opening range high, signaling potential continuation strength. 
+ Risk is managed using a fixed 1% stop l
+  [Entry Conditions]
+    All of the following: # "Zulu"
+      15min Chart(close) > 15min Range/Today's opening, High
+  [Exit Conditions]
+    Any of the following: # "Sierra"
+      15min Candle Time > 1500
+  [EXIT] Stop Loss: Exit if lost more than 1% (after candle closes).
+
+====================================================================================================
+SLUG: momentum-reversal-long-15-min-strategy  |  price: free  |  shared_id: 64ac2dff4d851200153108a5
+TITLE: Momentum Reversal Long 15-Min Strategy
+DEV: None
+OVERVIEW: Tailored for long positions using DIA, this strategy utilizes a 15-minute timeframe and is backtested over 7,000 candles. It identifies potential reversal points using momentum indicators combined with specific candlestick patterns. Being developed on an ETF, it might be suitable for similar investment vehicles.
+  [Entry Conditions]
+    All of the following: # "Yankee"
+      15min Momentum (5, close) Increased
+      Any of the following: # Reversal Candle Entry 2
+          15min Doji Evolves
+          15min Hammer Evolves
+          15min Engulfing Bullish Evolves
+  [Exit Conditions]
+    All of the following: # "Uniform"
+      15min Momentum (5, close) Decreased
+      Any of the following: # Reversal Candle: Exit Condition
+          15min Doji Evolves
+          15min Engulfing Bearish Evolves
+          15min Inverted Hammer Evolves
+
+====================================================================================================
+SLUG: 6977b4-orb-trading-strategy-backtest-3r-short  |  price: unknown  |  shared_id: None
+TITLE: ORB Trading Strategy Backtest 3R Short
+DEV: None
+OVERVIEW: This ORB Trading Strategy bot is built specifically for backtesting downside Opening Range Breakout setups using intraday charts. The strategy operates on 1-minute, 5-minute, 10-minute, 15-minute, 30-minute, and 60-minute timeframes and uses a fixed 3R price target calculated from the opening range size.  
+ To keep results realistic for day trading, the strategy forces all positions to exit at the
+  [Entry Conditions]
+    All of the following: # Papa
+      All of the following:
+          5min ORB Trading Strategy Indicator (New York (9:30 AM ET), Auto, no, yes, yes, yes, no, yes, no, no), Entry: Short (Strategy) Signal emerged
+      All of the following:
+          5min ORB Trading Strategy Indicator (New York (9:30 AM ET), Auto, no, yes, yes, yes, no, yes, no, no), Safe Entry Window Signal active
+  [Exit Conditions]
+    Any of the following: # Lima
+      All of the following:
+          5min ORB Trading Strategy Indicator (New York (9:30 AM ET), Auto, no, yes, yes, yes, no, yes, no, no), Session Exit Signal emerged
+      All of the following:
+          5min ORB Trading Strategy Indicator (New York (9:30 AM ET), Auto, no, yes, yes, yes, no, yes, no, no), Stop: Short Signal emerged
+      All of the following:
+          5min ORB Trading Strategy Indicator (New York (9:30 AM ET), Auto, no, yes, yes, yes, no, yes, no, no), Target: Short 3R Signal emerged
+
+====================================================================================================
+SLUG: ema-crossover-long-30-min-strategy  |  price: free  |  shared_id: 64ac29b14d8512001531089c
+TITLE: EMA Crossover Long 30-Min Strategy
+DEV: None
+OVERVIEW: Developed using a 30-minute timeframe, this strategy, backtested over 5,000 candles, is designed for long positions on TSLA. It triggers a buy signal when the 13-period EMA crosses above the 26-period EMA, and a sell signal on the reverse crossover. This approach, originating from the Auto Manufacturers industry in the Consumer Cyclical sector, could be effective for similar stocks and ETFs.
+  [Entry Conditions]
+    All of the following: # "Mike"
+      30min Exponential Moving Average (13, 0, close) Crosses ↗ 30min Exponential Moving Average (26, 0, close)
+  [Exit Conditions]
+    All of the following: # "Kilo"
+      30min Exponential Moving Average (13, 0, close) Crosses ↘ 30min Exponential Moving Average (26, 0, close)
+  [EXIT] Stop Loss: Exit if lost more than 1.5%.
+
+====================================================================================================
+SLUG: candle-pattern-volume-long-15-min-strategy  |  price: free  |  shared_id: 64559b22d0dc7a00157cd2ea
+TITLE: Candle Pattern Volume Long 15-Min Strategy
+DEV: None
+OVERVIEW: Built for long positions on AAPL, this strategy employs a 15-minute timeframe. It focuses on entering trades when specific candle patterns like Doji, Engulfing, or Hammer appear on high Relative Volume. Suitable for stocks in the Consumer Electronics industry, it may also work with other similar stocks.
+  [Entry Conditions]
+    All of the following: # "X-ray"
+      15min Relative Volume (20, SMA, 1) > 2
+      Any of the following:
+          15min Hammer Evolves
+          15min Engulfing Bullish Evolves
+          15min Doji Evolves
+  [EXIT] Take Profit: Exit if gained more than 5%.
+  [EXIT] Stop Loss: Exit if lost more than 2%.
+
+====================================================================================================
+SLUG: williams-r-and-macd-long-15-min-strategy  |  price: free  |  shared_id: 64ac3fc74d851200153108ba
+TITLE: Williams %R and MACD Long 15-Min Strategy
+DEV: None
+OVERVIEW: Tailored for long positions on AAPL, this strategy uses a 15-minute timeframe and is backtested over 2000 candles. It initiates trades based on Williams %R and exits using MACD and RSI signals, integrating a stop-loss mechanism. Suitable for stocks in the Consumer Electronics industry within the Technology sector, it could be effective for similar stocks.
+  [Entry Conditions]
+    All of the following: # "Lima"
+      15min Williams %R (14, -20, -80) Crosses ↗ -80
+  [Exit Conditions]
+    Any of the following: # "India"
+      15min MACD (12, 26, 9, close), MACD Crosses ↘ 15min MACD (12, 26, 9, close), Signal
+      15min Relative Strength Index (14, 70, 30, close) > 80
+  [EXIT] Stop Loss: Exit if lost more than 7%.
+
+====================================================================================================
+SLUG: 6977b3-orb-trading-strategy-backtest-3r-long  |  price: unknown  |  shared_id: None
+TITLE: ORB Trading Strategy Backtest 3R Long
+DEV: None
+OVERVIEW: This ORB Trading Strategy bot is built specifically for backtesting Opening Range Breakout setups using intraday charts. The strategy operates on 1 minute, 5 minute, 10 minute, 15 minute, 30 minute, and 60 minute timeframes and uses a fixed 3R price target calculated from the opening range size. 
+ To keep results realistic for day trading, the strategy forces all positions to exit at the end of th
+  [Entry Conditions]
+    All of the following: # Papa
+      All of the following:
+          5min ORB Trading Strategy Indicator (New York (9:30 AM ET), Auto, no, yes, yes, yes, no, yes, no, no), Entry: Long (Strategy) Signal emerged
+      All of the following:
+          5min ORB Trading Strategy Indicator (New York (9:30 AM ET), Auto, no, yes, yes, yes, no, yes, no, no), Safe Entry Window Signal active
+  [Exit Conditions]
+    Any of the following: # Lima
+      All of the following:
+          5min ORB Trading Strategy Indicator (New York (9:30 AM ET), Auto, no, yes, yes, yes, no, yes, no, no), Session Exit Signal emerged
+      All of the following:
+          5min ORB Trading Strategy Indicator (New York (9:30 AM ET), Auto, no, yes, yes, yes, no, yes, no, no), Stop: Long Signal emerged
+      All of the following:
+          5min ORB Trading Strategy Indicator (New York (9:30 AM ET), Auto, no, yes, yes, yes, no, yes, no, no), Target: Long 3R Signal emerged
+
+====================================================================================================
+SLUG: adaptive-ma-volatility-long-65-min-strategy  |  price: free  |  shared_id: 64bff2107c5c1b0015f7e380
+TITLE: Adaptive MA Volatility Long 65-Min Strategy
+DEV: None
+OVERVIEW: This strategy, tested for long positions on XLE, uses a 65-minute timeframe and has been backtested over 7,000 candles. It employs moving averages with variable periods to adapt to market volatility, offering dynamic entry and exit signals. As it’s developed for an ETF in the Energy sector, it might be effective for other similar ETFs.
+  [Entry Conditions]
+    All of the following: # "Foxtrot"
+      65min Chart(close) (1 candles ago) < 65min MAVP (5, 10, 0, close) (1 candles ago)
+      65min Chart(close) > 65min MAVP (5, 10, 0, close)
+  [Exit Conditions]
+    All of the following: # "X-ray"
+      65min Chart(close) < 65min MAVP (5, 10, 0, close)
+
+====================================================================================================
+SLUG: 683724-20-50-sma-cross-long-daily  |  price: unknown  |  shared_id: None
+TITLE: 20/50 SMA Cross Long Daily Strategy
+DEV: None
+OVERVIEW: This strategy was developed on Bitcoin (BTCUSDT) using the daily timeframe and follows a classic moving average crossover model to capture medium-term trend reversals. 
+ A long position is initiated when the 20-day Simple Moving Average (SMA) crosses above the 50-day SMA, indicating a shift toward bullish momentum. 
+ The position is exited when the 20-day SMA crosses below the 50-day SMA, helping 
+  [Entry Conditions]
+    All of the following: # "Zulu"
+      D Simple Moving Average (20, 0, close) Crosses ↗ D Simple Moving Average (50, 0, close)
+  [Exit Conditions]
+    All of the following: # "Hotel"
+      D Simple Moving Average (20, 0, close) Crosses ↘ D Simple Moving Average (50, 0, close)
+
+====================================================================================================
+SLUG: 68404c-golden-cross-trader-long-daily  |  price: unknown  |  shared_id: None
+TITLE: Golden Cross Trader Long Daily Strategy
+DEV: None
+OVERVIEW: This strategy is designed for long positions on QQQ daily using the Golden / Death Cross Painter, aiming to capture sustained upward trends by entering during early signs of long-term momentum shifts. 
+ It enters a trade long when the 50-day simple moving average crosses above the 200-day, signaling a Golden Cross and a potential shift toward long-term bullish momentum. 
+ The position is closed wh
+  [Entry Conditions]
+    All of the following: # India
+      All of the following:
+          D Golden/Death Cross Painter (50, 200), Fast SMA Crosses ↗ D Golden/Death Cross Painter (50, 200), Slow SMA
+  [Exit Conditions]
+    All of the following: # Papa
+      All of the following:
+          D Golden/Death Cross Painter (50, 200), Fast SMA Crosses ↘ D Golden/Death Cross Painter (50, 200), Slow SMA
+
+====================================================================================================
+SLUG: 68375c-rvol-reversal-long-15-min  |  price: unknown  |  shared_id: None
+TITLE: RVOL Reversal Long 15-Min Strategy
+DEV: None
+OVERVIEW: This strategy was developed on Robinhood (HOOD) using a 15-minute timeframe, and is designed to capture volume-driven intraday reversals. It enters a long position when the price closes above the 8-period EMA and Relative Volume (RVOL) exceeds 2.5, signaling a surge in activity and a potential momentum shift. 
+ The trade is exited on a +5.5% profit, a -1.5% stop loss, a 4% trailing stop, or after 
+  [Entry Conditions]
+    All of the following: # RVOL Entry
+      15min Relative Volume (20, SMA, 1) > 2.5
+      15min Chart(close) < 15min Exponential Moving Average (8, 0, close)
+  [EXIT] Stop Loss: Exit if lost more than 1.5% (after candle closes).
+  [EXIT] Take Profit: Exit if gained more than 5.5% (after candle closes).
+  [EXIT] Trailing Stop: Trailing stop at 4% (after candle closes).
+  [EXIT] # Candles Passed: Exit after 70 candles, for any PnL.
+
+====================================================================================================
+SLUG: 683756-supertrend-swing-long-4-hour  |  price: unknown  |  shared_id: None
+TITLE: SuperTrend Swing Long 4-Hour Strategy
+DEV: None
+OVERVIEW: This strategy was developed on Apple (AAPL) using a 4-hour timeframe, and is designed to identify strong trend-following setups with momentum confirmation. It enters a long position when the price closes above the SuperTrend, the Relative Strength Index (RSI) is above 45, and the close is also above the 80-period EMA—signaling bullish alignment across volatility, momentum, and trend. 
+The trade is
+  [Entry Conditions]
+    All of the following: # "Romeo"
+      120min Chart(close) > 120min iST (Ladder TR, sma, true, 30, 4, high/low, true)
+      120min Relative Strength Index (14, 70, 30, close) > 45
+      120min Chart(close) > 120min Simple Moving Average (80, 0, close)
+  [Exit Conditions]
+    All of the following: # "Sierra"
+      120min Chart(close) < 120min iST (Ladder TR, sma, true, 30, 4, high/low, true)
+  [EXIT] Stop Loss: Exit if lost more than 1.5% (after candle closes).
+  [EXIT] Take Profit: Exit if gained more than 15% (after candle closes).
+  [EXIT] # Candles Passed: Exit after 80 candles, for any PnL.
+
+====================================================================================================
+SLUG: rsi-and-vwap-crossover-long-daily-strategy  |  price: free  |  shared_id: 643747c1d0dc7a00157ccb76
+TITLE: Momentum Scalping VWAP Long 1-Hour Strategy
+DEV: None
+OVERVIEW: Tailored for long positions using QQQ, this strategy operates on a 1-hour timeframe. It focuses on momentum scalping when the price breaks above the Volume Weighted Average Price (VWAP). Developed for an ETF, it might be suitable for similar trading products.
+  [Entry Conditions]
+    All of the following: # "Charlie"
+      60min Relative Strength Index (14, 70, 30, close) > 45
+      60min Chart(close) > 60min Volume Weighted Average Price (2, 0, hlc3)
+      60min Chart(close) > 60min Exponential Moving Average (15, 0, close)
+  [EXIT] Take Profit: Exit if gained more than 3.5% (after candle closes).
+  [EXIT] Stop Loss: Exit if lost more than 0.5% (after candle closes).
+  [EXIT] Trailing Stop: Trailing stop at 1% (after candle closes).
+
+====================================================================================================
+SLUG: rsi-price-divergence-long-short-1-hour-strategy  |  price: free  |  shared_id: 643d9b2cd0dc7a00157ccdab
+TITLE: RSI Price Divergence Long/Short 1-Hour Strategy
+DEV: None
+OVERVIEW: Built for long positions on GOOG and short positions on COIN, this strategy uses a 1-hour timeframe. It triggers trades when the RSI is greater (for long) or lesser (for short) than it was five candles ago, while the price action shows the opposite trend. Suitable for stocks in the Internet Content & Information industry and Cryptocurrency sector, it might be effective for other similar assets.
+  [Entry Conditions]
+    All of the following: # "Bravo"
+      60min Relative Strength Index (14, 70, 30, close) > 60min Relative Strength Index (14, 70, 30, close) (5 candles ago)
+      60min Chart(close) < 60min Chart(close) (5 candles ago)
+      60min Relative Strength Index (14, 70, 30, close) < 50
+  [EXIT] Take Profit: Exit if gained more than 6%.
+  [EXIT] Stop Loss: Exit if lost more than 2%.
+  [EXIT] Trailing Stop: Trailing stop at 3%.
+
+====================================================================================================
+SLUG: candlestick-reversal-long-15-min-strategy  |  price: free  |  shared_id: 64ac2e474d851200153108a7
+TITLE: Candlestick Reversal Long 15-Min Strategy
+DEV: None
+OVERVIEW: This strategy, tested for long positions on DIA, employs a 15-minute timeframe with a backtest over 7,000 candles. It focuses on candlestick patterns that indicate potential trend reversals. Applicable to ETFs, this strategy could be relevant to similar trading instruments.
+  [Entry Conditions]
+    Any of the following: # Reversal Candle Entry 2
+      15min Doji Evolves
+      15min Hammer Evolves
+      15min Engulfing Bullish Evolves
+  [Exit Conditions]
+    Any of the following: # Reversal Candle: Exit Condition
+      15min Doji Evolves
+      15min Engulfing Bearish Evolves
+      15min Inverted Hammer Evolves
+
+====================================================================================================
+SLUG: multiple-ema-crossover-long-15-min-strategy  |  price: free  |  shared_id: 64b6b5534d85120015310a6b
+TITLE: Multiple EMA Crossover Long 15-Min Strategy
+DEV: None
+OVERVIEW: Designed using F for long positions, this strategy operates on a 15-minute timeframe and is tested over 7,000 candles. It uses multiple exponential moving averages to identify changes in short and long-term trends, signaled by the crossover of these EMAs. As it’s developed for a stock in the Automobile industry, this strategy may also work for similar stocks in the Consumer Cyclical sector.
+  [Entry Conditions]
+    All of the following: # "Sierra"
+      15min GMMA (3, 5, 8, 10, 12, 15, 30, 35, 40, 45, 50, 60, sma, close, 0), Fast 1 Crosses ↗ 15min GMMA (3, 5, 8, 10, 12, 15, 30, 35, 40, 45, 50, 60, sma, close, 0), Slow 1
+  [Exit Conditions]
+    All of the following: # "Charlie"
+      15min GMMA (3, 5, 8, 10, 12, 15, 30, 35, 40, 45, 50, 60, sma, close, 0), Fast 1 Crosses ↘ 15min GMMA (3, 5, 8, 10, 12, 15, 30, 35, 40, 45, 50, 60, sma, close, 0), Fast 2
+  [EXIT] Stop Loss: Exit if lost more than 1.5%.
+  [EXIT] Take Profit: Exit if gained more than 5%.
+  [EXIT] Trailing Stop: Trailing stop at 3.5%.
+
+====================================================================================================
+SLUG: 683752-vwap-scalper-long-30-min  |  price: unknown  |  shared_id: None
+TITLE: VWAP Scalper Long 30-Min Strategy
+DEV: None
+OVERVIEW: This intraday trend-following strategy was developed on Apple (AAPL) using a 30-minute chart, combining volume-weighted and moving average signals for precision entries. It enters a long position when the 30-minute candle closes above the VWAP, with added confirmation that the 20-period EMA is above the 50-period EMA, signaling bullish alignment in both price and trend.  
+ The position is closed a
+  [Entry Conditions]
+    All of the following: # "Charlie"
+      30min Chart(close) > 30min Volume Weighted Average Price (2, 0, hlc3)
+      30min Exponential Moving Average (20, 0, close) > 30min Exponential Moving Average (50, 0, close)
+  [EXIT] Stop Loss: Exit if lost more than 1%.
+  [EXIT] Take Profit: Exit if gained more than 3%.
+
+====================================================================================================
+SLUG: smoothed-ma-crossover-crypto-long-daily-strategy  |  price: free  |  shared_id: 64c01cef51d7cd001517d6b7
+TITLE: Smoothed MA Crossover Crypto Long Daily Strategy
+DEV: None
+OVERVIEW: Built for long positions in BTC/USD, this cryptocurrency strategy uses a daily timeframe and has been backtested over 3,000 candles. It involves the price crossing over a smoothed moving average, providing entry and exit signals. This approach may be suitable for other cryptocurrencies exhibiting similar price patterns.
+  [Entry Conditions]
+    All of the following: # "Tango"
+      D Chart(close) > D Smoothed Moving Average (20, 0, close)
+  [Exit Conditions]
+    All of the following: # "Oscar"
+      D Chart(close) < D Smoothed Moving Average (20, 0, close)
+
+====================================================================================================
+SLUG: pre-earnings-momentum-long-daily-strategy  |  price: free  |  shared_id: 6436ed51d0dc7a00157ccb6f
+TITLE: Pre-Earnings Momentum Long Daily Strategy
+DEV: None
+OVERVIEW: Built on NFLX for long positions, this strategy employs a daily timeframe. It focuses on entering trades 15 days before earnings reports and exiting on the day of the earnings release. While developed for a stock in an unspecified sector, it may be effective for other stocks with notable earnings movements.
+  [Entry Conditions]
+    All of the following: # "Yankee"
+      Earnings Report date within next 10 days
+      None of the following:
+          Earnings Report date within next 1 days
+  [Exit Conditions]
+    All of the following: # "Zulu"
+      Earnings Report date within next 1 days
+
+====================================================================================================
+SLUG: rsi-bullish-crossover-long-daily-strategy  |  price: free  |  shared_id: 64ac2ef74d851200153108a9
+TITLE: RSI Bullish Crossover Long Daily Strategy
+DEV: None
+OVERVIEW: Designed for long positions with QQQ, this strategy uses a daily timeframe and is backtested over 7,000 candles. It focuses on the Relative Strength Index over a 2-day period to identify bullish crossover signals. As it’s developed for an ETF, it could be suitable for similar investment vehicles.
+  [Entry Conditions]
+    All of the following: # "Whiskey"
+      D Relative Strength Index (2, 50, 45, close) < 5
+  [Exit Conditions]
+    All of the following: # "Golf"
+      D Relative Strength Index (2, 50, 45, close) > 95
+  [EXIT] Stop Loss: Exit if lost more than 4% (after candle closes).
+
+====================================================================================================
+SLUG: vwap-crossover-long-15-min-strategy  |  price: free  |  shared_id: 64c2994051d7cd001517d75c
+TITLE: VWAP Crossover Long 15-Min Strategy
+DEV: None
+OVERVIEW: This strategy, tested for long positions on QQQ, uses a 15-minute timeframe and is tested over 7,000 candles. It combines the Volume Weighted Moving Average of 8 and 50 periods with an integrated stop-loss mechanism. Developed for an ETF, it may also work well with other similar trading instruments.
+  [Entry Conditions]
+    All of the following: # "X-ray"
+      15min Volume-Weighted Moving Average (8, 0, close) Crosses ↗ 15min Volume-Weighted Moving Average (50, 0, close)
+  [Exit Conditions]
+    All of the following: # "Victor"
+      15min Volume-Weighted Moving Average (8, 0, close) Crosses ↘ 15min Volume-Weighted Moving Average (50, 0, close)
+  [EXIT] Stop Loss: Exit if lost more than 0.4%.
+
+====================================================================================================
+SLUG: ripster-cloud-crossover-long-15-min-strategy  |  price: free  |  shared_id: 64b6b0d44d85120015310a6a
+TITLE: Ripster Cloud Crossover Long 15-Min Strategy
+DEV: None
+OVERVIEW: Tested for long positions with ADBE, this strategy employs a 15-minute timeframe and has been backtested over 7,000 candles. It involves the crossover of a custom moving average, known as the ‘Ripster Cloud’, to identify potential trend changes. Originating from a stock in the Software industry, it could be applicable to other stocks in the Technology sector.
+  [Entry Conditions]
+    All of the following: # "Hotel"
+      15min MA Cloud by Ripster (EMA, 8, 21, 0, close), MA1 Crosses ↗ 15min MA Cloud by Ripster (EMA, 8, 21, 0, close), MA2
+  [Exit Conditions]
+    All of the following: # "Golf"
+      15min MA Cloud by Ripster (EMA, 8, 21, 0, close), MA1 Crosses ↘ 15min MA Cloud by Ripster (EMA, 8, 21, 0, close), MA2
+  [EXIT] Stop Loss: Exit if lost more than 1.5%.
+
+====================================================================================================
+SLUG: 68371c-supertrend-scalper-long-30-min  |  price: unknown  |  shared_id: None
+TITLE: SuperTrend Scalper Long 30-Min Strategy
+DEV: None
+OVERVIEW: SuperTrend Scalper 30-Min 
+ This strategy was developed using QQQ on a 30-minute chart, combining trend-following and momentum filters for intraday trade setups. It enters a long position when price closes above both the SuperTrend ladder and the 90-period Simple Moving Average, with RSI above 50 to confirm bullish momentum. 
+ Trades are exited under multiple conditions: a close back below the Sup
+  [Entry Conditions]
+    All of the following: # "Juliett"
+      30min Chart(close) > 30min iST (Ladder TR, sma, true, 20, 3, high/low, true)
+      30min Relative Strength Index (14, 70, 30, close) > 50
+      30min Chart(close) > 30min Simple Moving Average (90, 0, close)
+  [Exit Conditions]
+    All of the following: # "Mike"
+      30min Chart(close) < 30min iST (Ladder TR, sma, true, 20, 4, high/low, true)
+  [EXIT] Stop Loss: Exit if lost more than 1% (after candle closes).
+  [EXIT] # Candles Passed: Exit after 90 candles, for any PnL.
+  [EXIT] Take Profit: Exit if gained more than 4.5% (after candle closes).
+
+====================================================================================================
+SLUG: simple-trailing-stop-long-1-hour-strategy  |  price: free  |  shared_id: 64343712d0dc7a00157cca5e
+TITLE: Simple Trailing Stop Long 1-Hour Strategy
+DEV: None
+OVERVIEW: This strategy uses a 1-hour timeframe (30 minutes for MSFT) and incorporates a simple trailing stop, stop loss, and take profit. It avoids momentum exit signals. Tested for long positions on AAPL, MSFT, and TSLA, makes it likely applicable to other similar stocks in the Consumer Electronics and Information Technology industries.
+  [Entry Conditions]
+    All of the following: # Webster Power Trend Entry
+      60min Exponential Moving Average (21, 0, close) > 60min Simple Moving Average (50, 0, close)
+      60min Exponential Moving Average (21, 0, close) (1 candles ago) > 60min Simple Moving Average (50, 0, close) (1 candles ago)
+      60min Exponential Moving Average (21, 0, close) (2 candles ago) > 60min Simple Moving Average (50, 0, close) (2 candles ago)
+      60min Exponential Moving Average (21, 0, close) (3 candles ago) > 60min Simple Moving Average (50, 0, close) (3 candles ago)
+      60min Exponential Moving Average (21, 0, close) (4 candles ago) > 60min Simple Moving Average (50, 0, close) (4 candles ago)
+      60min Chart(low) > 60min Exponential Moving Average (21, 0, close)
+      60min Chart(low) (1 candles ago) > 60min Exponential Moving Average (21, 0, close) (1 candles ago)
+      60min Chart(low) (2 candles ago) > 60min Exponential Moving Average (21, 0, close) (2 candles ago)
+      60min Chart(low) (3 candles ago) > 60min Exponential Moving Average (21, 0, close) (3 candles ago)
+      60min Chart(low) (4 candles ago) > 60min Exponential Moving Average (21, 0, close) (4 candles ago)
+      60min Chart(low) (5 candles ago) > 60min Exponential Moving Average (21, 0, close) (5 candles ago)
+      60min Chart(low) (6 candles ago) > 60min Exponential Moving Average (21, 0, close) (6 candles ago)
+      60min Chart(low) (7 candles ago) > 60min Exponential Moving Average (21, 0, close) (7 candles ago)
+      60min Chart(low) (8 candles ago) > 60min Exponential Moving Average (21, 0, close) (8 candles ago)
+      60min Chart(low) (9 candles ago) > 60min Exponential Moving Average (21, 0, close) (9 candles ago)
+      60min Simple Moving Average (50, 0, close) > 60min Simple Moving Average (50, 0, close) (1 candles ago)
+      60min Chart(close) > 60min Chart(open)
+      60min Volume (20, SMA), MA > 1000000
+      60min Chart(close) > 20
+  [EXIT] Stop Loss: Exit if lost more than 4.5% (after candle closes).
+  [EXIT] Trailing Stop: Trailing stop at 6% (after candle closes).
+  [EXIT] Take Profit: Exit if gained more than 25% (after candle closes).
+
+====================================================================================================
+SLUG: 683757-any-bullish-ma-cross-long-1-hour  |  price: unknown  |  shared_id: None
+TITLE: Any Bullish MA Cross Long 1-Hour Strategy
+DEV: None
+OVERVIEW: This bullish strategy was developed on SPY using a 1-hour timeframe, and is designed to capture trend initiations across a variety of commonly watched moving average crossovers. It enters a long position when any of the following bullish crossovers occur: the 5 SMA crossing above the 20 SMA, the 8 EMA crossing above the 21 EMA, or the 20 SMA crossing above the 50 SMA—each signaling a shift toward 
+  [Entry Conditions]
+    Any of the following: # Sierra
+      60min Exponential Moving Average (8, 0, close) Crosses ↗ 60min Exponential Moving Average (21, 0, close)
+      60min Simple Moving Average (5, 0, close) Crosses ↗ 60min Simple Moving Average (20, 0, close)
+      60min Simple Moving Average (20, 0, close) Crosses ↗ 60min Simple Moving Average (50, 0, close)
+  [Exit Conditions]
+    All of the following: # Echo
+      60min Chart(close) < 60min Simple Moving Average (100, 0, close)
+      60min Simple Moving Average (5, 0, close) Crosses ↘ 60min Simple Moving Average (20, 0, close)
+  [EXIT] # Candles Passed: Exit after 155 candles, for any PnL.
+
+====================================================================================================
+SLUG: 68371f-earnings-run-up-long-daily  |  price: unknown  |  shared_id: None
+TITLE: Earnings Run Up Long Daily Strategy
+DEV: None
+OVERVIEW: This strategy developed on NVDA daily timeframe, is designed to take advantage of the typical bullish momentum seen in the lead-up to earnings reports. It enters a long position when an earnings announcement is scheduled within the next 15 days, typically entering around 10 trading sessions before the event. 
+ The trade is closed the day before the earnings report, avoiding exposure to the uncerta
+  [Entry Conditions]
+    All of the following: # Lima
+      Earnings Report date within next 15 days
+  [Exit Conditions]
+    All of the following: # Sierra
+      Earnings Report date within next 1 days
+
+====================================================================================================
+SLUG: squeeze-entry-long-1-hour-strategy  |  price: free  |  shared_id: 643aee99d0dc7a00157ccd10
+TITLE: Squeeze Entry Long 1-Hour Strategy
+DEV: None
+OVERVIEW: Designed for long positions using QQQ, this strategy employs a 1-hour timeframe. It focuses on entering trades when there are three consecutive candles during a squeeze, and the price closes above its open with RVOL > 1. Developed for an ETF, it may be suitable for similar trading instruments.
+  [Entry Conditions]
+    All of the following: # "Whiskey"
+      60min Chart(close) > 60min Chart(open)
+      60min Bollinger Bands ® (20, 2, 2, 0, close), Up (1 candles ago) < 60min Keltner Channel (20, SMA, 10, 2, 0, close), Up (1 candles ago)
+      60min Bollinger Bands ® (20, 2, 2, 0, close), Up < 60min Keltner Channel (20, SMA, 10, 2, 0, close), Up
+      60min Bollinger Bands ® (20, 2, 2, 0, close), Low (1 candles ago) > 60min Keltner Channel (20, SMA, 10, 2, 0, close), Low (1 candles ago)
+      60min Bollinger Bands ® (20, 2, 2, 0, close), Low > 60min Keltner Channel (20, SMA, 10, 2, 0, close), Low
+      60min Bollinger Bands ® (20, 2, 2, 0, close), Up (2 candles ago) < 60min Keltner Channel (20, SMA, 10, 2, 0, close), Up (2 candles ago)
+      60min Bollinger Bands ® (20, 2, 2, 0, close), Low (2 candles ago) > 60min Keltner Channel (20, SMA, 10, 2, 0, close), Low (2 candles ago)
+      60min Relative Volume (10, SMA, 1) ≥ 1
+      60min Average True Range (20) < 5
+  [EXIT] Take Profit: Exit if gained more than 14% (after candle closes).
+  [EXIT] Stop Loss: Exit if lost more than 1% (after candle closes).
+
+====================================================================================================
+SLUG: rsi-and-bollinger-bands-long-daily-strategy  |  price: free  |  shared_id: 64ac3f634d851200153108b7
+TITLE: RSI and Bollinger Bands Long Daily Strategy
+DEV: None
+OVERVIEW: Built for long positions using CAT, this strategy employs a daily timeframe and has been backtested over 5000 candles. It uses the Relative Strength Index (RSI) combined with Bollinger Bands crossovers for trade signals. Developed for a stock in the Farm and Heavy Construction Machinery industry of the Industrials sector, it may also be applicable to other stocks in related industries.
+  [Entry Conditions]
+    All of the following: # "Golf"
+      D RSI with Bollinger Bands® (14, 20, 2, 2, close), RSI Crosses ↗ D RSI with Bollinger Bands® (14, 20, 2, 2, close), BB/Low
+  [Exit Conditions]
+    All of the following: # "Zulu"
+      D RSI with Bollinger Bands® (14, 20, 2, 2, close), RSI Crosses ↘ D RSI with Bollinger Bands® (10, 20, 2, 2, hl2), BB/Up
+  [EXIT] Stop Loss: Exit if lost more than 5%.
+  [EXIT] Trailing Stop: Trailing stop at 5%.
+
+====================================================================================================
+SLUG: 68375a-sell-in-may-and-go-away-long-monthly  |  price: unknown  |  shared_id: None
+TITLE: Sell In May and Go Away Long Monthly Strategy
+DEV: None
+OVERVIEW: This seasonal strategy was developed on SPY using a monthly timeframe, based on the well-known market adage: “Sell in May and go away.” 
+ It takes a long position at the start of September and exits on June 1st of the following year, aiming to capitalize on the historically stronger performance of the stock market during the fall and winter months while avoiding the weaker summer period. This appr
+  [Entry Conditions]
+    Any of the following: # Hotel
+      M Date&time, Month of year = 9
+  [Exit Conditions]
+    All of the following: # Kilo
+      M Date&time, Month of year = 6
+
+====================================================================================================
+SLUG: 6a2a12-opening-hour-adf-z-long  |  price: paid  |  shared_id: None
+TITLE: Opening Hour ADF Z Long
+DEV: None
+OVERVIEW: TSLA / QQQ Opening-Hour ADF Z is an intraday strategy that trades TSLA using QQQ’s first completed regular-session hour as the signal source. The strategy measures QQQ’s opening-hour return against a rolling historical sample, filters for statistically stationary conditions using an ADF test, and enters when QQQ shows a moderate positive opening-hour Z-score between +1 and +2 at 10:30 exchange tim
+  [Entry Conditions]
+    All of the following: # Bravo
+      60min OH ADF Z (QQQ, 40, 1, 0.05, 2), Buy signal Signal emerged
+  [EXIT] Input Parameter
+</th>
+<th>
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+Rolling lookback, default 40 days
+</td>
+<td>
+Builds a recent sample of opening-hour returns
+</td>
+</tr>
+<tr>
+<td>
+ADF test
+</td>
+<td>
+Checks whether the opening-hour return series is behaving in a stationary / mean-reverting way
+</td>
+</tr>
+<tr>
+<td>
+ADF p-value cutoff, default 0.05
+</td>
+<td>
+Allows signals only when the stationarity filter passes
+</td>
+</tr>
+<tr>
+<td>
+Z-score
+</td>
+<td>
+Measures how unusual today’s first-hour return is versus prior observations
+</td>
+</tr>
+<tr>
+<td>
+Time gate at 10:30
+</td>
+<td>
+Prevents signals before the first hour is complete
+</td>
+</tr>
+</tbody>
+</table>
+<p>The strategy is narrow and condition-specific. It depends on the first completed hour, the selected input symbol, the chart timeframe, and the exit timing. I prefer to execute it on a 5 min timeframe (note that the entry signal becomes available at 10:30 am).</p>
+</div>
+</div>
+						
+											</div>
+											<div x-show="tab === 'condition'">
+
+															<div class="listing__code">
+									<h2 class="fs-3 -space-mb-2xs">Entry Conditions</h2>
+
+									<div x-data="clipboard">
+										<div class="code-snippet">
+											<pre><code class="hljs" data-clipboard-text>All of the following: # Bravo
+  60min OH ADF Z (QQQ, 40, 1, 0.05, 2), Buy signal Signal emerged</code></pre>
+											<button @click.prevent="copy" aria-label="Copy to clipboard" :class="{'-is-active': copied}" title="Copy to clipboard">
+												<i class="icon" x-show="!copied"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16"><path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/><path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/></svg></i>
+												<i class="icon" x-show="copied"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M10.854 7.146a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7.5 9.793l2.646-2.647a.5.5 0 0 1 .708 0z"/><path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/><path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/></svg></i>
+											</button>
+										</div>
+									</div>
+								</div>
+							
+															<div class="listing__code">
+									<h2 class="fs-3 -space-mb-2xs">Exit Conditions</h2>
+
+									
+																			<table class="listing-data-table -space-mt-2xs">
+											<tbody>
+																									<tr>
+														<th scope="row"># Candles Passed: Exit after 4 candles, for any PnL.
+
+====================================================================================================
+SLUG: 6863f6-bullish-fakeout-1-hour-long  |  price: unknown  |  shared_id: None
+TITLE: Bullish Fakeout 1-Hour Long Strategy
+DEV: None
+OVERVIEW: The Bullish Fakeout Long strategy, built on the BKNG 1-hour timeframe, uses the Breakout & Fakeout Candle Coloring indicator to spot short-term reversal opportunities based on a specific two-candle pattern. 
+ • Entry: Open a long position when a bullish fakeout candle appears, followed immediately by a breakout candle. This signals potential upside momentum. 
+• Exit: The position is closed when a 
+  [Entry Conditions]
+    All of the following: # Oscar
+      60min Breakout & Fakeout Coloring, Failed Breakdown (1 candles ago) Signal emerged
+      60min Breakout & Fakeout Coloring, Breakout Signal emerged
+  [Exit Conditions]
+    All of the following: # Alpha
+      60min Breakout & Fakeout Coloring, Failed Breakout (1 candles ago) Signal emerged
+      60min Breakout & Fakeout Coloring, Breakdown Signal emerged
+
+====================================================================================================
+SLUG: hma-sma-crossover-long-30-min-strategy  |  price: free  |  shared_id: 64b6abb64d85120015310a68
+TITLE: HMA-SMA Crossover Long 30-Min Strategy
+DEV: None
+OVERVIEW: This strategy, developed for long positions on CMG, uses a 30-minute timeframe and is tested over 3,000 candles. It combines the Hull Moving Average for quick trend detection with a slower Simple Moving Average for crossover signals. While not created for a stock in an specific sector, it may be effective for other stocks with similar market behaviors
+  [Entry Conditions]
+    All of the following: # "India"
+      30min Hull Moving Average (9, 0, close) Crosses ↗ 30min Simple Moving Average (21, 0, close)
+  [Exit Conditions]
+    All of the following: # "Sierra"
+      30min Hull Moving Average (9, 0, close) Crosses ↘ 30min Simple Moving Average (21, 0, close)
+  [EXIT] Stop Loss: Exit if lost more than 1%.
+  [EXIT] Trailing Stop: Trailing stop at 3%.
+
+====================================================================================================
+SLUG: moving-average-forex-long-65-min-strategy  |  price: free  |  shared_id: 64bfef077c5c1b0015f7e37d
+TITLE: Moving Average Forex Long 65-Min Strategy
+DEV: None
+OVERVIEW: Developed using the EUR/USD currency pair for long positions, this Forex strategy operates on a 65-minute timeframe and is tested over 3,000 candles. It focuses on reducing the lag typically associated with moving averages, offering more timely entry and exit signals. This strategy may be suitable for other currency pairs with similar market dynamics.
+  [Entry Conditions]
+    All of the following: # "Tango"
+      65min Chart(close) (1 candles ago) < 65min Zero-Lag Exponential MA (14, 0, close) (1 candles ago)
+      65min Chart(close) > 65min Zero-Lag Exponential MA (14, 0, close)
+  [Exit Conditions]
+    All of the following: # "Golf"
+      65min Chart(close) (1 candles ago) > 65min Zero-Lag Exponential MA (14, 0, close) (1 candles ago)
+      65min Chart(close) < 65min Zero-Lag Exponential MA (14, 0, close)
+  [EXIT] Stop Loss: Exit if lost more than 0.05%.
+
+====================================================================================================
+SLUG: 68375b-ichimoku-oversold-long-30-min  |  price: unknown  |  shared_id: None
+TITLE: Ichimoku Oversold Long 30-Min Strategy
+DEV: None
+OVERVIEW: This strategy was developed on QQQ using a 30-minute timeframe and is designed to identify deeply oversold conditions within a downtrend, using the Ichimoku Cloud as a trend and momentum filter. It enters a long position when price is trading below all key Ichimoku components—including Senkou A, Senkou B, Kijun-Sen, and Tenkan-Sen—while the RSI is below 60, and price is bouncing off a key low with
+  [Entry Conditions]
+    All of the following: # "November"
+      30min Chart(close) < 30min Ichimoku Cloud (9, 26, 26, 52), Senkou A
+      30min Chart(close) < 30min Ichimoku Cloud (9, 26, 26, 52), Senkou B
+      30min Chart(close) < 30min Ichimoku Cloud (9, 26, 26, 52), Kijun-Sen
+      30min Chart(close) < 30min Ichimoku Cloud (9, 26, 26, 52), Tenkan-Sen
+      30min Ichimoku Cloud (9, 26, 26, 52), Senkou B > 30min Ichimoku Cloud (9, 26, 26, 52), Kijun-Sen
+      30min Relative Strength Index (14, 70, 30, close) < 60
+      30min Chart(close) > 30min Range (250, 0), Low (1 candles ago)
+  [Exit Conditions]
+    All of the following: # "Yankee"
+      30min Ichimoku Cloud (9, 26, 26, 52), Senkou A > 30min Ichimoku Cloud (9, 26, 26, 52), Senkou B
+      30min Ichimoku Cloud (9, 26, 26, 52), Senkou A > 30min Ichimoku Cloud (9, 26, 26, 52), Tenkan-Sen
+      30min Ichimoku Cloud (9, 26, 26, 52), Tenkan-Sen > 30min Ichimoku Cloud (9, 26, 26, 52), Kijun-Sen
+      30min Chart(close) > 30min Ichimoku Cloud (9, 26, 26, 52), Senkou A
+  [EXIT] Stop Loss: Exit if lost more than 0.5% (after candle closes).
+  [EXIT] Take Profit: Exit if gained more than 4% (after candle closes).
+
+====================================================================================================
+SLUG: 68375b-nflx-and-chats-long-1-hour  |  price: unknown  |  shared_id: None
+TITLE: NFLX and CHATS Long 1-Hour Strategy
+DEV: None
+OVERVIEW: This strategy was developed on Netflix (NFLX) using a 1-hour timeframe, and leverages the Chande Absolute Trend Strength (CHATS) Lower Indicator to identify sustained periods of strength. It enters a long position when the CHATS reading is above 55 for four consecutive candles, after previously being below that threshold—signaling a clear upward shift in trend strength. 
+ The trade is exited when 
+  [Entry Conditions]
+    All of the following: # Romeo
+      60min Chande Absolute Trend Strength Lower (70), Index > 55
+      60min Chande Absolute Trend Strength Lower (70), Index (1 candles ago) > 55
+      60min Chande Absolute Trend Strength Lower (70), Index (2 candles ago) > 55
+      60min Chande Absolute Trend Strength Lower (70), Index (3 candles ago) > 55
+      60min Chande Absolute Trend Strength Lower (70), Index (4 candles ago) < 55
+  [Exit Conditions]
+    All of the following: # X-ray
+      60min Chande Absolute Trend Strength Lower (70), Index < 70
+      60min Chande Absolute Trend Strength Lower (70), Index (1 candles ago) < 70
+      60min Chande Absolute Trend Strength Lower (70), Index (2 candles ago) < 70
+      60min Chande Absolute Trend Strength Lower (70), Index (3 candles ago) > 70
+      60min Chande Absolute Trend Strength Lower (70), Index (4 candles ago) > 70
+      60min Chande Absolute Trend Strength Lower (70), Index (5 candles ago) > 74
+      60min Chande Absolute Trend Strength Lower (70), Index (6 candles ago) > 78
+
+====================================================================================================
+SLUG: inside-bar-breakout-long-1-hour-strategy  |  price: free  |  shared_id: 648289bf4d8512001530fd19
+TITLE: Inside Bar Breakout Long 1-Hour Strategy
+DEV: None
+OVERVIEW: Built on AMZN for long positions, this strategy uses a 1-hour timeframe, backtested over 7000 candles. It focuses on breakouts from inside bar patterns, incorporating take profit and trailing stop for risk management. Suitable for stocks in the Internet Retail industry within the Consumer Cyclical sector, it may also work with other similar stocks.
+  [Entry Conditions]
+    All of the following: # "Delta"
+      60min Inside Bar (1) (thestrat) Evolves (1 candles ago)
+      60min Chart(close) > 60min Chart(high) (1 candles ago)
+  [EXIT] Take Profit: Exit if gained more than 12% (after candle closes).
+  [EXIT] Trailing Stop: Trailing stop at 3% (after candle closes).
+
+====================================================================================================
+SLUG: slow-ma-bollinger-band-long-1-hour-strategy  |  price: free  |  shared_id: 64d2724d1e74100015bd89d6
+TITLE: Slow MA Bollinger Band Long 1-Hour Strategy
+DEV: None
+OVERVIEW: Designed for long positions with AMZN, this strategy employs a 1-hour timeframe and is backtested over 7,000 candles. It involves a slow moving average crossing up the mid-Bollinger Band with specific conditions. Originating from the Internet Retail industry in the Consumer Cyclical sector, it may be applicable to other stocks in this category.
+  [Entry Conditions]
+    All of the following: # "Tango"
+      60min TDI (21, 34, 1.618, 1.618, 2, 7, 30, 50, 70, close), Slow MA Crosses ↗ 60min TDI (21, 34, 1.618, 1.618, 2, 7, 30, 50, 70, close), BB/Mid
+      60min TDI (21, 34, 1.618, 1.618, 2, 7, 30, 50, 70, close), BB/Up > 50
+  [Exit Conditions]
+    Any of the following: # "X-ray"
+      60min TDI (21, 34, 1.618, 1.618, 2, 7, 30, 50, 70, close), Slow MA Crosses ↘ 60min TDI (21, 34, 1.618, 1.618, 2, 7, 30, 50, 70, close), BB/Mid
+
+====================================================================================================
+SLUG: bollinger-keltner-squeeze-ttm-long-daily-strategy  |  price: free  |  shared_id: 64ac38684d851200153108b2
+TITLE: Bollinger-Keltner Squeeze (TTM) Long Daily Strategy
+DEV: None
+OVERVIEW: Tested with long positions on GOOG, this strategy operates on a daily timeframe and is tested over 3,000 candles. It involves the Bollinger Band crossing the Keltner Channel. Originating from the Internet Content & Information industry within the Communication Services sector, it might be effective for similar stocks.
+  [Entry Conditions]
+    All of the following: # "Yankee"
+      120min Bollinger Bands ® (20, 2, 2, 0, close), Up Crosses ↗ 120min Keltner Channel (20, SMA, 10, 2, 0, close), Up
+  [Exit Conditions]
+    All of the following: # "Papa"
+      120min Bollinger Bands ® (20, 2, 2, 0, close), Up Crosses ↘ 120min Keltner Channel (20, SMA, 10, 2, 0, close), Up
+
+====================================================================================================
+SLUG: sma-pullback-bullish-long-30-min-strategy  |  price: free  |  shared_id: 64374e8ed0dc7a00157ccb78
+TITLE: SMA Pullback Bullish Long 30-Min Strategy
+DEV: None
+OVERVIEW: Built on TSLA for long positions, this strategy employs a 30-minute timeframe. It focuses on buying pullbacks to the 20-day SMA in a bullish trend, incorporating a trailing stop and take profit. Suitable for stocks in the Auto Manufacturers industry within the Consumer Cyclical sector, it might be effective for other related stocks.
+  [Entry Conditions]
+    All of the following: # "Lima"
+      30min Chart(close) > 30min Exponential Moving Average (21, 0, close) (1 candles ago)
+      30min Chart(close) is within range of ± 0.2 % from 30min Exponential Moving Average (21, 0, close)
+      30min Chart(close) > 30min Exponential Moving Average (40, 0, close)
+  [EXIT] Take Profit: Exit if gained more than 10% (after candle closes).
+  [EXIT] Trailing Stop: Trailing stop at 2.5% (after candle closes).
+
+====================================================================================================
+SLUG: lower-bollinger-breakthrough-short-1-hour-strategy  |  price: free  |  shared_id: 64531585d0dc7a00157cd24c
+TITLE: Lower Bollinger Breakthrough Short 1-Hour Strategy
+DEV: None
+OVERVIEW: Designed for short positions on TSLA, this strategy employs a 1-hour timeframe. It focuses on selling when the price breaks through the lower Bollinger Band while the 20-day SMA is below the 50-day SMA. Developed for a stock in the Auto Manufacturers industry, it may be applicable to other stocks with similar market dynamics.
+  [Entry Conditions]
+    All of the following: # "Echo"
+      60min Exponential Moving Average (20, 0, close) < 60min Exponential Moving Average (50, 0, close)
+      60min Chart Break Through 60min Bollinger Bands ® (20, 2, 2, 0, close), Low
+  [EXIT] Take Profit: Exit if gained more than 12%.
+  [EXIT] Stop Loss: Exit if lost more than 4%.
+
+====================================================================================================
+SLUG: 683721-blood-in-the-streets-long-weekly  |  price: unknown  |  shared_id: None
+TITLE: Blood in the Streets Long Weekly Strategy
+DEV: None
+OVERVIEW: This strategy, built on the QQQ weekly timeframe, is built to take advantage of oversold conditions inside longer-term uptrends. It enters a long position when the current weekly close trades at least 10% below the 20-week range high, signaling a significant pullback from recent highs. 
+ The position is held for a fixed duration and automatically exits after 24 weekly candles (approximately six mo
+  [Entry Conditions]
+    All of the following: # Hotel
+      W Range (20, 0), High > W Chart(close) by at least 10 %
+  [EXIT] # Candles Passed: Exit after 24 candles, for any PnL.
+
+====================================================================================================
+SLUG: bollinger-rsi-reversal-short-30-min-strategy  |  price: free  |  shared_id: 64374a5ed0dc7a00157ccb77
+TITLE: Bollinger-RSI Reversal Short 30-Min Strategy
+DEV: None
+OVERVIEW: Designed for short positions on SQ, this strategy uses a 30-minute timeframe. It combines Bollinger Bands with RSI momentum signals, targeting quick reversals. Suitable for stocks in an unspecified sector, it may be effective for other similar stocks.
+  [Entry Conditions]
+    All of the following: # "Charlie"
+      30min Chart(close) < 30min Bollinger Bands ® (20, 2, 2, 0, close), Low
+      30min Relative Strength Index (14, 70, 30, close) < 50
+  [Exit Conditions]
+    All of the following: # "Lima"
+      30min Chart(close) > 30min Bollinger Bands ® (20, 2, 2, 0, close), Mid
+  [EXIT] Stop Loss: Exit if lost more than 5% (after candle closes).
+  [EXIT] Take Profit: Exit if gained more than 15% (after candle closes).
+
+====================================================================================================
+SLUG: 6a8d02-bull-trend-pullback-soxl-tqqq  |  price: unknown  |  shared_id: None
+TITLE: Bull Trend Pullback SOXL/TQQQ
+DEV: None
+OVERVIEW: Bull Trend Pullback SOXL/TQQQ is a rules-based daily indicator for finding short-term pullbacks inside established bullish trends across stocks and ETFs. It was designed with volatile ETFs such as SOXL and TQQQ in mind, but its calculations use the active chart symbol and can be applied to other liquid equities and ETFs. 
+ The combination of rules look for an oversold pullback while the intermedia
+  [Entry Conditions]
+    All of the following: # CCI5 crosses below -100 while SMA20 > SMA50 and Vol20 is valid
+      D Bull Trend Pullback SOXL/TQQQ, Bull Trend Pullback SOXL/TQQQ Entry Signal emerged
+  [Exit Conditions]
+    All of the following: # Daily close is greater than the prior daily high
+      D Bull Trend Pullback SOXL/TQQQ, Bull Trend Pullback SOXL/TQQQ Exit Signal emerged
+
+====================================================================================================
+SLUG: mid-donchian-buy-long-30-min-strategy  |  price: free  |  shared_id: 64ac2c654d8512001531089f
+TITLE: Mid-Donchian Buy Long 30-Min Strategy
+DEV: None
+OVERVIEW: Developed for long positions on NVDA, this strategy employs a 30-minute timeframe and is tested over 5,000 candles. It suggests buying when the current close is below the mid-Donchian channel and the high of five candles ago is above the corresponding Donchian level. Originating from the Semiconductor industry in the Technology sector, it could be effective for other stocks in this category.
+  [Entry Conditions]
+    All of the following: # PA Entry
+      30min Donchian Channels (3, 0), Low > 30min Donchian Channels (13, 0), Low
+      30min Donchian Channels (3, 0), Up ≥ 30min Donchian Channels (13, 0), Up (1 candles ago)
+  [Exit Conditions]
+    All of the following: # Example
+      30min Donchian Channels (3, 0), Up < 30min Donchian Channels (13, 0), Up
+      30min Donchian Channels (3, 0), Low ≤ 30min Donchian Channels (13, 0), Low (1 candles ago)
+
+====================================================================================================
+SLUG: dual-bollinger-band-forex-long-daily-strategy  |  price: free  |  shared_id: 64ac36d84d851200153108b0
+TITLE: Dual Bollinger Band Forex Long Daily Strategy
+DEV: None
+OVERVIEW: Designed for long positions using the EUR/USD Forex pair, this strategy employs a daily timeframe and is backtested over 7,000 candles. It uses two Bollinger Bands to signal trade opportunities. Suitable for Forex trading, it may be applicable to other currency pairs with similar market behaviors.
+  [Entry Conditions]
+    All of the following: # "Tango"
+      D Chart(close) > D Bollinger Bands ® (20, 1, 1, 0, close), Up
+      D Chart(close) (1 candles ago) < D Bollinger Bands ® (20, 1, 1, 0, close), Up (1 candles ago)
+  [Exit Conditions]
+    Any of the following: # "Foxtrot"
+      D Chart(close) < D Bollinger Bands ® (20, 1, 1, 0, close), Up
+      D Chart(close) > D Bollinger Bands ® (20, 2, 2, 0, close), Up
+
+====================================================================================================
+SLUG: donchian-channel-bounce-long-short-various-strategy  |  price: free  |  shared_id: 646251374d8512001530f577
+TITLE: Donchian Channel Bounce Long/Short Various Strategy
+DEV: None
+OVERVIEW: This strategy, tailored for long positions on QQQ and short positions on ES_F, uses a 15-minute timeframe for QQQ and a 4-hour timeframe for ES_F. It signals trades based on bounces off the lower Donchian Channel, setting specific take profit and stop loss levels. While developed for an ETF and a futures contract, it could be effective for similar trading instruments.
+  [Entry Conditions]
+    All of the following: # PA Entry
+      15min Chart Bounce Off 15min Donchian Channels (20, 0), Low
+  [EXIT] Take Profit: Exit if gained more than 1%.
+  [EXIT] Stop Loss: Exit if lost more than 1%.
+
+====================================================================================================
+SLUG: lsma-vwap-crossover-long-5-min-strategy  |  price: free  |  shared_id: 64b6ae4a4d85120015310a69
+TITLE: LSMA-VWAP Crossover Long 5-Min Strategy
+DEV: None
+OVERVIEW: This strategy, tailored for long positions using CRM, operates on a 5-minute timeframe with 7,000 candles tested. It is based on the crossover of the Least Squares Moving Average and the Volume Weighted Average Price. Developed for a stock in the Information Technology sector, it might be suitable for similar stocks in this field.
+  [Entry Conditions]
+    All of the following: # "Zulu"
+      5min Least Squares Moving Average (25, 0, close) Crosses ↗ 5min Volume Weighted Average Price (14, 0, hlc3)
+  [Exit Conditions]
+    All of the following: # "X-ray"
+      5min Least Squares Moving Average (25, 0, close) Crosses ↘ 5min Volume Weighted Average Price (14, 0, hlc3)
+
+====================================================================================================
+SLUG: 68375e-donchian-channel-long-30-min  |  price: unknown  |  shared_id: None
+TITLE: Donchian Channel Long 30-Min Strategy
+DEV: None
+OVERVIEW: This strategy was developed on GOOG using a 30-minute timeframe, and is designed to capture short-term reversal setups off well-defined support levels. 
+ It enters a long position when price bounces off the 20-period Donchian Channel low, signaling a potential shift in momentum from bearish to bullish. The trade exits on a +4% gain or a -1% stop loss, making it ideal for traders looking to capital
+  [Entry Conditions]
+    All of the following: # PA Entry
+      30min Chart Bounce Off 30min Donchian Channels (20, 0), Low
+  [EXIT] Take Profit: Exit if gained more than 4%.
+  [EXIT] Stop Loss: Exit if lost more than 1%.
+
+====================================================================================================
+SLUG: sma-crossover-short-daily-strategy  |  price: free  |  shared_id: 64ac29114d8512001531089a
+TITLE: SMA Crossover Short Daily Strategy
+DEV: None
+OVERVIEW: This short-position strategy, designed with a daily timeframe and tested over 7,000 candles, uses SPY as its base. It employs the moving average crossover method, initiating a buy when the 50-day SMA crosses above the 200-day SMA. Due to its origin in sector ETFs, this strategy may work well with other similar ETFs.
+  [Entry Conditions]
+    All of the following: # "Mike"
+      D Simple Moving Average (50, 0, close) Crosses ↘ D Simple Moving Average (200, 0, close)
+  [Exit Conditions]
+    All of the following: # "Charlie"
+      D Simple Moving Average (50, 0, close) Crosses ↗ D Simple Moving Average (200, 0, close)
+
+====================================================================================================
+SLUG: 6aa1ca-daily-stock-pick-vwap-ema-momentum  |  price: unknown  |  shared_id: None
+TITLE: Daily Stock Pick – VWAP EMA Momentum
+DEV: None
+OVERVIEW: I developed this for $AAPL stock. It uses the VWAP and the 9 EMA to enter and exit. Over the past 2 years it's been VERY successful beating the the S&P and Buy and Hold. 
+ Some stock symbols I've found it works REALLY well with – $TQQQ $SNDK and many others.  
+  This is NOT my proprietary 4 hour algorithm that comes with any annual Trendspider subscription – but it gives subscribers who want a tas
+  [Entry Conditions]
+    All of the following: # Price above VWAP and 9 EMA
+      240min Chart(close) > 240min VWAP(14,bars)
+      240min Chart(close) > 240min EMA(9,bars)
+  [Exit Conditions]
+    All of the following: # Close below VWAP and 9 EMA
+      240min Chart(close) < 240min VWAP(14,bars)
+      240min Chart(close) < 240min EMA(9,bars)
+
+====================================================================================================
+SLUG: twap-crossover-long-5-min-strategy  |  price: free  |  shared_id: 64c3d2ccfc318200150c7637
+TITLE: TWAP Crossover Long 5-Min Strategy
+DEV: None
+OVERVIEW: Tailored for long positions using XLE, this strategy operates on a 5-minute timeframe and has been backtested over 7,000 candles. It generates a buy signal when the price is above the Time Weighted Average Price, and the TWAP is greater than the previous day’s TWAP. Suitable for an ETF in the Energy sector, it might be effective for similar ETFs.
+  [Entry Conditions]
+    All of the following: # "Hotel"
+      5min Chart(close) > 5min Time Weighted Average Price (ohlc4, 0), Previous day
+      5min Chart(close) > 5min Time Weighted Average Price (ohlc4, 0), Current
+      5min Time Weighted Average Price (ohlc4, 0), Current > 5min Time Weighted Average Price (ohlc4, 0), Previous day
+  [Exit Conditions]
+    All of the following: # "Yankee"
+      5min Chart(close) < 5min Time Weighted Average Price (ohlc4, 0), Current
+
+====================================================================================================
+SLUG: hammer-volume-and-ema-long-1-hour-strategy  |  price: free  |  shared_id: 64828d904d8512001530fd1d
+TITLE: Hammer Volume and EMA Long 1-Hour Strategy
+DEV: None
+OVERVIEW: Designed for long positions on BABA, this strategy operates on a 1-hour timeframe, tested over 7000 candles. It combines hammer candlestick patterns with volume analysis and an Exponential Moving Average to signal entry points. Originating from the Internet Retail industry in the Consumer Cyclical sector, this strategy might be suitable for similar stocks.
+  [Entry Conditions]
+    All of the following: # "November"
+      60min Hammer Evolves (1 candles ago)
+      60min Relative Volume (20, SMA, 1) > 2
+      60min Chart(close) > 60min Exponential Moving Average (8, 0, close)
+  [Exit Conditions]
+    All of the following: # "Golf"
+      60min Chart(close) < 60min Exponential Moving Average (8, 0, close)
+  [EXIT] Trailing Stop: Trailing stop at 3%.
+
+====================================================================================================
+SLUG: tema-crossover-long-30-min-strategy  |  price: free  |  shared_id: 64b6a0864d85120015310a66
+TITLE: TEMA Crossover Long 30-Min Strategy
+DEV: None
+OVERVIEW: Designed for long positions on QQQ, this strategy uses a 30-minute timeframe with a backtest over 3,000 candles. It employs Triple Exponential Moving Averages, indicating trading signals based on the crossover of 25 and 50 period TEMAs. Suitable for ETFs, it could be applicable to similar investment tools.
+  [Entry Conditions]
+    All of the following: # "Lima"
+      30min Exponential Moving Average, Triple (25, 0, close) Crosses ↗ 30min Exponential Moving Average, Triple (50, 0, close)
+  [Exit Conditions]
+    All of the following: # "Delta"
+      30min Exponential Moving Average, Triple (25, 0, close) Crosses ↘ 30min Exponential Moving Average, Triple (50, 0, close)
+
+====================================================================================================
+SLUG: mesa-adaptive-long-1-hour-strategy  |  price: free  |  shared_id: 64bfed947c5c1b0015f7e37c
+TITLE: MESA Adaptive Long 1-Hour Strategy
+DEV: None
+OVERVIEW: Built on DIA for long positions, this strategy uses a 1-hour timeframe and has been backtested over 7,000 candles. It’s based on the MESA adaptive moving average, adapting more efficiently to price movement than traditional moving averages. Developed for an ETF, it could be relevant for similar trading instruments.
+  [Entry Conditions]
+    All of the following: # "Juliett"
+      60min MESA Adaptive Moving Average (0.5, 0.05, 0, close), MAMA Crosses ↗ 60min MESA Adaptive Moving Average (0.5, 0.05, 0, close), FAMA
+  [Exit Conditions]
+    All of the following: # "Victor"
+      60min MESA Adaptive Moving Average (0.5, 0.05, 0, close), MAMA Crosses ↘ 60min MESA Adaptive Moving Average (0.5, 0.05, 0, close), FAMA
+
+====================================================================================================
+SLUG: relative-volume-spike-below-ema-long-15-min-strategy  |  price: free  |  shared_id: 64343e78d0dc7a00157cca67
+TITLE: Relative Volume Spike Below EMA Long 15-Min Strategy
+DEV: None
+OVERVIEW: Developed using AAPL and TSLA for long positions, this strategy operates on a 15-minute timeframe. It triggers trades when there’s a relative volume spike while the price is below the 8-period EMA. Suitable for stocks in the Auto Manufacturers and Consumer Electronics industries, it may also work with other similar stocks.
+  [Entry Conditions]
+    All of the following: # RVOL Entry
+      15min Relative Volume (20, SMA, 1) > 3
+      15min Chart(close) < 15min Exponential Moving Average (8, 0, close)
+  [EXIT] Stop Loss: Exit if lost more than 1.5% (after candle closes).
+  [EXIT] Take Profit: Exit if gained more than 5% (after candle closes).
+  [EXIT] Trailing Stop: Trailing stop at 2% (after candle closes).
+
+====================================================================================================
+SLUG: ema-crossover-and-sar-long-65-min-strategy  |  price: free  |  shared_id: 64ac40484d851200153108bc
+TITLE: EMA Crossover and SAR Long 65-Min Strategy
+DEV: None
+OVERVIEW: Designed for long positions on MSFT, this strategy operates on a 65-minute timeframe, tested over 3000 candles. It uses an Exponential Moving Average crossover for entry and the Parabolic SAR for exit signals. Originating from the Information Technology industry, this strategy might be suitable for other related stocks.
+  [Entry Conditions]
+    All of the following: # "Mike"
+      65min Exponential Moving Average (8, 0, close) Crosses ↗ 65min Exponential Moving Average (15, 0, close)
+  [Exit Conditions]
+    All of the following: # "Quebec"
+      65min Parabolic SAR (0.02, 0.02, 0.2, 0) > 65min Chart(close)
+
+====================================================================================================
+SLUG: sma-crossover-long-daily-strategy  |  price: free  |  shared_id: 64ac28b84d85120015310899
+TITLE: SMA Crossover Long Daily Strategy
+DEV: None
+OVERVIEW: This long-position strategy, designed with a daily timeframe and tested over 7,000 candles, uses SPY as its base. It employs the moving average crossover method, initiating a buy when the 50-day SMA crosses above the 200-day SMA. Due to its origin in sector ETFs, this strategy may work well with other similar ETFs.
+  [Entry Conditions]
+    All of the following: # "Mike"
+      D Simple Moving Average (50, 0, close) Crosses ↗ D Simple Moving Average (200, 0, close)
+  [Exit Conditions]
+    All of the following: # "Charlie"
+      D Simple Moving Average (50, 0, close) Crosses ↘ D Simple Moving Average (200, 0, close)
+
+====================================================================================================
+SLUG: obv-positive-trend-long-65-min-strategy  |  price: free  |  shared_id: 64ac392f4d851200153108b3
+TITLE: OBV Positive Trend Long 65-Min Strategy
+DEV: None
+OVERVIEW: Tailored for long positions on JPM, this strategy uses a 65-minute timeframe and is tested over 5,000 candles. It involves the On-Balance Volume being positive week-to-date. Developed for a stock in the Banks industry, part of the Financial sector, it could be suitable for other stocks in this field.
+  [Entry Conditions]
+    All of the following: # "Charlie"
+      65min Anchored OBV (week to date, yes), Line Crosses ↗ 0
+  [Exit Conditions]
+    All of the following: # "Oscar"
+      65min Anchored OBV (week to date, yes), Line Crosses ↘ 0
+  [EXIT] Take Profit: Exit if gained more than 5%.
+  [EXIT] # Candles Passed: Exit after 200 candles, for any PnL.
+
+====================================================================================================
+SLUG: hilbert-transform-reversal-long-65-min-strategy  |  price: free  |  shared_id: 64bffade51d7cd001517d6ad
+TITLE: Hilbert Transform Reversal Long 65-Min Strategy
+DEV: None
+OVERVIEW: Designed for long positions on TSLA, this strategy operates on a 65-minute timeframe and is tested over 7,000 candles. It is based on the Hilbert Transform indicator to detect cycles and trend reversals, signaled by price crossing the Hilbert Transform line. Originating from the Auto Manufacturers industry, it may also be applicable to other stocks in the Consumer Cyclical sector.
+  [Entry Conditions]
+    All of the following: # "Alpha"
+      65min Chart(close) > 65min Hilbert Transform (0, close)
+  [Exit Conditions]
+    All of the following: # "Oscar"
+      65min Chart(close) < 65min Hilbert Transform (0, close)
+  [EXIT] Stop Loss: Exit if lost more than 3%.
+
+====================================================================================================
+SLUG: keltner-bounce-long-daily-strategy  |  price: free  |  shared_id: 64ac46fe4d851200153108c5
+TITLE: Keltner Bounce Long Daily Strategy
+DEV: None
+OVERVIEW: Developed for long positions using FANG, this strategy employs a daily timeframe and is backtested over 2,000 candles. It focuses on bounces from the Keltner Channel with defined take profit and stop loss. Suitable for a stock in the Oil & Gas industry of the Energy sector, it may also be effective for other similar stocks.
+  [Entry Conditions]
+    All of the following: # "November"
+      D Chart(close) > D Keltner Channel (20, SMA, 10, 2, 0, close), Low
+      Any of the following:
+          D Chart Touch D Keltner Channel (20, SMA, 10, 2, 0, close), Low
+          D Chart Bounce Off D Keltner Channel (20, SMA, 10, 2, 0, close), Low
+          D Chart Break Through D Keltner Channel (20, SMA, 10, 2, 0, close), Low
+  [EXIT] Take Profit: Exit if gained more than 10%.
+  [EXIT] Stop Loss: Exit if lost more than 4%.
+
+====================================================================================================
+SLUG: ema-crossover-long-daily-strategy  |  price: free  |  shared_id: 64ac29654d8512001531089b
+TITLE: EMA Crossover Long Daily Strategy
+DEV: None
+OVERVIEW: This long-position strategy, utilizing AAPL for its development, employs a daily timeframe and has been backtested over 7,000 candles. It involves buying on an 8-period EMA crossover above the 21-period EMA. Given AAPL’s place in the Consumer Electronics industry within the Technology sector, this strategy may be suitable for similar stocks and ETFs.
+  [Entry Conditions]
+    All of the following: # "Delta"
+      D Exponential Moving Average (8, 0, close) Crosses ↗ D Exponential Moving Average (21, 0, close)
+  [Exit Conditions]
+    All of the following: # "Oscar"
+      D Exponential Moving Average (8, 0, close) Crosses ↘ D Exponential Moving Average (21, 0, close)
+
+====================================================================================================
+SLUG: sma-and-stochastic-long-daily-strategy  |  price: free  |  shared_id: 649758fa4d85120015310285
+TITLE: SMA and Stochastic Long Daily Strategy
+DEV: None
+OVERVIEW: Designed for long positions on SBUX, this strategy uses a daily timeframe and is tested over 3,000 candles. It combines the Stochastic indicator with a 100-day Simple Moving Average condition. Developed for a stock in the Restaurants industry within the Consumer Cyclical sector, it could be applicable to other related stocks.
+  [Entry Conditions]
+    All of the following: # "Quebec"
+      D Stochastic (14, 3, 14, 3, 80, 20), K Crosses ↗ D Stochastic (14, 3, 14, 3, 80, 20), D
+      D Chart(low) > D Simple Moving Average (100, 0, close)
+  [Exit Conditions]
+    All of the following: # "November"
+      D Chart(close) < D Simple Moving Average (100, 0, close)
+
+====================================================================================================
+SLUG: rvol-and-ema-long-65-min-strategy  |  price: free  |  shared_id: 648bc4d64d85120015310047
+TITLE: EMA and RVOL Long 65-Min Strategy
+DEV: None
+OVERVIEW: Built on SPY for long positions, this strategy employs a 65-minute timeframe and is backtested over 7000 candles. It combines Exponential Moving Average with Relative Volume analysis, incorporating take profit and stop loss. While developed for an ETF, it may be applicable to similar trading instruments.
+  [Entry Conditions]
+    All of the following: # "Hotel"
+      65min Relative Volume (20, SMA, 1) (1 candles ago) Increased
+      65min Relative Volume (20, SMA, 1) Increased
+      65min Relative Volume (20, SMA, 1) > 0
+      65min Chart(close) > 65min Exponential Moving Average (8, 0, close)
+  [EXIT] Take Profit: Exit if gained more than 8%.
+  [EXIT] Trailing Stop: Trailing stop at 2%.
+
+====================================================================================================
+SLUG: vortex-indicator-long-daily-strategy  |  price: free  |  shared_id: 64ac34a54d851200153108ae
+TITLE: Vortex Indicator Long Daily Strategy
+DEV: None
+OVERVIEW: Built for long positions using COST, this strategy operates on a daily timeframe and is backtested over 3,000 candles. It utilizes the Vortex Indicator to identify potential trade opportunities. Originating from a stock in the Discount Stores industry, part of the Consumer Defensive sector, it might be effective for similar stocks.
+  [Entry Conditions]
+    All of the following: # "Entry"
+      D Vortex (20), Pos. Crosses ↗ D Vortex (20), Neg
+  [Exit Conditions]
+    All of the following: # "Exit"
+      D Vortex (20), Pos. Crosses ↘ D Vortex (20), Neg
+
+====================================================================================================
+SLUG: parabolic-sar-long-daily-strategy  |  price: free  |  shared_id: 64ac2a3f4d8512001531089d
+TITLE: Parabolic SAR Long Daily Strategy
+DEV: None
+OVERVIEW: Designed for long positions in CVX, this strategy operates on a daily timeframe and has been tested over 5,000 candles. It uses the Parabolic SAR, buying when the closing price is above the indicator and selling when it’s below. This strategy, tested with the Oil & Gas industry in the Energy sector, might be effective for similar stocks and ETFs.
+  [Entry Conditions]
+    All of the following: # "Mike"
+      D Chart(close) > D Parabolic SAR (0.02, 0.02, 0.2, 0)
+  [Exit Conditions]
+    All of the following: # "Kilo"
+      D Chart(close) < D Parabolic SAR (0.02, 0.02, 0.2, 0)
+
+====================================================================================================
+SLUG: alma-price-above-long-1-hour-strategy  |  price: free  |  shared_id: 64ac44714d851200153108c2
+TITLE: ALMA Price Above Long 1-Hour Strategy
+DEV: None
+OVERVIEW: Tailored for long positions on NVDA, this strategy uses a 1-hour timeframe and is tested over 3,000 candles. It suggests buying when the low price is above the Arnaud Legoux Moving Average (ALMA). As it’s developed for a stock in the Semiconductor industry within the Technology sector, it could be suitable for other similar stocks.
+  [Entry Conditions]
+    All of the following: # "Bravo"
+      60min Chart(low) > 60min ALMA (12, 6, 0.85, 0, close)
+  [Exit Conditions]
+    All of the following: # "November"
+      60min ALMA (12, 6, 0.85, 0, close) Decreased
+      60min ALMA (12, 6, 0.85, 0, close) (1 candles ago) Decreased
+
+====================================================================================================
+SLUG: 6ac52b-daily-stock-pick-tqqq-baseline-7-time-cut  |  price: unknown  |  shared_id: None
+TITLE: Daily Stock Pick TQQQ: Baseline 7% + time cut
+DEV: None
+OVERVIEW: $TQQQ trading strategy created by Sidekick  
+ 
+  Buy when:  the price is above its 100-bar average (the uptrend filter)  and  RSI(5), a fast momentum gauge, crosses back above 30. In plain terms, you buy a short dip inside an uptrend once it starts to bounce. 
+  Sell when  the first of these happens:
+ 
+ 10 bars (about 2.5 trading days) have passed. 
+ The trade is down 7%. 
+ After 5 bars, the trade
+  [Entry Conditions]
+    All of the following: # SMA filter + RSI cross
+      240min Chart(close) > 240min SMA(100,bars)
+      240min RSI(5,bars) Crosses ↗ 30
+  [EXIT] Stop Loss: Exit if lost more than 7% (after candle closes).
+  [EXIT] # Candles Passed: Exit after 10 candles, for any PnL.
+  [EXIT] # Candles Passed: Exit after 5 candles, only if PnL < -3%.
+
+====================================================================================================
+SLUG: 6ad60a-daily-stock-pick-crwv-macd-cross-vol-any-zone  |  price: unknown  |  shared_id: None
+TITLE: DAILY STOCK PICK – CRWV: MACD cross + vol, any zone
+DEV: None
+OVERVIEW: Sidekick created the strategy for $CRWV based on volume breakouts.   
+  The best risk control: MACD momentum + volume.  MACD cross + vol, any zone 
+ 
+  Rules:  buy when MACD crosses above its signal line, volume is at least 1.3x its 20-bar average, and the close is above the 50-bar EMA. Sell after 12 bars. 
+  Win-rate cushion:  it won 67% of trades. With an average win about 1.92x the average loss
+  [Entry Conditions]
+    All of the following: # MACD cross + volume + EMA
+      65min MACD(12,26,9,bars),outMACD Crosses ↗ 65min MACD(12,26,9,bars),outMACDSignal
+      65min VOLUME(20,SMA,bars),volume ≥ 65min VOLUME(20,SMA,bars),sma by at least 30 %
+      65min Chart(close) > 65min EMA(50,bars)
+  [EXIT] # Candles Passed: Exit after 12 candles, for any PnL.
+
+====================================================================================================
+SLUG: 683753-macd-bull-cross-below-0-long-1-hour  |  price: unknown  |  shared_id: None
+TITLE: MACD Bull Cross Below 0 Long 1-Hour
+DEV: None
+OVERVIEW: This bullish strategy was developed on Palantir (PLTR) using a 1-hour timeframe. It goes long when the MACD line crosses up on the signal line below the zero level, signaling a potential reversal from bearish to bullish momentum. 
+ The trade exits on a bearish MACD cross, a bearish 50/200 SMA crossover, or after 35 candles have passed, whichever comes first. This setup is designed to catch early u
+  [Entry Conditions]
+    All of the following: # Mike
+      60min MACD (12, 26, 9, close) Crosses ↗ 60min MACD (12, 26, 9, close)
+      60min MACD (12, 26, 9, close), MACD < 0
+  [Exit Conditions]
+    Any of the following: # X-ray
+      60min MACD (12, 26, 9, close), MACD Crosses ↘ 60min MACD (12, 26, 9, close), Signal
+      60min Simple Moving Average (50, 0, close) Crosses ↘ 60min Simple Moving Average (200, 0, close)
+  [EXIT] # Candles Passed: Exit after 35 candles, for any PnL.
+
+====================================================================================================
+SLUG: d8c37d-my-golden-strategy  |  price: paid  |  shared_id: None
+TITLE: My Golden Strategy
+DEV: None
+OVERVIEW: My Golden Strategy 
+ About the Strategy 
+ After nearly two years of developing, refining, and personally using  My Golden Strategy , I have decided to share it through the TrendSpider Marketplace.  This is the strategy I personally use in my trading.  
+ Designed primarily for the  4-hour timeframe , it combines trend-following and market-timing conditions to identify potential entries. Historical 
+  [Entry Conditions]
+    All of the following: # Alpha
+      240min Chart(close) ≤ 240min Volume Weighted Average Price (14, 0, hlc3)
+      240min My Golden strategy, RSI1 (1 candles ago) Crosses ↗ 240min My Golden strategy, RSI2 (1 candles ago)
+    All of the following: # Bravo
+      All of the following: # 2
+          240min Chart(close) (1 candles ago) > 1
+          All of the following: (at $MA50SP100)
+              240min Chart(close) (1 candles ago) ≤ 0.19
+              240min Chart(close) (2 candles ago) ≤ 0.19
+              240min Chart(close) > 240min Chart(close) (1 candles ago)
+              240min Chart(close) > 0.19
+              240min MACD (12, 26, 9, close), MACD Increased
+    All of the following: # Charlie
+      240min Minervini Trend Template (yes), 6+ Criteria Met (1 candles ago) Signal active
+      240min Minervini Trend Template (yes), 7+ Criteria Met Signal emerged
+      240min My Golden strategy, RSI1 (1 candles ago) < 240min My Golden strategy, RSI2 (1 candles ago)
+  [Exit Conditions]
+    All of the following: # ECO
+      240min My Golden strategy, RSI1 < 240min My Golden strategy, RSI2
+      240min My Golden strategy, RSI1 (1 candles ago) > 240min My Golden strategy, RSI2 (1 candles ago)
+  [EXIT] # Candles Passed: Exit after 46 candles, for any PnL.
+
+====================================================================================================
+SLUG: 5ecff8-daily-stock-pick-fix-st-7x3-sma150  |  price: unknown  |  shared_id: None
+TITLE: Daily Stock Pick – FIX: ST 7×3 + SMA150
+DEV: None
+OVERVIEW: If you bought $10,000 of $FIX in 2014 – you today have $1,000,000. You had to sit through a 50% drawdown. This strategy cuts that drawdown almost in half and removes you from major drawdowns (about 30% of those 12 years). Created by Sidekick and shared with subscribers.  
+ 
+ 
+ 
+  
+ Strategy 
+ Buy & hold 
+ 
+ 
+ 
+ 
+ 5-yr return 
+ +916% 
+ +1,023% 
+ 
+ 
+ Max drawdown 
+ −26.1% 
+ −49.4% 
+ 
+ 
+ Time in the 
+  [Entry Conditions]
+    All of the following: # Supertrend and SMA trend
+      D Chart(close) > D SUPERTREND(7,3,false,bars)
+      D Chart(close) > D SMA(150,bars)
+  [Exit Conditions]
+    All of the following: # Close crosses below Supertrend
+      D SUPERTREND(7,3,true,bars) Crosses ↗ D Chart(close)
+
+====================================================================================================
+SLUG: 6ac176-crash-guard-trend-final  |  price: unknown  |  shared_id: None
+TITLE: Crash-Guard Trend Final
+DEV: None
+OVERVIEW: Crash-Guard Trend 
+ Crash-Guard Trend is a  long-only trend and volatility indicator designed for Dow 30 stocks on the 2-hour timeframe . Its goal is to stay invested during healthy uptrends and ordinary pullbacks while stepping aside when market conditions begin to resemble a sharp sell-off. 
+ The indicator combines a  60-period EMA  with a  volatility regime filter  that compares short-term (20-
+  [Entry Conditions]
+    All of the following: # EMA60 + low HVR
+      120min Chart(close) (1 candles ago) > 120min EMA(60,candles) (1 candles ago)
+      120min HISTORICAL_VOLTILITY_RATIO(5,20,1,candles) (1 candles ago) < 1.5
+  [Exit Conditions]
+    All of the following: # Price < EMA60 & HVR > 1.5
+      120min Chart(close) (1 candles ago) < 120min EMA(60,candles) (1 candles ago)
+      120min HISTORICAL_VOLTILITY_RATIO(10,30,1,candles) (1 candles ago) > 1.5
+
+====================================================================================================
+SLUG: 6adaad-daily-stock-pick-bwet-1h-macd-tight-tp  |  price: unknown  |  shared_id: None
+TITLE: DAILY STOCK PICK – BWET: 1h MACD Tight TP
+DEV: None
+OVERVIEW: Sidekick created on this HIGHLY profitable leveraged ETF based on tanker shipping rates.  
+ Here's the explanation.  
+ 
+ The Highest Win Rate: 1h MACD Tight TP 
+ 
+ How it works: Enters when the MACD crosses up while below zero (catching oversold momentum shifts). It takes profits very early at +1.5% and cuts losses at -3%. 
+The numbers: This achieved a 71% win rate over 51 trades with a very contr
+  [Entry Conditions]
+    All of the following: # MACD cross up, below zero
+      60min MACD(12,26,9,bars),outMACD Crosses ↗ 60min MACD(12,26,9,bars),outMACDSignal
+      60min MACD(12,26,9,bars),outMACD < 0
+  [EXIT] Take Profit: Exit if gained more than 1.5% (after candle closes).
+  [EXIT] Stop Loss: Exit if lost more than 3% (after candle closes).
+
+====================================================================================================
+SLUG: 2ef482-daily-stock-pick-tecl-rising-sma100-20-bar-cut  |  price: unknown  |  shared_id: None
+TITLE: Daily Stock PIck – TECL: Rising SMA100 20-bar + cut
+DEV: None
+OVERVIEW: The tech sector has been beaten down and so I asked Sidekick to create a strategy that uses the 65 minute candles and trades $TECL. 
+ RESULTS OVER 4.7 years 
+ WINS – 59%  
+ Average win 729% 
+ Performance – 344% vs. 234% Asset Performance  
+ The charts indicate it's very selective on the entry and sometimes early on the exit, but performs exceptionally well at keeping you out of large drawdowns as 
+  [Entry Conditions]
+    All of the following: # EMA cross + trend filter
+      65min EMA(9,bars) Crosses ↗ 65min EMA(21,bars)
+      65min Chart(close) > 65min SMA(100,bars)
+      65min SMA(100,bars) > 65min SMA(100,bars) (10 candles ago)
+  [EXIT] # Candles Passed: Exit after 20 candles, for any PnL.
+  [EXIT] # Candles Passed: Exit after 8 candles, only if PnL < -3%.

@@ -1,5 +1,17 @@
 # Backtest System - Estado al 2026-09-26
 
+## 2026-11-28 - Pack CIEN (100 hipótesis nuevas) + arreglos de infraestructura
+
+Adjunto `Qwen_markdown_20261128_kfzhi3noz-100 new strategies.md` (100 hipótesis, **18 implementadas / 82 `[host]` sin enrutamiento**). Fuente preservada `code/cien_source.md` (sha `70048b30…`).
+
+- **Engine `code/cien_engine.py`** validado antes de datos: **8/8 known-answers PASS** (next-open, stop-first, gap-through, short, escalera de coste, funding, causalidad). Corregidos los placeholders del adjunto (`assert ... or True`, `_sum_pnl_usd`=0), columna taker (`taker_buy_base`), sizing con doble división y funding acumulado (F2). Tres bugs más durante la campaña: `DatetimeIndex.map` en pandas 3.0 pasa int (→ `astype("datetime64[ns,UTC]")`), `.values` sobre ndarray en `imb`, resolución variable de timestamps en resample 1D (→ fechas 1970).
+- **Registro `cien`** en `vrun.py` + plan pre-registrado de 18 celdas (`results/bt_plans/cien.json`), con `resample_to=4h/1d` y dir taker para id 31.
+- **Fix de `bt.py`**: `_run_jobs` usaba `ex.map`, que fallaba **todo el lote** si un worker lanzaba excepción (AttributeError/MemoryError/TypeError) y caía a un reintento secuencial lento que ocultaba qué celda falló. Ahora usa `submit` por job y **aisla cada fallo con su label**.
+- **Campaña 18/18 celdas con run_id.** Batería G1-G11 (`code/_cien_report.py`, `trades_v2`, benchmark real, libro sin apalancamiento): **0/12 pasan**. 4 con PF neto>1 y n≥30 (id 2 ETH 4h 1.186, id 15 SUI 1h 1.001, id 46 SUI 1h 1.118, id 89 BTC 4h 1.287) pero mueren en G1 bootstrap (LB<0), G3 folds, G5 alfa vs B&H, G7 DSR≈0 y G9 DD.
+- **3 celdas 0-trades = defectos de spec** (no resultados, no tuneados): id 31 gate imbalance>0.3 sostenido nunca dispara; id 19 stop como precio negativo; id 85 `inside & close>prev_high` imposible.
+- **82 `[host]` no implementadas**: el adjunto no aporta enrutamiento; no se fabricó ningún resultado. Sin OOS (engine de referencia corre historia completa).
+- Informe: `results/CIEN_REPORT.md` (indexado en `results/REPORTS.md`), datos `results/cien_report.json`.
+
 ## 2026-11-26 - MTF top-down (adjunto Python): KILLED en SOLUSDT 5m
 
 Adjunto `Downloads/mtf_topdown-strategy-claude.py`, motor Python completo.

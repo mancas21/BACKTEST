@@ -3,8 +3,8 @@
 
 | # | TF | Estrategia | Ret declarado | Ret costo cero | Ret 11bps RT | PF | n | maxDD | Ventana (años) | Veredicto | run_id |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 1h | smqe | 16.06 | 18.98 | — | 1.828 | 49 | 5.08 | 3.48 | SUSPENDED (sin OOS posible) | 3a6053c52d7639f5 |
-| 2 | 1h | smqe | 14.25 | 19.93 | — | 1.404 | 83 | 7.48 | 6.12 | SUSPENDED (sin OOS posible) | 35adfe3a49477fd1 |
+| 1 | 1h | smqe | 21.4 | 21.4 | — | 1.649 | 84 | 6.02 | 6.13 | SUSPENDED (sin OOS posible) | 0d1c4cf446c06ae7 |
+| 2 | 1h | smqe | 16.06 | 18.98 | — | 1.828 | 49 | 5.08 | 3.48 | SUSPENDED (sin OOS posible) | 3a6053c52d7639f5 |
 | 3 | 1h | smqe | 6.12 | 16.4 | — | 1.141 | 86 | 7.29 | 6.7 | SUSPENDED (sin OOS posible) | 4f31584e29761698 |
 | 4 | 1h | smqe | 5.97 | 10.11 | — | 1.369 | 40 | 4.67 | 6.91 | SUSPENDED (sin OOS posible) | 97a5b202c9083168 |
 | 5 | 1h | smqe | 4.16 | 5.03 | — | 1.688 | 15 | 3.13 | 1.33 | SUSPENDED (sin OOS posible) | 0ee91b7476899101 |

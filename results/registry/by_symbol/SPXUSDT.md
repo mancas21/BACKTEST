@@ -3,9 +3,9 @@
 
 | # | TF | Estrategia | Ret declarado | Ret costo cero | Ret 11bps RT | PF | n | maxDD | Ventana (años) | Veredicto | run_id |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 1h | ds7 | 44.97 | — | — | 1.108 | 296 | -45.98 | — | SIN VEREDICTO | b898dfed4e6f2395 |
-| 2 | 1h | botstrat | 38.72 | — | — | 3.079 | 31 | -4.17 | — | SIN VEREDICTO (15m = duplicado del 1h: engine hardcodea 1h) | f2aa1050b118e54f |
-| 3 | 15m | A01-15m RSI14 L/S mean-reversion | 13.83 | — | — | — | 237 | 27.4 | 0.28 | KILLED 0/100 | 0b4ac2680e4c5f0e |
+| 1 | 1h | ds7 | 178.13 | — | — | 1.316 | 296 | -36.45 | — | SIN VEREDICTO | 4033d47849c78897 |
+| 2 | 15m | A01-15m RSI14 L/S mean-reversion | 47.66 | — | — | — | 237 | 21.41 | 0.28 | KILLED 0/100 | eb017a535c69cc11 |
+| 3 | 1h | botstrat | 39.05 | — | — | 3.11 | 31 | -4.13 | — | SIN VEREDICTO (15m = duplicado del 1h: engine hardcodea 1h) | 69c9ed8891988006 |
 | 4 | 1h | ds1 | 12.87 | 12.87 | -6.51 | 1.103 | 500 | -17.52 | — | medido a 11 bps RT: -6.5% | dc9d4cdab4c59815 |
 | 5 | 15m | A15-15m EMA(50) overextension reversion | 12.28 | — | — | — | 229 | 40.51 | 0.28 | KILLED 0/100 | 8389ecb85a1a8d1a |
 | 6 | 1h | A06-1h Stochastic(14,3,3) reversion | -0.37 | — | — | — | 712 | 65.72 | 1.79 | KILLED 0/100 | 0c29bf1a131c0dc6 |

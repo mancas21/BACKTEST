@@ -224,19 +224,20 @@ def _run_jobs(jobs: list, workers: int) -> list:
         return out
     from concurrent.futures import ProcessPoolExecutor
     with ProcessPoolExecutor(max_workers=min(workers, len(payloads))) as ex:
-        try:
-            return list(ex.map(_bt_worker, payloads))
-        except Exception as e:
-            # one failed worker fails the map; fall back to per-job isolation
-            print(f"    pool error ({type(e).__name__}); retrying jobs individually")
-            out = []
-            for p in payloads:
-                try:
-                    out.append(_bt_worker(p))
-                except Exception as e2:
-                    out.append({"label": p[0], "error": f"{type(e2).__name__}: {e2}",
-                                "metrics": {}, "tables": []})
-            return out
+        # FIX: ex.map() fails the WHOLE batch if one worker raises, forcing a
+        # slow sequential retry that hides which job broke. Submit each job and
+        # collect its future individually: one bad cell becomes an error marker
+        # attributed to its label, never a silent drop or a full-batch retry.
+        futures = [ex.submit(_bt_worker, p) for p in payloads]
+        out = []
+        for p, f in zip(payloads, futures):
+            try:
+                out.append(f.result())
+            except Exception as e:
+                print(f"    job {p[0]} failed ({type(e).__name__}: {e})")
+                out.append({"label": p[0], "error": f"{type(e).__name__}: {e}",
+                            "metrics": {}, "tables": []})
+        return out
 
 
 def _coerce_set_items(items):

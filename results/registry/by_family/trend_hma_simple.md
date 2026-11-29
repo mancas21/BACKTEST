@@ -3,11 +3,11 @@
 
 | # | TF | Estrategia | Ret declarado | Ret costo cero | Ret 11bps RT | PF | n | maxDD | Ventana (años) | Veredicto | run_id |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 1h | card=SOLUSDT | 119.15 | 2029.16 | — | 1.013 | 2011 | 78.93 | 6.13 | KILLED 0/11 (PF ex-cost 0.69-1.01, OOS PF < 1.11, CI bootstrap negativo x11; el claim externo es irreproducible desde sus propios outputs) | 4b3728cfb4f054c3 |
+| 1 | 1h | card=SOLUSDT | 119.15 | 2029.16 | — | 1.013 | 2011 | 78.93 | 6.13 | KILLED 0/11 (PF ex-cost 0.69-1.01, OOS PF < 1.11, CI bootstrap negativo x11; el claim externo es irreproducible desde sus propios outputs) | 11e4de79af6387e7 |
 | 2 | 1h | card=HYPEUSDT | 58.64 | 58.64 | — | 1.378 | 113 | 27.05 | 0.34 | KILLED 0/11 (PF ex-cost 0.69-1.01, OOS PF < 1.11, CI bootstrap negativo x11; el claim externo es irreproducible desde sus propios outputs) | 0c7aebcfe691bdaa |
 | 3 | 1h | card=ETHUSDT | 48.33 | 3173.56 | — | 1.01 | 2298 | 69.28 | 6.93 | KILLED 0/11 (PF ex-cost 0.69-1.01, OOS PF < 1.11, CI bootstrap negativo x11; el claim externo es irreproducible desde sus propios outputs) | 13330a919c10aa61 |
-| 4 | 1h | card=JUPUSDT | 28.86 | 28.86 | — | 1.211 | 111 | 25.23 | 0.34 | KILLED 0/11 (PF ex-cost 0.69-1.01, OOS PF < 1.11, CI bootstrap negativo x11; el claim externo es irreproducible desde sus propios outputs) | 2411025b023d0bbf |
-| 5 | 1h | card=XRPUSDT | 19.63 | 19.63 | — | 1.226 | 104 | 15.87 | 0.34 | KILLED 0/11 (PF ex-cost 0.69-1.01, OOS PF < 1.11, CI bootstrap negativo x11; el claim externo es irreproducible desde sus propios outputs) | 25f2aeb618b8c6ee |
+| 4 | 1h | card=JUPUSDT | 28.86 | 28.86 | — | 1.211 | 111 | 25.23 | 0.34 | KILLED 0/11 (PF ex-cost 0.69-1.01, OOS PF < 1.11, CI bootstrap negativo x11; el claim externo es irreproducible desde sus propios outputs) | 1a6bb9db8dd667cf |
+| 5 | 1h | card=XRPUSDT | 19.63 | 19.63 | — | 1.226 | 104 | 15.87 | 0.34 | KILLED 0/11 (PF ex-cost 0.69-1.01, OOS PF < 1.11, CI bootstrap negativo x11; el claim externo es irreproducible desde sus propios outputs) | 210cbba80b469256 |
 | 6 | 1h | card=BTCUSDT | 5.1 | 5.1 | — | 1.083 | 112 | 19.16 | 0.34 | KILLED 0/11 (PF ex-cost 0.69-1.01, OOS PF < 1.11, CI bootstrap negativo x11; el claim externo es irreproducible desde sus propios outputs) | 6246c97f560abc0b |
 | 7 | 1h | card=NVDAUSDT | -2.62 | -2.62 | — | 0.96 | 125 | 23.44 | 0.34 | KILLED 0/11 (PF ex-cost 0.69-1.01, OOS PF < 1.11, CI bootstrap negativo x11; el claim externo es irreproducible desde sus propios outputs) | 992a0531585148e0 |
 | 8 | 1h | card=SUIUSDT | -4.07 | -4.07 | — | 0.962 | 113 | 39.63 | 0.34 | KILLED 0/11 (PF ex-cost 0.69-1.01, OOS PF < 1.11, CI bootstrap negativo x11; el claim externo es irreproducible desde sus propios outputs) | 58bbf6c26905b33c |

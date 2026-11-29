@@ -15,5 +15,5 @@ Columnas clave:
   (NO certificable sin resolucion 1m / forward — leccion XRP 2026-10-31).
 - `verdict`: veredicto del pack o de la fila; nunca confundir retorno con validacion.
 
-Dimensiones: 71 pares, 11 timeframes, 37 familias,
-2370 estrategias.
+Dimensiones: 101 pares, 18 timeframes, 41 familias,
+2471 estrategias.

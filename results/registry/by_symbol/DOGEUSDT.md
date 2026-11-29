@@ -4,8 +4,8 @@
 | # | TF | Estrategia | Ret declarado | Ret costo cero | Ret 11bps RT | PF | n | maxDD | Ventana (años) | Veredicto | run_id |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | 1h | ds3 | 971.37 | 971.37 | 457.62 | 1.067 | 296 | -76.85 | — | medido a 11 bps RT: +457.6% | ed387f4ba682f64b |
-| 2 | 1h | ds1 | 223.71 | 223.71 | -17.41 | 1.193 | 1983 | -28.76 | — | medido a 11 bps RT: -17.4% | 26249a763343bca4 |
-| 3 | 1h | ds7 | 43.69 | — | — | 1.031 | 889 | -58.32 | — | SIN VEREDICTO | b5c18361f8cb3659 |
+| 2 | 1h | ds7 | 869.64 | — | — | 1.218 | 892 | -38.87 | — | SIN VEREDICTO | 66ce9aeb25348c43 |
+| 3 | 1h | ds1 | 223.71 | 223.71 | -17.41 | 1.193 | 1983 | -28.76 | — | medido a 11 bps RT: -17.4% | 26249a763343bca4 |
 | 4 | 1h | qs096 | 31.16 | 42.52 | — | 1.318 | 241 | -13.95 | — | SIN VEREDICTO | 1b36fe43e7cee680 |
 | 5 | 1h | botstrat | -2.18 | — | — | 1.02 | 135 | -20.69 | — | SIN VEREDICTO (15m = duplicado del 1h: engine hardcodea 1h) | 75c101d35f97fce0 |
 | 6 | 1h | fingrad | -2.23 | 33.15 | — | 0.989 | 708 | 26.65 | 6.27 | KILLED (y sin funding en perps: SUI 17.3%->1.6% con funding) | 444e3e2600ee6c50 |

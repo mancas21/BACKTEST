@@ -3,7 +3,7 @@
 
 | # | TF | Estrategia | Ret declarado | Ret costo cero | Ret 11bps RT | PF | n | maxDD | Ventana (años) | Veredicto | run_id |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 1h | ds3 | 344.39 | 344.39 | 122.3 | 1.041 | 314 | -82.43 | — | medido a 11 bps RT: +122.3% | 75f27f3dd6d92914 |
+| 1 | 1h | ds3 | 375.83 | 375.83 | 122.3 | 1.041 | 314 | -82.43 | — | medido a 11 bps RT: +122.3% | 1f809d76773c08ce |
 | 2 | 1h | ds1 | 137.84 | 137.84 | -40.89 | 1.135 | 2190 | -23.76 | — | medido a 11 bps RT: -40.9% | bfede167bb6e26bc |
 | 3 | 1h | fingrad | 1.85 | 41.13 | — | 1.009 | 785 | 23.44 | 6.71 | KILLED (y sin funding en perps: SUI 17.3%->1.6% con funding) | 371521fb4642449c |
 | 4 | 1h | smqe | -2.63 | -0.0 | — | 0.882 | 42 | 7.16 | 6.73 | SUSPENDED (sin OOS posible) | 4085c06e69fe8351 |

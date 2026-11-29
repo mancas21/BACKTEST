@@ -3,11 +3,11 @@
 
 | # | TF | Estrategia | Ret declarado | Ret costo cero | Ret 11bps RT | PF | n | maxDD | Ventana (años) | Veredicto | run_id |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 1h | ds1 | 206.32 | 206.32 | 16.87 | 1.236 | 1854 | -15.57 | — | medido a 11 bps RT: +16.9% | c20fbec817f6087d |
-| 2 | 1h | ds7 | 32.66 | — | — | 1.021 | 1023 | -61.38 | — | SIN VEREDICTO | d9bab10e9203cd71 |
-| 3 | 1h | qs096 | 20.69 | 29.18 | — | 1.173 | 279 | -13.31 | — | SIN VEREDICTO | da9f1b3771077f89 |
-| 4 | 1h | ds3 | 13.34 | — | — | 1.006 | 282 | -91.9 | — | SIN MEDIR A COSTOS REPO (preset author = costo cero) | 2a900e46df06499a |
-| 5 | 1h | fingrad | 12.8 | 42.85 | — | 1.064 | 732 | 17.21 | 6.01 | KILLED (y sin funding en perps: SUI 17.3%->1.6% con funding) | 3a95eb2619db6e5b |
+| 1 | 1h | ds7 | 1123.27 | — | — | 1.213 | 1024 | -42.58 | — | SIN VEREDICTO | 13d765e0040aac5a |
+| 2 | 1h | ds1 | 210.06 | 210.06 | 16.87 | 1.233 | 1864 | -15.57 | — | medido a 11 bps RT: +16.9% | 60563ed6cd83912f |
+| 3 | 1h | fingrad | 42.57 | 42.57 | — | 1.198 | 736 | 13.8 | 6.05 | KILLED (y sin funding en perps: SUI 17.3%->1.6% con funding) | ce1c43e3325ae204 |
+| 4 | 1h | qs096 | 20.69 | 29.18 | — | 1.173 | 279 | -13.31 | — | SIN VEREDICTO | da9f1b3771077f89 |
+| 5 | 1h | ds3 | 13.34 | — | — | 1.006 | 282 | -91.9 | — | SIN MEDIR A COSTOS REPO (preset author = costo cero) | 2a900e46df06499a |
 | 6 | 1h | botstrat | 9.55 | — | — | 1.137 | 143 | -12.86 | — | SIN VEREDICTO (15m = duplicado del 1h: engine hardcodea 1h) | 9e6e85ff95700ef5 |
 | 7 | 1h | cvrmd | -6.45 | — | — | 0.858 | 81 | -8.97 | — | FRAGILE/SUSPENDED (PF ~1.02 historia completa) | 2a295b1756338181 |
 | 8 | 1h | emaadx | -6.69 | 14.83 | — | 0.989 | 207 | 49.43 | 6.01 | KILLED | 7d13b9d8f0bce6a4 |

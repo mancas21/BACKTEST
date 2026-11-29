@@ -5,40 +5,40 @@
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | 15m | XRP delta-neutral grid v2 (25 USDT x 10x) | 9388264.86 | — | — | 1.307 | 5975 | 43.42 | 6.81 | KILLED (resolucion 1m: PF 0.93 vs 1.30 en el OOS 2023+; sonda _xrp_1m_resolution.py) | fe5c359a22c8dffe |
 | 2 | 15m | XRP delta-neutral grid v1 (10k, 0.25x/lvl) | 1598.19 | — | — | 1.5 | 5888 | 10.18 | 6.81 | KILLED (resolucion 1m: PF 0.93 vs 1.30 en el OOS 2023+; sonda _xrp_1m_resolution.py) | 295c21687960fadd |
-| 3 | 1h | 16_ttm_squeeze | 488.3 | 24536.48 | — | 1.048 | 3396 | -74.33 | 6.82 | SIN VEREDICTO | ea426bb3fb821132 |
+| 3 | 1h | 16_ttm_squeeze | 488.3 | 24536.48 | — | 1.048 | 3396 | -74.33 | 6.82 | SIN VEREDICTO | 9406b8db586b5a2e |
 | 4 | 1h | ds1 | 411.76 | 411.76 | 5.92 | 1.285 | 2030 | -29.83 | — | medido a 11 bps RT: +5.9% | 11432b7a35eb6fbe |
 | 5 | 1h | 17_atr_vol_breakout | 331.12 | 541.29 | — | 1.209 | 361 | -61.22 | 6.82 | SIN VEREDICTO | 0d78d36f19b8f49f |
-| 6 | 1h | S02 Donchian + Flow Breakout | 190.62 | — | — | 1.634 | 223 | -26.71 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 90ad4a5727379013 |
-| 7 | 1h | S10 Vol-Targeted Time-Series Momentum | 184.18 | — | — | 1.831 | 168 | -20.71 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 90ad4a5727379013 |
-| 8 | 15m | botstrat | 54.3 | — | — | 1.424 | 583 | -24.3 | — | SIN VEREDICTO (15m = duplicado del 1h: engine hardcodea 1h) | 4c6b3e46b4ab1533 |
-| 9 | 1h | S03 Squeeze Release | 28.4 | — | — | 1.188 | 196 | -12.04 | 2.03 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 2e93a59efb8170b0 |
-| 10 | 1h | 02_order_block | 27.77 | 311.44 | — | 1.007 | 1062 | -81.13 | 6.82 | SIN VEREDICTO | b40c0d432705fc83 |
-| 11 | 15m | 13_vwap_fade | 25.62 | 70107557800.95 | — | 1.002 | 18320 | -93.33 | 6.84 | SIN VEREDICTO | 310b62e31caa2c3d |
-| 12 | 1h | 01_liq_fvg | 25.5 | 51.68 | — | 1.094 | 172 | -29.66 | 6.82 | SIN VEREDICTO | 52677740cad35881 |
-| 13 | 1h | qs096 | 24.74 | 36.02 | — | 1.275 | 286 | -16.72 | — | SIN VEREDICTO | c4ad405b3c428ce5 |
-| 14 | 1h | card=XRPUSDT | 19.63 | 19.63 | — | 1.226 | 104 | 15.87 | 0.34 | KILLED 0/11 (PF ex-cost 0.69-1.01, OOS PF < 1.11, CI bootstrap negativo x11; el claim externo es irreproducible desde sus propios outputs) | 25f2aeb618b8c6ee |
-| 15 | 15m | S10 Vol-Targeted Time-Series Momentum | 16.55 | — | — | 1.031 | 721 | -50.47 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 2477e973a25e9f52 |
-| 16 | 1h | botstrat | 7.32 | — | — | 1.144 | 166 | -23.28 | — | SIN VEREDICTO (15m = duplicado del 1h: engine hardcodea 1h) | f063bb055aa6daaa |
-| 17 | 15m | S02 Donchian + Flow Breakout | 3.43 | — | — | 1.006 | 654 | -55.72 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 2477e973a25e9f52 |
-| 18 | 1h | cvrmd | 2.62 | — | — | 1.06 | 99 | -11.77 | — | FRAGILE/SUSPENDED (PF ~1.02 historia completa) | 45ccfbbb288a7ea7 |
-| 19 | 1h | smqe | 1.5 | 9.21 | — | 1.036 | 100 | 12.19 | 6.8 | SUSPENDED (sin OOS posible) | 12cac307d46702ba |
-| 20 | 1h | smqe11 | 0.9 | 9.42 | — | 1.019 | 102 | 12.91 | 6.82 | SIN VEREDICTO | 485251f8f069c2a0 |
-| 21 | 1h | S01 Taker-Flow Drift Bands | -2.92 | — | — | 0.983 | 278 | -22.61 | 2.03 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 2e93a59efb8170b0 |
-| 22 | 1d | ema921 | -3.02 | -2.86 | — | 0.333 | 14 | -3.7 | 0.87 | KILLED 0/101 (ninguna celda pasa la bateria; las 2 con PF>1.2 mueren por CI bootstrap y por B&H; ruina por coste de giro en 1m-1h; 1d sin muestra) | df2da63773fd4cab |
-| 23 | 1h | fingrad | -10.72 | 15.87 | — | 0.901 | 512 | 15.77 | 6.78 | KILLED (y sin funding en perps: SUI 17.3%->1.6% con funding) | ec2f265c20361cfd |
-| 24 | 1h | S07 Funding Extreme Fade | -13.71 | — | — | 0.543 | 41 | -16.0 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 13c4f7e196bc27a0 |
-| 25 | 1d | 16_ttm_squeeze | -15.29 | -14.06 | — | 0.494 | 13 | -21.84 | 0.87 | SIN VEREDICTO | 59096d3e022a64dd |
-| 26 | 1h | S06 Session Range Breakout (UTC) | -18.08 | — | — | 0.93 | 533 | -35.73 | 2.03 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 2e93a59efb8170b0 |
-| 27 | 15m | smqe | -20.11 | 1.98 | — | 0.759 | 152 | 26.61 | 6.8 | SUSPENDED (sin OOS posible) | aeb6dcec82fbcb01 |
-| 28 | 1d | weekend-gap fade | -21.37 | -18.61 | — | 0.648 | 29 | 29.77 | 0.87 | KILLED 0/48 | 4fb38bf8a47fa642 |
-| 29 | 15m | S07 Funding Extreme Fade | -21.43 | — | — | 0.723 | 116 | -23.6 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 2477e973a25e9f52 |
-| 30 | 1h | S05 HTF Trend Pullback (RSI-2) | -21.54 | — | — | 0.85 | 581 | -26.53 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 90ad4a5727379013 |
-| 31 | 15m | 01_liq_fvg | -25.12 | -21.07 | — | 0.465 | 48 | -27.0 | 6.84 | SIN VEREDICTO | 64d773454c617148 |
-| 32 | 5m | smqe | -25.38 | 11.23 | — | 0.706 | 159 | 26.79 | 2.0 | SUSPENDED (sin OOS posible) | 4a1b34c3cf4c5001 |
-| 33 | 15m | cvrmd | -26.75 | — | — | 0.859 | 343 | -31.42 | — | FRAGILE/SUSPENDED (PF ~1.02 historia completa) | 2438df16b5088ee8 |
-| 34 | 1h | emaadx | -29.58 | -7.72 | — | 0.959 | 270 | 67.93 | 6.78 | KILLED | f49cb9cb80c36ac3 |
-| 35 | 1h | S09 Liquidity Sweep Reversal | -30.15 | — | — | 0.759 | 217 | -34.53 | 2.03 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 2e93a59efb8170b0 |
-| 36 | 1h | S04 VWAP Fade (range regime only) | -30.33 | — | — | 0.656 | 177 | -33.75 | 2.03 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 2e93a59efb8170b0 |
+| 6 | 1h | S02 Donchian + Flow Breakout | 245.11 | — | — | 1.783 | 225 | -20.99 | 2.03 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 6e6a14675e66d42b |
+| 7 | 1h | S10 Vol-Targeted Time-Series Momentum | 201.23 | — | — | 1.875 | 173 | -18.68 | 2.03 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 6e6a14675e66d42b |
+| 8 | 1h | S03 Squeeze Release | 56.91 | — | — | 1.372 | 196 | -9.4 | 2.03 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 6e6a14675e66d42b |
+| 9 | 15m | botstrat | 54.3 | — | — | 1.424 | 583 | -24.3 | — | SIN VEREDICTO (15m = duplicado del 1h: engine hardcodea 1h) | 4c6b3e46b4ab1533 |
+| 10 | 1h | 02_order_block | 27.77 | 311.44 | — | 1.007 | 1062 | -81.13 | 6.82 | SIN VEREDICTO | ac61810d94b4b3e1 |
+| 11 | 1h | S06 Session Range Breakout (UTC) | 26.4 | — | — | 1.093 | 533 | -18.23 | 2.03 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 6e6a14675e66d42b |
+| 12 | 15m | 13_vwap_fade | 25.62 | 70107557800.95 | — | 1.002 | 18320 | -93.33 | 6.84 | SIN VEREDICTO | 310b62e31caa2c3d |
+| 13 | 1h | 01_liq_fvg | 25.5 | 51.68 | — | 1.094 | 172 | -29.66 | 6.82 | SIN VEREDICTO | 52677740cad35881 |
+| 14 | 1h | qs096 | 24.74 | 36.02 | — | 1.275 | 286 | -16.72 | — | SIN VEREDICTO | c4ad405b3c428ce5 |
+| 15 | 1h | S01 Taker-Flow Drift Bands | 21.08 | — | — | 1.119 | 278 | -16.55 | 2.03 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 6e6a14675e66d42b |
+| 16 | 1h | card=XRPUSDT | 19.63 | 19.63 | — | 1.226 | 104 | 15.87 | 0.34 | KILLED 0/11 (PF ex-cost 0.69-1.01, OOS PF < 1.11, CI bootstrap negativo x11; el claim externo es irreproducible desde sus propios outputs) | 210cbba80b469256 |
+| 17 | 15m | S10 Vol-Targeted Time-Series Momentum | 16.55 | — | — | 1.031 | 721 | -50.47 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 2477e973a25e9f52 |
+| 18 | 1h | S05 HTF Trend Pullback (RSI-2) | 10.63 | — | — | 1.067 | 593 | -9.13 | 2.03 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 6e6a14675e66d42b |
+| 19 | 1h | botstrat | 7.32 | — | — | 1.144 | 166 | -23.28 | — | SIN VEREDICTO (15m = duplicado del 1h: engine hardcodea 1h) | f063bb055aa6daaa |
+| 20 | 15m | S02 Donchian + Flow Breakout | 3.43 | — | — | 1.006 | 654 | -55.72 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 2477e973a25e9f52 |
+| 21 | 1h | cvrmd | 2.62 | — | — | 1.06 | 99 | -11.77 | — | FRAGILE/SUSPENDED (PF ~1.02 historia completa) | 45ccfbbb288a7ea7 |
+| 22 | 1h | smqe | 1.5 | 9.21 | — | 1.036 | 100 | 12.19 | 6.8 | SUSPENDED (sin OOS posible) | 12cac307d46702ba |
+| 23 | 1h | smqe11 | 0.9 | 9.42 | — | 1.019 | 102 | 12.91 | 6.82 | SIN VEREDICTO | 485251f8f069c2a0 |
+| 24 | 1d | ema921 | -3.02 | -2.86 | — | 0.333 | 14 | -3.7 | 0.87 | KILLED 0/101 (ninguna celda pasa la bateria; las 2 con PF>1.2 mueren por CI bootstrap y por B&H; ruina por coste de giro en 1m-1h; 1d sin muestra) | df2da63773fd4cab |
+| 25 | 1h | fingrad | -10.72 | 15.87 | — | 0.901 | 512 | 15.77 | 6.78 | KILLED (y sin funding en perps: SUI 17.3%->1.6% con funding) | ec2f265c20361cfd |
+| 26 | 1h | S07 Funding Extreme Fade | -13.71 | — | — | 0.543 | 41 | -16.0 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 13c4f7e196bc27a0 |
+| 27 | 1h | S09 Liquidity Sweep Reversal | -14.13 | — | — | 0.886 | 217 | -20.65 | 2.03 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 6e6a14675e66d42b |
+| 28 | 1d | 16_ttm_squeeze | -15.29 | -14.06 | — | 0.494 | 13 | -21.84 | 0.87 | SIN VEREDICTO | 59096d3e022a64dd |
+| 29 | 15m | smqe | -20.11 | 1.98 | — | 0.759 | 152 | 26.61 | 6.8 | SUSPENDED (sin OOS posible) | aeb6dcec82fbcb01 |
+| 30 | 1d | weekend-gap fade | -21.37 | -18.61 | — | 0.648 | 29 | 29.77 | 0.87 | KILLED 0/48 | 4fb38bf8a47fa642 |
+| 31 | 15m | S07 Funding Extreme Fade | -21.43 | — | — | 0.723 | 116 | -23.6 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 2477e973a25e9f52 |
+| 32 | 15m | 01_liq_fvg | -25.12 | -21.07 | — | 0.465 | 48 | -27.0 | 6.84 | SIN VEREDICTO | 64d773454c617148 |
+| 33 | 1h | S04 VWAP Fade (range regime only) | -25.24 | — | — | 0.71 | 177 | -29.91 | 2.03 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 6e6a14675e66d42b |
+| 34 | 5m | smqe | -25.38 | 11.23 | — | 0.706 | 159 | 26.79 | 2.0 | SUSPENDED (sin OOS posible) | 4a1b34c3cf4c5001 |
+| 35 | 15m | cvrmd | -26.75 | — | — | 0.859 | 343 | -31.42 | — | FRAGILE/SUSPENDED (PF ~1.02 historia completa) | 2438df16b5088ee8 |
+| 36 | 1h | emaadx | -29.58 | -7.72 | — | 0.959 | 270 | 67.93 | 6.78 | KILLED | f49cb9cb80c36ac3 |
 | 37 | 1h | 15_squeeze_rank_breakout | -30.67 | 43.3 | — | 0.945 | 661 | -39.6 | 6.82 | SIN VEREDICTO | d2167d697439c667 |
 | 38 | 1h | ds3 | -37.07 | — | — | 0.981 | 310 | -91.21 | — | SIN MEDIR A COSTOS REPO (preset author = costo cero) | 439b38a9a9a2609e |
 | 39 | 5m | S07 Funding Extreme Fade | -46.86 | — | — | 0.727 | 282 | -50.17 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | c9ddbff5134e423a |

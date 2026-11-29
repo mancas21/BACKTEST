@@ -2788,6 +2788,26 @@ def run_p100screen(paths, params):
     return metrics, prov, tables
 
 
+def run_cien(paths, params):
+    m = _load_module(os.path.join(CODE, "cien_engine.py"), "cien_engine")
+    return m.run_symbol(paths, dict(params))
+
+
+def _cien_inputs(tf, sym, params):
+    p = params or {}
+    sid = int(p.get("id", 0) or 0)
+    src = TF_TAKER if sid == 31 else TF_DIR   # taker-flow strategy needs taker_buy_base
+    d, suf = src.get(tf, src["1h"])
+    path = os.path.join(d, f"{sym}_{suf}.csv")
+    if not os.path.exists(path):   # e.g. 4h / BNB-1d absent -> 1h + resample_to param
+        path = os.path.join(TF_DIR["1h"][0], f"{sym}_1h.csv")
+    files = [path]
+    fp = os.path.join(DATA, "binance_funding", f"{sym}_funding.json")
+    if os.path.exists(fp):
+        files.append(fp)          # hashed provenance of the settlements the engine charges
+    return files
+
+
 def run_top10(paths, params):
     """The TOP10 shortlist of the prompts-100 screen (TOP10_ESTRATEGIAS.md,
     2026-11-01) through their frozen port code/top10_engine.py: the five
@@ -3035,6 +3055,45 @@ def run_fvgup(paths, params):
     declared NOT-certifiable comparison."""
     E = _load_fresh(os.path.join(CODE, "fvgup_engine.py"), "fvgup_engine_run")
     return E.run(paths, dict(params))
+
+
+def _tspider_inputs(tf, sym):
+    """TrendSpider-100 campaign inputs: equities from the Alpaca layers
+    (daily / derived tfs / 5m RTH base), crypto from the repo klines plus
+    the funding file (both hashed into the run_id)."""
+    out = []
+    if sym in ("BTCUSDT", "ETHUSDT"):
+        for d in ("binance_klines_1d", "binance_klines_1h",
+                  "binance_klines_15m", "binance_klines_5m"):
+            p = os.path.join(DATA, d, f"{sym}_{tf}.csv")
+            if os.path.exists(p):
+                out.append(p)
+                break
+        f = os.path.join(DATA, "binance_funding", f"{sym}_funding.json")
+        if os.path.exists(f):
+            out.append(f)
+        return out
+    if tf == "1d":
+        return [os.path.join(DATA, "alpaca_1d", f"{sym}_1d.csv")]
+    if tf == "5m":
+        return [os.path.join(DATA, "alp_5m", f"{sym}_5m.csv")]
+    return [os.path.join(DATA, "alp_tf", f"{sym}_{tf}.csv")]
+
+
+def run_tspider(paths, params):
+    """TrendSpider Marketplace Strategies-100 (2026-11-27 store sweep).
+    Source of record code/tspider100_specs/ (specs.json = the store's own
+    condition DSL for all 97 strategies; matrix.json = the declared triage;
+    cells.json = the reviewed per-cell registry).  Engine
+    code/tspider_engine.py: DSL parser + declared TrendSpider conventions
+    over the audited p100 Book (next-open entry, stop-first, gap fills,
+    close-based exits at the trigger close, level exits intrabar, close-
+    anchored trailing, 1x-equity sizing, equities 1.2 bps RT declared /
+    crypto 11 bps RT + real funding).  Known answers 43/43
+    (code/_tspider_audit.py).  --set slug=<slug> selects the cell."""
+    E = _load_fresh(os.path.join(CODE, "tspider_engine.py"),
+                    "tspider_engine_run")
+    return E.run_paths(paths, dict(params))
 
 
 def run_s101(paths, params):
@@ -3598,6 +3657,17 @@ ADAPTERS = {
         "inputs_with_params": True,
         "run": run_p100screen, "matrix": False, "needs_tf": True,
     },
+    "cien": {
+        # 100-strategy pack from code/cien_source.md (sha256 pinned in the engine).
+        # Only the 18 CATALOG ids are implemented; the rest fail loudly (no
+        # fabricated host routing). Inputs include the funding JSON so the
+        # settlements the engine charges are hashed into the artifact.
+        "sources": [os.path.join(CODE, "cien_engine.py")],
+        "version": "cien-2",
+        "inputs": _cien_inputs,
+        "inputs_with_params": True,
+        "run": run_cien, "matrix": False, "needs_tf": True,
+    },
     # The `xsml` book: a cross-sectional ML book over the eight perps that
     # carry BOTH 1h klines and a real funding file (funding is mandatory on a
     # perp). The bundle is one "symbol" for the harness; the universe is
@@ -4116,6 +4186,28 @@ ADAPTERS = {
         "version": "qwen50-1",
         "inputs": lambda tf, sym: _qwen50_input(sym),
         "run": run_qwen50, "matrix": False, "needs_tf": False,
+    },
+    "tspider": {
+        # TrendSpider Marketplace Strategies-100 (2026-11-27 store sweep:
+        # 97 strategies on trendspider.com's strategy store; 80 portable,
+        # 13 NOT PORTABLE declared (custom TrendSpider indicators whose
+        # internals are not published: CHATS x13, Weinstein, WVF-strat,
+        # Breakout&Fakeout, Pullback, MAVP + 5 paid black boxes), 2
+        # earnings-calendar NO DATA, 2 forex/futures NO DATA).  Source of
+        # record code/tspider100_specs/ (specs.json verbatim condition DSL
+        # + matrix.json triage + cells.json reviewed registry, MANIFEST
+        # shas).  Engine code/tspider_engine.py over the audited p100 Book;
+        # known answers 43/43 (code/_tspider_audit.py, incl. TA-Lib parity
+        # on the decayed tails).  Declared conventions in the engine
+        # docstring.  --set slug=<slug> selects the cell.
+        "sources": [os.path.join(CODE, "tspider_engine.py"),
+                    os.path.join(CODE, "p100_screen_engine.py"),
+                    os.path.join(CODE, "tspider100_specs", "specs.json"),
+                    os.path.join(CODE, "tspider100_specs", "matrix.json"),
+                    os.path.join(CODE, "tspider100_specs", "cells.json")],
+        "version": "tspider-1",
+        "inputs": _tspider_inputs,
+        "run": run_tspider, "matrix": False, "needs_tf": True,
     },
     "hmatrend": {
         # External "hermes" HMA(34) Trend pack (2026-11-14): DECLARED
@@ -4847,7 +4939,7 @@ HEXWORD_RE = re.compile(r"(?<![\w.])[0-9a-fA-F]{8,}(?![\w.])")
 # Without the lookbehind, the range "0.652-1.788" tokenises as 0.652 and -1.788,
 # and guard then reports an unbacked NEGATIVE number that is not in the report at
 # all -- a false refusal on any table that prints a min-max range.
-NUMBER_RE = re.compile(r"(?<![\w.])[+-]?\d+(?:\.\d+)?")
+NUMBER_RE = re.compile(r"(?<![\w.])[+-]?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?")  # 2026-11-27: scientific notation is ONE number (the old pattern split `1.2e-14` into 1.2 and 14, refusing backed values)
 
 
 def _collect_numbers(obj, out: list) -> None:

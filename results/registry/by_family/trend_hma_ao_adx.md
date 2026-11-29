@@ -3,15 +3,15 @@
 
 | # | TF | Estrategia | Ret declarado | Ret costo cero | Ret 11bps RT | PF | n | maxDD | Ventana (años) | Veredicto | run_id |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 1h | fingrad | 65.76 | 155.16 | — | 1.215 | 781 | 19.03 | 6.89 | KILLED (y sin funding en perps: SUI 17.3%->1.6% con funding) | cfc08b966ac07b08 |
-| 2 | 1h | fingrad | 17.3 | 36.59 | — | 1.18 | 429 | 7.45 | 3.49 | KILLED (y sin funding en perps: SUI 17.3%->1.6% con funding) | ed06fc465283ef77 |
-| 3 | 1h | fingrad | 12.8 | 42.85 | — | 1.064 | 732 | 17.21 | 6.01 | KILLED (y sin funding en perps: SUI 17.3%->1.6% con funding) | 3a95eb2619db6e5b |
-| 4 | 1h | fingrad | 8.84 | 14.6 | — | 1.327 | 137 | 4.21 | 1.33 | KILLED (y sin funding en perps: SUI 17.3%->1.6% con funding) | 2288aa01825d36ca |
+| 1 | 1h | fingrad | 151.27 | 151.27 | — | 1.445 | 788 | 13.42 | 6.93 | KILLED (y sin funding en perps: SUI 17.3%->1.6% con funding) | 35be1d630baab789 |
+| 2 | 1h | fingrad | 42.57 | 42.57 | — | 1.198 | 736 | 13.8 | 6.05 | KILLED (y sin funding en perps: SUI 17.3%->1.6% con funding) | ce1c43e3325ae204 |
+| 3 | 1h | fingrad | 37.13 | 37.13 | — | 1.402 | 431 | 6.52 | 3.5 | KILLED (y sin funding en perps: SUI 17.3%->1.6% con funding) | d8e06facc430aa52 |
+| 4 | 1h | fingrad | 9.72 | 16.16 | — | 1.333 | 148 | 4.21 | 1.44 | KILLED (y sin funding en perps: SUI 17.3%->1.6% con funding) | 7a0ee282a6c7369d |
 | 5 | 1h | fingrad | 4.28 | 39.58 | — | 1.025 | 764 | 18.07 | 6.07 | KILLED (y sin funding en perps: SUI 17.3%->1.6% con funding) | d3f416558ec09e59 |
 | 6 | 1h | fingrad | 1.85 | 41.13 | — | 1.009 | 785 | 23.44 | 6.71 | KILLED (y sin funding en perps: SUI 17.3%->1.6% con funding) | 371521fb4642449c |
 | 7 | 1h | fingrad | -2.23 | 33.15 | — | 0.989 | 708 | 26.65 | 6.27 | KILLED (y sin funding en perps: SUI 17.3%->1.6% con funding) | 444e3e2600ee6c50 |
 | 8 | 1h | hmaaoadx | -2.63 | — | — | 0.929 | 166 | -9.6 | 1.33 | SIN VEREDICTO | 1ad620e45d05f27b |
-| 9 | 1h | hmaaoadx | -4.51 | — | — | 0.955 | 431 | -11.47 | 3.48 | SIN VEREDICTO | b618c6e7552052d2 |
+| 9 | 1h | hmaaoadx | -4.3 | — | — | 0.957 | 433 | -11.47 | 3.5 | SIN VEREDICTO | a57889fda85981d3 |
 | 10 | 5m | fingrad | -7.33 | 2.27 | — | 0.668 | 71 | 13.31 | 0.08 | KILLED (y sin funding en perps: SUI 17.3%->1.6% con funding) | 2b0fb9b8b7605425 |
 | 11 | 5m | fingrad | -7.4 | 2.43 | — | 0.691 | 61 | 17.14 | 0.08 | KILLED (y sin funding en perps: SUI 17.3%->1.6% con funding) | d0e33b7a3423368f |
 | 12 | 5m | fingrad | -9.12 | -4.28 | — | 0.137 | 25 | 10.6 | 0.08 | KILLED (y sin funding en perps: SUI 17.3%->1.6% con funding) | a8418b0cb30f88d7 |

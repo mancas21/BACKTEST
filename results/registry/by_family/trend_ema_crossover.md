@@ -5,7 +5,7 @@
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | 1h | ema921 | 62.47 | 305.42 | — | 1.054 | 2376 | -25.59 | 6.13 | KILLED 0/101 (ninguna celda pasa la bateria; las 2 con PF>1.2 mueren por CI bootstrap y por B&H; ruina por coste de giro en 1m-1h; 1d sin muestra) | 92673dd0f4212d57 |
 | 2 | 1h | ema921 | 33.06 | 47.92 | — | 1.262 | 393 | -7.28 | 1.11 | KILLED 0/101 (ninguna celda pasa la bateria; las 2 con PF>1.2 mueren por CI bootstrap y por B&H; ruina por coste de giro en 1m-1h; 1d sin muestra) | d620f41a9ece082a |
-| 3 | 1h | ema921 | 28.44 | 36.3 | — | 1.27 | 345 | -14.99 | 0.98 | KILLED 0/101 (ninguna celda pasa la bateria; las 2 con PF>1.2 mueren por CI bootstrap y por B&H; ruina por coste de giro en 1m-1h; 1d sin muestra) | dfab81a68433a1fd |
+| 3 | 1h | ema921 | 28.44 | 36.3 | — | 1.27 | 345 | -14.99 | 0.98 | KILLED 0/101 (ninguna celda pasa la bateria; las 2 con PF>1.2 mueren por CI bootstrap y por B&H; ruina por coste de giro en 1m-1h; 1d sin muestra) | 0fdc5964fede7b90 |
 | 4 | 1h | ema921 | 22.4 | 33.57 | — | 1.16 | 425 | -9.52 | 1.04 | KILLED 0/101 (ninguna celda pasa la bateria; las 2 con PF>1.2 mueren por CI bootstrap y por B&H; ruina por coste de giro en 1m-1h; 1d sin muestra) | 703f43e89a7a0be7 |
 | 5 | 1h | ema921 | 20.27 | 36.7 | — | 1.148 | 417 | -14.95 | 1.11 | KILLED 0/101 (ninguna celda pasa la bateria; las 2 con PF>1.2 mueren por CI bootstrap y por B&H; ruina por coste de giro en 1m-1h; 1d sin muestra) | d938efb4402efe22 |
 | 6 | 1h | ema921 | 7.36 | 29.42 | — | 1.154 | 134 | -13.89 | 0.42 | KILLED 0/101 (ninguna celda pasa la bateria; las 2 con PF>1.2 mueren por CI bootstrap y por B&H; ruina por coste de giro en 1m-1h; 1d sin muestra) | 5e3f98cc35604871 |

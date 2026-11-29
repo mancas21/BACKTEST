@@ -1,0 +1,1875 @@
+{
+ "bullish-bollinger-breakout-long-1-hour-strategy": {
+  "slug": "bullish-bollinger-breakout-long-1-hour-strategy",
+  "title": "Bollinger Band Breakout Long 1-Hour Strategy",
+  "symbol": "AMD",
+  "tf": "60m",
+  "class": "PORTABLE",
+  "price": "free",
+  "entry_text": "All of the following: # \"Echo\"\n  60min Chart Break Through 60min Bollinger Bands \u00ae (20, 2, 2, 0, close), Up\n  60min Exponential Moving Average (20, 0, close) > 60min Exponential Moving Average (50, 0, close)",
+  "exit_text": null,
+  "exits": [
+   {
+    "label": "Take Profit",
+    "value": "Exit if gained more than 15%."
+   },
+   {
+    "label": "Stop Loss",
+    "value": "Exit if lost more than 3%."
+   }
+  ],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": [
+   "sl",
+   "tp"
+  ]
+ },
+ "macd-crossover-long-1-hour-strategy": {
+  "slug": "macd-crossover-long-1-hour-strategy",
+  "title": "MACD Crossover Long 1-Hour Strategy",
+  "symbol": "SHOP",
+  "tf": "60m",
+  "class": "PORTABLE",
+  "price": "free",
+  "entry_text": "All of the following: # \"X-ray\"\n  D MACD (12, 26, 9, close), MACD Crosses \u2197 D MACD (12, 26, 9, close), Signal",
+  "exit_text": null,
+  "exits": [
+   {
+    "label": "Take Profit",
+    "value": "Exit if gained more than 21% (after candle closes)."
+   },
+   {
+    "label": "Stop Loss",
+    "value": "Exit if lost more than 7% (after candle closes)."
+   }
+  ],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": [
+   "sl",
+   "tp"
+  ]
+ },
+ "dema-crossover-long-30-min-strategy": {
+  "slug": "dema-crossover-long-30-min-strategy",
+  "title": "DEMA Crossover Long 30-Min Strategy",
+  "symbol": "QQQ",
+  "tf": "30m",
+  "class": "PORTABLE",
+  "price": "free",
+  "entry_text": "All of the following: # \"Lima\"\n  30min Exponential Moving Average, Double (25, 0, close) Crosses \u2197 30min Exponential Moving Average, Double (50, 0, close)",
+  "exit_text": "All of the following: # \"Delta\"\n  30min Exponential Moving Average, Double (25, 0, close) Crosses \u2198 30min Exponential Moving Average, Double (50, 0, close)",
+  "exits": [],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": []
+ },
+ "hammer-candlestick-reversal-long-1-hour-strategy": {
+  "slug": "hammer-candlestick-reversal-long-1-hour-strategy",
+  "title": "Hammer Candlestick Reversal Long 1-Hour Strategy",
+  "symbol": "OXY",
+  "tf": "60m",
+  "class": "PORTABLE",
+  "price": "free",
+  "entry_text": "All of the following: # \"Quebec\"\n  60min Chart(close) (3 candles ago) < 60min Chart(open) (3 candles ago)\n  60min Chart(close) (2 candles ago) < 60min Chart(open) (2 candles ago)\n  60min Hammer Evolves (1 candles ago)\n  60min Chart(close) > 60min Chart(high) (1 candles ago)",
+  "exit_text": null,
+  "exits": [
+   {
+    "label": "# Candles Passed",
+    "value": "Exit after 10 candles, for any PnL."
+   },
+   {
+    "label": "Trailing Stop",
+    "value": "Trailing stop at 2%."
+   }
+  ],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": [
+   "timeout",
+   "trail"
+  ]
+ },
+ "williams-r-reversal-long-daily-strategy": {
+  "slug": "williams-r-reversal-long-daily-strategy",
+  "title": "Williams %R Reversal Long Daily Strategy",
+  "symbol": "META",
+  "tf": "1d",
+  "class": "PORTABLE",
+  "price": "free",
+  "entry_text": "All of the following: # \"Alpha\"\n  D Williams %R (14, -20, -80) > -25",
+  "exit_text": "All of the following: # \"Sierra\"\n  D Williams %R (14, -20, -80) < -75",
+  "exits": [],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": []
+ },
+ "68bf4f-turtle-trader-long-daily-both-systems": {
+  "slug": "68bf4f-turtle-trader-long-daily-both-systems",
+  "title": "Turtle Trader Long Daily (Both Systems)",
+  "symbol": "BTCUSDT",
+  "tf": "1d",
+  "class": "PORTABLE_DECL",
+  "price": "unknown",
+  "entry_text": "Any of the following: # X-ray\n  All of the following: # System 1 Entry\n      D Turtle Trading Strategy (Long-Only) (yes, yes, yes, yes, 2), System 1 Entry Signal emerged\n  All of the following: # System 2 Entry\n      D Turtle Trading Strategy (Long-Only) (yes, yes, yes, yes, 2), System 2 Entry Signal emerged",
+  "exit_text": "Any of the following: # Tango\n  All of the following: # ATR Stop Hit\n      D Turtle Trading Strategy (Long-Only) (yes, yes, yes, yes, 2), ATR Stop Exit Signal emerged\n  All of the following: # System 1 Exit\n      D Turtle Trading Strategy (Long-Only) (yes, yes, yes, yes, 2), System 1 Exit Signal emerged\n  All of the following: # System 2 Exit\n      D Turtle Trading Strategy (Long-Only) (yes, yes, yes, yes, 2), System 2 Exit Signal emerged",
+  "exits": [],
+  "side": 1,
+  "special": {
+   "kind": "turtle",
+   "atr_mult": 2.0
+  },
+  "session_exit": false,
+  "exit_kinds": []
+ },
+ "683755-5-20-ema-bull-cross-long-1-hour": {
+  "slug": "683755-5-20-ema-bull-cross-long-1-hour",
+  "title": "5/20 EMA Bull Cross Long 1-Hour Strategy",
+  "symbol": "SPY",
+  "tf": "60m",
+  "class": "PORTABLE",
+  "price": "unknown",
+  "entry_text": "All of the following: # \"Lima\"\n  60min Exponential Moving Average (5, 0, close) Crosses \u2197 60min Exponential Moving Average (20, 0, close)\n  All of the following:\n      60min Chart(close) > 60min Exponential Moving Average (5, 0, close)\n      All of the following:\n          60min Chart(close) > 60min Exponential Moving Average (20, 0, close)",
+  "exit_text": null,
+  "exits": [
+   {
+    "label": "Take Profit",
+    "value": "Exit if gained more than 3%."
+   },
+   {
+    "label": "Stop Loss",
+    "value": "Exit if lost more than 1.5%."
+   }
+  ],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": [
+   "sl",
+   "tp"
+  ]
+ },
+ "683750-turtle-traders-long-daily": {
+  "slug": "683750-turtle-traders-long-daily",
+  "title": "Turtle Traders Long Daily Strategy",
+  "symbol": "AVGO",
+  "tf": "1d",
+  "class": "PORTABLE",
+  "price": "unknown",
+  "entry_text": "Any of the following: # Turtle Traders Long\n  All of the following:\n      D Chart Break Through D Donchian Channels (20, 0), Up (1 candles ago)\n      D Chart(open) < D Donchian Channels (20, 0), Up (1 candles ago)\n  All of the following:\n      D Chart Break Through D Donchian Channels (55, 0), Up (1 candles ago)\n      D Chart(open) < D Donchian Channels (55, 0), Up (1 candles ago)",
+  "exit_text": "Any of the following: # \"Golf\"\n  D Chart(low) < D Range (10, 0), Low (1 candles ago)\n  D Chart(low) < D Range (20, 0), Low (1 candles ago)",
+  "exits": [],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": []
+ },
+ "68374c-macd-cross-long-daily": {
+  "slug": "68374c-macd-cross-long-daily",
+  "title": "MACD Cross Long Daily Strategy",
+  "symbol": "TSLA",
+  "tf": "1d",
+  "class": "PORTABLE",
+  "price": "unknown",
+  "entry_text": "All of the following: # Mike\n  D MACD (12, 26, 9, close) Crosses \u2197 D MACD (12, 26, 9, close)",
+  "exit_text": "All of the following: # X-ray\n  D MACD (12, 26, 9, close), MACD Crosses \u2198 D MACD (12, 26, 9, close), Signal",
+  "exits": [],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": []
+ },
+ "68375d-chats-dip-buy-long-15-min": {
+  "slug": "68375d-chats-dip-buy-long-15-min",
+  "title": "CHATS Dip Buy Long 15-Min Strategy",
+  "symbol": "QQQ",
+  "tf": "15m",
+  "class": "NOT_PORTABLE",
+  "price": "unknown",
+  "reason": "custom TrendSpider indicator, internals not published"
+ },
+ "69e37d-daily-stock-pick-tqqq-long-term-winner": {
+  "slug": "69e37d-daily-stock-pick-tqqq-long-term-winner",
+  "title": "Daily Stock Pick \u2013 $TQQQ long term winner",
+  "symbol": "TQQQ",
+  "tf": "1w",
+  "class": "PORTABLE",
+  "price": "unknown",
+  "entry_text": "All of the following: # Closing price above 50-week SMA and 9-week SMA turns positive\n  W Chart(close) > W SMA(50,bars)\n  W SMA(9,bars) > W SMA(9,bars) (1 candles ago)",
+  "exit_text": "All of the following: # Price closes below 50 SMA and 9 SMA turns negative\n  W Chart(close) < W SMA(50,bars)\n  W SMA(9,bars) < W SMA(9,bars) (1 candles ago)",
+  "exits": [],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": []
+ },
+ "6912fb-btc_ml_slope": {
+  "slug": "6912fb-btc_ml_slope",
+  "title": "BTC ML Probability Trend Engine (1H)",
+  "symbol": "BTCUSDT",
+  "tf": "60m",
+  "class": "NOT_PORTABLE",
+  "price": "paid",
+  "reason": "custom TrendSpider indicator, internals not published"
+ },
+ "69e37c-daily-stock-pick-buy-the-dip-from-goldman-sachs": {
+  "slug": "69e37c-daily-stock-pick-buy-the-dip-from-goldman-sachs",
+  "title": "Daily Stock Pick \u2013 BUY THE DIP FROM GOLDMAN SACHS",
+  "symbol": "SPY",
+  "tf": "1d",
+  "class": "PORTABLE",
+  "price": "unknown",
+  "entry_text": "All of the following: # Zulu\n  D Chart(close) \u2264 D Range (50, 0), High by at least 5 %",
+  "exit_text": null,
+  "exits": [
+   {
+    "label": "# Candles Passed",
+    "value": "Exit after 63 candles, for any PnL."
+   }
+  ],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": [
+   "timeout"
+  ]
+ },
+ "69527b-eth-btc-cross-trend-alpha-strategy-1h": {
+  "slug": "69527b-eth-btc-cross-trend-alpha-strategy-1h",
+  "title": "ETH\u2013BTC Cross Trend Alpha Strategy (1H)",
+  "symbol": "ETHUSDT",
+  "tf": "60m",
+  "class": "NOT_PORTABLE",
+  "price": "paid",
+  "reason": "custom TrendSpider indicator, internals not published"
+ },
+ "69dfe3-daily-stock-pick-vwap-strategy": {
+  "slug": "69dfe3-daily-stock-pick-vwap-strategy",
+  "title": "Daily Stock Pick VWAP Strategy",
+  "symbol": "SPY",
+  "tf": "1d",
+  "class": "PORTABLE",
+  "price": "unknown",
+  "entry_text": "All of the following: # \"Charlie\"\n  D Chart(close) < D Volume Weighted Average Price (14, 0, hlc3)",
+  "exit_text": "Any of the following: # Echo\n  D RSI (14, 70, 30, close) > 60",
+  "exits": [],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": []
+ },
+ "69d806-time-based-anchored-vwap-strategy": {
+  "slug": "69d806-time-based-anchored-vwap-strategy",
+  "title": "Time Based Anchored VWAP Strategy",
+  "symbol": null,
+  "tf": "60m",
+  "class": "NOT_PORTABLE",
+  "price": "paid",
+  "reason": "custom TrendSpider indicator, internals not published"
+ },
+ "69dfe4-daily-stock-pick-tesla-strategy-daily": {
+  "slug": "69dfe4-daily-stock-pick-tesla-strategy-daily",
+  "title": "Daily Stock Pick \u2013 Tesla Strategy Daily",
+  "symbol": "TSLA",
+  "tf": "1d",
+  "class": "PORTABLE",
+  "price": "unknown",
+  "entry_text": "All of the following: # Quebec\n  D RSI (14, 70, 30, close) > 50\n  D MACD (12, 26, 9, close) Increased",
+  "exit_text": "All of the following: # Foxtrot\n  D RSI (14, 70, 30, close) < 50\n  D MACD (12, 26, 9, close) Decreased",
+  "exits": [],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": []
+ },
+ "6851c4-udow-15-min-money-maker": {
+  "slug": "6851c4-udow-15-min-money-maker",
+  "title": "UDOW 15 Min Money Maker",
+  "symbol": "UDOW",
+  "tf": "15m",
+  "class": "PORTABLE",
+  "price": "unknown",
+  "entry_text": "Any of the following: # Kevin In Candles\n  All of the following: # Engulf IN\n      15min Engulfing Bullish Evolves\n      15min Relative Volume (20, SMA, 1) \u2265 0.66\n      All of the following: # Everything BAD\n          15min MACD (12, 26, 9, close), MACD > 15min MACD (12, 26, 9, close), Signal\n  All of the following: # ENTER-Kicker\n      15min Kicker Bullish Evolves\n      15min Relative Volume (20, SMA, 1) > 1.25\n      All of the following: # Everything BAD\n          15min MACD (12, 26, 9, close), MACD > 15min MACD (12, 26, 9, close), Signal\n          15min Simple Moving Average (20, 0, close) > 15min Simple Moving Average (50, 0, close)\n  All of the following: # ENTER-Tweezer\n      15min Tweezer Bottom Evolves\n      15min RSI with Bollinger Bands\u00ae (14, 20, 2, 2, close), RSI \u2264 65\n      All of the following: # Everything BAD\n          15min MACD (12, 26, 9, close), MACD > 15min MACD (12, 26, 9, close), Signal\n          15min Simple Moving Average (20, 0, close) > 15min Simple Moving Average (50, 0, close)\nAll of the following: # dragon\n  15min Dragon Fly Doji Evolves\n  All of the following: # Everything BAD\n      15min MACD (12, 26, 9, close), MACD > 15min MACD (12, 26, 9, close), Signal\n      15min Simple Moving Average (20, 0, close) > 15min Simple Moving Average (50, 0, close)\nAll of the following: # 01Enter-4hr\n  15min MACD (12, 26, 9, close), MACD Crosses \u2197 15min MACD (12, 26, 9, close), Signal\n  All of the following: # Everything BAD\n      15min Exponential Moving Average (8, 0, close) > 15min Simple Moving Average (20, 0, close)\n      15min Simple Moving Average (20, 0, close) > 15min Simple Moving Average (50, 0, close)\n      15min Simple Moving Average (50, 0, close) > 15min Simple Moving Average (200, 0, close)",
+  "exit_text": "Any of the following: # Kevins Bears\n  All of the following: # Exit-Harami\n      15min Harami Bearish Evolves\n  All of the following: # Exit-Kicker\n      15min Kicker Bearish Evolves\n      15min Relative Volume (20, SMA, 1) > 0.75\n  All of the following: # Tweez Out\n      15min Tweezer Top Evolves\n      15min RSI with Bollinger Bands\u00ae (14, 20, 2, 2, close), RSI \u2265 50\n  All of the following: # Hanging Man\n      15min Hanging Man Evolves\nAll of the following: # Everything BAD\n  15min Exponential Moving Average (8, 0, close) < 15min Simple Moving Average (20, 0, close)\n  15min Simple Moving Average (20, 0, close) < 15min Simple Moving Average (50, 0, close)\n  15min MACD (12, 26, 9, close), MACD Crosses \u2198 15min MACD (12, 26, 9, close), Signal\nAll of the following: # To the GRAVE\n  15min Gravestone Doji Evolves\n  15min Relative Strength Index (14, 70, 30, close) > 60",
+  "exits": [
+   {
+    "label": "Take Profit",
+    "value": "Exit if gained more than 9% (after candle closes)."
+   },
+   {
+    "label": "Stop Loss",
+    "value": "Exit if lost more than 3%."
+   }
+  ],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": [
+   "sl",
+   "tp"
+  ]
+ },
+ "69dfe3-daily-stock-pick-liberation-day-weekly-strategy": {
+  "slug": "69dfe3-daily-stock-pick-liberation-day-weekly-strategy",
+  "title": "Daily Stock Pick \u2013 Liberation Day Weekly Strategy",
+  "symbol": "VOO",
+  "tf": "1w",
+  "class": "PORTABLE",
+  "price": "unknown",
+  "entry_text": "All of the following: # X-ray\n  W Chart(close) > W Simple Moving Average (15, 0, close) (2 candles ago)",
+  "exit_text": "All of the following: # Tango\n  W Chart(close) < W Simple Moving Average (21, 0, close)\n  W MACD (12, 26, 9, close) Decreased\n  W RSI (14, 70, 30, close) < 60",
+  "exits": [],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": []
+ },
+ "69ca94-auto-segmented-anchored-william-vix-fix-strategy": {
+  "slug": "69ca94-auto-segmented-anchored-william-vix-fix-strategy",
+  "title": "Auto Segmented Anchored William Vix Fix Strategy",
+  "symbol": null,
+  "tf": "1d",
+  "class": "NOT_PORTABLE",
+  "price": "paid",
+  "reason": "custom TrendSpider indicator, internals not published"
+ },
+ "69ca94-standard-william-vix-fix-strategy": {
+  "slug": "69ca94-standard-william-vix-fix-strategy",
+  "title": "Standard William Vix Fix Strategy",
+  "symbol": null,
+  "tf": "1d",
+  "class": "NOT_PORTABLE",
+  "price": "unknown",
+  "reason": "custom TrendSpider indicator, internals not published"
+ },
+ "682e15-weinstein-stage-2-breakout-long-weekly-strategy": {
+  "slug": "682e15-weinstein-stage-2-breakout-long-weekly-strategy",
+  "title": "Weinstein Stage 2 Breakout Long Weekly Strategy",
+  "symbol": "SPOT",
+  "tf": "1w",
+  "class": "NOT_PORTABLE",
+  "price": "unknown",
+  "reason": "custom TrendSpider indicator, internals not published"
+ },
+ "68374d-8-21-ema-cross-long-daily": {
+  "slug": "68374d-8-21-ema-cross-long-daily",
+  "title": "8/21 EMA Cross Long Daily Strategy",
+  "symbol": "TSLA",
+  "tf": "1d",
+  "class": "PORTABLE",
+  "price": "unknown",
+  "entry_text": "All of the following: # \"Delta\"\n  D Exponential Moving Average (8, 0, close) Crosses \u2197 D Exponential Moving Average (21, 0, close)",
+  "exit_text": "All of the following: # \"Oscar\"\n  D Exponential Moving Average (8, 0, close) Crosses \u2198 D Exponential Moving Average (21, 0, close)",
+  "exits": [],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": []
+ },
+ "68371a-orb-long-15-min": {
+  "slug": "68371a-orb-long-15-min",
+  "title": "ORB Long 15-Min",
+  "symbol": "SPY",
+  "tf": "15m",
+  "class": "PORTABLE",
+  "price": "unknown",
+  "entry_text": "All of the following: # \"Zulu\"\n  15min Chart(close) > 15min Range/Today's opening, High",
+  "exit_text": "Any of the following: # \"Sierra\"\n  15min Candle Time > 1500",
+  "exits": [
+   {
+    "label": "Stop Loss",
+    "value": "Exit if lost more than 1% (after candle closes)."
+   }
+  ],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": [
+   "sl"
+  ]
+ },
+ "momentum-reversal-long-15-min-strategy": {
+  "slug": "momentum-reversal-long-15-min-strategy",
+  "title": "Momentum Reversal Long 15-Min Strategy",
+  "symbol": "DIA",
+  "tf": "15m",
+  "class": "PORTABLE",
+  "price": "free",
+  "entry_text": "All of the following: # \"Yankee\"\n  15min Momentum (5, close) Increased\n  Any of the following: # Reversal Candle Entry 2\n      15min Doji Evolves\n      15min Hammer Evolves\n      15min Engulfing Bullish Evolves",
+  "exit_text": "All of the following: # \"Uniform\"\n  15min Momentum (5, close) Decreased\n  Any of the following: # Reversal Candle: Exit Condition\n      15min Doji Evolves\n      15min Engulfing Bearish Evolves\n      15min Inverted Hammer Evolves",
+  "exits": [],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": []
+ },
+ "6977b4-orb-trading-strategy-backtest-3r-short": {
+  "slug": "6977b4-orb-trading-strategy-backtest-3r-short",
+  "title": "ORB Trading Strategy Backtest 3R Short",
+  "symbol": "SPY",
+  "tf": "5m",
+  "class": "PORTABLE_DECL",
+  "price": "unknown",
+  "entry_text": "All of the following: # Papa\n  All of the following:\n      5min ORB Trading Strategy Indicator (New York (9:30 AM ET), Auto, no, yes, yes, yes, no, yes, no, no), Entry: Short (Strategy) Signal emerged\n  All of the following:\n      5min ORB Trading Strategy Indicator (New York (9:30 AM ET), Auto, no, yes, yes, yes, no, yes, no, no), Safe Entry Window Signal active",
+  "exit_text": "Any of the following: # Lima\n  All of the following:\n      5min ORB Trading Strategy Indicator (New York (9:30 AM ET), Auto, no, yes, yes, yes, no, yes, no, no), Session Exit Signal emerged\n  All of the following:\n      5min ORB Trading Strategy Indicator (New York (9:30 AM ET), Auto, no, yes, yes, yes, no, yes, no, no), Stop: Short Signal emerged\n  All of the following:\n      5min ORB Trading Strategy Indicator (New York (9:30 AM ET), Auto, no, yes, yes, yes, no, yes, no, no), Target: Short 3R Signal emerged",
+  "exits": [],
+  "side": -1,
+  "special": {
+   "kind": "orb3r",
+   "direction": -1
+  },
+  "session_exit": true,
+  "exit_kinds": []
+ },
+ "ema-crossover-long-30-min-strategy": {
+  "slug": "ema-crossover-long-30-min-strategy",
+  "title": "EMA Crossover Long 30-Min Strategy",
+  "symbol": "TSLA",
+  "tf": "30m",
+  "class": "PORTABLE",
+  "price": "free",
+  "entry_text": "All of the following: # \"Mike\"\n  30min Exponential Moving Average (13, 0, close) Crosses \u2197 30min Exponential Moving Average (26, 0, close)",
+  "exit_text": "All of the following: # \"Kilo\"\n  30min Exponential Moving Average (13, 0, close) Crosses \u2198 30min Exponential Moving Average (26, 0, close)",
+  "exits": [
+   {
+    "label": "Stop Loss",
+    "value": "Exit if lost more than 1.5%."
+   }
+  ],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": [
+   "sl"
+  ]
+ },
+ "candle-pattern-volume-long-15-min-strategy": {
+  "slug": "candle-pattern-volume-long-15-min-strategy",
+  "title": "Candle Pattern Volume Long 15-Min Strategy",
+  "symbol": "AAPL",
+  "tf": "15m",
+  "class": "PORTABLE",
+  "price": "free",
+  "entry_text": "All of the following: # \"X-ray\"\n  15min Relative Volume (20, SMA, 1) > 2\n  Any of the following:\n      15min Hammer Evolves\n      15min Engulfing Bullish Evolves\n      15min Doji Evolves",
+  "exit_text": null,
+  "exits": [
+   {
+    "label": "Take Profit",
+    "value": "Exit if gained more than 5%."
+   },
+   {
+    "label": "Stop Loss",
+    "value": "Exit if lost more than 2%."
+   }
+  ],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": [
+   "sl",
+   "tp"
+  ]
+ },
+ "williams-r-and-macd-long-15-min-strategy": {
+  "slug": "williams-r-and-macd-long-15-min-strategy",
+  "title": "Williams %R and MACD Long 15-Min Strategy",
+  "symbol": "AAPL",
+  "tf": "15m",
+  "class": "PORTABLE",
+  "price": "free",
+  "entry_text": "All of the following: # \"Lima\"\n  15min Williams %R (14, -20, -80) Crosses \u2197 -80",
+  "exit_text": "Any of the following: # \"India\"\n  15min MACD (12, 26, 9, close), MACD Crosses \u2198 15min MACD (12, 26, 9, close), Signal\n  15min Relative Strength Index (14, 70, 30, close) > 80",
+  "exits": [
+   {
+    "label": "Stop Loss",
+    "value": "Exit if lost more than 7%."
+   }
+  ],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": [
+   "sl"
+  ]
+ },
+ "6977b3-orb-trading-strategy-backtest-3r-long": {
+  "slug": "6977b3-orb-trading-strategy-backtest-3r-long",
+  "title": "ORB Trading Strategy Backtest 3R Long",
+  "symbol": "SPY",
+  "tf": "5m",
+  "class": "PORTABLE_DECL",
+  "price": "unknown",
+  "entry_text": "All of the following: # Papa\n  All of the following:\n      5min ORB Trading Strategy Indicator (New York (9:30 AM ET), Auto, no, yes, yes, yes, no, yes, no, no), Entry: Long (Strategy) Signal emerged\n  All of the following:\n      5min ORB Trading Strategy Indicator (New York (9:30 AM ET), Auto, no, yes, yes, yes, no, yes, no, no), Safe Entry Window Signal active",
+  "exit_text": "Any of the following: # Lima\n  All of the following:\n      5min ORB Trading Strategy Indicator (New York (9:30 AM ET), Auto, no, yes, yes, yes, no, yes, no, no), Session Exit Signal emerged\n  All of the following:\n      5min ORB Trading Strategy Indicator (New York (9:30 AM ET), Auto, no, yes, yes, yes, no, yes, no, no), Stop: Long Signal emerged\n  All of the following:\n      5min ORB Trading Strategy Indicator (New York (9:30 AM ET), Auto, no, yes, yes, yes, no, yes, no, no), Target: Long 3R Signal emerged",
+  "exits": [],
+  "side": 1,
+  "special": {
+   "kind": "orb3r",
+   "direction": 1
+  },
+  "session_exit": true,
+  "exit_kinds": []
+ },
+ "adaptive-ma-volatility-long-65-min-strategy": {
+  "slug": "adaptive-ma-volatility-long-65-min-strategy",
+  "title": "Adaptive MA Volatility Long 65-Min Strategy",
+  "symbol": "XLE",
+  "tf": "65m",
+  "class": "NOT_PORTABLE",
+  "price": "free",
+  "reason": "custom TrendSpider indicator, internals not published"
+ },
+ "683724-20-50-sma-cross-long-daily": {
+  "slug": "683724-20-50-sma-cross-long-daily",
+  "title": "20/50 SMA Cross Long Daily Strategy",
+  "symbol": "BTCUSDT",
+  "tf": "1d",
+  "class": "PORTABLE",
+  "price": "unknown",
+  "entry_text": "All of the following: # \"Zulu\"\n  D Simple Moving Average (20, 0, close) Crosses \u2197 D Simple Moving Average (50, 0, close)",
+  "exit_text": "All of the following: # \"Hotel\"\n  D Simple Moving Average (20, 0, close) Crosses \u2198 D Simple Moving Average (50, 0, close)",
+  "exits": [],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": []
+ },
+ "68404c-golden-cross-trader-long-daily": {
+  "slug": "68404c-golden-cross-trader-long-daily",
+  "title": "Golden Cross Trader Long Daily Strategy",
+  "symbol": "QQQ",
+  "tf": "1d",
+  "class": "PORTABLE",
+  "price": "unknown",
+  "entry_text": "All of the following: # India\n  All of the following:\n      D Golden/Death Cross Painter (50, 200), Fast SMA Crosses \u2197 D Golden/Death Cross Painter (50, 200), Slow SMA",
+  "exit_text": "All of the following: # Papa\n  All of the following:\n      D Golden/Death Cross Painter (50, 200), Fast SMA Crosses \u2198 D Golden/Death Cross Painter (50, 200), Slow SMA",
+  "exits": [],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": []
+ },
+ "68375c-rvol-reversal-long-15-min": {
+  "slug": "68375c-rvol-reversal-long-15-min",
+  "title": "RVOL Reversal Long 15-Min Strategy",
+  "symbol": "HOOD",
+  "tf": "15m",
+  "class": "PORTABLE",
+  "price": "unknown",
+  "entry_text": "All of the following: # RVOL Entry\n  15min Relative Volume (20, SMA, 1) > 2.5\n  15min Chart(close) < 15min Exponential Moving Average (8, 0, close)",
+  "exit_text": null,
+  "exits": [
+   {
+    "label": "Stop Loss",
+    "value": "Exit if lost more than 1.5% (after candle closes)."
+   },
+   {
+    "label": "Take Profit",
+    "value": "Exit if gained more than 5.5% (after candle closes)."
+   },
+   {
+    "label": "Trailing Stop",
+    "value": "Trailing stop at 4% (after candle closes)."
+   },
+   {
+    "label": "# Candles Passed",
+    "value": "Exit after 70 candles, for any PnL."
+   }
+  ],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": [
+   "sl",
+   "timeout",
+   "tp",
+   "trail"
+  ]
+ },
+ "683756-supertrend-swing-long-4-hour": {
+  "slug": "683756-supertrend-swing-long-4-hour",
+  "title": "SuperTrend Swing Long 4-Hour Strategy",
+  "symbol": "AAPL",
+  "tf": "120m",
+  "class": "PORTABLE_DECL",
+  "price": "unknown",
+  "entry_text": "All of the following: # \"Romeo\"\n  120min Chart(close) > 120min iST (Ladder TR, sma, true, 30, 4, high/low, true)\n  120min Relative Strength Index (14, 70, 30, close) > 45\n  120min Chart(close) > 120min Simple Moving Average (80, 0, close)",
+  "exit_text": "All of the following: # \"Sierra\"\n  120min Chart(close) < 120min iST (Ladder TR, sma, true, 30, 4, high/low, true)",
+  "exits": [
+   {
+    "label": "Stop Loss",
+    "value": "Exit if lost more than 1.5% (after candle closes)."
+   },
+   {
+    "label": "Take Profit",
+    "value": "Exit if gained more than 15% (after candle closes)."
+   },
+   {
+    "label": "# Candles Passed",
+    "value": "Exit after 80 candles, for any PnL."
+   }
+  ],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": [
+   "sl",
+   "timeout",
+   "tp"
+  ]
+ },
+ "rsi-and-vwap-crossover-long-daily-strategy": {
+  "slug": "rsi-and-vwap-crossover-long-daily-strategy",
+  "title": "Momentum Scalping VWAP Long 1-Hour Strategy",
+  "symbol": "QQQ",
+  "tf": "60m",
+  "class": "PORTABLE",
+  "price": "free",
+  "entry_text": "All of the following: # \"Charlie\"\n  60min Relative Strength Index (14, 70, 30, close) > 45\n  60min Chart(close) > 60min Volume Weighted Average Price (2, 0, hlc3)\n  60min Chart(close) > 60min Exponential Moving Average (15, 0, close)",
+  "exit_text": null,
+  "exits": [
+   {
+    "label": "Take Profit",
+    "value": "Exit if gained more than 3.5% (after candle closes)."
+   },
+   {
+    "label": "Stop Loss",
+    "value": "Exit if lost more than 0.5% (after candle closes)."
+   },
+   {
+    "label": "Trailing Stop",
+    "value": "Trailing stop at 1% (after candle closes)."
+   }
+  ],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": [
+   "sl",
+   "tp",
+   "trail"
+  ]
+ },
+ "rsi-price-divergence-long-short-1-hour-strategy": {
+  "slug": "rsi-price-divergence-long-short-1-hour-strategy",
+  "title": "RSI Price Divergence Long/Short 1-Hour Strategy",
+  "symbol": "GOOG",
+  "tf": "60m",
+  "class": "PORTABLE",
+  "price": "free",
+  "entry_text": "All of the following: # \"Bravo\"\n  60min Relative Strength Index (14, 70, 30, close) > 60min Relative Strength Index (14, 70, 30, close) (5 candles ago)\n  60min Chart(close) < 60min Chart(close) (5 candles ago)\n  60min Relative Strength Index (14, 70, 30, close) < 50",
+  "exit_text": null,
+  "exits": [
+   {
+    "label": "Take Profit",
+    "value": "Exit if gained more than 6%."
+   },
+   {
+    "label": "Stop Loss",
+    "value": "Exit if lost more than 2%."
+   },
+   {
+    "label": "Trailing Stop",
+    "value": "Trailing stop at 3%."
+   }
+  ],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": [
+   "sl",
+   "tp",
+   "trail"
+  ]
+ },
+ "candlestick-reversal-long-15-min-strategy": {
+  "slug": "candlestick-reversal-long-15-min-strategy",
+  "title": "Candlestick Reversal Long 15-Min Strategy",
+  "symbol": "DIA",
+  "tf": "15m",
+  "class": "PORTABLE",
+  "price": "free",
+  "entry_text": "Any of the following: # Reversal Candle Entry 2\n  15min Doji Evolves\n  15min Hammer Evolves\n  15min Engulfing Bullish Evolves",
+  "exit_text": "Any of the following: # Reversal Candle: Exit Condition\n  15min Doji Evolves\n  15min Engulfing Bearish Evolves\n  15min Inverted Hammer Evolves",
+  "exits": [],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": []
+ },
+ "multiple-ema-crossover-long-15-min-strategy": {
+  "slug": "multiple-ema-crossover-long-15-min-strategy",
+  "title": "Multiple EMA Crossover Long 15-Min Strategy",
+  "symbol": "F",
+  "tf": "15m",
+  "class": "PORTABLE",
+  "price": "free",
+  "entry_text": "All of the following: # \"Sierra\"\n  15min GMMA (3, 5, 8, 10, 12, 15, 30, 35, 40, 45, 50, 60, sma, close, 0), Fast 1 Crosses \u2197 15min GMMA (3, 5, 8, 10, 12, 15, 30, 35, 40, 45, 50, 60, sma, close, 0), Slow 1",
+  "exit_text": "All of the following: # \"Charlie\"\n  15min GMMA (3, 5, 8, 10, 12, 15, 30, 35, 40, 45, 50, 60, sma, close, 0), Fast 1 Crosses \u2198 15min GMMA (3, 5, 8, 10, 12, 15, 30, 35, 40, 45, 50, 60, sma, close, 0), Fast 2",
+  "exits": [
+   {
+    "label": "Stop Loss",
+    "value": "Exit if lost more than 1.5%."
+   },
+   {
+    "label": "Take Profit",
+    "value": "Exit if gained more than 5%."
+   },
+   {
+    "label": "Trailing Stop",
+    "value": "Trailing stop at 3.5%."
+   }
+  ],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": [
+   "sl",
+   "tp",
+   "trail"
+  ]
+ },
+ "683752-vwap-scalper-long-30-min": {
+  "slug": "683752-vwap-scalper-long-30-min",
+  "title": "VWAP Scalper Long 30-Min Strategy",
+  "symbol": "AAPL",
+  "tf": "30m",
+  "class": "PORTABLE",
+  "price": "unknown",
+  "entry_text": "All of the following: # \"Charlie\"\n  30min Chart(close) > 30min Volume Weighted Average Price (2, 0, hlc3)\n  30min Exponential Moving Average (20, 0, close) > 30min Exponential Moving Average (50, 0, close)",
+  "exit_text": null,
+  "exits": [
+   {
+    "label": "Stop Loss",
+    "value": "Exit if lost more than 1%."
+   },
+   {
+    "label": "Take Profit",
+    "value": "Exit if gained more than 3%."
+   }
+  ],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": [
+   "sl",
+   "tp"
+  ]
+ },
+ "smoothed-ma-crossover-crypto-long-daily-strategy": {
+  "slug": "smoothed-ma-crossover-crypto-long-daily-strategy",
+  "title": "Smoothed MA Crossover Crypto Long Daily Strategy",
+  "symbol": "BTCUSDT",
+  "tf": "1d",
+  "class": "PORTABLE",
+  "price": "free",
+  "entry_text": "All of the following: # \"Tango\"\n  D Chart(close) > D Smoothed Moving Average (20, 0, close)",
+  "exit_text": "All of the following: # \"Oscar\"\n  D Chart(close) < D Smoothed Moving Average (20, 0, close)",
+  "exits": [],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": []
+ },
+ "pre-earnings-momentum-long-daily-strategy": {
+  "slug": "pre-earnings-momentum-long-daily-strategy",
+  "title": "Pre-Earnings Momentum Long Daily Strategy",
+  "symbol": "NFLX",
+  "tf": "1d",
+  "class": "NO_DATA",
+  "price": "free",
+  "reason": "no data source in this repo"
+ },
+ "rsi-bullish-crossover-long-daily-strategy": {
+  "slug": "rsi-bullish-crossover-long-daily-strategy",
+  "title": "RSI Bullish Crossover Long Daily Strategy",
+  "symbol": "QQQ",
+  "tf": "1d",
+  "class": "PORTABLE",
+  "price": "free",
+  "entry_text": "All of the following: # \"Whiskey\"\n  D Relative Strength Index (2, 50, 45, close) < 5",
+  "exit_text": "All of the following: # \"Golf\"\n  D Relative Strength Index (2, 50, 45, close) > 95",
+  "exits": [
+   {
+    "label": "Stop Loss",
+    "value": "Exit if lost more than 4% (after candle closes)."
+   }
+  ],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": [
+   "sl"
+  ]
+ },
+ "vwap-crossover-long-15-min-strategy": {
+  "slug": "vwap-crossover-long-15-min-strategy",
+  "title": "VWAP Crossover Long 15-Min Strategy",
+  "symbol": "QQQ",
+  "tf": "15m",
+  "class": "PORTABLE",
+  "price": "free",
+  "entry_text": "All of the following: # \"X-ray\"\n  15min Volume-Weighted Moving Average (8, 0, close) Crosses \u2197 15min Volume-Weighted Moving Average (50, 0, close)",
+  "exit_text": "All of the following: # \"Victor\"\n  15min Volume-Weighted Moving Average (8, 0, close) Crosses \u2198 15min Volume-Weighted Moving Average (50, 0, close)",
+  "exits": [
+   {
+    "label": "Stop Loss",
+    "value": "Exit if lost more than 0.4%."
+   }
+  ],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": [
+   "sl"
+  ]
+ },
+ "ripster-cloud-crossover-long-15-min-strategy": {
+  "slug": "ripster-cloud-crossover-long-15-min-strategy",
+  "title": "Ripster Cloud Crossover Long 15-Min Strategy",
+  "symbol": "ADBE",
+  "tf": "15m",
+  "class": "PORTABLE",
+  "price": "free",
+  "entry_text": "All of the following: # \"Hotel\"\n  15min MA Cloud by Ripster (EMA, 8, 21, 0, close), MA1 Crosses \u2197 15min MA Cloud by Ripster (EMA, 8, 21, 0, close), MA2",
+  "exit_text": "All of the following: # \"Golf\"\n  15min MA Cloud by Ripster (EMA, 8, 21, 0, close), MA1 Crosses \u2198 15min MA Cloud by Ripster (EMA, 8, 21, 0, close), MA2",
+  "exits": [
+   {
+    "label": "Stop Loss",
+    "value": "Exit if lost more than 1.5%."
+   }
+  ],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": [
+   "sl"
+  ]
+ },
+ "68371c-supertrend-scalper-long-30-min": {
+  "slug": "68371c-supertrend-scalper-long-30-min",
+  "title": "SuperTrend Scalper Long 30-Min Strategy",
+  "symbol": "QQQ",
+  "tf": "30m",
+  "class": "PORTABLE_DECL",
+  "price": "unknown",
+  "entry_text": "All of the following: # \"Juliett\"\n  30min Chart(close) > 30min iST (Ladder TR, sma, true, 20, 3, high/low, true)\n  30min Relative Strength Index (14, 70, 30, close) > 50\n  30min Chart(close) > 30min Simple Moving Average (90, 0, close)",
+  "exit_text": "All of the following: # \"Mike\"\n  30min Chart(close) < 30min iST (Ladder TR, sma, true, 20, 4, high/low, true)",
+  "exits": [
+   {
+    "label": "Stop Loss",
+    "value": "Exit if lost more than 1% (after candle closes)."
+   },
+   {
+    "label": "# Candles Passed",
+    "value": "Exit after 90 candles, for any PnL."
+   },
+   {
+    "label": "Take Profit",
+    "value": "Exit if gained more than 4.5% (after candle closes)."
+   }
+  ],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": [
+   "sl",
+   "timeout",
+   "tp"
+  ]
+ },
+ "simple-trailing-stop-long-1-hour-strategy": {
+  "slug": "simple-trailing-stop-long-1-hour-strategy",
+  "title": "Simple Trailing Stop Long 1-Hour Strategy",
+  "symbol": "AAPL",
+  "tf": "60m",
+  "class": "PORTABLE",
+  "price": "free",
+  "entry_text": "All of the following: # Webster Power Trend Entry\n  60min Exponential Moving Average (21, 0, close) > 60min Simple Moving Average (50, 0, close)\n  60min Exponential Moving Average (21, 0, close) (1 candles ago) > 60min Simple Moving Average (50, 0, close) (1 candles ago)\n  60min Exponential Moving Average (21, 0, close) (2 candles ago) > 60min Simple Moving Average (50, 0, close) (2 candles ago)\n  60min Exponential Moving Average (21, 0, close) (3 candles ago) > 60min Simple Moving Average (50, 0, close) (3 candles ago)\n  60min Exponential Moving Average (21, 0, close) (4 candles ago) > 60min Simple Moving Average (50, 0, close) (4 candles ago)\n  60min Chart(low) > 60min Exponential Moving Average (21, 0, close)\n  60min Chart(low) (1 candles ago) > 60min Exponential Moving Average (21, 0, close) (1 candles ago)\n  60min Chart(low) (2 candles ago) > 60min Exponential Moving Average (21, 0, close) (2 candles ago)\n  60min Chart(low) (3 candles ago) > 60min Exponential Moving Average (21, 0, close) (3 candles ago)\n  60min Chart(low) (4 candles ago) > 60min Exponential Moving Average (21, 0, close) (4 candles ago)\n  60min Chart(low) (5 candles ago) > 60min Exponential Moving Average (21, 0, close) (5 candles ago)\n  60min Chart(low) (6 candles ago) > 60min Exponential Moving Average (21, 0, close) (6 candles ago)\n  60min Chart(low) (7 candles ago) > 60min Exponential Moving Average (21, 0, close) (7 candles ago)\n  60min Chart(low) (8 candles ago) > 60min Exponential Moving Average (21, 0, close) (8 candles ago)\n  60min Chart(low) (9 candles ago) > 60min Exponential Moving Average (21, 0, close) (9 candles ago)\n  60min Simple Moving Average (50, 0, close) > 60min Simple Moving Average (50, 0, close) (1 candles ago)\n  60min Chart(close) > 60min Chart(open)\n  60min Volume (20, SMA), MA > 1000000\n  60min Chart(close) > 20",
+  "exit_text": null,
+  "exits": [
+   {
+    "label": "Stop Loss",
+    "value": "Exit if lost more than 4.5% (after candle closes)."
+   },
+   {
+    "label": "Trailing Stop",
+    "value": "Trailing stop at 6% (after candle closes)."
+   },
+   {
+    "label": "Take Profit",
+    "value": "Exit if gained more than 25% (after candle closes)."
+   }
+  ],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": [
+   "sl",
+   "tp",
+   "trail"
+  ]
+ },
+ "683757-any-bullish-ma-cross-long-1-hour": {
+  "slug": "683757-any-bullish-ma-cross-long-1-hour",
+  "title": "Any Bullish MA Cross Long 1-Hour Strategy",
+  "symbol": "SPY",
+  "tf": "60m",
+  "class": "PORTABLE",
+  "price": "unknown",
+  "entry_text": "Any of the following: # Sierra\n  60min Exponential Moving Average (8, 0, close) Crosses \u2197 60min Exponential Moving Average (21, 0, close)\n  60min Simple Moving Average (5, 0, close) Crosses \u2197 60min Simple Moving Average (20, 0, close)\n  60min Simple Moving Average (20, 0, close) Crosses \u2197 60min Simple Moving Average (50, 0, close)",
+  "exit_text": "All of the following: # Echo\n  60min Chart(close) < 60min Simple Moving Average (100, 0, close)\n  60min Simple Moving Average (5, 0, close) Crosses \u2198 60min Simple Moving Average (20, 0, close)",
+  "exits": [
+   {
+    "label": "# Candles Passed",
+    "value": "Exit after 155 candles, for any PnL."
+   }
+  ],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": [
+   "timeout"
+  ]
+ },
+ "68371f-earnings-run-up-long-daily": {
+  "slug": "68371f-earnings-run-up-long-daily",
+  "title": "Earnings Run Up Long Daily Strategy",
+  "symbol": "NVDA",
+  "tf": "1d",
+  "class": "NO_DATA",
+  "price": "unknown",
+  "reason": "no data source in this repo"
+ },
+ "squeeze-entry-long-1-hour-strategy": {
+  "slug": "squeeze-entry-long-1-hour-strategy",
+  "title": "Squeeze Entry Long 1-Hour Strategy",
+  "symbol": "QQQ",
+  "tf": "60m",
+  "class": "PORTABLE",
+  "price": "free",
+  "entry_text": "All of the following: # \"Whiskey\"\n  60min Chart(close) > 60min Chart(open)\n  60min Bollinger Bands \u00ae (20, 2, 2, 0, close), Up (1 candles ago) < 60min Keltner Channel (20, SMA, 10, 2, 0, close), Up (1 candles ago)\n  60min Bollinger Bands \u00ae (20, 2, 2, 0, close), Up < 60min Keltner Channel (20, SMA, 10, 2, 0, close), Up\n  60min Bollinger Bands \u00ae (20, 2, 2, 0, close), Low (1 candles ago) > 60min Keltner Channel (20, SMA, 10, 2, 0, close), Low (1 candles ago)\n  60min Bollinger Bands \u00ae (20, 2, 2, 0, close), Low > 60min Keltner Channel (20, SMA, 10, 2, 0, close), Low\n  60min Bollinger Bands \u00ae (20, 2, 2, 0, close), Up (2 candles ago) < 60min Keltner Channel (20, SMA, 10, 2, 0, close), Up (2 candles ago)\n  60min Bollinger Bands \u00ae (20, 2, 2, 0, close), Low (2 candles ago) > 60min Keltner Channel (20, SMA, 10, 2, 0, close), Low (2 candles ago)\n  60min Relative Volume (10, SMA, 1) \u2265 1\n  60min Average True Range (20) < 5",
+  "exit_text": null,
+  "exits": [
+   {
+    "label": "Take Profit",
+    "value": "Exit if gained more than 14% (after candle closes)."
+   },
+   {
+    "label": "Stop Loss",
+    "value": "Exit if lost more than 1% (after candle closes)."
+   }
+  ],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": [
+   "sl",
+   "tp"
+  ]
+ },
+ "rsi-and-bollinger-bands-long-daily-strategy": {
+  "slug": "rsi-and-bollinger-bands-long-daily-strategy",
+  "title": "RSI and Bollinger Bands Long Daily Strategy",
+  "symbol": "CAT",
+  "tf": "1d",
+  "class": "PORTABLE",
+  "price": "free",
+  "entry_text": "All of the following: # \"Golf\"\n  D RSI with Bollinger Bands\u00ae (14, 20, 2, 2, close), RSI Crosses \u2197 D RSI with Bollinger Bands\u00ae (14, 20, 2, 2, close), BB/Low",
+  "exit_text": "All of the following: # \"Zulu\"\n  D RSI with Bollinger Bands\u00ae (14, 20, 2, 2, close), RSI Crosses \u2198 D RSI with Bollinger Bands\u00ae (10, 20, 2, 2, hl2), BB/Up",
+  "exits": [
+   {
+    "label": "Stop Loss",
+    "value": "Exit if lost more than 5%."
+   },
+   {
+    "label": "Trailing Stop",
+    "value": "Trailing stop at 5%."
+   }
+  ],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": [
+   "sl",
+   "trail"
+  ]
+ },
+ "68375a-sell-in-may-and-go-away-long-monthly": {
+  "slug": "68375a-sell-in-may-and-go-away-long-monthly",
+  "title": "Sell In May and Go Away Long Monthly Strategy",
+  "symbol": "SPY",
+  "tf": "1M",
+  "class": "PORTABLE",
+  "price": "unknown",
+  "entry_text": "Any of the following: # Hotel\n  M Date&time, Month of year = 9",
+  "exit_text": "All of the following: # Kilo\n  M Date&time, Month of year = 6",
+  "exits": [],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": []
+ },
+ "6a2a12-opening-hour-adf-z-long": {
+  "slug": "6a2a12-opening-hour-adf-z-long",
+  "title": "Opening Hour ADF Z Long",
+  "symbol": "TSLA",
+  "tf": "60m",
+  "class": "NOT_PORTABLE",
+  "price": "paid",
+  "reason": "custom TrendSpider indicator, internals not published"
+ },
+ "6863f6-bullish-fakeout-1-hour-long": {
+  "slug": "6863f6-bullish-fakeout-1-hour-long",
+  "title": "Bullish Fakeout 1-Hour Long Strategy",
+  "symbol": "BKNG",
+  "tf": "60m",
+  "class": "NOT_PORTABLE",
+  "price": "unknown",
+  "reason": "custom TrendSpider indicator, internals not published"
+ },
+ "hma-sma-crossover-long-30-min-strategy": {
+  "slug": "hma-sma-crossover-long-30-min-strategy",
+  "title": "HMA-SMA Crossover Long 30-Min Strategy",
+  "symbol": "CMG",
+  "tf": "30m",
+  "class": "PORTABLE",
+  "price": "free",
+  "entry_text": "All of the following: # \"India\"\n  30min Hull Moving Average (9, 0, close) Crosses \u2197 30min Simple Moving Average (21, 0, close)",
+  "exit_text": "All of the following: # \"Sierra\"\n  30min Hull Moving Average (9, 0, close) Crosses \u2198 30min Simple Moving Average (21, 0, close)",
+  "exits": [
+   {
+    "label": "Stop Loss",
+    "value": "Exit if lost more than 1%."
+   },
+   {
+    "label": "Trailing Stop",
+    "value": "Trailing stop at 3%."
+   }
+  ],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": [
+   "sl",
+   "trail"
+  ]
+ },
+ "moving-average-forex-long-65-min-strategy": {
+  "slug": "moving-average-forex-long-65-min-strategy",
+  "title": "Moving Average Forex Long 65-Min Strategy",
+  "symbol": "EUR",
+  "tf": "65m",
+  "class": "NO_DATA_FOREIGN",
+  "price": "free",
+  "reason": "no data source in this repo"
+ },
+ "68375b-ichimoku-oversold-long-30-min": {
+  "slug": "68375b-ichimoku-oversold-long-30-min",
+  "title": "Ichimoku Oversold Long 30-Min Strategy",
+  "symbol": "QQQ",
+  "tf": "30m",
+  "class": "PORTABLE",
+  "price": "unknown",
+  "entry_text": "All of the following: # \"November\"\n  30min Chart(close) < 30min Ichimoku Cloud (9, 26, 26, 52), Senkou A\n  30min Chart(close) < 30min Ichimoku Cloud (9, 26, 26, 52), Senkou B\n  30min Chart(close) < 30min Ichimoku Cloud (9, 26, 26, 52), Kijun-Sen\n  30min Chart(close) < 30min Ichimoku Cloud (9, 26, 26, 52), Tenkan-Sen\n  30min Ichimoku Cloud (9, 26, 26, 52), Senkou B > 30min Ichimoku Cloud (9, 26, 26, 52), Kijun-Sen\n  30min Relative Strength Index (14, 70, 30, close) < 60\n  30min Chart(close) > 30min Range (250, 0), Low (1 candles ago)",
+  "exit_text": "All of the following: # \"Yankee\"\n  30min Ichimoku Cloud (9, 26, 26, 52), Senkou A > 30min Ichimoku Cloud (9, 26, 26, 52), Senkou B\n  30min Ichimoku Cloud (9, 26, 26, 52), Senkou A > 30min Ichimoku Cloud (9, 26, 26, 52), Tenkan-Sen\n  30min Ichimoku Cloud (9, 26, 26, 52), Tenkan-Sen > 30min Ichimoku Cloud (9, 26, 26, 52), Kijun-Sen\n  30min Chart(close) > 30min Ichimoku Cloud (9, 26, 26, 52), Senkou A",
+  "exits": [
+   {
+    "label": "Stop Loss",
+    "value": "Exit if lost more than 0.5% (after candle closes)."
+   },
+   {
+    "label": "Take Profit",
+    "value": "Exit if gained more than 4% (after candle closes)."
+   }
+  ],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": [
+   "sl",
+   "tp"
+  ]
+ },
+ "68375b-nflx-and-chats-long-1-hour": {
+  "slug": "68375b-nflx-and-chats-long-1-hour",
+  "title": "NFLX and CHATS Long 1-Hour Strategy",
+  "symbol": "NFLX",
+  "tf": "60m",
+  "class": "NOT_PORTABLE",
+  "price": "unknown",
+  "reason": "custom TrendSpider indicator, internals not published"
+ },
+ "inside-bar-breakout-long-1-hour-strategy": {
+  "slug": "inside-bar-breakout-long-1-hour-strategy",
+  "title": "Inside Bar Breakout Long 1-Hour Strategy",
+  "symbol": "AMZN",
+  "tf": "60m",
+  "class": "PORTABLE",
+  "price": "free",
+  "entry_text": "All of the following: # \"Delta\"\n  60min Inside Bar (1) (thestrat) Evolves (1 candles ago)\n  60min Chart(close) > 60min Chart(high) (1 candles ago)",
+  "exit_text": null,
+  "exits": [
+   {
+    "label": "Take Profit",
+    "value": "Exit if gained more than 12% (after candle closes)."
+   },
+   {
+    "label": "Trailing Stop",
+    "value": "Trailing stop at 3% (after candle closes)."
+   }
+  ],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": [
+   "tp",
+   "trail"
+  ]
+ },
+ "slow-ma-bollinger-band-long-1-hour-strategy": {
+  "slug": "slow-ma-bollinger-band-long-1-hour-strategy",
+  "title": "Slow MA Bollinger Band Long 1-Hour Strategy",
+  "symbol": "AMZN",
+  "tf": "60m",
+  "class": "PORTABLE_DECL",
+  "price": "free",
+  "entry_text": "All of the following: # \"Tango\"\n  60min TDI (21, 34, 1.618, 1.618, 2, 7, 30, 50, 70, close), Slow MA Crosses \u2197 60min TDI (21, 34, 1.618, 1.618, 2, 7, 30, 50, 70, close), BB/Mid\n  60min TDI (21, 34, 1.618, 1.618, 2, 7, 30, 50, 70, close), BB/Up > 50",
+  "exit_text": "Any of the following: # \"X-ray\"\n  60min TDI (21, 34, 1.618, 1.618, 2, 7, 30, 50, 70, close), Slow MA Crosses \u2198 60min TDI (21, 34, 1.618, 1.618, 2, 7, 30, 50, 70, close), BB/Mid",
+  "exits": [],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": []
+ },
+ "bollinger-keltner-squeeze-ttm-long-daily-strategy": {
+  "slug": "bollinger-keltner-squeeze-ttm-long-daily-strategy",
+  "title": "Bollinger-Keltner Squeeze (TTM) Long Daily Strategy",
+  "symbol": "GOOG",
+  "tf": "120m",
+  "class": "PORTABLE",
+  "price": "free",
+  "entry_text": "All of the following: # \"Yankee\"\n  120min Bollinger Bands \u00ae (20, 2, 2, 0, close), Up Crosses \u2197 120min Keltner Channel (20, SMA, 10, 2, 0, close), Up",
+  "exit_text": "All of the following: # \"Papa\"\n  120min Bollinger Bands \u00ae (20, 2, 2, 0, close), Up Crosses \u2198 120min Keltner Channel (20, SMA, 10, 2, 0, close), Up",
+  "exits": [],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": []
+ },
+ "sma-pullback-bullish-long-30-min-strategy": {
+  "slug": "sma-pullback-bullish-long-30-min-strategy",
+  "title": "SMA Pullback Bullish Long 30-Min Strategy",
+  "symbol": "TSLA",
+  "tf": "30m",
+  "class": "PORTABLE",
+  "price": "free",
+  "entry_text": "All of the following: # \"Lima\"\n  30min Chart(close) > 30min Exponential Moving Average (21, 0, close) (1 candles ago)\n  30min Chart(close) is within range of \u00b1 0.2 % from 30min Exponential Moving Average (21, 0, close)\n  30min Chart(close) > 30min Exponential Moving Average (40, 0, close)",
+  "exit_text": null,
+  "exits": [
+   {
+    "label": "Take Profit",
+    "value": "Exit if gained more than 10% (after candle closes)."
+   },
+   {
+    "label": "Trailing Stop",
+    "value": "Trailing stop at 2.5% (after candle closes)."
+   }
+  ],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": [
+   "tp",
+   "trail"
+  ]
+ },
+ "lower-bollinger-breakthrough-short-1-hour-strategy": {
+  "slug": "lower-bollinger-breakthrough-short-1-hour-strategy",
+  "title": "Lower Bollinger Breakthrough Short 1-Hour Strategy",
+  "symbol": "TSLA",
+  "tf": "60m",
+  "class": "PORTABLE",
+  "price": "free",
+  "entry_text": "All of the following: # \"Echo\"\n  60min Exponential Moving Average (20, 0, close) < 60min Exponential Moving Average (50, 0, close)\n  60min Chart Break Through 60min Bollinger Bands \u00ae (20, 2, 2, 0, close), Low",
+  "exit_text": null,
+  "exits": [
+   {
+    "label": "Take Profit",
+    "value": "Exit if gained more than 12%."
+   },
+   {
+    "label": "Stop Loss",
+    "value": "Exit if lost more than 4%."
+   }
+  ],
+  "side": -1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": [
+   "sl",
+   "tp"
+  ]
+ },
+ "683721-blood-in-the-streets-long-weekly": {
+  "slug": "683721-blood-in-the-streets-long-weekly",
+  "title": "Blood in the Streets Long Weekly Strategy",
+  "symbol": "QQQ",
+  "tf": "1w",
+  "class": "PORTABLE",
+  "price": "unknown",
+  "entry_text": "All of the following: # Hotel\n  W Range (20, 0), High > W Chart(close) by at least 10 %",
+  "exit_text": null,
+  "exits": [
+   {
+    "label": "# Candles Passed",
+    "value": "Exit after 24 candles, for any PnL."
+   }
+  ],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": [
+   "timeout"
+  ]
+ },
+ "bollinger-rsi-reversal-short-30-min-strategy": {
+  "slug": "bollinger-rsi-reversal-short-30-min-strategy",
+  "title": "Bollinger-RSI Reversal Short 30-Min Strategy",
+  "symbol": "SQ",
+  "tf": "30m",
+  "class": "PORTABLE",
+  "price": "free",
+  "entry_text": "All of the following: # \"Charlie\"\n  30min Chart(close) < 30min Bollinger Bands \u00ae (20, 2, 2, 0, close), Low\n  30min Relative Strength Index (14, 70, 30, close) < 50",
+  "exit_text": "All of the following: # \"Lima\"\n  30min Chart(close) > 30min Bollinger Bands \u00ae (20, 2, 2, 0, close), Mid",
+  "exits": [
+   {
+    "label": "Stop Loss",
+    "value": "Exit if lost more than 5% (after candle closes)."
+   },
+   {
+    "label": "Take Profit",
+    "value": "Exit if gained more than 15% (after candle closes)."
+   }
+  ],
+  "side": -1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": [
+   "sl",
+   "tp"
+  ]
+ },
+ "6a8d02-bull-trend-pullback-soxl-tqqq": {
+  "slug": "6a8d02-bull-trend-pullback-soxl-tqqq",
+  "title": "Bull Trend Pullback SOXL/TQQQ",
+  "symbol": "SOXL",
+  "tf": "1d",
+  "class": "NOT_PORTABLE",
+  "price": "unknown",
+  "reason": "custom TrendSpider indicator, internals not published"
+ },
+ "mid-donchian-buy-long-30-min-strategy": {
+  "slug": "mid-donchian-buy-long-30-min-strategy",
+  "title": "Mid-Donchian Buy Long 30-Min Strategy",
+  "symbol": "NVDA",
+  "tf": "30m",
+  "class": "PORTABLE",
+  "price": "free",
+  "entry_text": "All of the following: # PA Entry\n  30min Donchian Channels (3, 0), Low > 30min Donchian Channels (13, 0), Low\n  30min Donchian Channels (3, 0), Up \u2265 30min Donchian Channels (13, 0), Up (1 candles ago)",
+  "exit_text": "All of the following: # Example\n  30min Donchian Channels (3, 0), Up < 30min Donchian Channels (13, 0), Up\n  30min Donchian Channels (3, 0), Low \u2264 30min Donchian Channels (13, 0), Low (1 candles ago)",
+  "exits": [],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": []
+ },
+ "dual-bollinger-band-forex-long-daily-strategy": {
+  "slug": "dual-bollinger-band-forex-long-daily-strategy",
+  "title": "Dual Bollinger Band Forex Long Daily Strategy",
+  "symbol": "EUR",
+  "tf": "1d",
+  "class": "NO_DATA_FOREIGN",
+  "price": "free",
+  "reason": "no data source in this repo"
+ },
+ "donchian-channel-bounce-long-short-various-strategy": {
+  "slug": "donchian-channel-bounce-long-short-various-strategy",
+  "title": "Donchian Channel Bounce Long/Short Various Strategy",
+  "symbol": "QQQ",
+  "tf": "15m",
+  "class": "PORTABLE",
+  "price": "free",
+  "entry_text": "All of the following: # PA Entry\n  15min Chart Bounce Off 15min Donchian Channels (20, 0), Low",
+  "exit_text": null,
+  "exits": [
+   {
+    "label": "Take Profit",
+    "value": "Exit if gained more than 1%."
+   },
+   {
+    "label": "Stop Loss",
+    "value": "Exit if lost more than 1%."
+   }
+  ],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": [
+   "sl",
+   "tp"
+  ]
+ },
+ "lsma-vwap-crossover-long-5-min-strategy": {
+  "slug": "lsma-vwap-crossover-long-5-min-strategy",
+  "title": "LSMA-VWAP Crossover Long 5-Min Strategy",
+  "symbol": "CRM",
+  "tf": "5m",
+  "class": "PORTABLE",
+  "price": "free",
+  "entry_text": "All of the following: # \"Zulu\"\n  5min Least Squares Moving Average (25, 0, close) Crosses \u2197 5min Volume Weighted Average Price (14, 0, hlc3)",
+  "exit_text": "All of the following: # \"X-ray\"\n  5min Least Squares Moving Average (25, 0, close) Crosses \u2198 5min Volume Weighted Average Price (14, 0, hlc3)",
+  "exits": [],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": []
+ },
+ "68375e-donchian-channel-long-30-min": {
+  "slug": "68375e-donchian-channel-long-30-min",
+  "title": "Donchian Channel Long 30-Min Strategy",
+  "symbol": "GOOG",
+  "tf": "30m",
+  "class": "PORTABLE",
+  "price": "unknown",
+  "entry_text": "All of the following: # PA Entry\n  30min Chart Bounce Off 30min Donchian Channels (20, 0), Low",
+  "exit_text": null,
+  "exits": [
+   {
+    "label": "Take Profit",
+    "value": "Exit if gained more than 4%."
+   },
+   {
+    "label": "Stop Loss",
+    "value": "Exit if lost more than 1%."
+   }
+  ],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": [
+   "sl",
+   "tp"
+  ]
+ },
+ "sma-crossover-short-daily-strategy": {
+  "slug": "sma-crossover-short-daily-strategy",
+  "title": "SMA Crossover Short Daily Strategy",
+  "symbol": "SPY",
+  "tf": "1d",
+  "class": "PORTABLE",
+  "price": "free",
+  "entry_text": "All of the following: # \"Mike\"\n  D Simple Moving Average (50, 0, close) Crosses \u2198 D Simple Moving Average (200, 0, close)",
+  "exit_text": "All of the following: # \"Charlie\"\n  D Simple Moving Average (50, 0, close) Crosses \u2197 D Simple Moving Average (200, 0, close)",
+  "exits": [],
+  "side": -1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": []
+ },
+ "6aa1ca-daily-stock-pick-vwap-ema-momentum": {
+  "slug": "6aa1ca-daily-stock-pick-vwap-ema-momentum",
+  "title": "Daily Stock Pick \u2013 VWAP EMA Momentum",
+  "symbol": "AAPL",
+  "tf": "240m",
+  "class": "PORTABLE",
+  "price": "unknown",
+  "entry_text": "All of the following: # Price above VWAP and 9 EMA\n  240min Chart(close) > 240min VWAP(14,bars)\n  240min Chart(close) > 240min EMA(9,bars)",
+  "exit_text": "All of the following: # Close below VWAP and 9 EMA\n  240min Chart(close) < 240min VWAP(14,bars)\n  240min Chart(close) < 240min EMA(9,bars)",
+  "exits": [],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": []
+ },
+ "twap-crossover-long-5-min-strategy": {
+  "slug": "twap-crossover-long-5-min-strategy",
+  "title": "TWAP Crossover Long 5-Min Strategy",
+  "symbol": "XLE",
+  "tf": "5m",
+  "class": "PORTABLE",
+  "price": "free",
+  "entry_text": "All of the following: # \"Hotel\"\n  5min Chart(close) > 5min Time Weighted Average Price (ohlc4, 0), Previous day\n  5min Chart(close) > 5min Time Weighted Average Price (ohlc4, 0), Current\n  5min Time Weighted Average Price (ohlc4, 0), Current > 5min Time Weighted Average Price (ohlc4, 0), Previous day",
+  "exit_text": "All of the following: # \"Yankee\"\n  5min Chart(close) < 5min Time Weighted Average Price (ohlc4, 0), Current",
+  "exits": [],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": []
+ },
+ "hammer-volume-and-ema-long-1-hour-strategy": {
+  "slug": "hammer-volume-and-ema-long-1-hour-strategy",
+  "title": "Hammer Volume and EMA Long 1-Hour Strategy",
+  "symbol": "BABA",
+  "tf": "60m",
+  "class": "PORTABLE",
+  "price": "free",
+  "entry_text": "All of the following: # \"November\"\n  60min Hammer Evolves (1 candles ago)\n  60min Relative Volume (20, SMA, 1) > 2\n  60min Chart(close) > 60min Exponential Moving Average (8, 0, close)",
+  "exit_text": "All of the following: # \"Golf\"\n  60min Chart(close) < 60min Exponential Moving Average (8, 0, close)",
+  "exits": [
+   {
+    "label": "Trailing Stop",
+    "value": "Trailing stop at 3%."
+   }
+  ],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": [
+   "trail"
+  ]
+ },
+ "tema-crossover-long-30-min-strategy": {
+  "slug": "tema-crossover-long-30-min-strategy",
+  "title": "TEMA Crossover Long 30-Min Strategy",
+  "symbol": "QQQ",
+  "tf": "30m",
+  "class": "PORTABLE",
+  "price": "free",
+  "entry_text": "All of the following: # \"Lima\"\n  30min Exponential Moving Average, Triple (25, 0, close) Crosses \u2197 30min Exponential Moving Average, Triple (50, 0, close)",
+  "exit_text": "All of the following: # \"Delta\"\n  30min Exponential Moving Average, Triple (25, 0, close) Crosses \u2198 30min Exponential Moving Average, Triple (50, 0, close)",
+  "exits": [],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": []
+ },
+ "mesa-adaptive-long-1-hour-strategy": {
+  "slug": "mesa-adaptive-long-1-hour-strategy",
+  "title": "MESA Adaptive Long 1-Hour Strategy",
+  "symbol": "DIA",
+  "tf": "60m",
+  "class": "PORTABLE",
+  "price": "free",
+  "entry_text": "All of the following: # \"Juliett\"\n  60min MESA Adaptive Moving Average (0.5, 0.05, 0, close), MAMA Crosses \u2197 60min MESA Adaptive Moving Average (0.5, 0.05, 0, close), FAMA",
+  "exit_text": "All of the following: # \"Victor\"\n  60min MESA Adaptive Moving Average (0.5, 0.05, 0, close), MAMA Crosses \u2198 60min MESA Adaptive Moving Average (0.5, 0.05, 0, close), FAMA",
+  "exits": [],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": []
+ },
+ "relative-volume-spike-below-ema-long-15-min-strategy": {
+  "slug": "relative-volume-spike-below-ema-long-15-min-strategy",
+  "title": "Relative Volume Spike Below EMA Long 15-Min Strategy",
+  "symbol": "AAPL",
+  "tf": "15m",
+  "class": "PORTABLE",
+  "price": "free",
+  "entry_text": "All of the following: # RVOL Entry\n  15min Relative Volume (20, SMA, 1) > 3\n  15min Chart(close) < 15min Exponential Moving Average (8, 0, close)",
+  "exit_text": null,
+  "exits": [
+   {
+    "label": "Stop Loss",
+    "value": "Exit if lost more than 1.5% (after candle closes)."
+   },
+   {
+    "label": "Take Profit",
+    "value": "Exit if gained more than 5% (after candle closes)."
+   },
+   {
+    "label": "Trailing Stop",
+    "value": "Trailing stop at 2% (after candle closes)."
+   }
+  ],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": [
+   "sl",
+   "tp",
+   "trail"
+  ]
+ },
+ "ema-crossover-and-sar-long-65-min-strategy": {
+  "slug": "ema-crossover-and-sar-long-65-min-strategy",
+  "title": "EMA Crossover and SAR Long 65-Min Strategy",
+  "symbol": "MSFT",
+  "tf": "65m",
+  "class": "PORTABLE",
+  "price": "free",
+  "entry_text": "All of the following: # \"Mike\"\n  65min Exponential Moving Average (8, 0, close) Crosses \u2197 65min Exponential Moving Average (15, 0, close)",
+  "exit_text": "All of the following: # \"Quebec\"\n  65min Parabolic SAR (0.02, 0.02, 0.2, 0) > 65min Chart(close)",
+  "exits": [],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": []
+ },
+ "sma-crossover-long-daily-strategy": {
+  "slug": "sma-crossover-long-daily-strategy",
+  "title": "SMA Crossover Long Daily Strategy",
+  "symbol": "SPY",
+  "tf": "1d",
+  "class": "PORTABLE",
+  "price": "free",
+  "entry_text": "All of the following: # \"Mike\"\n  D Simple Moving Average (50, 0, close) Crosses \u2197 D Simple Moving Average (200, 0, close)",
+  "exit_text": "All of the following: # \"Charlie\"\n  D Simple Moving Average (50, 0, close) Crosses \u2198 D Simple Moving Average (200, 0, close)",
+  "exits": [],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": []
+ },
+ "obv-positive-trend-long-65-min-strategy": {
+  "slug": "obv-positive-trend-long-65-min-strategy",
+  "title": "OBV Positive Trend Long 65-Min Strategy",
+  "symbol": "JPM",
+  "tf": "65m",
+  "class": "PORTABLE",
+  "price": "free",
+  "entry_text": "All of the following: # \"Charlie\"\n  65min Anchored OBV (week to date, yes), Line Crosses \u2197 0",
+  "exit_text": "All of the following: # \"Oscar\"\n  65min Anchored OBV (week to date, yes), Line Crosses \u2198 0",
+  "exits": [
+   {
+    "label": "Take Profit",
+    "value": "Exit if gained more than 5%."
+   },
+   {
+    "label": "# Candles Passed",
+    "value": "Exit after 200 candles, for any PnL."
+   }
+  ],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": [
+   "timeout",
+   "tp"
+  ]
+ },
+ "hilbert-transform-reversal-long-65-min-strategy": {
+  "slug": "hilbert-transform-reversal-long-65-min-strategy",
+  "title": "Hilbert Transform Reversal Long 65-Min Strategy",
+  "symbol": "TSLA",
+  "tf": "65m",
+  "class": "PORTABLE",
+  "price": "free",
+  "entry_text": "All of the following: # \"Alpha\"\n  65min Chart(close) > 65min Hilbert Transform (0, close)",
+  "exit_text": "All of the following: # \"Oscar\"\n  65min Chart(close) < 65min Hilbert Transform (0, close)",
+  "exits": [
+   {
+    "label": "Stop Loss",
+    "value": "Exit if lost more than 3%."
+   }
+  ],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": [
+   "sl"
+  ]
+ },
+ "keltner-bounce-long-daily-strategy": {
+  "slug": "keltner-bounce-long-daily-strategy",
+  "title": "Keltner Bounce Long Daily Strategy",
+  "symbol": "FANG",
+  "tf": "1d",
+  "class": "PORTABLE",
+  "price": "free",
+  "entry_text": "All of the following: # \"November\"\n  D Chart(close) > D Keltner Channel (20, SMA, 10, 2, 0, close), Low\n  Any of the following:\n      D Chart Touch D Keltner Channel (20, SMA, 10, 2, 0, close), Low\n      D Chart Bounce Off D Keltner Channel (20, SMA, 10, 2, 0, close), Low\n      D Chart Break Through D Keltner Channel (20, SMA, 10, 2, 0, close), Low",
+  "exit_text": null,
+  "exits": [
+   {
+    "label": "Take Profit",
+    "value": "Exit if gained more than 10%."
+   },
+   {
+    "label": "Stop Loss",
+    "value": "Exit if lost more than 4%."
+   }
+  ],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": [
+   "sl",
+   "tp"
+  ]
+ },
+ "ema-crossover-long-daily-strategy": {
+  "slug": "ema-crossover-long-daily-strategy",
+  "title": "EMA Crossover Long Daily Strategy",
+  "symbol": "AAPL",
+  "tf": "1d",
+  "class": "PORTABLE",
+  "price": "free",
+  "entry_text": "All of the following: # \"Delta\"\n  D Exponential Moving Average (8, 0, close) Crosses \u2197 D Exponential Moving Average (21, 0, close)",
+  "exit_text": "All of the following: # \"Oscar\"\n  D Exponential Moving Average (8, 0, close) Crosses \u2198 D Exponential Moving Average (21, 0, close)",
+  "exits": [],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": []
+ },
+ "sma-and-stochastic-long-daily-strategy": {
+  "slug": "sma-and-stochastic-long-daily-strategy",
+  "title": "SMA and Stochastic Long Daily Strategy",
+  "symbol": "SBUX",
+  "tf": "1d",
+  "class": "PORTABLE",
+  "price": "free",
+  "entry_text": "All of the following: # \"Quebec\"\n  D Stochastic (14, 3, 14, 3, 80, 20), K Crosses \u2197 D Stochastic (14, 3, 14, 3, 80, 20), D\n  D Chart(low) > D Simple Moving Average (100, 0, close)",
+  "exit_text": "All of the following: # \"November\"\n  D Chart(close) < D Simple Moving Average (100, 0, close)",
+  "exits": [],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": []
+ },
+ "rvol-and-ema-long-65-min-strategy": {
+  "slug": "rvol-and-ema-long-65-min-strategy",
+  "title": "EMA and RVOL Long 65-Min Strategy",
+  "symbol": "SPY",
+  "tf": "65m",
+  "class": "PORTABLE",
+  "price": "free",
+  "entry_text": "All of the following: # \"Hotel\"\n  65min Relative Volume (20, SMA, 1) (1 candles ago) Increased\n  65min Relative Volume (20, SMA, 1) Increased\n  65min Relative Volume (20, SMA, 1) > 0\n  65min Chart(close) > 65min Exponential Moving Average (8, 0, close)",
+  "exit_text": null,
+  "exits": [
+   {
+    "label": "Take Profit",
+    "value": "Exit if gained more than 8%."
+   },
+   {
+    "label": "Trailing Stop",
+    "value": "Trailing stop at 2%."
+   }
+  ],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": [
+   "tp",
+   "trail"
+  ]
+ },
+ "vortex-indicator-long-daily-strategy": {
+  "slug": "vortex-indicator-long-daily-strategy",
+  "title": "Vortex Indicator Long Daily Strategy",
+  "symbol": "COST",
+  "tf": "1d",
+  "class": "PORTABLE",
+  "price": "free",
+  "entry_text": "All of the following: # \"Entry\"\n  D Vortex (20), Pos. Crosses \u2197 D Vortex (20), Neg",
+  "exit_text": "All of the following: # \"Exit\"\n  D Vortex (20), Pos. Crosses \u2198 D Vortex (20), Neg",
+  "exits": [],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": []
+ },
+ "parabolic-sar-long-daily-strategy": {
+  "slug": "parabolic-sar-long-daily-strategy",
+  "title": "Parabolic SAR Long Daily Strategy",
+  "symbol": "CVX",
+  "tf": "1d",
+  "class": "PORTABLE",
+  "price": "free",
+  "entry_text": "All of the following: # \"Mike\"\n  D Chart(close) > D Parabolic SAR (0.02, 0.02, 0.2, 0)",
+  "exit_text": "All of the following: # \"Kilo\"\n  D Chart(close) < D Parabolic SAR (0.02, 0.02, 0.2, 0)",
+  "exits": [],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": []
+ },
+ "alma-price-above-long-1-hour-strategy": {
+  "slug": "alma-price-above-long-1-hour-strategy",
+  "title": "ALMA Price Above Long 1-Hour Strategy",
+  "symbol": "NVDA",
+  "tf": "60m",
+  "class": "PORTABLE",
+  "price": "free",
+  "entry_text": "All of the following: # \"Bravo\"\n  60min Chart(low) > 60min ALMA (12, 6, 0.85, 0, close)",
+  "exit_text": "All of the following: # \"November\"\n  60min ALMA (12, 6, 0.85, 0, close) Decreased\n  60min ALMA (12, 6, 0.85, 0, close) (1 candles ago) Decreased",
+  "exits": [],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": []
+ },
+ "6ac52b-daily-stock-pick-tqqq-baseline-7-time-cut": {
+  "slug": "6ac52b-daily-stock-pick-tqqq-baseline-7-time-cut",
+  "title": "Daily Stock Pick TQQQ: Baseline 7% + time cut",
+  "symbol": "TQQQ",
+  "tf": "240m",
+  "class": "PORTABLE",
+  "price": "unknown",
+  "entry_text": "All of the following: # SMA filter + RSI cross\n  240min Chart(close) > 240min SMA(100,bars)\n  240min RSI(5,bars) Crosses \u2197 30",
+  "exit_text": null,
+  "exits": [
+   {
+    "label": "Stop Loss",
+    "value": "Exit if lost more than 7% (after candle closes)."
+   },
+   {
+    "label": "# Candles Passed",
+    "value": "Exit after 10 candles, for any PnL."
+   },
+   {
+    "label": "# Candles Passed",
+    "value": "Exit after 5 candles, only if PnL < -3%."
+   }
+  ],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": [
+   "sl",
+   "timeout"
+  ]
+ },
+ "6ad60a-daily-stock-pick-crwv-macd-cross-vol-any-zone": {
+  "slug": "6ad60a-daily-stock-pick-crwv-macd-cross-vol-any-zone",
+  "title": "DAILY STOCK PICK \u2013 CRWV: MACD cross + vol, any zone",
+  "symbol": "CRWV",
+  "tf": "65m",
+  "class": "PORTABLE",
+  "price": "unknown",
+  "entry_text": "All of the following: # MACD cross + volume + EMA\n  65min MACD(12,26,9,bars),outMACD Crosses \u2197 65min MACD(12,26,9,bars),outMACDSignal\n  65min VOLUME(20,SMA,bars),volume \u2265 65min VOLUME(20,SMA,bars),sma by at least 30 %\n  65min Chart(close) > 65min EMA(50,bars)",
+  "exit_text": null,
+  "exits": [
+   {
+    "label": "# Candles Passed",
+    "value": "Exit after 12 candles, for any PnL."
+   }
+  ],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": [
+   "timeout"
+  ]
+ },
+ "683753-macd-bull-cross-below-0-long-1-hour": {
+  "slug": "683753-macd-bull-cross-below-0-long-1-hour",
+  "title": "MACD Bull Cross Below 0 Long 1-Hour",
+  "symbol": "PLTR",
+  "tf": "60m",
+  "class": "PORTABLE",
+  "price": "unknown",
+  "entry_text": "All of the following: # Mike\n  60min MACD (12, 26, 9, close) Crosses \u2197 60min MACD (12, 26, 9, close)\n  60min MACD (12, 26, 9, close), MACD < 0",
+  "exit_text": "Any of the following: # X-ray\n  60min MACD (12, 26, 9, close), MACD Crosses \u2198 60min MACD (12, 26, 9, close), Signal\n  60min Simple Moving Average (50, 0, close) Crosses \u2198 60min Simple Moving Average (200, 0, close)",
+  "exits": [
+   {
+    "label": "# Candles Passed",
+    "value": "Exit after 35 candles, for any PnL."
+   }
+  ],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": [
+   "timeout"
+  ]
+ },
+ "d8c37d-my-golden-strategy": {
+  "slug": "d8c37d-my-golden-strategy",
+  "title": "My Golden Strategy",
+  "symbol": "AMD",
+  "tf": "240m",
+  "class": "NOT_PORTABLE",
+  "price": "paid",
+  "reason": "custom TrendSpider indicator, internals not published"
+ },
+ "5ecff8-daily-stock-pick-fix-st-7x3-sma150": {
+  "slug": "5ecff8-daily-stock-pick-fix-st-7x3-sma150",
+  "title": "Daily Stock Pick \u2013 FIX: ST 7\u00d73 + SMA150",
+  "symbol": "FIX",
+  "tf": "1d",
+  "class": "PORTABLE_DECL",
+  "price": "unknown",
+  "entry_text": "All of the following: # Supertrend and SMA trend\n  D Chart(close) > D SUPERTREND(7,3,false,bars)\n  D Chart(close) > D SMA(150,bars)",
+  "exit_text": "All of the following: # Close crosses below Supertrend\n  D SUPERTREND(7,3,true,bars) Crosses \u2197 D Chart(close)",
+  "exits": [],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": []
+ },
+ "6ac176-crash-guard-trend-final": {
+  "slug": "6ac176-crash-guard-trend-final",
+  "title": "Crash-Guard Trend Final",
+  "symbol": "AAPL",
+  "tf": "120m",
+  "class": "PORTABLE_DECL",
+  "price": "unknown",
+  "entry_text": "All of the following: # EMA60 + low HVR\n  120min Chart(close) (1 candles ago) > 120min EMA(60,candles) (1 candles ago)\n  120min HISTORICAL_VOLTILITY_RATIO(5,20,1,candles) (1 candles ago) < 1.5",
+  "exit_text": "All of the following: # Price < EMA60 & HVR > 1.5\n  120min Chart(close) (1 candles ago) < 120min EMA(60,candles) (1 candles ago)\n  120min HISTORICAL_VOLTILITY_RATIO(10,30,1,candles) (1 candles ago) > 1.5",
+  "exits": [],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": []
+ },
+ "6adaad-daily-stock-pick-bwet-1h-macd-tight-tp": {
+  "slug": "6adaad-daily-stock-pick-bwet-1h-macd-tight-tp",
+  "title": "DAILY STOCK PICK \u2013 BWET: 1h MACD Tight TP",
+  "symbol": "BWET",
+  "tf": "60m",
+  "class": "PORTABLE",
+  "price": "unknown",
+  "entry_text": "All of the following: # MACD cross up, below zero\n  60min MACD(12,26,9,bars),outMACD Crosses \u2197 60min MACD(12,26,9,bars),outMACDSignal\n  60min MACD(12,26,9,bars),outMACD < 0",
+  "exit_text": null,
+  "exits": [
+   {
+    "label": "Take Profit",
+    "value": "Exit if gained more than 1.5% (after candle closes)."
+   },
+   {
+    "label": "Stop Loss",
+    "value": "Exit if lost more than 3% (after candle closes)."
+   }
+  ],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": [
+   "sl",
+   "tp"
+  ]
+ },
+ "2ef482-daily-stock-pick-tecl-rising-sma100-20-bar-cut": {
+  "slug": "2ef482-daily-stock-pick-tecl-rising-sma100-20-bar-cut",
+  "title": "Daily Stock PIck \u2013 TECL: Rising SMA100 20-bar + cut",
+  "symbol": "TECL",
+  "tf": "65m",
+  "class": "PORTABLE",
+  "price": "unknown",
+  "entry_text": "All of the following: # EMA cross + trend filter\n  65min EMA(9,bars) Crosses \u2197 65min EMA(21,bars)\n  65min Chart(close) > 65min SMA(100,bars)\n  65min SMA(100,bars) > 65min SMA(100,bars) (10 candles ago)",
+  "exit_text": null,
+  "exits": [
+   {
+    "label": "# Candles Passed",
+    "value": "Exit after 20 candles, for any PnL."
+   },
+   {
+    "label": "# Candles Passed",
+    "value": "Exit after 8 candles, only if PnL < -3%."
+   }
+  ],
+  "side": 1,
+  "special": null,
+  "session_exit": false,
+  "exit_kinds": [
+   "timeout"
+  ]
+ }
+}

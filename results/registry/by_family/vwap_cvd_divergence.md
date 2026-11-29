@@ -3,8 +3,8 @@
 
 | # | TF | Estrategia | Ret declarado | Ret costo cero | Ret 11bps RT | PF | n | maxDD | Ventana (años) | Veredicto | run_id |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 1h | cvrmd | 17.12 | — | — | 1.43 | 84 | -6.66 | — | FRAGILE/SUSPENDED (PF ~1.02 historia completa) | 1fe4e8c5d56182f2 |
-| 2 | 1h | cvrmd | 16.74 | — | — | 1.788 | 49 | -5.07 | — | FRAGILE/SUSPENDED (PF ~1.02 historia completa) | 00c8c19179ea05ba |
+| 1 | 1h | cvrmd | 22.16 | — | — | 1.575 | 84 | -5.55 | — | FRAGILE/SUSPENDED (PF ~1.02 historia completa) | 73010b20871fce71 |
+| 2 | 1h | cvrmd | 18.59 | — | — | 1.887 | 50 | -4.88 | — | FRAGILE/SUSPENDED (PF ~1.02 historia completa) | abb85af41ab820b5 |
 | 3 | 1h | cvrmd | 8.92 | — | — | 1.22 | 85 | -6.71 | — | FRAGILE/SUSPENDED (PF ~1.02 historia completa) | 1e6d5ad221e0b6eb |
 | 4 | 1h | cvrmd | 4.22 | — | — | 1.729 | 15 | -3.08 | — | FRAGILE/SUSPENDED (PF ~1.02 historia completa) | 6727aeb50edb9bea |
 | 5 | 1h | cvrmd | 2.62 | — | — | 1.06 | 99 | -11.77 | — | FRAGILE/SUSPENDED (PF ~1.02 historia completa) | 45ccfbbb288a7ea7 |
