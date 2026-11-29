@@ -1,0 +1,134 @@
+{
+ "schema": "stop-slip-calibration/2",
+ "built_utc": "2026-11-29T15:35:19Z",
+ "method": "stop resting at the previous bar's extreme, filled at the next open when price gaps through it; 1m bars from 2023 (2025 cascade and each symbol's worst 48h), 1h bars for 2021/2022. The multiplier scales base_slip_bps (0.5), NOT the quote spread.",
+ "limitations": [
+  "1m vault starts 2023-01-01: 2021/2022 only at 1h",
+  "gap proxy, not queue position, depth or market impact",
+  "no live tape in the stress windows; baseline slip is the repo default 0.5 bps/side"
+ ],
+ "denominator_bps": 0.5,
+ "windows": {
+  "may2021": [
+   "2021-05-01",
+   "2021-06-01"
+  ],
+  "collapse2022": [
+   "2022-05-01",
+   "2022-07-01"
+  ],
+  "cascade2025": [
+   "2025-10-09",
+   "2025-10-13"
+  ]
+ },
+ "symbols": {
+  "BTCUSDT": {
+   "cascade2025": {
+    "tf": "1m",
+    "n": 66,
+    "p50_bps": 0.009,
+    "p95_bps": 0.027,
+    "max_bps": 0.054
+   },
+   "slip_stop_mult_suggested": 0.05
+  },
+  "ETHUSDT": {
+   "cascade2025": {
+    "tf": "1m",
+    "n": 34,
+    "p50_bps": 0.024,
+    "p95_bps": 0.05,
+    "max_bps": 0.069
+   },
+   "slip_stop_mult_suggested": 0.1
+  },
+  "SOLUSDT": {
+   "may2021": {
+    "tf": "1h",
+    "n": 2,
+    "p50_bps": 0.112,
+    "p95_bps": 0.193,
+    "max_bps": 0.202
+   },
+   "collapse2022": {
+    "tf": "1h",
+    "n": 2,
+    "p50_bps": 2.336,
+    "p95_bps": 2.421,
+    "max_bps": 2.431
+   },
+   "cascade2025": {
+    "tf": "1m",
+    "n": 52,
+    "p50_bps": 0.465,
+    "p95_bps": 0.571,
+    "max_bps": 0.576
+   },
+   "slip_stop_mult_suggested": 4.84
+  },
+  "XRPUSDT": {
+   "collapse2022": {
+    "tf": "1h",
+    "n": 1,
+    "p50_bps": 1.613,
+    "p95_bps": 1.613,
+    "max_bps": 1.613
+   },
+   "cascade2025": {
+    "tf": "1m",
+    "n": 75,
+    "p50_bps": 0.372,
+    "p95_bps": 0.424,
+    "max_bps": 0.431
+   },
+   "slip_stop_mult_suggested": 3.23
+  },
+  "SUIUSDT": {
+   "cascade2025": {
+    "tf": "1m",
+    "n": 134,
+    "p50_bps": 0.299,
+    "p95_bps": 0.403,
+    "max_bps": 0.783
+   },
+   "own_worst_48h": {
+    "tf": "1m",
+    "n": 177,
+    "p50_bps": 0.817,
+    "p95_bps": 1.333,
+    "from": "2024-04-11T20:00:00+00:00",
+    "to": "2024-04-15T20:00:00+00:00"
+   },
+   "slip_stop_mult_suggested": 2.67
+  },
+  "HYPEUSDT": {
+   "cascade2025": {
+    "tf": "1m",
+    "n": 202,
+    "p50_bps": 0.233,
+    "p95_bps": 0.544,
+    "max_bps": 1.309
+   },
+   "own_worst_48h": {
+    "tf": "1m",
+    "n": 144,
+    "p50_bps": 0.167,
+    "p95_bps": 0.338,
+    "from": "2026-06-03T18:00:00+00:00",
+    "to": "2026-06-07T18:00:00+00:00"
+   },
+   "slip_stop_mult_suggested": 1.09
+  }
+ },
+ "pooled": {
+  "n_gap_observations": 889,
+  "gap_p50_bps": 0.295,
+  "gap_p95_bps": 0.883,
+  "gap_p99_bps": 1.367,
+  "ratio_median": 1.88,
+  "ratio_p75": 3.09,
+  "calibrated_slip_stop_mult": 3.09,
+  "note": "p75 of per-symbol worst-window gap p95 / base_slip_bps. A floor, not an extreme-tail estimate."
+ }
+}

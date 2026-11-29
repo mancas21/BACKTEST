@@ -4425,6 +4425,48 @@ def _benchmark_series(art: dict):
     return None
 
 
+def _enrich_mark_mae(df, art: dict):
+    """Add mark-price MAE to trades_v2 when mark-price klines are available.
+
+    Binance liquidates on mark price, so G9 must see the mark-path adverse
+    excursion, not only the last-price MAE the engines emit. The mark vault is
+    1h while books can be 15m/5m: this is a declared resolution limit, not a
+    claim of intrabar fidelity. If no file exists, the column is absent and G9
+    keeps using `mae` (and says so via `mark_price_mae_used`).
+    """
+    sym = str(art.get("symbol", "")).upper()
+    p = os.path.join(ROOT, "data", "binance_markprice_1h", f"{sym}_1h.csv")
+    if not sym or not os.path.exists(p) or "entry_time" not in df.columns:
+        return df
+    try:
+        mk = pd.read_csv(p)
+        mk["ts"] = pd.to_datetime(mk["open_ts"], unit="ms", utc=True)
+    except Exception:
+        return df
+    out = df.copy()
+    et = pd.to_datetime(out["entry_time"], utc=True)
+    xt = pd.to_datetime(out["exit_time"], utc=True)
+    side = out["side"].to_numpy(float) if "side" in out.columns else np.ones(len(out))
+    vals = []
+    # strip tz to plain UTC datetime64 so comparisons never mix aware/naive
+    t_lo = mk["ts"].dt.tz_localize(None).to_numpy()
+    lo, hi = mk["low"].to_numpy(float), mk["high"].to_numpy(float)
+    close = mk["close"].to_numpy(float)
+    for a, b in zip(et, xt):
+        a64 = a.tz_localize(None).to_datetime64()
+        b64 = b.tz_localize(None).to_datetime64()
+        m = (t_lo >= a64) & (t_lo <= b64)
+        if not m.any():
+            vals.append(0.0)
+            continue
+        ref = float(close[m][0])
+        d_long = max((ref - float(lo[m].min())) / ref, 0.0)
+        d_short = max((float(hi[m].max()) - ref) / ref, 0.0)
+        vals.append(d_long if side[len(vals)] >= 0 else d_short)
+    out["mark_mae"] = np.asarray(vals, float)
+    return out
+
+
 def compute_gates_v2(art: dict) -> dict:
     """F1 FIX: the v2 statistical battery (G1-G11, GATES_AND_RULES.md) is the
     PROMOTION gate, not the v1 screen floor. An artifact must carry a `gates_v2`
@@ -4471,7 +4513,7 @@ def compute_gates_v2(art: dict) -> dict:
             # looks its own module up in sys.modules (same fix as _load_module)
             sys.modules["_gates_v2_for_art"] = g
             spec.loader.exec_module(g)
-            df = pd.DataFrame(tv2)
+            df = _enrich_mark_mae(pd.DataFrame(tv2), art)
             m = art.get("metrics", {})
             ctx = g.GateContext(
                 book_type=m.get("book_type", "directional"),
@@ -4483,6 +4525,7 @@ def compute_gates_v2(art: dict) -> dict:
                 benchmark_close=_benchmark_series(art),
                 bh_total_return=(lambda v: None if v is None else (v / 100.0 if abs(v) > 1.5 else v))(
                     m.get("bh_return_pct", m.get("buyhold_pct"))),
+                position_notional_usd=m.get("position_notional_usd"),
             )
             res = g.evaluate_gates_v2(df, ctx)
             res["available"] = True
@@ -4533,7 +4576,7 @@ def compute_gates_v2(art: dict) -> dict:
             # looks its own module up in sys.modules (same fix as _load_module)
             sys.modules["_gates_v2_for_art"] = g
             spec.loader.exec_module(g)
-            df = pd.DataFrame(tv2)
+            df = _enrich_mark_mae(pd.DataFrame(tv2), art)
             m = art.get("metrics", {})
             ctx = g.GateContext(
                 book_type=m.get("book_type", "directional"),
@@ -4545,6 +4588,7 @@ def compute_gates_v2(art: dict) -> dict:
                 benchmark_close=_benchmark_series(art),
                 bh_total_return=(lambda v: None if v is None else (v / 100.0 if abs(v) > 1.5 else v))(
                     m.get("bh_return_pct", m.get("buyhold_pct"))),
+                position_notional_usd=m.get("position_notional_usd"),
             )
             res = g.evaluate_gates_v2(df, ctx)
             res["available"] = True

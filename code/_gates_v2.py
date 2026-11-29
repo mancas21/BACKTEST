@@ -120,8 +120,12 @@ POLICY: Dict[str, Any] = {
                                   # requires recalibration; legacy verdicts are not re-run.
     "boot_seed": 20261027,
     # costs
-    "slip_stop_mult": 3.0,          # PLACEHOLDER: calibrate on stress windows
+    "slip_stop_mult": 3.09,         # calibrated 2026-11-29: stress-gap p95 / 0.5 bps
     "slip_ref_notional_usd": 10_000.0,
+    # conservative, DECLARED tier table (not fetched from exchangeInfo). Used
+    # only when the artifact supplies position_notional_usd; otherwise mmr=0.005.
+    "mmr_tiers": [[50_000, 0.005], [250_000, 0.01], [1_000_000, 0.025],
+                  [5_000_000, 0.05], [1_000_000_000_000, 0.10]],
 }
 
 
@@ -146,6 +150,7 @@ class GateContext:
     notional_per_equity: float = 1.0              # sizing multiple (full-equity = 1.0)
     max_leverage: Optional[float] = None          # exchange leverage setting (isolated margin)
     mmr: float = 0.005                            # maintenance margin rate (tier dependent)
+    position_notional_usd: Optional[float] = None  # enables the declared mmr tier table
     n_trials: Optional[int] = None                # from TrialLedger.total_trials()
     trial_sr_var: Optional[float] = None          # TrialLedger.sr_variance()
     trial_corr_mean: float = 0.0
@@ -696,9 +701,23 @@ def gate_g9(t, ctx, P, rng):
     if ctx.max_leverage is None:
         out["reason_leverage"] = "max_leverage not declared (fail closed)"
         ok = False
-    elif "mae" in t.columns:
-        thresh = 1.0 / ctx.max_leverage - ctx.mmr
-        liq = int((t["mae"].to_numpy() >= thresh).sum())
+    elif "mae" in t.columns or "mark_mae" in t.columns:
+        # M8/D8: Binance liquidates on mark price. If an engine emits mark_mae,
+        # use the STRICTER of last-price MAE and mark-price MAE. mmr is tiered
+        # by declared position notional (conservative table in POLICY).
+        mmr = float(ctx.mmr)
+        notional = ctx.position_notional_usd
+        if notional is not None and P.get("mmr_tiers"):
+            for cap, rate in P["mmr_tiers"]:
+                if abs(float(notional)) <= float(cap):
+                    mmr = float(rate)
+                    break
+        out["mmr_effective"] = mmr
+        out["mark_price_mae_used"] = "mark_mae" in t.columns
+        thresh = 1.0 / ctx.max_leverage - mmr
+        cols = [c for c in ("mae", "mark_mae") if c in t.columns]
+        worst = np.maximum.reduce([t[c].to_numpy(float) for c in cols])
+        liq = int((worst >= thresh).sum())
         out["liquidation_threshold_move"] = thresh
         out["liquidated_trades"] = liq
         ok &= liq == 0

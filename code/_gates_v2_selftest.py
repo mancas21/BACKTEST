@@ -210,6 +210,40 @@ check("poisoned no-loser book with 30% MAE at 5x fails G9",
 check("poisoned no-loser book is NEVER cleared end-to-end",
       _res["cleared"] is False)
 
+# --- D8: mark-price MAE and tiered maintenance margin ----------------------- #
+_t_mark = _poison.copy()
+_t_mark["mark_mae"] = np.full(_n, 0.25)
+_ctx_mark = G.GateContext(benchmark_close=pd.Series(np.linspace(100, 101, _n), index=_idx),
+                          max_leverage=5.0, n_trials=1, trial_sr_var=1e-4,
+                          position_notional_usd=60_000.0, start_equity_usd=1000.0)
+_r_mark = G.evaluate_gates_v2(_t_mark, _ctx_mark)
+check("G9 uses mark_mae when the engine emits it", _r_mark["gates"]["G9"]["mark_price_mae_used"] is True)
+check("mmr uses the declared 50k-250k tier (0.01)",
+      abs(_r_mark["gates"]["G9"]["mmr_effective"] - 0.01) < 1e-12)
+check("mark price with 25% excursion at 5x fails liquidation gate",
+      _r_mark["gates"]["G9"]["pass"] is False)
+
+# vrun's enrichment: a mark-price file turns trades_v2 into mark_mae-bearing rows
+import vrun  # noqa: E402
+import tempfile  # noqa: E402
+with tempfile.TemporaryDirectory() as td_local:
+    _old_root = vrun.ROOT
+    vrun.ROOT = td_local
+    _md = os.path.join(td_local, "data", "binance_markprice_1h")
+    os.makedirs(_md, exist_ok=True)
+    _ts0 = int(_idx[0].timestamp() * 1000)
+    with open(os.path.join(_md, "SYNTH_1h.csv"), "w", encoding="utf-8") as f:
+        f.write("open_ts,open,high,low,close\n")
+        for i in range(4):
+            f.write(f"{_ts0 + i * 3600000},100,105,80,100\n")
+    _enriched = vrun._enrich_mark_mae(
+        pd.DataFrame({"entry_time": [_idx[0]], "exit_time": [_idx[0] + pd.Timedelta(hours=2)],
+                      "side": [1]}),
+        {"symbol": "SYNTH"})
+    check("vrun enriches trades_v2 with mark_mae from the vault",
+          "mark_mae" in _enriched.columns and float(_enriched.loc[0, "mark_mae"]) > 0.19)
+    vrun.ROOT = _old_root
+
 # --- neighborhood ----------------------------------------------------------- #
 axes = [[1, 2, 3], [10, 20, 30]]
 good = {(a, b): {"pf": 1.3, "g1": True, "g3": True} for a in axes[0] for b in axes[1]}
