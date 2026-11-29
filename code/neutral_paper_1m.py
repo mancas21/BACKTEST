@@ -617,7 +617,32 @@ def main():
               f"day-0 ({iso(tape_start)}); the day-0 baseline may have moved. "
               f"XRP_BOT_DATA should start from a fresh day-0.", flush=True)
 
-    os.environ["NP_1M_CSV"] = p1 if n_tape else ""
+    # F05 (2026-11-29): the tape must be ISOLATED to the forward window. A local
+    # 1m CSV can hold years of history; handing all of it to the 1m engine
+    # changes fills BEFORE day-0, so the scaled account starts at a different
+    # equity and reports a fake -100% "forward" loss on cycle one. That is the
+    # bootstrap-jump-as-forward failure paper_forward.py exists to prevent.
+    # Serve only ts >= tape_start, so every pre-day-0 bar keeps the 15m model
+    # and the baseline scale stays honest (tape_isolated=True).
+    p1_use = p1
+    if n_tape and tape_first < tape_start:
+        os.makedirs(HOME, exist_ok=True)
+        p1_use = os.path.join(HOME, "forward_1m_tape.csv")
+        n_kept = 0
+        with open(p1, encoding="utf-8") as _src, open(p1_use, "w", encoding="utf-8", newline="") as _dst:
+            _r = csv.reader(_src)
+            _w = csv.writer(_dst)
+            _w.writerow(next(_r))  # open_ts,open,high,low,close,volume
+            for _row in _r:
+                if _row and int(_row[0]) >= tape_start:
+                    _w.writerow(_row)
+                    n_kept += 1
+        n_tape = n_kept
+        tape_first = min(read_ts(p1_use)) if n_kept else 0
+        print(f"  tape isolated to forward window: {n_kept} rows from "
+              f"{iso(tape_first) if n_kept else 'none'}", flush=True)
+
+    os.environ["NP_1M_CSV"] = p1_use if n_tape else ""
     tr = {}
     eq = X.simulate(bars, SYMBOL, funding=True, fund_dir=FUNDDIR, init=INIT_USDT,
                     delta_max_pct=DELTA_MAX_PCT, track=tr, **CONFIG)
