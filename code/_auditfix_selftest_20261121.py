@@ -643,6 +643,21 @@ def t_new5():
 
 
 # ───────────────────────────── main ───────────────────────────────────────
+def t_calibration_provisioning():
+    """The gatecal engine must provision at least POLICY's replicate floor."""
+    import re
+    from pathlib import Path
+    import _gates_v2 as GG
+    src = (Path(__file__).resolve().parent / "gatecal_engine.py").read_text(encoding="utf-8")
+    reps = [int(x) for line in src.splitlines() if not line.strip().startswith("#")
+            for x in re.findall(r"reps=(\d+)", line)]
+    floor = int(GG.POLICY["boot_reps_floor"])
+    check("gatecal calibration reps >= boot_reps_floor",
+          bool(reps) and min(reps) >= floor, f"min={min(reps) if reps else None} floor={floor}")
+    check("gatecal uses the trial ledger WITH a Sharpe variance",
+          "_trial_ledger_sr.jsonl" in src and "trial_sr_var=sr_var" in src)
+
+
 def main():
     import tempfile
     import p100_screen_engine as E
@@ -676,6 +691,7 @@ def main():
     t_new5()
     t_n10()
     E.load_leg = orig_load_leg
+    t_calibration_provisioning()
     print(f"== {PASS} PASS, {FAIL} FAIL ==")
     return 0 if FAIL == 0 else 1
 

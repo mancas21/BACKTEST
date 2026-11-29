@@ -318,9 +318,15 @@ def run_one(paths, params):
         # deflation is the burden of every tried candidate, and n_trials=1
         # switches it off entirely (DSR degenerates to a plain t-test)
         led = GV.TrialLedger(os.path.join(os.path.dirname(os.path.dirname(
-            os.path.abspath(__file__))), "results", "_trial_ledger.jsonl"))
+            os.path.abspath(__file__))), "results", "_trial_ledger_sr.jsonl"))
         ledger_trials = int(led.total_trials())
+        # v2.2b: DSR fails closed without trial-return variance. The repaired
+        # ledger carries 450 reconstructed sr_daily values with a declared
+        # conversion rule; using the old ledger (0 values) gave G7=0 in every
+        # cell and zero promotion power.
+        sr_var = led.sr_variance()
         power_by_t["ledger_trials"] = ledger_trials
+        power_by_t["ledger_sr_var"] = sr_var
         for n_target in (100, 300):
             pilot = GV.null_calibration(dfx2, n_target, holds2, GV.GateContext(
                 benchmark_close=dfx2["close"], max_leverage=1.0, n_trials=1),
@@ -344,7 +350,7 @@ def run_one(paths, params):
                                        ("deflated", ledger_trials, holds2)):
                     rr = GV.null_calibration(dfx2, n_target, hld, GV.GateContext(
                         benchmark_close=dfx2["close"], max_leverage=1.0,
-                        n_trials=n_tr),
+                        n_trials=n_tr, trial_sr_var=sr_var if n_tr > 1 else None),
                         n_sims=400, seed=seed0 + 2, reps=6000,
                         edge_bps=gross_drift)
                     cell[tag] = {
@@ -364,7 +370,7 @@ def run_one(paths, params):
                 rr_c = GV.null_calibration(dfx2, n_target, holds_corpus,
                                            GV.GateContext(
                     benchmark_close=dfx2["close"], max_leverage=1.0,
-                    n_trials=ledger_trials),
+                    n_trials=ledger_trials, trial_sr_var=sr_var),
                     n_sims=400, seed=seed0 + 4, reps=6000, edge_bps=gross_c)
                 cell["corpus_holds"] = {
                     "holds": holds_corpus,
