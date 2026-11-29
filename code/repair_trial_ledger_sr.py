@@ -31,6 +31,11 @@ SRC = ROOT / "results" / "_trial_ledger.jsonl"
 DST = ROOT / "results" / "_trial_ledger_sr.jsonl"
 RUNS = ROOT / "results" / "runs"
 BARS_PER_DAY = {"1m": 1440, "5m": 288, "15m": 96, "1h": 24, "1d": 1}
+# Declared sanity cap: a DAILY Sharpe above 1.0 (annualised ~16) is not a
+# plausible cross-trial observation; one raw artifact metric produced -26.5 and
+# inflated the variance to 5.14, which made DSR impossible. Values outside the
+# cap are set to null and excluded, not clipped (no silent invention).
+SR_DAILY_CAP = 1.0
 
 
 def canon(o) -> str:
@@ -66,7 +71,7 @@ def main() -> int:
     rows = [json.loads(l) for l in SRC.read_text(encoding="utf-8").splitlines() if l.strip()]
     mm = metrics_by_run()
     verify_prev, new_prev, out, methods = "GENESIS", "GENESIS", [], {}
-    filled = 0
+    filled = excluded = 0
     for r in rows:
         body = {k: v for k, v in r.items() if k != "hash"}
         if body.get("prev") != verify_prev or r.get("hash") != hashlib.sha256(
@@ -76,6 +81,9 @@ def main() -> int:
         verify_prev = r["hash"]          # walk the ORIGINAL chain
         m, tf = mm.get(str(r.get("run_id")), ({}, ""))
         sr, how = sr_daily(m, tf)
+        if sr is not None and abs(sr) > SR_DAILY_CAP:
+            sr, how = None, None
+            excluded += 1
         entry = dict(body)
         entry["sr_daily"] = sr
         if sr is not None:
@@ -90,6 +98,7 @@ def main() -> int:
               "built_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
               "source": "_trial_ledger.jsonl (unchanged, re-chained with sr_daily)",
               "conversion": "annualised/sqrt(365); per-bar*sqrt(bars_per_day)",
+              "sr_daily_cap": SR_DAILY_CAP, "n_excluded_by_cap": excluded,
               "n_entries": len(out), "n_filled": filled, "methods": methods,
               "sr_variance": (float(__import__("numpy").var(
                   [r["sr_daily"] for r in out if r.get("sr_daily") is not None], ddof=1))
