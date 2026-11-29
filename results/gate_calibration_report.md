@@ -5,6 +5,19 @@ Artifact `bdb602a549eeecbe` (adapter `gatecal`, engine `code/gatecal_engine.py`,
 adopted by convention; this artifact measures its false-positive rate and its
 power, per the audit requirement that a gate set must know its own error rates.
 
+> **CORRECTION — 2026-11-22 (commit `f0d1762`, auditfix6).** The table below and the
+> "Power" paragraph that followed were written before the sixth re-audit. The
+> planted drift in the old `d20` cell was applied to the **gross** return, so once
+> the round-trip cost was charged it was a sub-noise **net** edge: the low pass
+> rate was measuring a noise plant, not a weak detector. The corrected calibration
+> is artifact `0c06de045d2044b6` (`power_by_t`, edges planted in t units): at the
+> three-hundred-trade target the conjunction's joint power is **0.735 at implied
+> t 3.09** and **0.9675 at implied t 5.09**; at the hundred-trade target it is
+> **0.49** and **0.585**. The corpus verdict is therefore **stronger, not weaker**:
+> no edge with t at or above three was found by a battery whose joint power at that
+> level is 0.735. The false-positive rates below remain valid. Full derivation in
+> `results/auditfix6_report_2026-11-22.md` and `code/_show_holdout.py`.
+
 ## Construction
 
 - **The null**: random coin-flip entries on real BTCUSDT 1h taker bars
@@ -48,7 +61,8 @@ power, per the audit requirement that a gate set must know its own error rates.
   now counts well over a thousand tried candidates, so a surviving book is
   within what this rate produces. The v2 conjunction's null rate at the same
   cells is 0.0 to 0.0025.
-- **Power.** Even a twenty-bps-per-trade planted edge clears the v1 all-six
+- **Power (superseded by the auditfix6 correction above — retained as the
+  historical artifact reading, do not quote its conclusion).** Even a twenty-bps-per-trade planted edge clears the v1 all-six
   conjunction only 0.0175 of the time at the three-
   hundred-trade target (0.0075 at thirty trades). The v2
   conjunction is sharper in both directions: a null rate of

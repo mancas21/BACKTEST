@@ -69,11 +69,11 @@ lista de muertos es historia, nunca un pre-gate.
 ### El harness
 
 ```powershell
-python code\vrun.py run    --strategy sax --tf 1h --symbol BTCUSDT   # correr → artefacto
+python code\vrun.py run    --strategy cbpackf --tf 1h --symbol BTCUSDT   # correr → artefacto
 python code\vrun.py render <run_id>    # los números salen SOLO del artefacto
 python code\vrun.py verify <run_id>    # re-corrre; REFUSED si no es idéntico
 python code\vrun.py guard  --report report.md --strict
-python code\vrun.py matrix --strategy sax --workers 4
+python code\vrun.py matrix --strategy cbpackf --workers 4
 python code\vrun.py stats  <run_id>    # scorecard institucional
 python code\bt.py one --strategy <s> --tf <tf> --symbol <sym>  # un artefacto, una batería, un veredicto
 ```
@@ -94,12 +94,13 @@ python code\bt.py one --strategy <s> --tf <tf> --symbol <sym>  # un artefacto, u
 
 ### Qué hay vivo hoy
 
-- **El book paper neutral** (delta-neutral two-sided grid) corre en un VPS
-  como bot separado (5 pares, ciclo 15m + contabilidad a 1m). PAPER ONLY:
-  sin órdenes, sin claves. Su lección más dura: la convención de fills del
-  OHLC de 15m resultó ser una fabricación (el PF 1.30 midió 0.93 al
-  resolver los toques en orden temporal real de 1m) — por eso existe la
-  regla del modelo de fills.
+- **El track forward está retirado (16-nov-2026).** Los libros paper del VPS
+  (`~/paper`, `~/mp18`, `~/neutral-paper`) se borraron; quedan en
+  `backups/vps_retired_paper_mp18_*.tar.gz` y el tombstone de `AGENTS.md`.
+  No se re-despliega nada de `RUNBOOK.md`. Su lección permanece: la
+  convención de fills del OHLC de 15m fabricaba covers — por eso existe la
+  regla del modelo de fills y el adaptador `bookreplay`. **Sin forward vivo,
+  ningún resultado aquí es evidencia de un edge operable.**
 - **El grabador** (`recorder/`) acumula cinta de order-flow para el track
   que necesita datos que ningún archivo público provee.
 - **La cadena de master prompts**: v5.2 (ingeniería de indicadores — medir
@@ -189,11 +190,11 @@ a pre-gate.
 ### The harness
 
 ```powershell
-python code\vrun.py run    --strategy sax --tf 1h --symbol BTCUSDT   # run → artifact
+python code\vrun.py run    --strategy cbpackf --tf 1h --symbol BTCUSDT   # run → artifact
 python code\vrun.py render <run_id>    # numbers come ONLY from the artifact
 python code\vrun.py verify <run_id>    # re-runs; REFUSED unless bit-for-bit identical
 python code\vrun.py guard  --report report.md --strict
-python code\vrun.py matrix --strategy sax --workers 4
+python code\vrun.py matrix --strategy cbpackf --workers 4
 python code\vrun.py stats  <run_id>    # institutional scorecard
 python code\bt.py one --strategy <s> --tf <tf> --symbol <sym>  # one artifact, one battery, one verdict
 ```
@@ -215,11 +216,13 @@ python code\bt.py one --strategy <s> --tf <tf> --symbol <sym>  # one artifact, o
 
 ### What is alive today
 
-- **The neutral paper book** (delta-neutral two-sided grid) runs on a VPS as
-  a separate bot (5 pairs, 15m cycle + 1m accounting). PAPER ONLY: no
-  orders, no keys. Its hardest lesson: the 15m OHLC fill convention turned
-  out to be a fabrication (PF 1.30 measured 0.93 once touches were resolved
-  in true 1m temporal order) — which is why the fill-model rule exists.
+- **The forward track is retired (2026-11-16).** The VPS paper books
+  (`~/paper`, `~/mp18`, `~/neutral-paper`) were deleted; they survive in
+  `backups/vps_retired_paper_mp18_*.tar.gz` and the `AGENTS.md` tombstone.
+  Nothing from `RUNBOOK.md` is re-deployed. Its lesson remains: the 15m OHLC
+  fill convention fabricated covers — hence the fill-model rule and the
+  `bookreplay` adapter. **With no live forward track, no result here is
+  evidence of a tradeable edge.**
 - **The recorder** (`recorder/`) accumulates order-flow tape for the track
   that needs data no public archive provides.
 - **The master-prompt chain**: v5.2 (indicator engineering — measure whether

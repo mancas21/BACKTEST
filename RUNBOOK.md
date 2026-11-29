@@ -173,10 +173,10 @@ sin corrida). Todo resultado debe salir de un artefacto persistido y verificado.
 Ver `VALIDATION_PROTOCOL.md`.
 
 ```powershell
-python code\vrun.py run    --strategy sax --tf 1h --symbol ETHUSDT
+python code\vrun.py run    --strategy cbpackf --tf 1h --symbol ETHUSDT
 python code\vrun.py render <run_id>     # los números salen SOLO del artefacto
 python code\vrun.py verify <run_id>     # re-corre y exige reproducción bit-for-bit
-python code\vrun.py matrix --strategy sax
+python code\vrun.py matrix --strategy cbpackf
 python code\vrun.py show
 ```
 

@@ -38,8 +38,8 @@ silently detached from the exact engine + parameters + data that produced it.
 cd C:\Users\Lenovo\Documents\backtest-system
 
 # run one combination -> writes results/runs/<run_id>.json and prints it
-python code\vrun.py run --strategy sax --tf 1h --symbol ETHUSDT
-python code\vrun.py run --strategy sax --tf 1h --symbol ETHUSDT --set trend_len=100
+python code\vrun.py run --strategy cbpackf --tf 1h --symbol ETHUSDT
+python code\vrun.py run --strategy cbpackf --tf 1h --symbol ETHUSDT --set trend_len=100
 # (--set k=v is preferred on PowerShell; --params '{...}' also works but quoting is fragile)
 
 # render: numbers are read ONLY from the artifact file (never from memory)
@@ -49,7 +49,7 @@ python code\vrun.py render 2380397d4236b845
 python code\vrun.py verify 2380397d4236b845
 
 # full matrix (all data files present), writes results/runs/_matrix_<strategy>.csv
-python code\vrun.py matrix --strategy sax
+python code\vrun.py matrix --strategy cbpackf
 
 # guard a report file: refuse numbers that no artifact contains (--strict verifies symbol context)
 python code\vrun.py guard --report report.md [--strict]
@@ -70,7 +70,7 @@ python code\vrun.py pverify --strategy cbpackf [--skip-orphaned] [--workers 4]
 python code\vrun.py show
 ```
 
-Strategies: `sax`, `cvrmd`, `botstrat`, `ffs`, `mp20`, `cbpack`, `cbpackf`, `xrpneutral`, `smqe`, `dspack`, `dspack2`, `hmaaoadx` (see the adapters table below).
+Strategies: `cvrmd`, `botstrat`, `ffs`, `mp20`, `cbpack`, `cbpackf`, `xrpneutral`, `smqe`, `dspack`, `dspack2`, `hmaaoadx`, `tspider` (see the adapter table in `code/vrun.py`). The `sax` adapter is present but **unrunnable** — its engine file was deleted; its historical artifacts are ORPHANED and its figures are fabricated, never cited.
 
 `verify` re-runs the artifact and compares. Exit codes:
 - **0 OK** — reproduces bit-for-bit.
@@ -120,7 +120,7 @@ modifying them**:
 
 | strategy key | engine | unit |
 |---|---|---|
-| `sax` | `Downloads/sax_engine-claude.py` | symbol x tf |
+| `sax` | `Downloads/sax_engine-claude.py` **(gone — unrunnable; historical only)** | symbol x tf |
 | `cvrmd` | `code/cvrmd_backtest.py` | symbol (1h) |
 | `botstrat` | `code/botstrat_backtest.py` | symbol (1h) |
 | `ffs` | `code/ffs_engine2.py` | symbol (5m) |
