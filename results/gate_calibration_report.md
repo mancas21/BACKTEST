@@ -17,6 +17,12 @@ power, per the audit requirement that a gate set must know its own error rates.
 > no edge with t at or above three was found by a battery whose joint power at that
 > level is 0.735. The false-positive rates below remain valid. Full derivation in
 > `results/auditfix6_report_2026-11-22.md` and `code/_show_holdout.py`.
+>
+> **Provenance note (2026-11-29):** this artifact and the whole gatecal
+> generation are now **ORPHANED** under the v2.2 policy — the engine concat
+> changed, so `verify` returns 2 by design (`code/_engine_lock.json`). The
+> numbers above remain the **historical pre-v2.2 measurement**, not evidence
+> for the new policy. A v2.2 null/power re-run is pending.
 
 ## Construction
 

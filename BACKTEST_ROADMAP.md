@@ -214,6 +214,11 @@ python code\vrun.py guard --report results\<informe>.md --strict
 | D10 | Selftest sin perdedoras, folds, `sr_var`, reps ≥5k, lado aleatorio | **Implementado** salvo lado aleatorio, que ya existía (`random_entry_trades(side_mode="both")`) |
 | **D0** | **Forward loop retirado — el árbitro muerto** | **Revivido**: `code/forward_once.py` + `forward/run_forward.cmd` + tarea `BacktestSystem_ForwardHourly`; ver `forward/README.md` |
 
+> **Orfandad declarada:** la generación `gatecal` (incluido `0c06de045d2044b6`)
+> quedó ORPHANED al cambiar el concat de motores en v2.2; `verify` devuelve 2
+> por diseño y está registrado en `code/_engine_lock.json`. Sus cifras son la
+> medición histórica pre-v2.2, no evidencia de la política nueva.
+>
 > **Pendiente de verdad:** recalibrar nulo/potencia bajo la política v2.2 y
 > pre-registrarla antes de usarla para promocionar nada. Los veredictos del
 > corpus no se re-evalúan retroactivamente. El manifest de costes es

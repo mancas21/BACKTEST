@@ -47,15 +47,21 @@
     },
     "gatecal_engine.py (gatecal adapter)": {
       "orphaned_sha": "7e193db6c37fe6f41ae17d89d7ae9fc24cccec95a61054e839a7e9cc433dbd28",
-      "current_sha": "f642326528960bc2d58aa42bedacd257bc5f0777c374875d74b18ab7bd2e427f",
+      "current_sha": "af580ca3abb5c131929eb2b48dc57379d64bcfcfc3b78aed4bc8b57c6de06595",
       "n_orphaned_artifacts": 1,
-      "note": "2026-11-21 A2 fix: the planted-edge drift is now rebuilt per trade (_apply_drift) so it COMPOUNDS through the equity chain. The old inline adjustment derived eqb from the ORIGINAL chain, so every trade's drift was lost at each step and only the LAST trade's ~delta reached ret_pct -- G5 measured an effectively un-drifted book while the pnl-based gates saw the edge. The original calibration artifact bdb602a549eeecbe (sha 7e193db6) verifies REFUSED by design. New calibration 1d938af1df8dbfc0: G5 monotone in the planted edge (n300: 0.0150/0.0375/0.0925/0.4875 at 0/5/10/20 bps), v1 conjunction at n300 d20 = 0.3100 (old 0.0175, ~18x); G1/G3/G6 unchanged (within trial noise); v2 rates bit-identical to the old report (v2 never read the equity chain) -- v2's 9.5% joint power at +20bps/n300 is genuine. gate2.py and _gates_v2.py also changed in this campaign (N4/N3); their bytes are part of the gatecal concat, which is why the whole generation moved."
+      "note": "2026-11-21 A2 fix: the planted-edge drift is now rebuilt per trade (_apply_drift) so it COMPOUNDS through the equity chain. The old inline adjustment derived eqb from the ORIGINAL chain, so every trade's drift was lost at each step and only the LAST trade's ~delta reached ret_pct -- G5 measured an effectively un-drifted book while the pnl-based gates saw the edge. The original calibration artifact bdb602a549eeecbe (sha 7e193db6) verifies REFUSED by design. New calibration 1d938af1df8dbfc0: G5 monotone in the planted edge (n300: 0.0150/0.0375/0.0925/0.4875 at 0/5/10/20 bps), v1 conjunction at n300 d20 = 0.3100 (old 0.0175, ~18x); G1/G3/G6 unchanged (within trial noise); v2 rates bit-identical to the old report (v2 never read the equity chain) -- v2's 9.5% joint power at +20bps/n300 is genuine. gate2.py and _gates_v2.py also changed in this campaign (N4/N3); their bytes are part of the gatecal concat, which is why the whole generation moved. UPDATE 2026-11-29 (v2.2): the gatecal concat changed again (G5 vol-matched, boot floor 5000, DSR fail-closed, one canonical policy). current_sha now af580ca3; all earlier gatecal generations, including the auditfix6 power curve 0c06de045d2044b6, verify REFUSED by design. Keep append-only; a v2.2 calibration re-run is pending and pre-registered as such."
     },
     "vrun.py _p100screen_inputs (F22, p100screen 5m)": {
       "orphaned_sha": "8250db6cca5413b6c79ae0266206a67ac27b3a115ecdff8c1592daeebc817050",
       "current_sha": "8250db6cca5413b6c79ae0266206a67ac27b3a115ecdff8c1592daeebc817050",
       "n_orphaned_artifacts": 40,
       "note": "2026-11-19 audit fix F22: harness TF_DIR[5m] pointed at the 30-day stub binance_klines while p100_screen_engine.load_klines reads binance_klines_5m (full history) and ignores harness paths. The 40 p100screen 5m artifacts from the F2 re-run hashed the WRONG stub input (provenance mismatch); JUP 5m (ids 18/43/62) crashed (stub file absent). _p100screen_inputs now mirrors the engine TF_DIRS. Engine sha UNCHANGED (8250db6c); supersession is by INPUT-path/run_id drift. 46 5m cells re-run with correct full-history inputs (40 corrected + 6 JUP DEV/OOS newly runnable), all verify bit-for-bit. Metrics identical (engine always read real data). Registry manifest 23/23 p100screen 5m entries repointed; 123/123 p100screen entries now current."
+    },
+    "gatecal_engine.py (gatecal adapter, v2.2 2026-11-29)": {
+      "orphaned_sha": "40127e3b0206",
+      "current_sha": "af580ca3abb5c131929eb2b48dc57379d64bcfcfc3b78aed4bc8b57c6de06595",
+      "n_orphaned_artifacts": 7,
+      "note": "Seven gatecal artifacts from the 2026-11-21/22 A2 and auditfix6 campaigns (1d938af1, d590af40, 9183c116, 75a3a08d, 0c06de04, c7a5d888) hash the pre-v2.2 concat and now verify REFUSED (engine drift). The power numbers they carry remain valid as the HISTORICAL pre-v2.2 measurement; they are not re-used as evidence for the new policy. Re-run pending."
     }
   }
 }
