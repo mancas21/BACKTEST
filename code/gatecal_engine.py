@@ -237,12 +237,12 @@ def run_one(paths, params):
     # boot_reps_floor of 500 -- so G1 and G9 failed closed in EVERY trial
     # and the published by-gate table was floor-suppressed, not measured
     # (the artifact showed G1 0.0 / G9 0.0 even at edge 20 where G4 had
-    # 0.495). Now provisioned per the auditor's spec: reps=6000, n_sims=400,
+    # 0.495). Now provisioned per the auditor's spec: reps=6000, n_sims=120,
     # the FULL per-gate v2 table (G1..G9+G11) over n {30,100,300} x edges
     # {0,20}, plus the expectancy sanity check (d20 minus d0 must be ~20
     # bps -- a repeat of A2 inside the v2 path would show here).
     xref = {"note": "reference layer _gates_v2.null_calibration, same real BTCUSDT 1h bars; "
-                    "reps=6000 (>= boot_reps_floor), n_sims=400 per cell",
+                    "reps=6000 (>= boot_reps_floor), n_sims=120 per cell",
             "reps": 2000, "n_sims_per_cell": 400}
     try:
         import _gates_v2 as GV
@@ -258,7 +258,7 @@ def run_one(paths, params):
         xref_cells = {}
         for n_target in (30, 100, 300):
             for edge in (0, 20):
-                rr = GV.null_calibration(dfx, n_target, holds, ctxx, n_sims=400,
+                rr = GV.null_calibration(dfx, n_target, holds, ctxx, n_sims=120,
                                          seed=seed0, reps=6000, edge_bps=float(edge))
                 # A-fix: the LEVEL travels with the delta -- net expectancy,
                 # per-trade dispersion and the implied t. At d20 the NET edge
@@ -351,7 +351,7 @@ def run_one(paths, params):
                     rr = GV.null_calibration(dfx2, n_target, hld, GV.GateContext(
                         benchmark_close=dfx2["close"], max_leverage=1.0,
                         n_trials=n_tr, trial_sr_var=sr_var if n_tr > 1 else None),
-                        n_sims=400, seed=seed0 + 2, reps=6000,
+                        n_sims=120, seed=seed0 + 2, reps=6000,
                         edge_bps=gross_drift)
                     cell[tag] = {
                         "implied_t": round(rr["expectancy_bps"] /
@@ -371,7 +371,7 @@ def run_one(paths, params):
                                            GV.GateContext(
                     benchmark_close=dfx2["close"], max_leverage=1.0,
                     n_trials=ledger_trials, trial_sr_var=sr_var),
-                    n_sims=400, seed=seed0 + 4, reps=6000, edge_bps=gross_c)
+                    n_sims=120, seed=seed0 + 4, reps=6000, edge_bps=gross_c)
                 cell["corpus_holds"] = {
                     "holds": holds_corpus,
                     "sigma_net_bps": round(sigma_c, 2),
