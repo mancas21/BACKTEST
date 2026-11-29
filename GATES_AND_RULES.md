@@ -43,11 +43,15 @@ not migrated:
 
 Separately, `run --env-gen3` opts into binding Python/numpy/pandas into
 `core.env_sha256` (a deliberate protocol break; legacy artifacts still verify).
-`code/fetch_markPrice_klines.py` supplies mark-price klines for the G9
-liquidation check; G9 still uses last-price MAE until an engine emits
-`mark_mae` in `trades_v2`. Cost-model scripts from the recorder tape are
-PROVISIONAL. **Recalibration of the null/power curves under v2.2 is pending
-and must be pre-registered before any promotion claim.**
+`code/fetch_markPrice_klines.py` supplies mark-price klines; `vrun` enriches
+`trades_v2` with `mark_mae` and G9 uses the stricter of last-price and mark-price
+MAE, with a declared, tiered `mmr` (1h mark resolution declared). The stop-slip
+multiplier is no longer a placeholder: `3.09` from 889 stress-window gaps,
+pre-registered in `results/v22_cost_and_mark_pre_registration.md`; the recorder
+tape supplies the per-symbol quoted spread. Both are floors — no depth exists
+for 2021/2022/2025. **Recalibration of the null/power curves under the final
+v2.2 policy is pre-registered in `results/v22_calibration_pre_registration.md`
+and is the last gate before any promotion claim.**
 
 **v2.1 (2026-10-27): a second, independent implementation of the same audit
 arrived (`BACKTEST AUDIT FIXES-CLAUDE.zip`) and was cross-checked against this
