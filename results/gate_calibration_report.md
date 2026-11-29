@@ -25,6 +25,39 @@ power, per the audit requirement that a gate set must know its own error rates.
 > numbers above remain the **historical pre-v2.2 measurement**, not evidence
 > for the new policy. A v2.2 null/power re-run is pending.
 
+## FINAL — v2.2d under the promoted policy (2026-11-29)
+
+Artifact `4dc1c78cfb732fac` (adapter `gatecal`, engine sha `7f7d3f252e2b`,
+cut `2026-11-29T00:00:00+00:00`). Pre-registered in
+`results/v22d_calibration_pre_registration.md`. Trial ledger
+`results/_trial_ledger_sr.jsonl`: **1486** trials, with a declared
+reconstructed `sr_daily` subset (cap `|sr_daily| <= 1.0`), variance
+**0.02736**. `policy_hash` is the canonical `_gates_v2` hash.
+
+| cell | undeflated joint | deflated joint (G7 mandatory) | corpus-holds joint |
+|---|---:|---:|---:|
+| n=100, t=3 | 0.4917 | 0.0000 | 0.0000 |
+| n=300, t=3 | 0.7583 | 0.0000 | 0.0000 |
+| n=300, t=5 | 0.9583 | 0.0000 | 0.0000 |
+
+**Interpretation.** At n=300 and t=3 the planted net expectancy is 31.08 bps
+per trade and the undeflated conjunction passes 0.7583 of trials, but the
+**deflated** variant passes **0.0000**: with 1486 trials, DSR demands a daily
+Sharpe far above what these random-entry books achieve, so G7 vetoes every
+trial. This is the fail-closed DSR decision working as specified, not a weak
+detector and not a ledger error (the earlier 0.0 readings came from a ledger
+with no Sharpe variance at all). **Consequence: under the promoted v2.2 policy
+the battery currently cannot promote any book.** Promotion requires either a
+genuinely extreme Sharpe, or a pre-registered reduction of the trial count by
+narrowing the tested universe. The corpus verdict — almost everything dead,
+nothing validated to trade — is therefore unchanged and stronger.
+
+Earlier generations (`bdb602a549eeecbe`, `0c06de045d2044b6`,
+`ee742a9876ee692d`, and the first bytes of `4dc1c78cfb732fac`) are historical
+and ORPHANED; see `code/_engine_lock.json`. The `pre_registered` flag inside
+the artifact remains `false` because the engine has no mechanism to set it; the
+pre-registration is the markdown file cited above.
+
 ## Construction
 
 - **The null**: random coin-flip entries on real BTCUSDT 1h taker bars
