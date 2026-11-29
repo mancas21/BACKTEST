@@ -85,6 +85,7 @@ POLICY: Dict[str, Any] = {
     "g4_worst_bucket_min": -0.15,   # fixed-size basis, fraction of one unit of capital
     # G5 benchmark
     "g5_alpha_t_min": 2.0,
+    "g5_vol_match": True,   # D1: directional books face vol-matched B&H, not raw beta
     # G6 concentration
     "g6_trim_frac": 0.05,
     "g6_min_k": 5,
@@ -113,8 +114,10 @@ POLICY: Dict[str, Any] = {
     "data_gap_frac_max": 0.002,
     "data_wick_z": 25.0,
     # bootstrap
-    "boot_reps": 2000,
-    "boot_reps_floor": 500,       # N3: a tail estimate from fewer reps fails closed
+    "boot_reps": 6000,
+    "boot_reps_floor": 5000,      # N3/D10: a tail estimate from fewer reps fails closed;
+                                  # 500 was too few for a stable P95 tail. Policy bump
+                                  # requires recalibration; legacy verdicts are not re-run.
     "boot_seed": 20261027,
     # costs
     "slip_stop_mult": 3.0,          # PLACEHOLDER: calibrate on stress windows
@@ -337,8 +340,14 @@ def deflated_sharpe(returns, n_trials: int, sr_var: Optional[float] = None,
     n_eff = trial_corr + (1.0 - trial_corr) * max(n_trials, 1)
     if n_eff <= 1.0:
         sr0 = 0.0
+    elif sr_var is None or not np.isfinite(sr_var) or sr_var <= 0:
+        # D10: the old `se ** 2` fallback under-deflated DSR whenever the trial
+        # ledger had no variance estimate. Fail closed instead of inventing one.
+        return {"dsr": float("nan"), "sr": float(sr), "sr0": float("nan"),
+                "T": T, "n_eff_trials": float(n_eff),
+                "reason": "no trial-ledger sr_var: DSR fails closed"}
     else:
-        v = sr_var if (sr_var is not None and sr_var > 0) else se ** 2
+        v = float(sr_var)
         sr0 = math.sqrt(v) * ((1 - EULER_GAMMA) * _ND.inv_cdf(1 - 1.0 / n_eff)
                               + EULER_GAMMA * _ND.inv_cdf(1 - 1.0 / (n_eff * math.e)))
     return {"dsr": float(_ND.cdf((sr - sr0) / se)), "sr": float(sr), "sr0": float(sr0),
@@ -550,10 +559,24 @@ def gate_g5(t, ctx, P, rng):
         c = ctx.benchmark_close
         bh = float(c.iloc[-1] / c.iloc[0] - 1.0)
     raw_ok = comp > bh
-    ok = bool(a > 0 and tstat >= P["g5_alpha_t_min"]
-              and (raw_ok if ctx.book_type == "directional" else True))
+    # D1 (2026-11-29): a raw buy-&-hold race is a beta gate in disguise. On a
+    # strong bull window no long/flat book can beat it; on a bear window a short
+    # beta would sail through. Scale the benchmark to the strategy's daily vol
+    # and require the book to beat THAT, for directionals too. Raw B&H stays a
+    # reported statistic, never the veto. Neutrals already use alpha + t only.
+    vb = float(bd.loc[j].std(ddof=1)) if len(j) > 2 else 0.0
+    vy = float(y.loc[j].std(ddof=1)) if len(j) > 2 else 0.0
+    vol_scale = (vy / vb) if vb > 0 and np.isfinite(vb) else 1.0
+    bh_vm = float(np.prod(1.0 + vol_scale * bd.loc[j].to_numpy()) - 1.0)
+    vm_ok = comp > bh_vm
+    if ctx.book_type == "directional" and P.get("g5_vol_match", True):
+        ok = bool(a > 0 and tstat >= P["g5_alpha_t_min"] and vm_ok)
+    else:
+        ok = bool(a > 0 and tstat >= P["g5_alpha_t_min"])
     return {"pass": ok, "alpha_ann": a * 365.0, "beta": beta, "alpha_t_hac": tstat,
             "strategy_return": comp, "bh_return": bh, "beats_raw_bh": bool(raw_ok),
+            "bh_vol_matched_return": bh_vm, "vol_scale": vol_scale,
+            "beats_vol_matched_bh": bool(vm_ok), "vol_match_required": True,
             "book_type": ctx.book_type, "mtm_series": mtm, "days": int(len(j))}
 
 

@@ -20,6 +20,35 @@ their v1 verdicts** — the gates are part of the artifact bytes and are never
 retroactively re-applied. v2 applies to new campaigns, and the claude2 pack's
 near-miss candidates have been re-scored under v2 (`results/gate2_scoring.md`).
 
+**v2.2 (2026-11-29).** Five changes from the external audit, all applied to
+NEW campaigns only — existing artifacts keep their verdicts and the museum is
+not migrated:
+1. **One canonical policy of record:** `_gates_v2`. `gate2.py` survives as a
+   *differential oracle* (`code/_gate_layers_diff.py`) and as a library for
+   legacy adapters, but its `policy_hash` no longer promotes a book. The
+   current canonical hash is computed by `_gates_v2.policy_hash()`.
+2. **G5:** directional books now need positive HAC alpha **and** to beat a
+   volatility-matched buy & hold. Raw B&H is reported (`beats_raw_bh`), never
+   the veto. This removes the beta gate that killed any long book in a bull
+   window and waved short beta through a bear one.
+3. **Bootstrap:** `boot_reps` 6000, `boot_reps_floor` 5000 (was 2000/500); a
+   tail estimate below the floor fails closed. `deflated_sharpe` no longer
+   falls back to `se²` when the trial ledger has no variance — it fails closed.
+4. **No-loser books:** the N11 bypass is gone and `code/_gates_v2_selftest.py`
+   now carries a poisoned artifact (all wins, 30% MAE at 5x) proving G9 binds
+   and the book is never cleared.
+5. **Funding:** gaps are data FAIL, not a new cadence; `datacheck_funding.py
+   --strict --check-exchange` fails on missing settlements and on cadence
+   mismatches vs `/fapi/v1/fundingInfo` (BTC 8h, JUP/HYPE 4h).
+
+Separately, `run --env-gen3` opts into binding Python/numpy/pandas into
+`core.env_sha256` (a deliberate protocol break; legacy artifacts still verify).
+`code/fetch_markPrice_klines.py` supplies mark-price klines for the G9
+liquidation check; G9 still uses last-price MAE until an engine emits
+`mark_mae` in `trades_v2`. Cost-model scripts from the recorder tape are
+PROVISIONAL. **Recalibration of the null/power curves under v2.2 is pending
+and must be pre-registered before any promotion claim.**
+
 **v2.1 (2026-10-27): a second, independent implementation of the same audit
 arrived (`BACKTEST AUDIT FIXES-CLAUDE.zip`) and was cross-checked against this
 repo's layer.** It is adopted as the **reference layer** with two fixes, and
@@ -77,9 +106,15 @@ default and the measured per-symbol round trip — not the default.
 `_gates_v2.data_integrity_report` (duplicates, gaps, bad OHLC, wick outliers)
 runs clean on the store's BTC 1h, ETH 5m and SPX 1m files.
 `_gates_v2.infer_funding_intervals` confirmed on real funding files that the
-8-hour assumption is false in this data: JUP's modal interval is four hours,
-and BTC's history contains sixteen-hour intervals — funding must always be
-charged from each symbol's own settlement file, which the pack engines do.
+8-hour assumption is false in this data: JUP's modal interval is four hours, so
+funding must always be charged from each symbol's own settlement file, which the
+pack engines do. **Correction (2026-11-29):** BTCUSDT is an eight-hour symbol
+(`/fapi/v1/fundingInfo`). The "sixteen-hour intervals" previously cited here are
+**missing settlement prints / millisecond jitter**, not a cadence: of 7,862
+BTC settlements, 5 gaps of 16h remain after rounding to the hour. Bars inside a
+gap were charged no funding. `code/datacheck_funding.py --strict --check-exchange`
+now FAILS on those gaps and on any modal-cadence mismatch against the exchange;
+never upgrade a gap into a "new interval".
 
 **Tamper evidence.** The artifact store is hash-chained sidecar-first:
 `results/runs/_CHAIN.jsonl` (built and verified by `code/_artifact_chain.py`)
@@ -120,9 +155,10 @@ required row; the neighborhood rule is the CONJUNCTION of the plan rule and
 the `POLICY` rule (`nb_pass_frac` 0.70 / `nb_pf_ratio_min` 0.75); and the
 cut-hash serving is now consumed by every engine (an adapter that cannot
 consume the served slice must declare `cut_enforced: False`, which the
-artifact records). The two layers publish DIFFERENT `policy_hash` values
-(gate2 vs `_gates_v2.POLICY`); a stored block is acceptable when it matches
-either layer's policy in force. `gate2.pbo_cscv` is DELEGATED to the
+artifact records). The two layers still publish DIFFERENT `policy_hash` values,
+but **v2.2 collapses acceptance to one canonical policy**: only
+`_gates_v2.policy_hash()` promotes; `gate2` is a differential oracle, not a
+second admission path. `gate2.pbo_cscv` is DELEGATED to the
 reference implementation (the old local one divided a candidate rank by a
 time-row count and returned mean omega — it read ~0 on pure noise where the
 true PBO is ~0.5, so G7's PBO alternative auto-passed; N4). The bootstrap

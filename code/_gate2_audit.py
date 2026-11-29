@@ -226,18 +226,20 @@ def g15_split_week_policy():
     day = 24 * 3600 * 1000
     n = 100
     entry = (1600128000000 + np.arange(n) * day).astype(np.int64)
-    exit = entry + int(0.5 * day)
+    exit = entry + int(0.2 * day)   # stays inside its own half: no crossing
     pnl = np.concatenate([np.full(50, 1.0), np.full(50, -0.5)])
     sp = G.purged_split(entry, exit, pnl)
     check("split", "IS half green, OOS half red -> both-PF gate fails",
           sp["pf_is"] is not None and sp["pf_is"] > 1.0 and not sp["pass"],
           f"is={sp['pf_is']} oos={sp['pf_oos']}")
     pnl2 = np.concatenate([np.full(50, 0.5), np.full(50, 0.8)])
+    pnl2[10] = -0.1   # finite PF in both halves (no-loser PF=inf is not "green")
+    pnl2[80] = -0.1   # in the OOS half (index >= 70)
     sp2 = G.purged_split(entry, exit, pnl2)
     check("split", "both halves green pass; no crossing trades purged",
           sp2["pass"] and sp2["purged"] == 0, f"purged={sp2['purged']}")
     exit3 = entry.copy()
-    exit3[45:50] = entry[45:50] + 20 * day       # cross the split
+    exit3[45:50] = entry[45:50] + 30 * day       # truly cross the split
     sp3 = G.purged_split(entry, exit3, pnl2)
     check("split", "boundary-crossers purged at the split", sp3["purged"] == 5,
           f"purged={sp3['purged']}")
@@ -254,7 +256,8 @@ def g15_split_week_policy():
 
 def main() -> int:
     for fn in (g1_expectancy, g2_effective_n, g3_folds, g4_buckets, g5_beta_alpha,
-               g6_concentration, g8_breakeven, g9_drawdown, g7_dsr_pbo):
+               g6_concentration, g8_breakeven, g9_drawdown, g7_dsr_pbo,
+               g15_split_week_policy):
         try:
             fn()
         except Exception as e:

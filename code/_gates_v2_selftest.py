@@ -53,10 +53,13 @@ check("bootstrap LB <= 0 for zero-mean noise", lb_zero <= 0, f"lb={lb_zero:.5f}"
 
 # --- DSR / PBO -------------------------------------------------------------- #
 r = np.random.default_rng(3).normal(0.001, 0.01, 1000)
-d1 = G.deflated_sharpe(r, 1)["dsr"]
-d150 = G.deflated_sharpe(r, 150)["dsr"]
-d1000 = G.deflated_sharpe(r, 1000)["dsr"]
+_rv = float(np.var(r, ddof=1))  # declared ledger variance, not the se^2 fallback
+d1 = G.deflated_sharpe(r, 1, sr_var=_rv)["dsr"]
+d150 = G.deflated_sharpe(r, 150, sr_var=_rv)["dsr"]
+d1000 = G.deflated_sharpe(r, 1000, sr_var=_rv)["dsr"]
 check("DSR falls as trial count rises", d1 > d150 > d1000, f"{d1:.3f} > {d150:.3f} > {d1000:.3f}")
+check("DSR fails closed without declared trial variance",
+      not np.isfinite(G.deflated_sharpe(r, 150)["dsr"]))
 
 # PBO from ONE noise matrix is very noisy (observed 0.12-0.92 across seeds), so the
 # noise baseline is checked on the mean over many independent matrices.
@@ -153,18 +156,18 @@ check("adverse-first path for a long visits the low first",
 px = synth_ohlc(26280, seed=21)
 ctx = G.GateContext(benchmark_close=px["close"], max_leverage=5.0, n_trials=1)
 holds = list(range(4, 25))
-null1 = G.null_calibration(px, 150, holds, ctx, n_sims=60, seed=31, reps=600)
+null1 = G.null_calibration(px, 150, holds, ctx, n_sims=60, seed=31, reps=5000)
 check("null books almost never clear G1-G9 (no multiple-testing penalty)",
       null1["pass_rate_joint"] <= 0.10, f"joint={null1['pass_rate_joint']:.3f} upper95={null1['upper95_joint']:.3f}")
 
-# reps >= the boot_reps_floor (500): the planted-edge POWER check must be a
-# correctly-provisioned tail estimate, or the N3 floor fails G1/G9 closed
-strong = G.null_calibration(px, 150, holds, ctx, n_sims=40, seed=32, reps=600, edge_bps=100.0)
+# reps >= the boot_reps_floor (5000 after D10): the planted-edge POWER check
+# must be a correctly-provisioned tail estimate, or the N3 floor fails closed.
+strong = G.null_calibration(px, 150, holds, ctx, n_sims=40, seed=32, reps=5000, edge_bps=100.0)
 check("a large planted edge clears G1-G9 most of the time", strong["pass_rate_joint"] >= 0.70,
       f"joint={strong['pass_rate_joint']:.2f} by gate={strong['pass_rate_by_gate']}")
 
 ctx150 = G.GateContext(benchmark_close=px["close"], max_leverage=5.0, n_trials=150)
-null150 = G.null_calibration(px, 150, holds, ctx150, n_sims=40, seed=33, reps=600, k_candidates=150)
+null150 = G.null_calibration(px, 150, holds, ctx150, n_sims=40, seed=33, reps=5000, k_candidates=150)
 check("with 150 trials the null joint pass-rate stays near zero", null150["pass_rate_joint"] <= 0.05,
       f"joint={null150['pass_rate_joint']:.3f}")
 
@@ -179,6 +182,33 @@ check("inventory book without MTM equity -> G9 fails closed",
       G.evaluate_gates_v2(tr, grid_ctx)["gates"]["G9"]["pass"] is False)
 check("G10 stays PENDING without a forward run, so nothing is 'cleared'",
       res_noledger["gates"]["G10"]["pass"] is None and res_noledger["cleared"] is False)
+
+# --- D10: poisoned no-loser book -------------------------------------------- #
+# gate_g1's pf = inf passes `pf > 1.2` arithmetically; the N11 fix removed the
+# explicit bypass, so the TAIL gates must bind. This is the end-to-end proof.
+_n = 150
+_idx = pd.date_range("2024-01-01", periods=_n, freq="D", tz="UTC")
+_poison = pd.DataFrame({
+    "entry_time": _idx,
+    "exit_time": _idx + pd.Timedelta(days=1),
+    "gross_ret": np.full(_n, 0.004),   # every trade wins -> pf = inf
+    "cost_ret": np.zeros(_n),
+    "funding_ret": np.zeros(_n),
+    "mae": np.full(_n, 0.30),          # 30% adverse excursion at 5x => liquidation
+    "side": np.ones(_n),
+    "exit_reason": ["signal"] * _n,
+    "symbol": "POISON",
+})
+_ctx = G.GateContext(benchmark_close=pd.Series(np.linspace(100, 101, _n), index=_idx),
+                     max_leverage=5.0, n_trials=1, trial_sr_var=1e-4,
+                     start_equity_usd=1000.0)
+_res = G.evaluate_gates_v2(_poison, _ctx)
+check("G1 PF=inf passes arithmetically (documented, not a pass on its own)",
+      _res["gates"]["G1"]["pass"] is True)
+check("poisoned no-loser book with 30% MAE at 5x fails G9",
+      _res["gates"]["G9"]["pass"] is False)
+check("poisoned no-loser book is NEVER cleared end-to-end",
+      _res["cleared"] is False)
 
 # --- neighborhood ----------------------------------------------------------- #
 axes = [[1, 2, 3], [10, 20, 30]]

@@ -37,6 +37,7 @@ import argparse
 import hashlib
 import json
 import sys
+import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -47,6 +48,25 @@ REPO = Path(__file__).resolve().parent.parent
 DATA = REPO / "data"
 FUND_DIR = DATA / "binance_funding"
 DAY_MS = 86_400_000
+
+
+def exchange_cadence(symbols: set[str]) -> dict:
+    """Authoritative cadence from Binance /fapi/v1/fundingInfo.
+
+    A 16h gap between two settlements in BTCUSDT is NOT a 16h cadence: BTC is
+    an 8h symbol. It is a missing print (or ms jitter), and bars inside that
+    interval were charged no funding. Never infer a new cadence from a gap.
+    """
+    try:
+        req = urllib.request.Request(
+            "https://fapi.binance.com/fapi/v1/fundingInfo",
+            headers={"User-Agent": "datacheck_funding/1.0"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            rows = json.loads(r.read().decode())
+        return {x["symbol"]: float(x["fundingIntervalHours"])
+                for x in rows if x.get("symbol") in symbols}
+    except Exception as e:  # offline: record, never claim the cross-check ran
+        return {"_error": str(e)}
 
 
 def sha256_file(path: Path, chunk: int = 1 << 20) -> str:
@@ -244,6 +264,10 @@ def main() -> int:
                     help="comma list; default: every funding file in data/binance_funding/")
     ap.add_argument("--manifest", default=str(DATA / "FUNDING_MANIFEST.json"))
     ap.add_argument("--report", default=None)
+    ap.add_argument("--strict", action="store_true",
+                    help="exit 2 if any settlement gap or uncovered bar window exists")
+    ap.add_argument("--check-exchange", action="store_true",
+                    help="cross-check modal cadence against /fapi/v1/fundingInfo")
     args = ap.parse_args()
 
     paths = sorted(FUND_DIR.glob("*.json"))
@@ -267,6 +291,34 @@ def main() -> int:
         f["coverage"] = coverage_vs_bars(f, sym)
         manifest["files"][p.name] = f
 
+    blockers: list[str] = []
+    if args.check_exchange:
+        syms = {p.stem.split("_")[0].upper() for p in paths}
+        exch = exchange_cadence(syms)
+        manifest["exchange_cadence"] = exch
+        manifest["cadence_mismatch"] = []
+        if "_error" in exch:
+            blockers.append("exchange cadence cross-check failed: " + exch["_error"])
+        else:
+            for p in paths:
+                sym = p.stem.split("_")[0].upper()
+                want = exch.get(sym)
+                got = manifest["files"][p.name].get("modal_spacing_h")
+                if want and got and abs(float(want) - float(got)) > 0.05:
+                    msg = f"{sym}: modal {got}h vs exchange {want}h"
+                    manifest["cadence_mismatch"].append(msg)
+                    blockers.append(msg)
+
+    for name, f in manifest["files"].items():
+        if f.get("missing_settlements"):
+            blockers.append(f"{name}: {f['missing_settlements']} missing settlement(s)")
+        for window, v in f.get("coverage", {}).items():
+            if v.get("issues"):
+                blockers.append(f"{name} x {window}: {','.join(v['issues'])}")
+
+    manifest["verdict"] = "FAIL" if blockers else "OK"
+    manifest["blockers"] = blockers[:200]
+
     mpath = Path(args.manifest)
     mpath.write_text(json.dumps(manifest, indent=1, sort_keys=False), encoding="utf-8")
     print(f"manifest written: {mpath}")
@@ -275,6 +327,13 @@ def main() -> int:
         REPO / "results" / f"funding_datacheck_{datetime.now(timezone.utc).strftime('%Y-%m-%d')}.txt"
     report_path.write_text(build_report(manifest), encoding="utf-8")
     print(f"report written: {report_path}")
+    print(f"verdict: {manifest['verdict']} ({len(blockers)} blocker(s))")
+    for b in blockers[:10]:
+        print("  -", b)
+    if args.strict and blockers:
+        print("STRICT: REFUSED — funding gaps mean bars were charged no funding; "
+              "do not cite funding-sensitive numbers from this data.")
+        return 2
     return 0
 
 

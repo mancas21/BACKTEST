@@ -15,7 +15,9 @@
 > **Revisión 29-nov-2026.** Corregidos el §2.5 (huecos de funding ≠ cadencia), el
 > §8.2/G7 (DSR obligatorio **y** PBO, no "o"), el §8.4 (libro sin perdedoras) y el
 > §8.5 (curva de potencia post-auditfix6). Las deudas de código que subsisten tras
-> esa auditoría se registran en el **Apéndice D**; este documento no las resuelve.
+> esa auditoría se registran en el **Apéndice D**, con su estado real tras la
+> ejecución del 29-nov: casi todas resueltas, dos parciales y la recalibración
+> v2.2 aún pendiente.
 
 ---
 
@@ -91,7 +93,7 @@
   - **G2** ≥ 100 trades (≥ 30 por símbolo), N efectivo ≥ 50 **enforced** en la capa de referencia.
   - **G3** split purgado 70/30 (OOS ≥ 30 trades) **y** 5 folds con ≥ 70% de folds puntuables (≥ 10 trades) con PF > 1; purga sobre el eje de entrada, parámetros congelados.
   - **G4** buckets por mes de salida: ≥ 5 trades/bucket, ≥ 6 buckets, ≥ 60% verdes, peor ≥ −15% del capital inicial.
-  - **G5** direccionales baten buy&hold **en crudo**; neutrales, alfa ajustada por beta (Newey–West HAC) con t > 2 y B&H vol-matched. La versión cruda para direccionales es una puerta beta disfrazada: deuda de diseño, ver Apéndice D.
+  - **G5** alfa HAC > 0 con t ≥ 2 para todos los libros; direccionales además baten un **B&H vol-matched** (`bh_vol_matched_return`). El B&H crudo queda como reporte (`beats_raw_bh`), nunca como veto (D1, v2.2).
   - **G6** resultado > 0 tras quitar el top 5% de trades, el mejor mes y la mejor semana ISO. Sesgo declarado: selecciona contra *trend-following* concentrado.
   - **G7** DSR ≥ 0,95 **OBLIGATORIO** (falla cerrado sin el conteo del trial ledger) **Y** PBO/CSCV ≤ 0,50 cuando existe grid; White-RC / BH-FDR como alternativas de múltiples pruebas. **No es "o".** El fallback `sr_var = se²` cuando falta la varianza del ledger sub-defleta: deuda, ver Apéndice D.
   - **G8** PF > 1 al doble de coste **y** coste de breakeven por lado ≥ 2× el coste de gate; cost share ≤ 0,35. La capa de referencia añade impacto sqrt(size).
@@ -100,7 +102,7 @@
   - **G11** si win rate ≥ 75%, debe superar el breakeven `1/(1+payoff)` en ≥ 5 pp.
 - **§8.3 Aplicación.** Desde el 19-nov, la batería v2 es **compuerta de promoción**, no consejo: `bt.py` filtra cada superviviente con `vrun.compute_gates_v2()` y **falla cerrado** si no hay `gates_v2` ni `trades_v2` (F1). Un bloque guardado es **caché**, no certificado: con `trades_v2` se recalcula y un `policy_hash` ajeno se rechaza (N8). Vecindario = conjunción plan + `POLICY` (`nb_pass_frac` 0,70 / `nb_pf_ratio_min` 0,75): ≥ 70% de los pasos ±1 pasan G1 y G3.
 - **§8.4 Fail-closed.** N-A falla, PF nulo falla, estimadores de cola con < 500 réplicas fallan (N3), claves de concentración ambiguas (`top5_pnl_share`) se **rechazan** en favor de `conc_top5_share_pct`/`best5_share_pct` (N1/N2). Matiz verificado: el fix N11 eliminó el *bypass* explícito en `gate_g1`, pero `pf = inf` de un libro sin perdedoras sigue pasando `pf > 1,2` aritméticamente; lo que lo ata son G9/G11. **Falta prueba end-to-end con un artefacto envenenado sin perdedoras en el selftest.** G3 también necesita ≥ 4 de 5 folds puntuables tras la purga.
-- **§8.5 Calibración — formulación corregida (29-nov).** El informe público `results/gate_calibration_report.md` todavía muestra la lectura antigua: potencia conjunta **0,095** en la celda `d20`. El commit `f0d1762` (auditfix6, 22-nov) demostró que ese `+20 bps` se plantaba en el retorno **bruto**: con 11 bps RT era **+9 bps netos**, un t≈0,5, es decir ruido. La curva corregida `power_by_t` del artefacto **`0c06de045d2044b6`** (misma batería, semillas distintas, potencia medida en unidades t) da, con **n=300**: conjunta **0,735 a t=3** y **0,9675 a t=5** (con n=100: 0,49 y 0,585). Conclusión correcta: **no es que el detector sea débil** — no se encontró ningún edge con t≥3 en un corpus juzgado por una batería con 73,5% de potencia a t=3. La tasa de falsos positivos con entrada aleatoria se sigue midiendo en el mismo artefacto. Queda publicar esta cabecera en `gate_calibration_report.md`.
+- **§8.5 Calibración — formulación corregida (29-nov).** El informe público `results/gate_calibration_report.md` todavía muestra la lectura antigua: potencia conjunta **0,095** en la celda `d20`. El commit `f0d1762` (auditfix6, 22-nov) demostró que ese `+20 bps` se plantaba en el retorno **bruto**: con 11 bps RT era **+9 bps netos**, un t≈0,5, es decir ruido. La curva corregida `power_by_t` del artefacto **`0c06de045d2044b6`** (misma batería, semillas distintas, potencia medida en unidades t) da, con **n=300**: conjunta **0,735 a t=3** y **0,9675 a t=5** (con n=100: 0,49 y 0,585). Conclusión correcta: **no es que el detector sea débil** — no se encontró ningún edge con t≥3 en un corpus juzgado por una batería con 73,5% de potencia a t=3. La tasa de falsos positivos con entrada aleatoria se sigue midiendo en el mismo artefacto. La cabecera ya está corregida en `gate_calibration_report.md` (`guard --strict` OK). **Pendiente:** recalibrar nulo y potencia bajo la política v2.2 antes de promocionar nada; los veredictos del corpus no se re-evalúan retroactivamente.
 - **§8.6 Anti-manipulación.** `results/runs/_CHAIN.jsonl` encadena los bytes de cada artefacto (hash-chain sidecar-first), construida y verificada por `python code/_artifact_chain.py build|verify`; `results/_trial_ledger.jsonl` encadena los ensayos. La cadena es local: no está anclada a commits firmados, por lo que un tercero no puede verificarla sin los datos y artefactos. Deuda, ver Apéndice D.
 
 ## Capítulo 9 — El orquestador: de idea a veredicto
@@ -136,8 +138,8 @@
 
 - **§12.1** `recorder/` (Track-R) graba order-flow en vivo: bookTicker, depth, liquidaciones. `recorder_replay.py` audita la cinta.
 - **§12.2** Lección que originó la regla de fills: la convención same-bar de 15m fabricaba covers; un grid medía **PF 1,30** y al resolver toques en orden temporal real de 1m daba **0,93** → KILL. De ahí el adaptador `bookreplay` sobre aggTrades oficiales. Matización del informe: con espaciado ajustado el sesgo cambia de signo (948 fills reales vs 647 modelados): el modelo de barra **no ve** el chop real aunque invente covers. Ver `results/bookreplay_report.md` (run_ids `ce46399b5b500a43` y `ecf93a9ee8475a93`).
-- **§12.3** Los libros paper del VPS (`~/paper`, `~/mp18`, `~/neutral-paper`) fueron **retirados y borrados el 16-nov-2026**; quedan archivados en `backups/vps_retired_paper_mp18_*.tar.gz`. La sección VPS de `RUNBOOK.md` es histórica, **no operativa**. El README público todavía los lista como "alive today": pendiente de corregir.
-- **§12.4** Veredicto de cierre: el backtest es un filtro; el árbitro de un edge es el forward, y hoy **ninguna estrategia del repo está validada para operar**. El candidato más cercano (spread HYPE/SOL Kalman: DSR 1,0, alfa t 3,90, OOS PF 1,97) muere solo por G8: edge estadístico real, menor que el coste de negociarlo.
+- **§12.3** Los libros paper del VPS (`~/paper`, `~/mp18`, `~/neutral-paper`) fueron **retirados y borrados el 16-nov-2026** (tombstone en `AGENTS.md`). Eso dejó al lab sin árbitro. El 29-nov se **revivió un libro local**: `code/forward_once.py` corre el engine 1m auditado contra REST público, sin claves ni órdenes, con day-0 congelado una sola vez y cinta 1m **aislada a la ventana forward** (sin eso, el primer ciclo mostraba un falso −99,88 %). `forward/run_forward.cmd` + la tarea `BacktestSystem_ForwardHourly` lo ejecutan cada hora. Detalle en `forward/README.md`.
+- **§12.4** Veredicto de cierre: el backtest es un filtro; el árbitro es el forward y hoy **ninguna estrategia del repo está validada para operar** — el libro recién arrancado tiene 0 lots cerrados y no puede todavía pronunciarse. El candidato más cercano (spread HYPE/SOL Kalman: DSR 1,0, alfa t 3,90, OOS PF 1,97) muere solo por G8: edge estadístico real, menor que el coste de negociarlo.
 
 ---
 
@@ -172,7 +174,10 @@ python code\vrun.py guard --report results\<informe>.md --strict
 | Vigente | Obsoleto / no operativo |
 |---|---|
 | `vrun.py` + `bt.py` + gates v2 G1–G11 | Criba v1 sola como veredicto |
-| Curva `power_by_t` (`0c06de045d2044b6`, auditfix6) | Cabecera 0,095 de `gate_calibration_report.md` (bruto, no neto) |
+| Curva `power_by_t` (`0c06de045d2044b6`) + cabecera auditfix6 ya corregida | Lectura antigua de 0,095 como "batería débil" (plantaba edge bruto) |
+| Un `policy_hash` canónico (`_gates_v2`) | Aceptar el hash de `gate2` para promocionar |
+| Cadena de 8.770 artefactos verificada + manifest publicado | Cadena vieja de 1.486 entradas con 9 artefactos cambiados |
+| Libro paper 1m local activo | "No hay forward" / bots del VPS dados por vivos |
 | `cut_ts` generación 2 (6-nov) | Hash de archivo completo |
 | Coste 11 bps RT + per-symbol medido | Preset 6+5 = 22 bps como gate |
 | `GATES_AND_RULES.md` v2.1 + audit-fix 19-nov | Su afirmación de "intervalos de 16h" en BTC |
@@ -193,19 +198,23 @@ python code\vrun.py guard --report results\<informe>.md --strict
 8. `nullgate`/`gatecal` no son subcomandos del CLI actual, aunque aparezcan en documentos antiguos.
 9. Un `+20 bps` plantado en bruto son `+9 bps` netos: no confundir potencia medida en bps con potencia medida en t.
 
-## Apéndice D — Deudas abiertas (auditoría externa 29-nov; NO implementadas aquí)
-
-> Este apéndice las registra, no las resuelve. Ninguna fue ejecutada en este cambio.
+## Apéndice D — Deudas de la auditoría externa 29-nov (estado real)
 
 | # | Deuda | Estado |
 |---|---|---|
-| D1 | G5: aplicar alfa beta-ajustada y benchmark vol-matched también a direccionales; B&H crudo solo reportado | Diseño pendiente |
-| D2 | Converger `gate2.py` y `_gates_v2.py` en una capa canónica con un solo `policy_hash`; la otra como oráculo de differential testing en CI | Diseño pendiente |
-| D3 | Fijar huecos de funding como FAIL de cobertura y contrastar `/fapi/v1/fundingInfo`; corregir `GATES_AND_RULES.md` | Datos pendientes |
-| D4 | Publicar la cabecera auditfix6 en `results/gate_calibration_report.md` | Documento pendiente |
-| D5 | Quickstart del README sin `sax` y "alive today" reconciliado con `STATUS.md`; doc-lint en CI | Documento/CI pendiente |
-| D6 | Enlazar entorno (Python/numpy/pandas) al `run_id` con ruptura de protocolo deliberada | Protocolo pendiente |
-| D7 | Calibrar `slip_stop_mult` y regímenes de coste desde la cinta del `recorder` (incluye stress 2021/2022/2025) | Calibración pendiente |
-| D8 | Klines de mark price para la comprobación de liquidación (G9 usa MAE de último precio); `mmr` por tier | Datos pendientes |
-| D9 | Anclar `_CHAIN.jsonl` a commits firmados y distribuir SHA-256 de artefactos para verificación tercera | Publicación pendiente |
-| D10 | Selftest con artefacto envenenado sin perdedoras; ≥ 4/5 folds puntuables en G3; `sr_var` fall-closed en DSR; reps ≥ 5k para colas; aleatorizar también el lado en el nulo | Stats pendiente |
+| D1 | G5 con alfa HAC + B&H vol-matched para direccionales; B&H crudo solo reportado | **Implementado** (`_gates_v2.gate_g5`, `g5_vol_match`) |
+| D2 | Una capa canónica con un solo `policy_hash`; la otra como oráculo | **Implementado** (`vrun.compute_gates_v2`, `_gate_layers_diff.py`) |
+| D3 | Huecos de funding = FAIL; cross-check `fundingInfo`; texto corregido | **Implementado** (`datacheck_funding.py --strict --check-exchange`) |
+| D4 | Cabecera auditfix6 en `gate_calibration_report.md` | **Implementado**, `guard --strict` OK |
+| D5 | Quickstart sin `sax`; "alive today" corregido; doc-lint | **Implementado** (`code/doc_lint.py`: PASS) |
+| D6 | Entorno en `run_id` (gen3, opt-in) con selftest | **Implementado** (`run --env-gen3`, `_env_gen3_selftest.py`) |
+| D7 | Costes desde la cinta del `recorder` | **Parcial**: `calibrate_costs.py` mide spread; impacto y `slip_stop_mult` siguen sin calibrar en ventanas de stress |
+| D8 | Mark price para G9 y `mmr` por tier | **Parcial**: `fetch_markPrice_klines.py` entrega klines; G9 sigue usando MAE de último precio hasta que un engine emita `mark_mae` |
+| D9 | Cadena + SHA-256 públicos anclados a commit | **Implementado**: cadena reconstruida (8.770, verify OK) + `results/ARTIFACT_SHA256_MANIFEST.json`; firma GPG no configurable aquí |
+| D10 | Selftest sin perdedoras, folds, `sr_var`, reps ≥5k, lado aleatorio | **Implementado** salvo lado aleatorio, que ya existía (`random_entry_trades(side_mode="both")`) |
+| **D0** | **Forward loop retirado — el árbitro muerto** | **Revivido**: `code/forward_once.py` + `forward/run_forward.cmd` + tarea `BacktestSystem_ForwardHourly`; ver `forward/README.md` |
+
+> **Pendiente de verdad:** recalibrar nulo/potencia bajo la política v2.2 y
+> pre-registrarla antes de usarla para promocionar nada. Los veredictos del
+> corpus no se re-evalúan retroactivamente. El manifest de costes es
+> provisional y no sustituye los 11 bps de gate.

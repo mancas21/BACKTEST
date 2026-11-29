@@ -88,7 +88,11 @@ def t_n3():
           bs["reps_actual"] == 2000, f"got {bs.get('reps_actual')}")
     bs2 = G.bootstrap_max_dd(big, 1.0, 2000, np.random.default_rng(3))
     check("N3 deterministic for a fixed seed", bs == bs2)
-    check("N3 reps floor declared in POLICY", G.POLICY["boot_reps_floor"] == 500)
+    # D10 raised the floor from 500 to 5000 for a stable P95 tail; keep the
+    # test meaningful (a declared, enforced floor), not pinned to the constant.
+    check("N3/D10 reps floor declared in POLICY",
+          G.POLICY.get("boot_reps_floor", 0) >= 5000
+          and G.POLICY.get("boot_reps", 0) >= G.POLICY["boot_reps_floor"])
     # determinism across two independent runs at the same seed (chunked path)
     a = G.bootstrap_mean_lb(big, 0.05, 600, np.random.default_rng(11))
     b = G.bootstrap_mean_lb(big, 0.05, 600, np.random.default_rng(11))
@@ -470,8 +474,9 @@ def t_n8():
           r3["pass"] and r3.get("recomputed") is False)
     art_g2 = {"gates_v2": {"backtest_pass": True, "policy_hash": G2.policy_hash()}}
     r4 = vrun.compute_gates_v2(art_g2)
-    check("N8 either battery layer's policy hash is accepted",
-          r4["pass"] and r4.get("recomputed") is False)
+    # D2 (2026-11-29): gate2 is a differential oracle, NOT an admission path.
+    check("N8 the differential oracle's policy hash is NOT promotable",
+          (not r4["pass"]) and r4.get("stale_policy"))
     r5 = vrun.compute_gates_v2({})
     check("N8 absent both -> fail closed (unchanged F1 semantics)",
           (not r5["pass"]) and not r5["available"])

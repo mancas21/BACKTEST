@@ -41,6 +41,15 @@ DATA CUTS (run_id generation 2, 2026-11-06)
     inside the cut, a changed engine, or changed params. Legacy artifacts
     (without cut_ts in core) keep the full-file comparison. `--cut-ts full`
     restores legacy behavior for a single run.
+
+ENVIRONMENT BINDING (run_id generation 3, opt-in 2026-11-29)
+    `run --env-gen3` adds `core.env_sha256` = sha256 of the interpreter and
+    library fingerprint (Python / numpy / pandas / platform, from
+    `_gates_v2.env_fingerprint`). Legacy artifacts have no such key and verify
+    exactly as before; a gen3 artifact is REFUSED if the environment changes.
+    This is a deliberate protocol break, not a retroactive rule: the museum
+    keeps its verdicts. `QAE_ENV_OVERRIDE` is a TEST-ONLY hook to simulate a
+    different environment without installing another interpreter.
 """
 from __future__ import annotations
 
@@ -129,6 +138,20 @@ def _load_csv_cached(path: str):
     df = pd.read_csv(path)
     _CSV_CACHE[key] = df
     return df.copy()
+
+
+def _env_sha256() -> str:
+    """Fingerprint of the interpreter + libraries; opt-in run_id generation 3.
+
+    `QAE_ENV_OVERRIDE` is a test-only token: setting it changes the fingerprint
+    without changing the installed interpreter, so the selftest can prove that
+    a changed environment is detected.
+    """
+    import _gates_v2 as _G
+    fp = dict(_G.env_fingerprint())
+    fp["override"] = os.environ.get("QAE_ENV_OVERRIDE", "")
+    canon = json.dumps(fp, sort_keys=True, separators=(",", ":"), default=str)
+    return hashlib.sha256(canon.encode()).hexdigest()
 
 
 def _sha256_file(p: str) -> str:
@@ -4246,7 +4269,7 @@ ADAPTERS = {
 
 # ══════════════════════════════════════════════ artifact
 def make_artifact(strategy: str, tf: str, symbol: str, params: dict,
-                  cut_ts="auto") -> dict:
+                  cut_ts="auto", env_gen3: bool = False) -> dict:
     """Build one artifact. Generation 2 (2026-11-06): cut_ts="auto" freezes the
     data cut at the creation day (UTC midnight) and hashes only the bytes
     before it, so later appends cannot stale the artifact. cut_ts=None runs the
@@ -4343,6 +4366,8 @@ def make_artifact(strategy: str, tf: str, symbol: str, params: dict,
         # artifact records the honesty instead of silently claiming a cut.
         if a.get("cut_enforced") is False:
             core["cut_enforced"] = False
+    if env_gen3:  # generation 3: bind the interpreter/library environment
+        core["env_sha256"] = _env_sha256()
     run_id = hashlib.sha256(
         json.dumps(core, sort_keys=True, separators=(",", ":")).encode()).hexdigest()[:16]
     cmd = f"python code/vrun.py run --strategy {strategy} --tf {tf} --symbol {symbol}"
@@ -4380,6 +4405,26 @@ def load_artifact(run_id: str) -> dict:
         return json.load(f)
 
 
+def _benchmark_series(art: dict):
+    """Serve the traded asset's close series to G5 from the artifact's inputs.
+
+    Without this, G5 failed closed for EVERY recomputed artifact, so the
+    "beats B&H" gate was never actually exercised in `bt one`.
+    """
+    for inp in (art.get("inputs") or []):
+        p = inp[0] if isinstance(inp, (list, tuple)) and inp else None
+        if not p or not str(p).lower().endswith(".csv") or not os.path.exists(p):
+            continue
+        try:
+            df = pd.read_csv(p)
+        except Exception:
+            continue
+        if "close" in df.columns and "open_ts" in df.columns:
+            ts = pd.to_datetime(df["open_ts"], unit="ms", utc=True)
+            return pd.Series(df["close"].to_numpy(float), index=ts)
+    return None
+
+
 def compute_gates_v2(art: dict) -> dict:
     """F1 FIX: the v2 statistical battery (G1-G11, GATES_AND_RULES.md) is the
     PROMOTION gate, not the v1 screen floor. An artifact must carry a `gates_v2`
@@ -4396,10 +4441,12 @@ def compute_gates_v2(art: dict) -> dict:
     self-certifies an adapter."""
     import _gates_v2 as _GV2
     import gate2 as _G2
-    # the two battery layers publish different policy hashes (N10); a stored
-    # block is acceptable when it matches EITHER layer's policy in force
-    cur_hashes = {_GV2.policy_hash(), _G2.policy_hash()}
+    # D2 (2026-11-29): ONE policy of record. gate2 remains as a differential
+    # oracle / legacy adapter library, but its hash no longer promotes a book.
+    # Accepting two policies doubled the bug surface (the N4 PBO auto-pass
+    # lived in exactly one layer).
     cur_hash = _GV2.policy_hash()
+    cur_hashes = {cur_hash}
     gv2 = art.get("gates_v2")
 
     def _stored_acceptable(g):
@@ -4432,6 +4479,10 @@ def compute_gates_v2(art: dict) -> dict:
                 notional_per_equity=float(m.get("notional_per_equity", 1.0)),
                 max_leverage=m.get("max_leverage"),
                 n_trials=m.get("n_trials"),
+                trial_sr_var=m.get("trial_sr_var"),
+                benchmark_close=_benchmark_series(art),
+                bh_total_return=(lambda v: None if v is None else (v / 100.0 if abs(v) > 1.5 else v))(
+                    m.get("bh_return_pct", m.get("buyhold_pct"))),
             )
             res = g.evaluate_gates_v2(df, ctx)
             res["available"] = True
@@ -4490,6 +4541,10 @@ def compute_gates_v2(art: dict) -> dict:
                 notional_per_equity=float(m.get("notional_per_equity", 1.0)),
                 max_leverage=m.get("max_leverage"),
                 n_trials=m.get("n_trials"),
+                trial_sr_var=m.get("trial_sr_var"),
+                benchmark_close=_benchmark_series(art),
+                bh_total_return=(lambda v: None if v is None else (v / 100.0 if abs(v) > 1.5 else v))(
+                    m.get("bh_return_pct", m.get("buyhold_pct"))),
             )
             res = g.evaluate_gates_v2(df, ctx)
             res["available"] = True
@@ -4552,7 +4607,8 @@ def parse_params(ns) -> dict:
 
 def cmd_run(args):
     a = make_artifact(args.strategy, args.tf, args.symbol, parse_params(args),
-                      cut_ts=getattr(args, "cut_ts", "auto"))
+                      cut_ts=getattr(args, "cut_ts", "auto"),
+                      env_gen3=bool(getattr(args, "env_gen3", False)))
     print(_fmt(a))
     print("artifact      :", save_artifact(a))
     return 0
@@ -4580,6 +4636,14 @@ def cmd_verify(args):
         print("REFUSED: artifact content does not hash to its run_id "
               f"({core_id} vs {a.get('run_id')}/{args.run_id}). Tampering or a "
               "cross-written id — do not publish numbers from it.")
+        return 2
+    # Generation 3: a gen3 artifact binds its environment. Legacy artifacts
+    # (no env_sha256 key) keep the old behaviour and are NOT affected.
+    env_old = (a.get("core") or {}).get("env_sha256")
+    if env_old and env_old != _env_sha256():
+        print("REFUSED: environment changed since this gen3 artifact was written "
+              f"({str(env_old)[:12]} -> {_env_sha256()[:12]}). Python/numpy/pandas "
+              "bytes are part of its run_id; re-run in the declared environment.")
         return 2
     strat = a.get("strategy")
     if strat in ADAPTERS:
@@ -5292,6 +5356,8 @@ def main():
                    help="freeze the data cut at this UTC instant (ISO or date); "
                         "'auto' = creation day (default); 'full' = legacy "
                         "full-file hashing")
+    r.add_argument("--env-gen3", action="store_true",
+                   help="bind Python/numpy/pandas into run_id (opt-in protocol break)")
     r.set_defaults(fn=cmd_run)
 
     rd = sub.add_parser("render")

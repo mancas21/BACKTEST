@@ -1,0 +1,49 @@
+{
+ "schema": "cost-model-recorder/1",
+ "built_utc": "2026-11-29T14:55:42Z",
+ "source": "recorder/data/*/bookTicker*.parquet (public Binance WS tape)",
+ "files_read": 300,
+ "rows_read": 24820897,
+ "windows": [
+  "2026-11-27",
+  "2026-11-28",
+  "2026-11-29"
+ ],
+ "fee_bps_per_side": 5.0,
+ "status": "PROVISIONAL \u2014 spread only; no impact, no stress-window calibration",
+ "note": "Does not replace the 11 bps RT gate or POLICY. bookTicker has no depth: market impact and stop-slippage are NOT measured here. slip_stop_mult remains a placeholder until a pre-registered campaign measures stops on the 2021/2022/2025 stress windows.",
+ "symbols": {
+  "BTCUSDT": {
+   "n_quotes": 15705953,
+   "spread_bps_median": 0.017,
+   "spread_bps_p95": 0.017,
+   "spread_bps_p99": 0.135,
+   "provisional_half_spread_slip_bps": 0.008,
+   "provisional_rt_bps": 10.017
+  },
+  "SOLUSDT": {
+   "n_quotes": 3796571,
+   "spread_bps_median": 1.399,
+   "spread_bps_p95": 1.424,
+   "spread_bps_p99": 1.426,
+   "provisional_half_spread_slip_bps": 0.712,
+   "provisional_rt_bps": 11.424
+  },
+  "SUIUSDT": {
+   "n_quotes": 1484110,
+   "spread_bps_median": 1.497,
+   "spread_bps_p95": 1.537,
+   "spread_bps_p99": 1.541,
+   "provisional_half_spread_slip_bps": 0.769,
+   "provisional_rt_bps": 11.537
+  },
+  "XRPUSDT": {
+   "n_quotes": 3834263,
+   "spread_bps_median": 1.058,
+   "spread_bps_p95": 1.069,
+   "spread_bps_p99": 1.08,
+   "provisional_half_spread_slip_bps": 0.535,
+   "provisional_rt_bps": 11.069
+  }
+ }
+}
