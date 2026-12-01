@@ -392,12 +392,18 @@ def main_one(argv) -> int:
     ap.add_argument("--set", action="append", default=[])
     ap.add_argument("--cut-ts", default="auto")
     ap.add_argument("--report", default=None)
+    ap.add_argument("--policy-version", default="",
+                    help="'3' binds the v3 policy into the artifact run_id")
+    ap.add_argument("--edge-family", default="",
+                    help="v3 edge family A|B|C|D|E (required with policy 3)")
     args = ap.parse_args(argv)
 
     # 1) one artifact: this strategy, this data cut, the declared costs
     params = vrun.parse_params(argparse.Namespace(params=args.params, set=args.set))
     art = vrun.make_artifact(args.strategy, args.tf, args.symbol, params,
-                             cut_ts=args.cut_ts)
+                             cut_ts=args.cut_ts,
+                             policy_version=args.policy_version,
+                             edge_family=args.edge_family)
     vrun.save_artifact(art)
     m = art["metrics"]
     core = art["core"]

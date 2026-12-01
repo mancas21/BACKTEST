@@ -4372,7 +4372,8 @@ ADAPTERS = {
 # ══════════════════════════════════════════════ artifact
 def make_artifact(strategy: str, tf: str, symbol: str, params: dict,
                   cut_ts="auto", env_gen3: bool = False,
-                  ledger_gen: bool = False) -> dict:
+                  ledger_gen: bool = False, policy_version: str = "",
+                  edge_family: str = "") -> dict:
     """Build one artifact. Generation 2 (2026-11-06): cut_ts="auto" freezes the
     data cut at the creation day (UTC midnight) and hashes only the bytes
     before it, so later appends cannot stale the artifact. cut_ts=None runs the
@@ -4473,6 +4474,15 @@ def make_artifact(strategy: str, tf: str, symbol: str, params: dict,
         core["env_sha256"] = _env_sha256()
     if ledger_gen:  # D11: bind the trial ledger that calibration engines read
         core["ledger_sha256"] = _ledger_sha256()
+    if str(policy_version) == "3":  # v3: bind the exact gate policy + family
+        import gates_v3 as _GV3
+        fam = str(edge_family).upper()
+        if fam not in _GV3.FAMILIES:
+            raise ValueError(f"policy v3 needs edge_family in {_GV3.FAMILIES}, "
+                             f"got {edge_family!r} (fail closed)")
+        core["policy_version"] = "3"
+        core["edge_family"] = fam
+        core["policy_hash"] = _GV3.policy_hash_v3()
     run_id = hashlib.sha256(
         json.dumps(core, sort_keys=True, separators=(",", ":")).encode()).hexdigest()[:16]
     cmd = f"python code/vrun.py run --strategy {strategy} --tf {tf} --symbol {symbol}"
@@ -4609,6 +4619,40 @@ def compute_gates_v2(art: dict) -> dict:
             if isinstance(t, dict) and t.get("kind") == "trades_v2":
                 tv2 = t.get("rows")
                 break
+    # v3 dispatch: a core declaring policy_version=3 binds the family-
+    # parametric battery; legacy cores keep the v2 verdict below.
+    core = art.get("core") or {}
+    if str(core.get("policy_version", "")) == "3":
+        try:
+            import gates_v3 as _GV3
+            if not tv2:
+                return {"available": False, "pass": False, "backtest_pass": False,
+                        "reason": "v3 policy: no trades_v2 schema (fail closed)"}
+            m = art.get("metrics", {})
+            ctx = _GV2.GateContext(
+                book_type=m.get("book_type", "directional"),
+                inventory_book=bool(m.get("inventory_book", False)),
+                notional_per_equity=float(m.get("notional_per_equity", 1.0)),
+                max_leverage=m.get("max_leverage"),
+                n_trials=m.get("n_trials"),
+                trial_sr_var=m.get("trial_sr_var"),
+                benchmark_close=_benchmark_series(art),
+                bh_total_return=(lambda v: None if v is None else
+                                 (v / 100.0 if abs(v) > 1.5 else v))(
+                                     m.get("bh_return_pct", m.get("buyhold_pct"))),
+                position_notional_usd=m.get("position_notional_usd"))
+            out = _GV3.evaluate_gates_v3(
+                _enrich_mark_mae(pd.DataFrame(tv2), art), ctx,
+                core.get("edge_family"))
+            return {"available": True, "pass": bool(out["pass"]),
+                    "backtest_pass": bool(out["backtest_pass"]),
+                    "cleared": bool(out["cleared"]), "recomputed": True,
+                    "policy_version": "3.0", "policy_hash": out["policy_hash"],
+                    "v3": out, "gates": out["gates"],
+                    "failure_modes": out["failure_modes"]}
+        except Exception as exc:
+            return {"available": False, "pass": False, "backtest_pass": False,
+                    "reason": f"v3 evaluation error: {type(exc).__name__}: {exc}"}
     if tv2:
         try:
             spec = importlib.util.spec_from_file_location(
@@ -4758,7 +4802,9 @@ def cmd_run(args):
     a = make_artifact(args.strategy, args.tf, args.symbol, parse_params(args),
                       cut_ts=getattr(args, "cut_ts", "auto"),
                       env_gen3=bool(getattr(args, "env_gen3", False)),
-                      ledger_gen=bool(getattr(args, "ledger_gen", False)))
+                      ledger_gen=bool(getattr(args, "ledger_gen", False)),
+                      policy_version=getattr(args, "policy_version", ""),
+                      edge_family=getattr(args, "edge_family", ""))
     print(_fmt(a))
     print("artifact      :", save_artifact(a))
     return 0
@@ -4812,9 +4858,12 @@ def cmd_verify(args):
     try:
         # generation 2: re-derive the artifact's OWN data cut; a legacy artifact
         # (no cut_ts in core) keeps the full-file comparison, unchanged
+        _core = a.get("core") or {}
         b = make_artifact(a["strategy"], a["timeframe"], a["symbol"], a["params"],
-                          cut_ts=(a.get("core") or {}).get("cut_ts"),
-                          ledger_gen=("ledger_sha256" in (a.get("core") or {})))
+                          cut_ts=_core.get("cut_ts"),
+                          ledger_gen=("ledger_sha256" in _core),
+                          policy_version=_core.get("policy_version", ""),
+                          edge_family=_core.get("edge_family", ""))
     except FileNotFoundError as e:
         print(f"REFUSED: input file missing: {e}")
         return 2
@@ -5517,6 +5566,10 @@ def main():
                    help="bind Python/numpy/pandas into run_id (opt-in protocol break)")
     r.add_argument("--ledger-gen", action="store_true",
                    help="bind the trial ledger hash into run_id (D11, opt-in)")
+    r.add_argument("--policy-version", default="",
+                   help="'3' binds the exact v3 policy hash and edge family into run_id")
+    r.add_argument("--edge-family", default="",
+                   help="v3 edge family A|B|C|D|E (required with --policy-version 3)")
     r.set_defaults(fn=cmd_run)
 
     rd = sub.add_parser("render")

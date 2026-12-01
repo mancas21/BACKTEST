@@ -1,4 +1,27 @@
-# GATES AND RULES — the validation contract of this repo (v2)
+# GATES AND RULES — the validation contract of this repo (v3 policy available)
+
+## v3.0 (2026-12-01) — family-parametric refactor, opt-in per artifact
+
+The v3 protocol is implemented in `code/gates_v3.py` (selftest
+`code/_gates_v3_selftest.py`) and applies ONLY to artifacts whose `core`
+declares `policy_version: "3"` and `edge_family: A|B|C|D|E`; those fields and
+`policy_hash` are part of the hashed core, so the verdict is bound to the
+exact policy. Existing artifacts keep their v2 verdicts and their run_ids;
+the museum is not migrated. Without a declared family, v3 fails closed as
+NO DATA (P2).
+
+Changes versus v2.2: G2/G4/G9 thresholds are read from the family table
+(`min_trades`, `min_buckets`, `worst_bucket`, `max_dd_p95`, measured
+`cost_gate`); G3 adds an embargo around the purged 70/30 boundary;
+G11 is a DIAGNOSTIC and never vetoes (it is mathematically implied by G1's
+positive expectancy, so it reports payoff/WR health only); maker/taker is
+explicit, with rebates, adverse selection and `P(fill)` still required for
+maker books; slippage is size/vol/book dependent with 0.5 bps per side only
+a floor. `vrun.compute_gates_v2` dispatches v3 cores to this layer; `bt one
+--policy-version 3 --edge-family A` creates such an artifact. NO promotion
+is claimed under v3 until the null/power curves are recalibrated under the
+new policy.
+
 
 A single reference for the gate set and every standing rule a backtest in this
 repository must pass. It consolidates `AGENTS.md` and `VALIDATION_PROTOCOL.md`;
