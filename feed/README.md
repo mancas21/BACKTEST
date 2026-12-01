@@ -15,9 +15,11 @@ datos de flujo que el workspace de TakeProfit no expone como fuente Indie:
   responde `replay_done` a los tres tipos de petición del protocolo.
 - **Túnel:** `cloudflared tunnel --url http://127.0.0.1:8788` (Cloudflare
   Tunnel). SSE quedó descartado: el túnel hacía buffering (HTTP 200, 0 bytes).
-- **Indie:** `sources.DataFeed('wss://…/feed', stale_after=timedelta(seconds=30))`
-  + `request_series[FlowRecord]`. Sin `time_frame`: los registros son eventos
-  point-in-time. `.get(0, FlowRecord(...))` cubre el warm-up.
+- **Indie:** `sources.DataFeed('wss://…/feed?symbol=JUPUSDT', stale_after=timedelta(seconds=30))`
+  + `request_series[FlowRecord]`. El parámetro `symbol` es obligatorio: un
+  `DataFeed` no conoce el instrumento del chart y, sin él, el indicador sobre JUP
+  leía flujo de XRPUSDT (bug detectado y corregido en v4). Sin `time_frame`: los
+  registros son eventos point-in-time. `.get(0, FlowRecord(...))` cubre el warm-up.
 
 `feed_server.py` es la variante SSE, conservada como referencia del protocolo;
 no está desplegada.
@@ -28,8 +30,9 @@ no está desplegada.
   `indie-tunnel.service` (activo).
 - Verificado de extremo a extremo: el cliente WebSocket recibe `record` y
   `heartbeat` con el esquema correcto.
-- Indicador: `platform_uid=3xmrqIhgdpTttkoNlobq-`, **v3**, compile + runtime OK
-  (9 líneas + 1 columna). Las v1/v2 quedan en el historial.
+- Indicador: `platform_uid=3xmrqIhgdpTttkoNlobq-`, **v4**, compile + runtime OK
+  (9 líneas + 1 columna). v4 fija `?symbol=JUPUSDT` y la URL vigente del túnel.
+  Las v1/v3 quedan en el historial.
 
 **Limitación importante:** un *quick tunnel* cambia de hostname al reiniciar.
 Si `indie-tunnel.service` se reinicia, hay que leer el nuevo `https://*.trycloudflare.com`

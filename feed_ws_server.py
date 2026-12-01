@@ -21,8 +21,9 @@ from collections import deque
 SYMBOL = "XRPUSDT"
 POLL_SECONDS = 5.0
 FAPI = "https://fapi.binance.com"
-BUFFER = deque(maxlen=1000)
-LATEST: dict = {}
+SYMBOLS = {SYMBOL}
+BUFFER: dict[str, deque] = {}
+LATEST: dict[str, dict] = {}
 
 
 def get(path: str, params: dict):
@@ -32,12 +33,12 @@ def get(path: str, params: dict):
         return json.loads(r.read().decode())
 
 
-def sample() -> dict | None:
+def sample(symbol: str) -> dict | None:
     try:
-        trades = get("/fapi/v1/trades", {"symbol": SYMBOL, "limit": "500"})
-        book = get("/fapi/v1/ticker/bookTicker", {"symbol": SYMBOL})
-        depth = get("/fapi/v1/depth", {"symbol": SYMBOL, "limit": "20"})
-        fund = get("/fapi/v1/fundingRate", {"symbol": SYMBOL, "limit": "1"})
+        trades = get("/fapi/v1/trades", {"symbol": symbol, "limit": "500"})
+        book = get("/fapi/v1/ticker/bookTicker", {"symbol": symbol})
+        depth = get("/fapi/v1/depth", {"symbol": symbol, "limit": "20"})
+        fund = get("/fapi/v1/fundingRate", {"symbol": symbol, "limit": "1"})
     except Exception:
         return None
     now_ms = int(time.time() * 1000)
@@ -65,19 +66,25 @@ def sample() -> dict | None:
 
 def producer():
     while True:
-        rec = sample()
-        if rec:
-            LATEST.clear()
-            LATEST.update(rec)
-            BUFFER.append(rec)
+        for symbol in list(SYMBOLS):
+            rec = sample(symbol)
+            if rec:
+                LATEST[symbol] = rec
+                BUFFER.setdefault(symbol, deque(maxlen=1000)).append(rec)
         time.sleep(POLL_SECONDS)
 
 
-def stored():
-    return list(BUFFER)
+def stored(symbol: str):
+    return list(BUFFER.get(symbol, []))
 
 
 async def handler(ws):
+    path = getattr(getattr(ws, "request", None), "path", "/feed")
+    query = urllib.parse.parse_qs(urllib.parse.urlparse(path).query)
+    symbol = query.get("symbol", [SYMBOL])[0].upper()
+    if not symbol.isalnum():
+        symbol = SYMBOL
+    SYMBOLS.add(symbol)
     ask = None
     try:
         raw = await asyncio.wait_for(ws.recv(), timeout=2.0)
@@ -86,7 +93,7 @@ async def handler(ws):
     except (asyncio.TimeoutError, Exception):
         ask = None
     if ask:
-        items = stored()
+        items = stored(symbol)
         if "count" in ask:
             cutoff = ask.get("to_time", 2**31 - 1)
             out = [r for r in items if r["time"] < cutoff][-int(ask["count"]):]
@@ -102,7 +109,7 @@ async def handler(ws):
             return
     last = 0
     while True:
-        rec = dict(LATEST)
+        rec = dict(LATEST.get(symbol, {}))
         if rec and rec.get("time", 0) > last:
             await ws.send(json.dumps(rec, separators=(",", ":")))
             last = rec["time"]
