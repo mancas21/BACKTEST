@@ -224,7 +224,6 @@ python code\vrun.py guard --report results\<informe>.md --strict
 > potencia `deflated` 0,0 bajo 1.486 trials → **no se promociona nada**.
 > Los veredictos del corpus no se re-evalúan retroactivamente. El manifest de
 > costes es un suelo y no sustituye los 11 bps de gate.
-> **D11 (nueva):** el ledger de trials no está en el `core` del artefacto; el
-> `run_id` se reutilizó y el artefacto fue sobrescrito. Añadir su hash a los
-> inputs del adapter `gatecal` para que un cambio de ledger produzca un id
-> nuevo o STALE.
+> **D11 resuelta:** `run --ledger-gen` añade `core.ledger_sha256` (hash del
+> ledger de trials) al `run_id`; `verify` rechaza con 2 si el ledger cambió.
+> Es opt-in para no invalidar el museo; selftest en `_env_gen3_selftest.py`.

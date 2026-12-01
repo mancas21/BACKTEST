@@ -73,6 +73,19 @@ with tempfile.TemporaryDirectory() as td:
     rc = vrun.cmd_verify(ns)
     os.environ.pop("QAE_ENV_OVERRIDE", None)
     check("gen3 artifact REFUSED after environment change", rc == 2)
+
+    led = vrun.make_artifact(**base, ledger_gen=True)
+    check("D11 ledger hash is bound into core", "ledger_sha256" in led["core"])
+    check("D11 run_id differs from legacy", led["run_id"] != a2["run_id"])
+    vrun.save_artifact(led)
+    ns_led = argparse.Namespace(run_id=led["run_id"])
+    check("ledger-gen artifact verifies with unchanged ledger", vrun.cmd_verify(ns_led) == 0)
+    original_ledger_hash = vrun._ledger_sha256
+    vrun._ledger_sha256 = lambda: "0" * 64
+    rc_led = vrun.cmd_verify(ns_led)
+    vrun._ledger_sha256 = original_ledger_hash
+    check("ledger-gen artifact REFUSED after ledger change", rc_led == 2)
+
     vrun.ADAPTERS.pop("__envtest", None)
     vrun.RUNS = old_runs
 

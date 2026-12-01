@@ -140,6 +140,19 @@ def _load_csv_cached(path: str):
     return df.copy()
 
 
+def _ledger_sha256() -> str:
+    """Hash of the trial ledger bytes. D11: bind it into core opt-in.
+
+    The gatecal calibration reads the ledger but did not hash it, so a ledger
+    change reused the run_id and overwrote the artifact. Opt-in keeps legacy
+    artifacts verifiable; a gen-ledger artifact REFUSEs if the ledger changes.
+    """
+    p = os.path.join(ROOT, "results", "_trial_ledger_sr.jsonl")
+    if not os.path.exists(p):
+        p = os.path.join(ROOT, "results", "_trial_ledger.jsonl")
+    return _sha256_file(p)
+
+
 def _env_sha256() -> str:
     """Fingerprint of the interpreter + libraries; opt-in run_id generation 3.
 
@@ -2849,6 +2862,25 @@ def run_top10(paths, params):
     return m.run(paths, dict(params))
 
 
+def run_qpackv3(paths, params):
+    """QUANTPACK v3 (code/quantpack_v3/, byte-identical from Downloads/): a
+    100-strategy pack with its own audited signal engine, event/weights books,
+    and G1-G11 gate battery. PREREG.json freezes the pack + registry hashes.
+
+    The adapter (code/qpackv3_engine.py) serves the vrun data slice into the
+    pack's Panel/Provider and calls run.run_strategy by identity -- no signal or
+    gate is re-implemented. One artifact = one strategy id (--symbol A01..H05).
+    Selftest 43/43 PASS on synthetic data (mechanics, not performance).
+    G10 is FALSE by construction (pack hardcodes pre-registration flags False):
+    every run is a RESEARCH run, not a verdict, until PREREG is committed.
+    """
+    import importlib
+
+    sys.path.insert(0, CODE)
+    m = importlib.import_module("qpackv3_engine")
+    return m.run_one(paths, dict(params))
+
+
 def run_trendmagic(paths, params):
     """Trend Magic (Downloads/trend_magic.pine, ported to code/tm_core.py +
     code/tm_backtest.py, byte-identical copies because Downloads/ is not
@@ -3465,6 +3497,28 @@ def _qwen50_input(sym):
     return out
 
 
+def _qpackv3_inputs():
+    """All kline/funding/taker files the QUANTPACK v3 engine reads for the
+    LIQ12 u FLOW7 universe. Every one is hashed into the run_id, so a byte
+    change to any input changes the artifact id. Funding and 5m taker are
+    required inputs (flow/funding templates and taker context).
+    """
+    syms = ("ADAUSDT", "AVAXUSDT", "BNBUSDT", "BTCUSDT", "DOGEUSDT",
+            "ETHUSDT", "HYPEUSDT", "JUPUSDT", "LINKUSDT", "NEARUSDT",
+            "SOLUSDT", "SUIUSDT", "XRPUSDT")
+    out = []
+    for s in syms:
+        for d, suf in (("binance_klines_15m", "15m"), ("binance_klines_1h", "1h"),
+                       ("binance_klines_5m_taker", "5m")):
+            p = os.path.join(DATA, d, f"{s}_{suf}.csv")
+            if os.path.exists(p):
+                out.append(p)
+        fp = os.path.join(DATA, "binance_funding", f"{s}_funding.json")
+        if os.path.exists(fp):
+            out.append(fp)
+    return out
+
+
 ADAPTERS = {
     "qs096": {
         "sources": [os.path.join(CODE, "qs096_engine.py"),
@@ -3975,6 +4029,28 @@ ADAPTERS = {
         "inputs": _top10_inputs,
         "run": run_top10, "matrix": False, "needs_tf": True,
     },
+    "qpackv3": {
+        # QUANTPACK v3: 100 strategies (code/quantpack_v3/, byte-identical from
+        # Downloads/), one artifact per strategy id (--symbol A01..H05 via
+        # card_from_symbol). Inputs are every kline/funding/taker file the pack
+        # reads for the LIQ12 u FLOW7 universe -- all hashed into the run_id.
+        # Adapter maps repo taker column taker_buy_base -> pack tb (declared).
+        # G10 False by construction = research run until PREREG committed.
+        "sources": [
+            os.path.join(CODE, "qpackv3_engine.py"),
+            os.path.join(CODE, "quantpack_v3", "core.py"),
+            os.path.join(CODE, "quantpack_v3", "engine.py"),
+            os.path.join(CODE, "quantpack_v3", "registry.py"),
+            os.path.join(CODE, "quantpack_v3", "run.py"),
+            os.path.join(CODE, "quantpack_v3", "stats.py"),
+            os.path.join(CODE, "quantpack_v3", "templates.py"),
+            os.path.join(CODE, "quantpack_v3", "PREREG.json"),
+        ],
+        "version": "qpackv3-1",
+        "inputs": lambda tf, sym: _qpackv3_inputs(),
+        "run": run_qpackv3, "matrix": False, "needs_tf": False,
+        "card_from_symbol": True,
+    },
     "trendmagic": {
         # Trend Magic Enhanced (AlgoAlpha Pine v6), ported to code/tm_core.py +
         # code/tm_backtest.py (byte-identical copies from Downloads/). mode="fixed"
@@ -4269,7 +4345,8 @@ ADAPTERS = {
 
 # ══════════════════════════════════════════════ artifact
 def make_artifact(strategy: str, tf: str, symbol: str, params: dict,
-                  cut_ts="auto", env_gen3: bool = False) -> dict:
+                  cut_ts="auto", env_gen3: bool = False,
+                  ledger_gen: bool = False) -> dict:
     """Build one artifact. Generation 2 (2026-11-06): cut_ts="auto" freezes the
     data cut at the creation day (UTC midnight) and hashes only the bytes
     before it, so later appends cannot stale the artifact. cut_ts=None runs the
@@ -4368,6 +4445,8 @@ def make_artifact(strategy: str, tf: str, symbol: str, params: dict,
             core["cut_enforced"] = False
     if env_gen3:  # generation 3: bind the interpreter/library environment
         core["env_sha256"] = _env_sha256()
+    if ledger_gen:  # D11: bind the trial ledger that calibration engines read
+        core["ledger_sha256"] = _ledger_sha256()
     run_id = hashlib.sha256(
         json.dumps(core, sort_keys=True, separators=(",", ":")).encode()).hexdigest()[:16]
     cmd = f"python code/vrun.py run --strategy {strategy} --tf {tf} --symbol {symbol}"
@@ -4652,7 +4731,8 @@ def parse_params(ns) -> dict:
 def cmd_run(args):
     a = make_artifact(args.strategy, args.tf, args.symbol, parse_params(args),
                       cut_ts=getattr(args, "cut_ts", "auto"),
-                      env_gen3=bool(getattr(args, "env_gen3", False)))
+                      env_gen3=bool(getattr(args, "env_gen3", False)),
+                      ledger_gen=bool(getattr(args, "ledger_gen", False)))
     print(_fmt(a))
     print("artifact      :", save_artifact(a))
     return 0
@@ -4689,6 +4769,12 @@ def cmd_verify(args):
               f"({str(env_old)[:12]} -> {_env_sha256()[:12]}). Python/numpy/pandas "
               "bytes are part of its run_id; re-run in the declared environment.")
         return 2
+    ledger_old = (a.get("core") or {}).get("ledger_sha256")
+    if ledger_old and ledger_old != _ledger_sha256():
+        print("REFUSED: trial ledger changed since this artifact was written "
+              f"({str(ledger_old)[:12]} -> {_ledger_sha256()[:12]}). Its run_id "
+              "binds the ledger; re-run under the declared ledger.")
+        return 2
     strat = a.get("strategy")
     if strat in ADAPTERS:
         sources = ADAPTERS[strat].get("sources", [])
@@ -4701,7 +4787,8 @@ def cmd_verify(args):
         # generation 2: re-derive the artifact's OWN data cut; a legacy artifact
         # (no cut_ts in core) keeps the full-file comparison, unchanged
         b = make_artifact(a["strategy"], a["timeframe"], a["symbol"], a["params"],
-                          cut_ts=(a.get("core") or {}).get("cut_ts"))
+                          cut_ts=(a.get("core") or {}).get("cut_ts"),
+                          ledger_gen=("ledger_sha256" in (a.get("core") or {})))
     except FileNotFoundError as e:
         print(f"REFUSED: input file missing: {e}")
         return 2
@@ -5402,6 +5489,8 @@ def main():
                         "full-file hashing")
     r.add_argument("--env-gen3", action="store_true",
                    help="bind Python/numpy/pandas into run_id (opt-in protocol break)")
+    r.add_argument("--ledger-gen", action="store_true",
+                   help="bind the trial ledger hash into run_id (D11, opt-in)")
     r.set_defaults(fn=cmd_run)
 
     rd = sub.add_parser("render")
