@@ -2926,6 +2926,19 @@ def _emavwap50_inputs(tf, sym, params):
     return paths
 
 
+def run_gatecalv3(paths, params):
+    """Calibration of the v3 gate set itself (nulls on real bars). No signal,
+    no promotion. Grid frozen in results/v3_calibration_pre_registration.md."""
+    sys.path.insert(0, CODE)
+    import importlib
+    m = importlib.import_module("gatecalv3_engine")
+    return m.run_one(paths, dict(params))
+
+
+def _gatecalv3_inputs(tf, sym):
+    return [os.path.join(DATA, "binance_klines_1h_taker", f"{sym}_1h.csv")]
+
+
 def run_klinger(paths, params):
     """Klinger + Double EMA: source imported by identity from the byte-copy
     `code/klinger_source.py`; harness supplies repo costs and real funding.
@@ -4088,6 +4101,14 @@ ADAPTERS = {
             os.path.join(TF_DIR[tf][0], f"{sym}_{TF_DIR[tf][1]}.csv"),
         ],
         "run": run_trendmagic, "matrix": True, "needs_tf": True,
+    },
+    "gatecalv3": {
+        "sources": [os.path.join(CODE, "gatecalv3_engine.py"),
+                    os.path.join(CODE, "gates_v3.py"),
+                    os.path.join(CODE, "_gates_v2.py")],
+        "version": "gatecalv3-1",
+        "inputs": _gatecalv3_inputs,
+        "run": run_gatecalv3, "matrix": False, "needs_tf": True,
     },
     "klinger": {
         "sources": [os.path.join(CODE, "klinger_engine.py"),

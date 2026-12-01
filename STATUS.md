@@ -1,5 +1,24 @@
 # Backtest System - Estado al 2026-09-26
 
+## 2026-12-01 - Recalibración v3: P0 cero, potencia menor en familias estrictas
+
+Dieciocho artefactos de calibración (`results/v3_calibration_report_2026-12-01.md`,
+`guard --strict` OK, `pverify` limpio), pre-registrados en
+`results/v3_calibration_pre_registration.md`. Engine `gatecalv3`, auditoría
+`code/_gatecalv3_audit.py` 8/8 antes de la corrida. Nulos de entrada
+aleatoria sobre BTCUSDT 1h taker real, cuarenta simulaciones por celda y
+cinco mil réplicas de bootstrap; filo plantado en t-unidades.
+
+- **Tasa de falsos positivos cero** en todas las celdas nulas de v3, igual
+  que v2.2 sobre las mismas trades: los umbrales por familia no suben P0 y
+  se adoptan para artefactos nuevos.
+- La potencia cae donde el piso de muestra es más alto: a trescientos trades
+  y cinco t-unidades, A 0.900, B 0.300, C 0.225. A cien trades, B y C fallen
+  G2 por construcción (`min_trades` 150/200).
+- Las celdas usan trial count de uno: miden el detector crudo; el haircut
+  Deflated Sharpe de campaña bajo v2.2d sigue vigente para cualquier
+  promoción. Ninguna estrategia se promocionó con esta calibración.
+
 ## 2026-12-01 - Piloto técnico de la batería v3: dispatch verificado, sin promoción
 
 Tras el refactor v3 se ejecutó un piloto de extremo a extremo sobre `cien`

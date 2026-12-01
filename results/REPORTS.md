@@ -376,3 +376,9 @@ hayan crecido después del corte.
 | Informe | Qué | Guard hoy |
 |---|---|---|
 | `v3_pilot_report_2026-12-01.md` | celda `cien` #46 SUI 1h con `policy_version=3`, familia A y `policy_hash` en el core; `trades_v2` desde `metrics`, batería G1–G11 recalculada, G11 diagnóstico sin veto; artefacto `7f4070dbad93b490` verify; pre-registro `v3_pilot_pre_registration.md` y report de `bt one` | **OK (strict)** |
+
+## Recalibración v3 (2026-12-01) — P0 y potencia de la nueva política
+
+| Informe | Qué | Guard hoy |
+|---|---|---|
+| `v3_calibration_report_2026-12-01.md` | dieciocho celdas pre-registradas de nulos de entrada aleatoria sobre BTCUSDT 1h taker real, familias A/B/C, muestra 100/300, filo 0/3/5 t-unidades, cuarenta simulaciones y cinco mil réplicas; P0 v3 cero en todas, potencia menor en B/C, comparación v2.2 sobre las mismas trades; dieciocho artefactos verify bit a bit; pre-registro `v3_calibration_pre_registration.md`, auditoría `code/_gatecalv3_audit.py` 8/8 | **OK (strict)** |

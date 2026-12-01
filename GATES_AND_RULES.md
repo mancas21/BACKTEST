@@ -22,6 +22,20 @@ a floor. `vrun.compute_gates_v2` dispatches v3 cores to this layer; `bt one
 is claimed under v3 until the null/power curves are recalibrated under the
 new policy.
 
+### v3 calibration result (2026-12-01)
+
+Artifacts: `results/v3_calibration_report_2026-12-01.md` (18 run_ids, guard
+OK strict; `pverify` clean). Random-entry nulls on real BTCUSDT 1h taker bars,
+40 sims per cell, 5000 bootstrap replicates, edges planted in t-units. The
+v3 false-positive rate was zero in every null cell, the same reading as
+v2.2 on the same trades, so the family thresholds are adopted for new
+artifacts. Power is lower where the family floors are stricter: at 300
+trades and five t-units family A cleared 0.900 of trials while B cleared
+0.300 and C 0.225; at 100 trades B and C fail G2 by construction. These
+cells use a trial count of one and therefore measure the raw detector: the
+campaign-level Deflated Sharpe haircut measured under v2.2d still applies
+to any promotion claim. No strategy was promoted from this calibration.
+
 
 A single reference for the gate set and every standing rule a backtest in this
 repository must pass. It consolidates `AGENTS.md` and `VALIDATION_PROTOCOL.md`;
