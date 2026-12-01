@@ -370,3 +370,9 @@ hayan crecido después del corte.
 | Informe | Qué | Guard hoy |
 |---|---|---|
 | `klinger_report_2026-12-01.md` | strategy Python adjunta copiada byte-idéntica a `code/klinger_source.py`, señal y backtest importados por identidad, costes repo 11 bps + funding real en columna del source; seis artefactos 1h verify bit a bit (BTC, ETH, SOL, SUI, LINK, HYPE); los seis KILLED con dos gates de siete como máximo; auditoría `code/_klinger_audit.py` 8/8, pre-registro `klinger_pre_registration.md`, matriz `klinger_matrix.json` | **OK (strict)** |
+
+## Piloto técnico v3 (2026-12-01) — dispatch verificado, sin promoción
+
+| Informe | Qué | Guard hoy |
+|---|---|---|
+| `v3_pilot_report_2026-12-01.md` | celda `cien` #46 SUI 1h con `policy_version=3`, familia A y `policy_hash` en el core; `trades_v2` desde `metrics`, batería G1–G11 recalculada, G11 diagnóstico sin veto; artefacto `7f4070dbad93b490` verify; pre-registro `v3_pilot_pre_registration.md` y report de `bt one` | **OK (strict)** |

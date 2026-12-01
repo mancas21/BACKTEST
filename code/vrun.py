@@ -4615,6 +4615,10 @@ def compute_gates_v2(art: dict) -> dict:
     # trades_v2 present -> recompute is the source of truth (N8)
     tv2 = art.get("trades_v2")
     if tv2 is None:
+        # cien (and other engines) emit the ledger inside metrics, not at
+        # the artifact root; both locations are part of the same schema.
+        tv2 = (art.get("metrics") or {}).get("trades_v2")
+    if tv2 is None:
         for t in art.get("tables", []) or []:
             if isinstance(t, dict) and t.get("kind") == "trades_v2":
                 tv2 = t.get("rows")

@@ -1,5 +1,21 @@
 # Backtest System - Estado al 2026-09-26
 
+## 2026-12-01 - Piloto técnico de la batería v3: dispatch verificado, sin promoción
+
+Tras el refactor v3 se ejecutó un piloto de extremo a extremo sobre `cien`
+#46 SUIUSDT 1h, familia A, artefacto `7f4070dbad93b490` (verify OK). Pre-registro
+`results/v3_pilot_pre_registration.md`, informe
+`results/v3_pilot_report_2026-12-01.md` (`guard --strict` OK), report de
+`bt one` en `results/bt_one/cien_SUIUSDT_1h.md`.
+
+- `compute_gates_v2` devolvió `policy_version=3.0`, `policy_hash=cb3c7ce7e02a8f5c`,
+  `recomputed=True` y la batería G1–G11 con G11 en modo diagnóstico (`veto=False`).
+- El piloto encontró y corrigió un bug real: `cien` emite `trades_v2` dentro de
+  `metrics` y el dispatch solo lo buscaba en la raíz del artefacto; ahora
+  acepta ambas ubicaciones.
+- La estrategia del piloto es FAIL (PF y concentración); eso no invalida el
+  piloto técnico. **No se reclama edge bajo v3** hasta recalibrar nulos/potencia.
+
 ## 2026-12-01 - Klinger + doble EMA (adjunto Python): KILLED en seis perps 1h
 
 Adjunto `Downloads/klinger_ema_strategy-claude.py`, strategy Python completa.
