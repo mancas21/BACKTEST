@@ -2926,6 +2926,25 @@ def _emavwap50_inputs(tf, sym, params):
     return paths
 
 
+def run_klinger(paths, params):
+    """Klinger + Double EMA: source imported by identity from the byte-copy
+    `code/klinger_source.py`; harness supplies repo costs and real funding.
+    Grid and gates are in results/klinger_pre_registration.md."""
+    sys.path.insert(0, CODE)
+    import importlib
+    m = importlib.import_module("klinger_engine")
+    return m.run_one(paths, dict(params))
+
+
+def _klinger_inputs(tf, sym):
+    d, suf = TF_DIR[tf]
+    paths = [os.path.join(d, f"{sym}_{suf}.csv")]
+    fp = os.path.join(DATA, "binance_funding", f"{sym}_funding.json")
+    if os.path.exists(fp):
+        paths.append(fp)
+    return paths
+
+
 def run_mtftopdown(paths, params):
     """MTF top-down (attached Python source) on a 5m base. The signal is
     imported by identity from the byte-identical source copy; this adapter
@@ -4069,6 +4088,13 @@ ADAPTERS = {
             os.path.join(TF_DIR[tf][0], f"{sym}_{TF_DIR[tf][1]}.csv"),
         ],
         "run": run_trendmagic, "matrix": True, "needs_tf": True,
+    },
+    "klinger": {
+        "sources": [os.path.join(CODE, "klinger_engine.py"),
+                    os.path.join(CODE, "klinger_source.py")],
+        "version": "klinger-1",
+        "inputs": _klinger_inputs,
+        "run": run_klinger, "matrix": True, "needs_tf": True,
     },
     "mtftopdown": {
         "sources": [os.path.join(CODE, "mtf_topdown_engine.py"),

@@ -21,6 +21,7 @@ subyacentes cambian — regenerar este índice re-corriendo los comandos.
 
 | Informe | Familia | Veredicto | Guard hoy |
 |---|---|---|---|
+| `qpackv3_report_2026-11-30.md` | qpackv3 (100 estrategias QUANTPACK v3, 81 event / 19 weights; PREREG pack+registry sha verificado, selftest 43/43 sintético) | KILLED 0/100 (G10 False por construcción = research run; aun ignorando G10, nadie pasa: G1 83, G3 81, G4 94, G6 97, G5 89, G7 90 fallos) | **OK (strict)** |
 | `pack50_report.md` | llm_pack (48 prompts) | KILLED 0/48 | **OK** |
 | `pack50b_report.md` | llm_pack claude2 | KILLED 0/46 | OK |
 | `QWEN50_REPORT_2026-11-19.md` | qwen50 (50 prompts 51-100, Qwen; 48 corridas, 2 NO-DATA declarados: 93 sin NVDA 1m, 98 sin SPCX 1m) | KILLED 0/48 (screen: mejor PF 0.99, ninguno llega a 1.0; 1m arrasado por costes, PF 0.02-0.38) | **OK** |
@@ -363,3 +364,9 @@ hayan crecido después del corte.
 |---|---|---|
 | `tspider_report_2026-11-27.md` | TrendSpider Marketplace Strategies-100: las 97 estrategias de la tienda (fuente de registro `code/tspider100_specs/`, DSL de condiciones verbatim); ochenta celdas portables corren la bateria estandar via `bt.py one` (motor `code/tspider_engine.py` sobre el Book auditado; audit 43/43 incl. paridad TA-Lib; preflight 80/80; datos Alpaca diarios + 5m RTH derivados con datacheck); ochenta artefactos verify bit a bit; cero veredictos PASS; trece estrategias de indicador custom NO portables declaradas (CHATS x13, Weinstein, WVF, Fakeout, Pullback, MAVP, cinco black-box de pago); dos earnings-calendar y dos forex/futuros sin datos | **OK (strict)** |
 | `mtf_topdown_report_2026-11-26.md` | strategy Python adjunta copiada byte-idéntica a `code/mtf_topdown_source.py`, señal importada por identidad y ejecución repo (11 bps + funding real); auditoría 9/9 con causalidad del propio source y paridad trade a trade; SOLUSDT 5m, un artefacto verify, net −38.52 %, ZERO −9.74 %, B&H +2626.59 %; KILLED; pre-registro `mtf_topdown_pre_registration.md`, matriz `mtf_topdown_matrix.json` | **OK (strict)** |
+
+## Klinger + doble EMA (2026-12-01) — fuente Python, KILLED en seis perps
+
+| Informe | Qué | Guard hoy |
+|---|---|---|
+| `klinger_report_2026-12-01.md` | strategy Python adjunta copiada byte-idéntica a `code/klinger_source.py`, señal y backtest importados por identidad, costes repo 11 bps + funding real en columna del source; seis artefactos 1h verify bit a bit (BTC, ETH, SOL, SUI, LINK, HYPE); los seis KILLED con dos gates de siete como máximo; auditoría `code/_klinger_audit.py` 8/8, pre-registro `klinger_pre_registration.md`, matriz `klinger_matrix.json` | **OK (strict)** |

@@ -1,5 +1,25 @@
 # Backtest System - Estado al 2026-09-26
 
+## 2026-12-01 - Klinger + doble EMA (adjunto Python): KILLED en seis perps 1h
+
+Adjunto `Downloads/klinger_ema_strategy-claude.py`, strategy Python completa.
+Copia byte-idéntica `code/klinger_source.py`
+(sha `ef1d8894e853054369edf0d1d41b0b2db855943431cce99314b5966a9c826ffe`),
+señal y engine importados por identidad; el harness solo inyecta costes repo
+y funding real como columna del propio source. Pre-registro
+`results/klinger_pre_registration.md` y auditoría `code/_klinger_audit.py` 8/8
+antes de mercado (hash, selftest del source, identidad de funciones en BTC
+real, funding solo en liquidaciones, ambos sentidos, sensibilidad de costes).
+
+- Seis artefactos verify bit a bit (BTC, ETH, SOL, SUI, LINK, HYPE en 1h),
+  informe `results/klinger_report_2026-12-01.md` (`guard --strict` OK),
+  `doc_lint` PASS.
+- **Los seis KILLED**, ninguno pasa de dos gates de siete. Mejor net fue
+  HYPEUSDT −43.03 % con 456 trades; el control ZERO es positivo en cuatro
+  símbolos pero negativo en SUIUSDT y HYPEUSDT, y donde es positivo sigue
+  perdiendo frente a buy & hold.
+- Sin grid, sin tuning y sin selección entre símbolos (REGLA 1).
+
 ## 2026-11-28 - Pack CIEN (100 hipótesis nuevas) + arreglos de infraestructura
 
 Adjunto `Qwen_markdown_20261128_kfzhi3noz-100 new strategies.md` (100 hipótesis, **18 implementadas / 82 `[host]` sin enrutamiento**). Fuente preservada `code/cien_source.md` (sha `70048b30…`).
