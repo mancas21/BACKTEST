@@ -2772,6 +2772,18 @@ def run_fingrad(paths, params):
             out["tables"])
 
 
+def run_rsidiv(paths, params):
+    """RSI Divergence: Out-of-Sample Optimizer [LuxAlgo] (Pine v6, CC
+    BY-NC-SA 4.0) port — code/rsidiv_engine.py, known-answer audited by
+    code/_rsidiv_audit.py (results/rsidiv_audit_known_answers.txt) before
+    any real-data run."""
+    m = _load_module(os.path.join(CODE, "rsidiv_engine.py"), "rsidiv_engine")
+    out = m.run_symbol(paths, dict(params))
+    return (out["metrics"],
+            {"adapter": "rsidiv", "engine_version": "rsidiv-1"},
+            out["tables"])
+
+
 def run_prompts100(paths, params):
     """The 5 OOS survivors of the prompts-100 screen (backtest_prompts100,
     2026-10-29) through their frozen port code/prompts100_engine.py: #28
@@ -4098,6 +4110,26 @@ ADAPTERS = {
         "version": "klinger-1",
         "inputs": _klinger_inputs,
         "run": run_klinger, "matrix": True, "needs_tf": True,
+    },
+    "rsidiv": {
+        # RSI Divergence: Out-of-Sample Optimizer [LuxAlgo] (Pine v6, CC
+        # BY-NC-SA 4.0, (c) LuxAlgo) — faithful port with the script's own
+        # audit fixes (min_trades_opt gate, exit-period attribution). 49 RSI
+        # lengths simulated per bar; the walk-forward best IS length (Net
+        # Profit, min-trades-gated) freezes at is_end and is copied to
+        # OOS/Forward. Entries fill at the confirming bar's close (the
+        # script's disclosed zero-latency limitation); funding is NOT
+        # charged (declared, kline-only). Headline metrics = NET of costs
+        # on the chosen length's OOS+Forward book.
+        # Audit: code/_rsidiv_audit.py — 32 checks ALL PASS before any
+        # real-data artifact.
+        "sources": [os.path.join(CODE, "rsidiv_engine.py")],
+        "version": "rsidiv-1",
+        "inputs": lambda tf, sym: [
+            os.path.join(TF_DIR[tf][0], f"{sym}_{TF_DIR[tf][1]}.csv"),
+        ],
+        "run": run_rsidiv, "matrix": True, "needs_tf": True,
+        "matrix_dirs": {"1h": TF_DIR["1h"]},
     },
     "mtftopdown": {
         "sources": [os.path.join(CODE, "mtf_topdown_engine.py"),

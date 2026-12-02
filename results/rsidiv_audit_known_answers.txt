@@ -1,0 +1,34 @@
+PASS  P1 rsi parity len=2 (ewm seed, not ta.rsi)   [max|d|=0.00e+00]
+PASS  P1 rsi parity len=14 (ewm seed, not ta.rsi)   [max|d|=0.00e+00]
+PASS  P1 rsi parity len=50 (ewm seed, not ta.rsi)   [max|d|=0.00e+00]
+PASS  P2 flat-from-start holds default rsi=50   [rsi=50.0]
+PASS  P3 down==0,up>0 -> rsi=100 (held)   [rsi=100.0]
+PASS  P4 atr(14) parity (SMA seed + Wilder RMA)
+PASS  K1 strict pivot low registers (candidate strictly lowest)   [last_pl=(5,80,1)]
+PASS  K2 tie on candidate value kills the pivot (strict <=)
+PASS  K3a first pivot low registered   [(5, 90, 20)]
+PASS  K3b bull divergence fires on confirmation bar (RSI HL + price LL)   [start=(5,90)]
+PASS  K4 divergence beyond max_div_bars does not fire
+PASS  K5 RSI lower-low is NOT a regular bull divergence
+PASS  K6 long SL books (sl-entry)/entry
+PASS  K7 long TP books (tp-entry)/entry
+PASS  K8 long opp-exit books at close
+PASS  K9 exit consumes the bar (no same-bar re-entry branch)
+PASS  K10 record_trade buckets by exit period
+PASS  K11 boundary ms parse
+PASS  K12 unqualified length scores sentinel -999
+PASS  K13 qualified length scores its Net Profit
+PASS  K14 non-Net-Profit metric refused
+PASS  K15 best_is_length froze within simulated range   [best=2]
+PASS  K16 auto mode copies frozen best to OOS
+PASS  K17 determinism: identical rerun
+PASS  K18 manual_oos snaps to closest simulated length
+PASS  K19 no entry before is_start
+PASS  K20 trade times ordered, gross in plausible range   [0 bad]
+PASS  D1 hourly continuity (no gaps/dupes)   [0 gaps]
+PASS  D2 covers the full backtest window
+PASS  D3 chosen length produced OOS/Forward trades   [n=365 chosen_len=3]
+PASS  D4 every chosen-length entry inside IS/OOS/FWD windows
+PASS  D5 exit period matches the exit bar's window
+
+ALL PASS
