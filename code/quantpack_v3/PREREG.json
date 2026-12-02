@@ -1,0 +1,34 @@
+{
+ "freeze_date": "2026-11-29",
+ "pack_sha256": "fd9a78b5909ddf15fcb6b4a447810d806d069529c246194bda131f8362b91089",
+ "registry_sha256": "0bfa02f7a7344a9c65f4b9e06f232200fce55736a3ab24a7a5646c47d8dbe7a5",
+ "n_strategies": 100,
+ "n_configs": 663,
+ "gates": {
+  "G1": "boot lb95 expectancy>0 bps & PF>1.2",
+  "G2": "n>=100, >=30/symbol",
+  "G3": "purged 70/30 + 5 folds >=70% PF>1",
+  "G4": "exit-month buckets",
+  "G5": "alpha t>2 (directional: beat vol-matched B&H)",
+  "G6": "top5%/best month/best week removal >0",
+  "G7": "DSR>0.95 with n_trials (gating); PBO/RC/SPA reported, alt_route_ok = PBO<0.5 and SPA p<0.05",
+  "G8": "PF>1 at 2x cost; breakeven >= 2x cost",
+  "G9": "P95 MTM maxDD<=35%, leverage declared, no liquidation touch",
+  "G10": "this file committed before run",
+  "G11": "win rate>=75% needs >=5pp over breakeven"
+ },
+ "phases": {
+  "dev_end": "2025-10-01",
+  "val_start": "2025-11-01",
+  "holdout": "forward data only (> pack freeze date)"
+ },
+ "costs": {
+  "rt_bps": [
+   11,
+   14,
+   22
+  ],
+  "funding": "own settlement instants"
+ },
+ "rule": "Commit this file BEFORE any real-data run. DEV < 2025-10-01 is for tuning; every neighbour must pass; the forward holdout is queried once per strategy and counted."
+}
