@@ -30,9 +30,18 @@ no está desplegada.
   `indie-tunnel.service` (activo).
 - Verificado de extremo a extremo: el cliente WebSocket recibe `record` y
   `heartbeat` con el esquema correcto.
-- Indicador: `platform_uid=3xmrqIhgdpTttkoNlobq-`, **v4**, compile + runtime OK
-  (9 líneas + 1 columna). v4 fija `?symbol=JUPUSDT` y la URL vigente del túnel.
-  Las v1/v3 quedan en el historial.
+- Indicador recomendado: **TPO and Footprint Confluence Multi**,
+  `platform_uid=MHA2Rsh9HcFbrz8a67mY8`, v1. Expone `@param.str('symbol', ...)`
+  y construye la URL del feed con `'.../feed?symbol=' + symbol`. Compila y pasa
+  `runtime_quick` (9 líneas + 1 columna).
+- **Indie no expone el instrumento del chart**: `Context` solo da OHLCV, tiempo,
+  índices y `chart` de dibujo; no hay `self.symbol`/`ticker`. Por tanto el feed
+  NO puede ligarse automáticamente al par abierto. El parámetro **Flow symbol** debe
+  ponerse a mano al cambiar de gráfico; es la única forma honesta con la API
+  actual. Las copias ligadas (JUP `3xmrqIhgdpTttkoNlobq-` v4, SUI
+  `zLDFCjvdb6JWqtGY1_PNj` v1) quedan como histórico, no se usan.
+- Un feed con parámetro distinto al del chart produce flujo del par equivocado:
+  declararlo y descartar esas líneas, nunca imputarlas al gráfico.
 
 **Limitación importante:** un *quick tunnel* cambia de hostname al reiniciar.
 Si `indie-tunnel.service` se reinicia, hay que leer el nuevo `https://*.trycloudflare.com`
