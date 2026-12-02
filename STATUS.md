@@ -1,5 +1,24 @@
 # Backtest System - Estado al 2026-09-26
 
+## 2026-12-02 - Migración `trades_v2`: ocho adapters listos para v3, sin promociones
+
+Pre-registro `results/trades_v2_migration_pre_registration.md`; inventario
+`results/trades_v2_migration_report_2026-12-02.md` (`guard --strict` OK).
+De sesenta y nueve adapters, siete ya emitían el esquema y uno se migró:
+`pack50`, mediante `code/tv2_bridge.py` sobre el ledger de `pack50_core`
+(pnl, fees y funding por trade; MAE queda no medido y G9 falla cerrado).
+
+- Auditoría `code/_tv2_bridge_audit.py` 8/8 antes de tocar mercado. Artefacto
+  nuevo `815a32fa4a737378` verify 0; con `policy_version=3` familia A el
+  dispatch devuelve la política canónica y G9 FAIL por falta de apalancamiento
+  y MAE: comportamiento fail-closed esperado.
+- Los sesenta y uno restantes se declaran no promocionables bajo v3: sin
+  ledger por trade o sin descomposición medida de costes/funding. No se
+  rellenan campos a ciegas.
+- Los artefactos `pack50` antiguos fails `verify` por deriva del hash del
+  engine (comprobado en `1b13cbd18f8b00eb`), como en refactors anteriores;
+  conservan sus veredictos históricos.
+
 ## 2026-12-01 - Recalibración v3: P0 cero, potencia menor en familias estrictas
 
 Dieciocho artefactos de calibración (`results/v3_calibration_report_2026-12-01.md`,

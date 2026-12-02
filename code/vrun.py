@@ -3902,7 +3902,8 @@ ADAPTERS = {
     "pack50": {
         "sources": [os.path.join(CODE, "pack50_engine.py"),
                     os.path.join(CODE, "pack50_core.py"),
-                    os.path.join(CODE, "pack50_strats.py")],
+                    os.path.join(CODE, "pack50_strats.py"),
+                    os.path.join(CODE, "tv2_bridge.py")],
         "version": "pack50-1",
         "inputs": _pack50_inputs,
         "run": run_pack50, "matrix": False, "needs_tf": False,

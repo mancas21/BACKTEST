@@ -266,4 +266,13 @@ def run_one(paths, params):
     m.update(_gates(m, tr, years))
 
     tables = [{"year": y, "pnl": v} for y, v in sorted(years.items())]
+    # trades_v2 bridge: the ledger already carries pnl, fees and funding;
+    # MAE stays unmeasured when absent, so G9 fails closed instead of being
+    # silently credited with zero excursion.
+    import tv2_bridge
+    ledger = tr.to_dict("records") if hasattr(tr, "to_dict") else list(tr)
+    tv2 = tv2_bridge.from_pack50(ledger, str(m.get("symbol", "ALL")))
+    if tv2 is not None:
+        tables.append({"kind": "trades_v2", "rows": tv2})
+        m["trades_v2_source"] = "bridge from pack50_core ledger (MAE unmeasured)"
     return m, {"adapter": "pack50", "engine_version": "pack50-1"}, tables

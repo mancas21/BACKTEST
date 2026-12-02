@@ -382,3 +382,9 @@ hayan crecido después del corte.
 | Informe | Qué | Guard hoy |
 |---|---|---|
 | `v3_calibration_report_2026-12-01.md` | dieciocho celdas pre-registradas de nulos de entrada aleatoria sobre BTCUSDT 1h taker real, familias A/B/C, muestra 100/300, filo 0/3/5 t-unidades, cuarenta simulaciones y cinco mil réplicas; P0 v3 cero en todas, potencia menor en B/C, comparación v2.2 sobre las mismas trades; dieciocho artefactos verify bit a bit; pre-registro `v3_calibration_pre_registration.md`, auditoría `code/_gatecalv3_audit.py` 8/8 | **OK (strict)** |
+
+## Migración a `trades_v2` (2026-12-02) — ocho adapters listos para v3
+
+| Informe | Qué | Guard hoy |
+|---|---|---|
+| `trades_v2_migration_report_2026-12-02.md` | inventario de sesenta y nueve adapters: siete ya emitían el esquema, `pack50` migrado con `code/tv2_bridge.py` (gross/cost/funding medidos, MAE no fabricado), sesenta y uno declarados no promocionables bajo v3; auditoría `code/_tv2_bridge_audit.py` 8/8, artefacto `815a32fa4a737378` verify | **OK (strict)** |
