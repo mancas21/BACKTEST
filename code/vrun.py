@@ -1272,24 +1272,6 @@ def _p100screen_inputs(tf, sym, params):
     return out
 
 
-def run_prompts100(paths, params):
-    """The 100-prompt pack, re-screened with the repo's harness.
-
-    The SIGNAL is the pack's own (code/prompts100/, copied verbatim and
-    pinned by sha256); the EXECUTION is the repo's (next open, stop first,
-    gap fills at the open, 11 bps round trip per leg, funding charged at the
-    real settlements) and the accounting invariant is asserted inside the
-    artifact.
-
-    The strategy id is a param: every prompt is its own book, with its own
-    artifact, its own run_id and its own verdict.
-    """
-    m = _load_module(os.path.join(CODE, "prompts100_engine.py"),
-                     "prompts100_engine")
-    metrics, prov, tables = m.run_symbol(paths, dict(params))
-    return metrics, prov, tables
-
-
 def run_ml4tfund(paths, params):
     """The ML4T crypto-perps-funding book (code/ml4tfund_engine.py).
 
@@ -2790,6 +2772,18 @@ def run_fingrad(paths, params):
             out["tables"])
 
 
+def run_rsidiv(paths, params):
+    """RSI Divergence: Out-of-Sample Optimizer [LuxAlgo] (Pine v6, CC
+    BY-NC-SA 4.0) port — code/rsidiv_engine.py, known-answer audited by
+    code/_rsidiv_audit.py (results/rsidiv_audit_known_answers.txt) before
+    any real-data run."""
+    m = _load_module(os.path.join(CODE, "rsidiv_engine.py"), "rsidiv_engine")
+    out = m.run_symbol(paths, dict(params))
+    return (out["metrics"],
+            {"adapter": "rsidiv", "engine_version": "rsidiv-1"},
+            out["tables"])
+
+
 def run_prompts100(paths, params):
     """The 5 OOS survivors of the prompts-100 screen (backtest_prompts100,
     2026-10-29) through their frozen port code/prompts100_engine.py: #28
@@ -4118,6 +4112,26 @@ ADAPTERS = {
         "inputs": _klinger_inputs,
         "run": run_klinger, "matrix": True, "needs_tf": True,
     },
+    "rsidiv": {
+        # RSI Divergence: Out-of-Sample Optimizer [LuxAlgo] (Pine v6, CC
+        # BY-NC-SA 4.0, (c) LuxAlgo) — faithful port with the script's own
+        # audit fixes (min_trades_opt gate, exit-period attribution). 49 RSI
+        # lengths simulated per bar; the walk-forward best IS length (Net
+        # Profit, min-trades-gated) freezes at is_end and is copied to
+        # OOS/Forward. Entries fill at the confirming bar's close (the
+        # script's disclosed zero-latency limitation); funding is NOT
+        # charged (declared, kline-only). Headline metrics = NET of costs
+        # on the chosen length's OOS+Forward book.
+        # Audit: code/_rsidiv_audit.py — 32 checks ALL PASS before any
+        # real-data artifact.
+        "sources": [os.path.join(CODE, "rsidiv_engine.py")],
+        "version": "rsidiv-1",
+        "inputs": lambda tf, sym: [
+            os.path.join(TF_DIR[tf][0], f"{sym}_{TF_DIR[tf][1]}.csv"),
+        ],
+        "run": run_rsidiv, "matrix": True, "needs_tf": True,
+        "matrix_dirs": {"1h": TF_DIR["1h"]},
+    },
     "mtftopdown": {
         "sources": [os.path.join(CODE, "mtf_topdown_engine.py"),
                     os.path.join(CODE, "mtf_topdown_source.py")],
@@ -4449,10 +4463,9 @@ def make_artifact(strategy: str, tf: str, symbol: str, params: dict,
     # The q10 card key is DIFFERENT by design: two cards can share one input
     # file set (CARD1/CARD4/CARD9 all read the majors), so the card MUST be
     # part of core, else those artifacts collide on one id.
-    run_params = {**params, "tf": tf} if a.get("needs_tf") else dict(params)
     if a.get("card_from_symbol"):
         params = {**params, "card": symbol}
-        run_params = dict(params)
+    run_params = {**params, "tf": tf} if a.get("needs_tf") else dict(params)
     # `data_dir` is a HARNESS-level param, not an engine one: it selects the
     # data source and it belongs in core (it changes the bytes the engine
     # reads, so it must change the run_id), but the engine never sees it —
@@ -4585,20 +4598,23 @@ def _enrich_mark_mae(df, art: dict):
     xt = pd.to_datetime(out["exit_time"], utc=True)
     side = out["side"].to_numpy(float) if "side" in out.columns else np.ones(len(out))
     vals = []
-    # strip tz to plain UTC datetime64 so comparisons never mix aware/naive
+    # strip tz to plain UTC datetime64 so comparisons never mix aware/naive;
+    # sort once so each trade window is a searchsorted slice, not a full scan
+    mk = mk.sort_values("ts").reset_index(drop=True)
     t_lo = mk["ts"].dt.tz_localize(None).to_numpy()
     lo, hi = mk["low"].to_numpy(float), mk["high"].to_numpy(float)
     close = mk["close"].to_numpy(float)
     for a, b in zip(et, xt):
         a64 = a.tz_localize(None).to_datetime64()
         b64 = b.tz_localize(None).to_datetime64()
-        m = (t_lo >= a64) & (t_lo <= b64)
-        if not m.any():
+        i0 = int(np.searchsorted(t_lo, a64, side="left"))
+        i1 = int(np.searchsorted(t_lo, b64, side="right"))
+        if i1 <= i0:
             vals.append(0.0)
             continue
-        ref = float(close[m][0])
-        d_long = max((ref - float(lo[m].min())) / ref, 0.0)
-        d_short = max((float(hi[m].max()) - ref) / ref, 0.0)
+        ref = float(close[i0])
+        d_long = max((ref - float(lo[i0:i1].min())) / ref, 0.0)
+        d_short = max((float(hi[i0:i1].max()) - ref) / ref, 0.0)
         vals.append(d_long if side[len(vals)] >= 0 else d_short)
     out["mark_mae"] = np.asarray(vals, float)
     return out
@@ -4630,7 +4646,7 @@ def compute_gates_v2(art: dict) -> dict:
 
     def _stored_acceptable(g):
         # a stored block is acceptable only when its policy hash matches the
-        # battery actually in force (either layer)
+        # battery actually in force
         ph = g.get("policy_hash")
         return (ph is None) or (ph in cur_hashes)
 
@@ -4663,9 +4679,8 @@ def compute_gates_v2(art: dict) -> dict:
                 n_trials=m.get("n_trials"),
                 trial_sr_var=m.get("trial_sr_var"),
                 benchmark_close=_benchmark_series(art),
-                bh_total_return=(lambda v: None if v is None else
-                                 (v / 100.0 if abs(v) > 1.5 else v))(
-                                     m.get("bh_return_pct", m.get("buyhold_pct"))),
+                bh_total_return=(lambda v: None if v is None else v / 100.0)(
+                    m.get("bh_return_pct", m.get("buyhold_pct"))),
                 position_notional_usd=m.get("position_notional_usd"))
             out = _GV3.evaluate_gates_v3(
                 _enrich_mark_mae(pd.DataFrame(tv2), art), ctx,
@@ -4698,7 +4713,7 @@ def compute_gates_v2(art: dict) -> dict:
                 n_trials=m.get("n_trials"),
                 trial_sr_var=m.get("trial_sr_var"),
                 benchmark_close=_benchmark_series(art),
-                bh_total_return=(lambda v: None if v is None else (v / 100.0 if abs(v) > 1.5 else v))(
+                bh_total_return=(lambda v: None if v is None else v / 100.0)(
                     m.get("bh_return_pct", m.get("buyhold_pct"))),
                 position_notional_usd=m.get("position_notional_usd"),
             )
@@ -4736,42 +4751,6 @@ def compute_gates_v2(art: dict) -> dict:
             out["reason"] = (f"N8: stored policy_hash {str(gv2.get('policy_hash'))[:12]} "
                              f"!= current battery {cur_hash[:12]} - stale, refused")
         return out
-    tv2 = art.get("trades_v2")
-    if tv2 is None:
-        for t in art.get("tables", []) or []:
-            if isinstance(t, dict) and t.get("kind") == "trades_v2":
-                tv2 = t.get("rows")
-                break
-    if tv2:
-        try:
-            spec = importlib.util.spec_from_file_location(
-                "_gates_v2_for_art", os.path.join(CODE, "_gates_v2.py"))
-            g = importlib.util.module_from_spec(spec)
-            # register before exec: dataclass resolution inside _gates_v2
-            # looks its own module up in sys.modules (same fix as _load_module)
-            sys.modules["_gates_v2_for_art"] = g
-            spec.loader.exec_module(g)
-            df = _enrich_mark_mae(pd.DataFrame(tv2), art)
-            m = art.get("metrics", {})
-            ctx = g.GateContext(
-                book_type=m.get("book_type", "directional"),
-                inventory_book=bool(m.get("inventory_book", False)),
-                notional_per_equity=float(m.get("notional_per_equity", 1.0)),
-                max_leverage=m.get("max_leverage"),
-                n_trials=m.get("n_trials"),
-                trial_sr_var=m.get("trial_sr_var"),
-                benchmark_close=_benchmark_series(art),
-                bh_total_return=(lambda v: None if v is None else (v / 100.0 if abs(v) > 1.5 else v))(
-                    m.get("bh_return_pct", m.get("buyhold_pct"))),
-                position_notional_usd=m.get("position_notional_usd"),
-            )
-            res = g.evaluate_gates_v2(df, ctx)
-            res["available"] = True
-            res["pass"] = bool(res.get("backtest_pass"))
-            return res
-        except Exception as e:
-            return {"available": False, "pass": False, "backtest_pass": False,
-                    "reason": f"v2 evaluation error: {type(e).__name__}: {e}"}
     return {"available": False, "pass": False, "backtest_pass": False,
             "reason": "adapter emits no gates_v2 block / trades_v2 schema; "
                       "v1 screen pass is NOT promotable (fail closed)"}
@@ -4874,6 +4853,11 @@ def cmd_verify(args):
               "binds the ledger; re-run under the declared ledger.")
         return 2
     strat = a.get("strategy")
+    if strat not in ADAPTERS:
+        print(f"REFUSED: strategy '{strat}' is no longer registered in vrun.ADAPTERS; "
+              f"artifact {args.run_id} cannot be re-derived (it stays valid as a "
+              "frozen snapshot of the run that produced it).")
+        return 2
     if strat in ADAPTERS:
         sources = ADAPTERS[strat].get("sources", [])
         for src in sources:
@@ -5018,10 +5002,16 @@ def cmd_matrix(args):
         return 0
 
     rows = []
+    n_err = 0
     prune_tf = getattr(args, "prune_tf", False)   # FIX3
     _tf_any_pass: dict = {}                          # FIX3: tf -> bool
     combos = list(_iter_combos(tfs, a.get("matrix_dirs")))
     workers = int(getattr(args, "workers", 1) or 1)
+    if prune_tf and workers > 1 and len(combos) > 1:
+        # prune decides from completed cells as the sweep advances; that is
+        # inherently sequential, so --prune-tf forces the sequential path
+        print("[prune-tf] forcing workers=1 (prune needs sequential TF order)", flush=True)
+        workers = 1
     if workers > 1 and len(combos) > 1:
         # same code path as pmatrix (make_artifact + save_artifact per cell),
         # results re-ordered into the sequential matrix's deterministic order
@@ -5038,6 +5028,8 @@ def cmd_matrix(args):
                 print(line, flush=True)
                 if row is not None:
                     results[(tf, sym)] = row
+                else:
+                    n_err += 1
         rows = [results[c] for c in combos if c in results]
     else:
         _prev_tf = None   # FIX3
@@ -5061,11 +5053,19 @@ def cmd_matrix(args):
                       f"ret%={_f(ret, 9, 2)} PF={_f(pf)} "
                       f"DD%={_f(dd, 8, 2)} {flag}", flush=True)
                 if prune_tf:   # FIX3: track whether ANY symbol in this TF passed
-                    _pf = art.get("metrics", {}).get("profit_factor", 0) or 0
+                    _pf = _first(art.get("metrics", {}),
+                                 "profit_factor", "best_pf") or 0
                     _tf_any_pass[tf] = _tf_any_pass.get(tf, False) or (_pf >= 1.2)
             except Exception as e:
+                n_err += 1
                 print(f"{tf:>4} {sym:<10} ERROR {type(e).__name__} {e}", flush=True)
     _write_matrix_index(args.strategy, rows)
+    if combos and n_err == len(combos):
+        print(f"matrix: ALL {len(combos)} cell(s) failed -- nothing was measured")
+        return 2
+    if n_err:
+        print(f"matrix: {n_err} of {len(combos)} cell(s) errored (see ERROR lines above)")
+        return 1
     return 0
 
 
@@ -5116,6 +5116,7 @@ def cmd_pmatrix(args):
     print(f"pmatrix {args.strategy} params={json.dumps(params, sort_keys=True)} "
           f"cells={len(combos)} workers={n_workers}", flush=True)
     results = {}
+    n_err = 0
     with ProcessPoolExecutor(max_workers=n_workers) as ex:
         futs = [ex.submit(_pmatrix_one, (args.strategy, tf, sym, params, cut_ts))
                 for tf, sym in combos]
@@ -5124,11 +5125,19 @@ def cmd_pmatrix(args):
             print(line, flush=True)
             if row is not None:
                 results[(tf, sym)] = row
+            else:
+                n_err += 1
     # index in the SAME deterministic order `matrix` writes (tf order, then
     # sorted symbol filenames), so parallel and sequential runs of the same
     # grid produce an identical index file
     rows = [results[c] for c in combos if c in results]
     _write_matrix_index(args.strategy, rows)
+    if n_err == len(combos):
+        print(f"pmatrix: ALL {len(combos)} cell(s) failed -- nothing was measured")
+        return 2
+    if n_err:
+        print(f"pmatrix: {n_err} of {len(combos)} cell(s) errored (see ERROR lines above)")
+        return 1
     return 0
 
 
@@ -5556,6 +5565,13 @@ def cmd_neighborhood(args):
         print("---")
         print(f"Neighborhood Verdict: min PF={min_pf:.2f}, max PF={max_pf:.2f}, std={std_pf:.3f} "
               f"-> {'STABLE' if is_stable else 'CLIFF / SENSITIVE'}")
+    n_err = sum(1 for r in results if r[6] == "ERROR")
+    if n_err == len(results):
+        print(f"neighborhood: ALL {len(results)} value(s) errored -- nothing was measured")
+        return 2
+    if n_err:
+        print(f"neighborhood: {n_err} of {len(results)} value(s) errored")
+        return 1
     return 0
 
 

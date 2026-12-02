@@ -76,7 +76,6 @@ FAMILY = {
     "rsimr": ("rsi_mean_reversion", "taker_next_open"),
     "sax": ("sax_scalper", "taker_next_open"),
     "ffs": ("ffs", "taker_next_open"),
-    "cvrmd ": ("vwap_cvd_divergence", "taker_next_open"),
     "hmaaoadx": ("trend_hma_ao_adx", "taker_next_open"),
     "cand7": ("prespecified_candidates", "taker_next_open"),
     "top10": ("llm_pack_shortlist", "taker_next_open"),
@@ -170,7 +169,7 @@ def load_rows():
         except Exception:
             continue
         m = d.get("metrics", {})
-        adapter = r["adapter"]
+        adapter = str(r["adapter"]).strip()
         fam, fill = FAMILY.get(adapter, (adapter, "taker_next_open"))
         ret_zero = m.get("zero_cost_ret_pct")
         if ret_zero is None:

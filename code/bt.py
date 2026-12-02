@@ -643,19 +643,29 @@ def main() -> int:
                 results[r["label"]] = r
             rules = gates.get("wf", [])
             n_pass = 0
+            failed_parents = set()
             report_lines += ["## walk-forward", ""]
-            for r in res:
+            for j, r in zip(sel, res):
                 if r.get("error"):
                     print(f"  {r['label']:<14} ERROR {r['error']}")
+                    failed_parents.add(j.get("needs"))
                     continue
                 ok, why = _eval_gate(r, rules)
                 n_pass += ok
+                if not ok:
+                    failed_parents.add(j.get("needs"))
                 print(f"  {r['label']:<14} {r['run_id']}  "
                       f"{'PASS' if ok else 'fail (' + '; '.join(why) + ')'}")
                 report_lines.append(
                     f"- {r['label']}: `{r['run_id']}` — "
                     f"{'wf gates pass' if ok else 'wf gates fail'}")
             print(f"  -> {n_pass} of {len(res)} pass the wf gates")
+            dropped = [l for l in surv if l in failed_parents]
+            if dropped:
+                print(f"  -> dropped from survivors (wf): {dropped}")
+                report_lines.append(
+                    "- dropped after wf failure: " + ", ".join(dropped))
+            surv = [l for l in surv if l not in failed_parents]
             report_lines.append("")
 
         elif stage == "neighborhood":
@@ -705,8 +715,8 @@ def main() -> int:
             "survivors": surv if stage == "screen" else None}
         print(f"  stage {stage}: {timing['stages'][stage]['seconds']}s")
 
-        if stage == "screen" and not surv:
-            print("\nearly stop: the screen emptied — no expensive stages run.")
+        if stage in ("screen", "wf") and not surv:
+            print("\nearly stop: no survivors left — no expensive stages run.")
             break
 
     # ── report + guard ───────────────────────────────────────────────────
