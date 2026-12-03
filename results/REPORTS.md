@@ -400,3 +400,9 @@ hayan crecido después del corte.
 | Informe | Qué | Guard hoy |
 |---|---|---|
 | `qcs_ll1_report_2026-12-03.md` | arquetipo A1: residuo beta-ajustado de SOL/AVAX/LINK frente a BTC/ETH con gate de régimen, fills en open siguiente, 11 bps RT y funding real; cinco artefactos verify, retornos in-sample absurdos por compounding y todas las celdas en CUARENTENA; pre-registro `qcs_ll1_pre_registration.md`, auditoría `code/_qcs_ll1_audit.py` 5/5 | **OK (strict)** |
+
+## QCS-CI1 — cointegración con ADF rodante (2026-12-03) — sin edge validado
+
+| Informe | Qué | Guard hoy |
+|---|---|---|
+| `qcs_ci1_report_2026-12-03.md` | arquetipo A2: siete pares USDT-M 1h, OLS beta + ADF + half-life en cada rebalance diario, entrada z y salida por z/ADF/half-life, 11 bps RT y funding real; cinco artefactos verify, OOS mixto pero DSR negativo e inestabilidad de ventana; pre-registro `qcs_ci1_pre_registration.md`, auditoría `code/_qcs_ci1_audit.py` 6/6 | **OK (strict)** |

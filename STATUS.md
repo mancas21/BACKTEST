@@ -1,5 +1,20 @@
 # Backtest System - Estado al 2026-09-26
 
+## 2026-12-03 - QCS-CI1 (framework institucional): OOS mixto, sin edge validado
+
+Tercer arquetipo del framework: A2, arbitraje por cointegración con ADF y
+half-life rodantes sobre sietes pares USDT-M 1h. Pre-registro
+`results/qcs_ci1_pre_registration.md`, engine `code/qcs_ci1_engine.py`,
+auditoria `code/_qcs_ci1_audit.py` 6/6 antes de mercado. Cinco artefactos
+verify bit a bit e informe `results/qcs_ci1_report_2026-12-03.md`
+(`guard --strict` OK).
+
+- Cuatro de cinco celdas tienen OOS positivo, pero el DSR con N=100 es
+  muy negativo en todas y el Sharpe full bajo; la perturbacion de la ventana
+  cambia el signo del OOS de forma brusca: inestabilidad de parametro.
+- Sin promocion. Los pares con ADF significativo se cuentan dentro del
+  artefacto para que el lector vea si la relacion es estructural.
+
 ## 2026-12-03 - QCS-LL1 (framework institucional): en cuarentena por compounding
 
 Seguimiento del framework: arquetipo A1 (lead-lag BTC/ETH sobre SOL/AVAX/LINK),

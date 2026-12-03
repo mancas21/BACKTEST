@@ -2920,6 +2920,26 @@ def _emavwap50_inputs(tf, sym, params):
     return paths
 
 
+def run_qcs_ci1(paths, params):
+    """Rolling-cointegration statistical arbitrage (framework archetype A2)."""
+    sys.path.insert(0, CODE)
+    import importlib
+    m = importlib.import_module("qcs_ci1_engine")
+    return m.run_one(paths, dict(params))
+
+
+def _qcs_ci1_inputs(tf, sym):
+    import importlib
+    E = importlib.import_module("qcs_ci1_engine")
+    paths = [os.path.join(DATA, "binance_klines_1h", f"{s}_1h.csv")
+             for s in E.SYMS]
+    paths += [os.path.join(DATA, "binance_funding", f"{s}_funding.json")
+              for s in E.SYMS
+              if os.path.exists(os.path.join(DATA, "binance_funding",
+                                             f"{s}_funding.json"))]
+    return paths
+
+
 def run_qcs_ll1(paths, params):
     """BTC/ETH lead-lag into higher-beta alts (framework archetype A1)."""
     sys.path.insert(0, CODE)
@@ -4137,6 +4157,14 @@ ADAPTERS = {
             os.path.join(TF_DIR[tf][0], f"{sym}_{TF_DIR[tf][1]}.csv"),
         ],
         "run": run_trendmagic, "matrix": True, "needs_tf": True,
+    },
+    "qcs_ci1": {
+        "sources": [os.path.join(CODE, "qcs_ci1_engine.py"),
+                    os.path.join(CODE, "qcs_momentum_engine.py"),
+                    os.path.join(CODE, "nontrend50_engine.py")],
+        "version": "qcs-ci1-1",
+        "inputs": _qcs_ci1_inputs,
+        "run": run_qcs_ci1, "matrix": False, "needs_tf": True,
     },
     "qcs_ll1": {
         "sources": [os.path.join(CODE, "qcs_ll1_engine.py"),
