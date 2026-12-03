@@ -1,5 +1,27 @@
 # Backtest System - Estado al 2026-09-26
 
+## 2026-12-03 - QCS-MOM-1 (framework institucional): sin edge validado
+
+Nueva campaña bajo el framework del usuario, arquetipo A5 (momentum
+cross-sectional ajustado por vol con gate de régimen ER). Pre-registro
+`results/qcs_momentum_pre_registration.md`, engine
+`code/qcs_momentum_engine.py`, auditoría `code/_qcs_momentum_audit.py` 8/8
+antes de mercado, cinco artefactos verify bit a bit e informe
+`results/qcs_momentum_report_2026-12-03.md` (`guard --strict` OK).
+
+- Universo real: perps USDT-M 1h (los pares USDC del framework no están en el
+  repo). Coste repo 11 bps RT y funding real; slippage ATR declarado como
+  sensibilidad no medida porque el panel no trae high/low.
+- Cero pases: todas las celdas tienen OOS negativo y DSR negativo con N=100.
+  La perturbación del lookback mueve el OOS pero no lo vuelve positivo; las de
+  longitud de ER no cambian el resultado.
+- Se entregan tabla IS/OOS completa (retorno vs benchmark, Sharpe, Sortino,
+  DD y duración, win rate, PF, Calmar, DSR y expectancy R), matriz de
+  sensibilidad, mil permutaciones para el p05 de drawdown, descripción de
+  curvas y ranking final.
+- Sin promoción: la hipótesis no sobrevive al split ni al haircut, y la
+  batería v3 sigue sin reclamar validación de ningún book.
+
 ## 2026-12-02 - Migración `trades_v2`: ocho adapters listos para v3, sin promociones
 
 Pre-registro `results/trades_v2_migration_pre_registration.md`; inventario

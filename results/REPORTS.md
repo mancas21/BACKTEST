@@ -388,3 +388,9 @@ hayan crecido después del corte.
 | Informe | Qué | Guard hoy |
 |---|---|---|
 | `trades_v2_migration_report_2026-12-02.md` | inventario de sesenta y nueve adapters: siete ya emitían el esquema, `pack50` migrado con `code/tv2_bridge.py` (gross/cost/funding medidos, MAE no fabricado), sesenta y uno declarados no promocionables bajo v3; auditoría `code/_tv2_bridge_audit.py` 8/8, artefacto `815a32fa4a737378` verify | **OK (strict)** |
+
+## QCS-MOM-1 — framework institucional (2026-12-03) — sin edge validado
+
+| Informe | Qué | Guard hoy |
+|---|---|---|
+| `qcs_momentum_report_2026-12-03.md` | arquetipo A5: momentum cross-sectional ajustado por vol con gate ER sobre perps USDT-M 1h; cinco artefactos (base más cuatro vecinos ±20%), tabla IS/OOS completa con benchmark, Sharpe, Sortino, DD y duración, win rate, PF, Calmar, DSR y expectancy R, matriz de sensibilidad, mil permutaciones de drawdown y ranking final; cero pases, OOS y DSR negativos; pre-registro `qcs_momentum_pre_registration.md`, auditoría `code/_qcs_momentum_audit.py` 8/8 | **OK (strict)** |

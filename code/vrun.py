@@ -2920,6 +2920,27 @@ def _emavwap50_inputs(tf, sym, params):
     return paths
 
 
+def run_qcs_momentum(paths, params):
+    """Vol-adjusted cross-sectional momentum with an efficiency-ratio regime
+    gate. Grid and equations are in results/qcs_momentum_pre_registration.md."""
+    sys.path.insert(0, CODE)
+    import importlib
+    m = importlib.import_module("qcs_momentum_engine")
+    return m.run_one(paths, dict(params))
+
+
+def _qcs_momentum_inputs(tf, sym):
+    import importlib
+    E = importlib.import_module("nontrend50_engine")
+    syms = E.u_symbols()
+    paths = [os.path.join(DATA, "binance_klines_1h", f"{s}_1h.csv") for s in syms]
+    paths += [os.path.join(DATA, "binance_funding", f"{s}_funding.json")
+              for s in syms
+              if os.path.exists(os.path.join(DATA, "binance_funding",
+                                             f"{s}_funding.json"))]
+    return paths
+
+
 def run_gatecalv3(paths, params):
     """Calibration of the v3 gate set itself (nulls on real bars). No signal,
     no promotion. Grid frozen in results/v3_calibration_pre_registration.md."""
@@ -4096,6 +4117,13 @@ ADAPTERS = {
             os.path.join(TF_DIR[tf][0], f"{sym}_{TF_DIR[tf][1]}.csv"),
         ],
         "run": run_trendmagic, "matrix": True, "needs_tf": True,
+    },
+    "qcs_momentum": {
+        "sources": [os.path.join(CODE, "qcs_momentum_engine.py"),
+                    os.path.join(CODE, "nontrend50_engine.py")],
+        "version": "qcs-momentum-1",
+        "inputs": _qcs_momentum_inputs,
+        "run": run_qcs_momentum, "matrix": False, "needs_tf": True,
     },
     "gatecalv3": {
         "sources": [os.path.join(CODE, "gatecalv3_engine.py"),
