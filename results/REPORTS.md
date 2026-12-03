@@ -394,3 +394,9 @@ hayan crecido después del corte.
 | Informe | Qué | Guard hoy |
 |---|---|---|
 | `qcs_momentum_report_2026-12-03.md` | arquetipo A5: momentum cross-sectional ajustado por vol con gate ER sobre perps USDT-M 1h; cinco artefactos (base más cuatro vecinos ±20%), tabla IS/OOS completa con benchmark, Sharpe, Sortino, DD y duración, win rate, PF, Calmar, DSR y expectancy R, matriz de sensibilidad, mil permutaciones de drawdown y ranking final; cero pases, OOS y DSR negativos; pre-registro `qcs_momentum_pre_registration.md`, auditoría `code/_qcs_momentum_audit.py` 8/8 | **OK (strict)** |
+
+## QCS-LL1 — lead-lag cross-asset (2026-12-03) — en cuarentena
+
+| Informe | Qué | Guard hoy |
+|---|---|---|
+| `qcs_ll1_report_2026-12-03.md` | arquetipo A1: residuo beta-ajustado de SOL/AVAX/LINK frente a BTC/ETH con gate de régimen, fills en open siguiente, 11 bps RT y funding real; cinco artefactos verify, retornos in-sample absurdos por compounding y todas las celdas en CUARENTENA; pre-registro `qcs_ll1_pre_registration.md`, auditoría `code/_qcs_ll1_audit.py` 5/5 | **OK (strict)** |

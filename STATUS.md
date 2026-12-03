@@ -1,5 +1,21 @@
 # Backtest System - Estado al 2026-09-26
 
+## 2026-12-03 - QCS-LL1 (framework institucional): en cuarentena por compounding
+
+Seguimiento del framework: arquetipo A1 (lead-lag BTC/ETH sobre SOL/AVAX/LINK),
+pre-registro `results/qcs_ll1_pre_registration.md`, engine
+`code/qcs_ll1_engine.py`, auditoria `code/_qcs_ll1_audit.py` 5/5 antes de
+mercado. Cinco artefactos verify bit a bit, informe
+`results/qcs_ll1_report_2026-12-03.md` (`guard --strict` OK).
+
+- Retornos in-sample de decenas de miles de por ciento: aritmetica de
+  compounding sobre muchas rotaciones, no un edge medido. Todas las celdas
+  quedan en **CUARENTENA**; ninguna se promociona.
+- Antes de leer edge hace falta re-correr con sizing de riesgo fijo por trade,
+  variante que no estaba pre-registrada y por eso no se presenta.
+- El residuo beta-ajustado y el causal funding estan medidos dentro del
+  artefacto; sin OI/liquidaciones no se inventa nada.
+
 ## 2026-12-03 - QCS-MOM-1 (framework institucional): sin edge validado
 
 Nueva campaña bajo el framework del usuario, arquetipo A5 (momentum
