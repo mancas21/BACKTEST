@@ -14,21 +14,21 @@ Ecuaciones: `R_vol = (close_t/close_{t-168} - 1)/sigma_168`, `z = z-score cross-
 
 | Celda | Net IS % | Bench IS % | Sharpe IS | Sortino IS | MaxDD IS % | Dias DD IS | Win IS % | PF IS | Calmar IS | R IS | Net OOS % | Bench OOS % | Sharpe OOS | Sortino OOS | MaxDD OOS % | Dias DD OOS | Win OOS % | PF OOS | Calmar OOS | R OOS | run_id |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| lookback_134 | -3.26 | 11.54 | 0.103 | 0.108 | -20.28 | 1 | 48.92 | 0.997 | -0.161 | -0.001 | -2.01 | -6.07 | 0.125 | 0.173 | -22.61 | 1 | 49.57 | 0.996 | -0.089 | -0.001 | `60902f5cac696434` |
-| base | -1.09 | 11.54 | 0.148 | 0.178 | -21.39 | 1 | 48.97 | 0.999 | -0.051 | -0.000 | -3.80 | -6.07 | 0.017 | 0.019 | -18.65 | 1 | 49.78 | 0.992 | -0.204 | -0.002 | `61fb5ae2a3b0c7e9` |
-| er_len_16 | -1.09 | 11.54 | 0.148 | 0.178 | -21.39 | 1 | 48.97 | 0.999 | -0.051 | -0.000 | -3.80 | -6.07 | 0.017 | 0.019 | -18.65 | 1 | 49.78 | 0.992 | -0.204 | -0.002 | `21483f9d10b01cdd` |
-| er_len_24 | -1.09 | 11.54 | 0.148 | 0.178 | -21.39 | 1 | 48.97 | 0.999 | -0.051 | -0.000 | -3.80 | -6.07 | 0.017 | 0.019 | -18.65 | 1 | 49.78 | 0.992 | -0.204 | -0.002 | `587a455819ee51f1` |
-| lookback_202 | -0.54 | 11.54 | 0.177 | 0.196 | -23.26 | 1 | 48.79 | 0.999 | -0.023 | -0.000 | -8.65 | -6.07 | -0.297 | -0.336 | -17.24 | 1 | 49.33 | 0.981 | -0.501 | -0.005 | `a10c89c03750a5c8` |
+| lookback_134 | -3.26 | 11.54 | 0.103 | 0.108 | -20.28 | 1 | 48.92 | 0.997 | -0.161 | -0.001 | -2.01 | -6.07 | 0.125 | 0.173 | -22.61 | 1 | 49.57 | 0.996 | -0.089 | -0.001 | `09de9ca05754cc0a` |
+| base | -1.09 | 11.54 | 0.148 | 0.178 | -21.39 | 1 | 48.97 | 0.999 | -0.051 | -0.000 | -3.80 | -6.07 | 0.017 | 0.019 | -18.65 | 1 | 49.78 | 0.992 | -0.204 | -0.002 | `146c4c69215b9629` |
+| er_len_16 | -1.09 | 11.54 | 0.148 | 0.178 | -21.39 | 1 | 48.97 | 0.999 | -0.051 | -0.000 | -3.80 | -6.07 | 0.017 | 0.019 | -18.65 | 1 | 49.78 | 0.992 | -0.204 | -0.002 | `bf9f8214b04c4528` |
+| er_len_24 | -1.09 | 11.54 | 0.148 | 0.178 | -21.39 | 1 | 48.97 | 0.999 | -0.051 | -0.000 | -3.80 | -6.07 | 0.017 | 0.019 | -18.65 | 1 | 49.78 | 0.992 | -0.204 | -0.002 | `85dfaf25e083b91f` |
+| lookback_202 | -0.54 | 11.54 | 0.177 | 0.196 | -23.26 | 1 | 48.79 | 0.999 | -0.023 | -0.000 | -8.65 | -6.07 | -0.297 | -0.336 | -17.24 | 1 | 49.33 | 0.981 | -0.501 | -0.005 | `0a36b72b72afbed7` |
 
 ## 3. Deflated Sharpe y robustez
 
 | Celda | DSR full | DSR OOS | Monte Carlo p05 DD | Rebalances | Violaciones de cap | Params | run_id |
 |---|---:|---:|---:|---:|---:|---|---|
-| lookback_134 | -2.921 | -2.910 | -0.6205 | 73 | 0 | {"er_len": 20, "er_threshold": 0.25, "k": 3, "lookback": 134, "rebalance": 168} | `60902f5cac696434` |
-| base | -2.936 | -3.018 | -0.6061 | 73 | 0 | {"er_len": 20, "er_threshold": 0.25, "k": 3, "lookback": 168, "rebalance": 168} | `61fb5ae2a3b0c7e9` |
-| er_len_16 | -2.936 | -3.018 | -0.6061 | 73 | 0 | {"er_len": 16, "er_threshold": 0.25, "k": 3, "lookback": 168, "rebalance": 168} | `21483f9d10b01cdd` |
-| er_len_24 | -2.936 | -3.018 | -0.6061 | 73 | 0 | {"er_len": 24, "er_threshold": 0.25, "k": 3, "lookback": 168, "rebalance": 168} | `587a455819ee51f1` |
-| lookback_202 | -3.013 | -3.332 | -0.6411 | 73 | 0 | {"er_len": 20, "er_threshold": 0.25, "k": 3, "lookback": 202, "rebalance": 168} | `a10c89c03750a5c8` |
+| lookback_134 | -2.921 | -2.910 | -0.6205 | 73 | 0 | {"er_len": 20, "er_threshold": 0.25, "k": 3, "lookback": 134, "rebalance": 168} | `09de9ca05754cc0a` |
+| base | -2.936 | -3.018 | -0.6061 | 73 | 0 | {"er_len": 20, "er_threshold": 0.25, "k": 3, "lookback": 168, "rebalance": 168} | `146c4c69215b9629` |
+| er_len_16 | -2.936 | -3.018 | -0.6061 | 73 | 0 | {"er_len": 16, "er_threshold": 0.25, "k": 3, "lookback": 168, "rebalance": 168} | `bf9f8214b04c4528` |
+| er_len_24 | -2.936 | -3.018 | -0.6061 | 73 | 0 | {"er_len": 24, "er_threshold": 0.25, "k": 3, "lookback": 168, "rebalance": 168} | `85dfaf25e083b91f` |
+| lookback_202 | -3.013 | -3.332 | -0.6411 | 73 | 0 | {"er_len": 20, "er_threshold": 0.25, "k": 3, "lookback": 202, "rebalance": 168} | `0a36b72b72afbed7` |
 
 La matriz de sensibilidad cubre las cuatro perturbaciones pre-registradas del ±20% en lookback y longitud de ER. Las variantes de ER no cambian el resultado en esta muestra; las de lookback sí desplazan el OOS, siempre en terreno negativo. El DSR con N declarado de cien trials es negativo en todas las celdas.
 
@@ -40,11 +40,11 @@ Cada artefacto guarda la curva de equity muestreada (`tables[kind=equity]`) para
 
 Ordenado por Sharpe OOS (peor primero, ninguno positivo):
 
-1. lookback_134: Sharpe OOS 0.125, net OOS -2.01%, DSR -2.921, `60902f5cac696434`.
-2. base: Sharpe OOS 0.017, net OOS -3.80%, DSR -2.936, `61fb5ae2a3b0c7e9`.
-3. er_len_16: Sharpe OOS 0.017, net OOS -3.80%, DSR -2.936, `21483f9d10b01cdd`.
-4. er_len_24: Sharpe OOS 0.017, net OOS -3.80%, DSR -2.936, `587a455819ee51f1`.
-5. lookback_202: Sharpe OOS -0.297, net OOS -8.65%, DSR -3.013, `a10c89c03750a5c8`.
+1. lookback_134: Sharpe OOS 0.125, net OOS -2.01%, DSR -2.921, `09de9ca05754cc0a`.
+2. base: Sharpe OOS 0.017, net OOS -3.80%, DSR -2.936, `146c4c69215b9629`.
+3. er_len_16: Sharpe OOS 0.017, net OOS -3.80%, DSR -2.936, `bf9f8214b04c4528`.
+4. er_len_24: Sharpe OOS 0.017, net OOS -3.80%, DSR -2.936, `85dfaf25e083b91f`.
+5. lookback_202: Sharpe OOS -0.297, net OOS -8.65%, DSR -3.013, `0a36b72b72afbed7`.
 
 **Veredicto agregado: sin edge validado.** La hipótesis no sobrevive al split fuera de muestra ni al haircut de múltiples pruebas; el regime gate reduce la exposición pero no convierte el ranking en una ventaja neta. No se promociona ninguna celda.
 
