@@ -10,7 +10,7 @@
 
 ## Veredicto
 
-Ninguna de las dos tarjetas pasa la bateria completa de ocho comprobaciones. La tarjeta 902 con sizing al 1 % de riesgo por trade llega muy cerca: pasa siete de ocho y solo falla por concentracion (los cinco mejores trades superan el 100 % del beneficio). La tarjeta 901 con sizing al 1 % de riesgo pasa cuatro de ocho; con sizing al 100 % del equity pasa menos.
+Ninguna de las dos tarjetas pasa la bateria completa de ocho comprobaciones, en ninguno de los dos timeframes. En 1h la tarjeta 902 con sizing al 1 % de riesgo por trade llega muy cerca: pasa siete de ocho y solo falla por concentracion (los cinco mejores trades superan el 100 % del beneficio). La tarjeta 901 con sizing al 1 % de riesgo pasa cuatro de ocho. En 15m todas las variantes se degradan: solo pasan la comprobacion de muestra suficiente y fallan las otras siete.
 
 ## Celdas (sizing al 1 % de riesgo por trade)
 
@@ -25,6 +25,19 @@ Ninguna de las dos tarjetas pasa la bateria completa de ocho comprobaciones. La 
 |---|---|---:|---:|---:|---:|---:|---|---|---|
 | 901 | hh_n=30 | 165 | 0.87 | -33.68 | -71.68 | 1.46 | 2 de 8 | FAIL | `runs/1ad4aa17/jup_regime_JUPUSDT_1h_066b2948be614bee.json` |
 | 902 | hh_n=96 | 96 | 1.37 | +80.07 | -36.34 | 2.21 | 6 de 8 | FAIL | `runs/1ad4aa17/jup_regime_JUPUSDT_1h_6809c3876580ada8.json` |
+
+## Celdas en 15m
+
+Mismo motor y mismas dos tarjetas sobre `data/binance_klines_15m/JUPUSDT_15m.csv` (96,982 barras, 2024-01-31 .. 2026-11-06, sin gaps; los 4,647 settlements de funding se cobran igual). El timeframe mas corto multiplica el numero de senales y el coste de giro, y el resultado se degrada frente a 1h.
+
+| tarjeta | TF | sizing | n | PF | retorno % | maxDD % | OOS PF | checks pasados | veredicto | archivo |
+|---|---|---|---:|---:|---:|---:|---:|---|---|---|
+| 901 | 15m | 1 % riesgo | 690 | 0.74 | -55.49 | -60.50 | 0.88 | 1 de 8 | FAIL | `runs/1ad4aa17/jup_regime_JUPUSDT_15m_a9f87558a38eec7e.json` |
+| 902 | 15m | 1 % riesgo | 435 | 0.77 | -37.55 | -42.67 | 0.91 | 1 de 8 | FAIL | `runs/1ad4aa17/jup_regime_JUPUSDT_15m_9cb6501e69c67524.json` |
+| 901 | 15m | 100 % equity | 690 | 0.72 | -90.57 | -93.30 | 0.75 | 1 de 8 | FAIL | `runs/1ad4aa17/jup_regime_JUPUSDT_15m_792aaa878aef9cb3.json` |
+| 902 | 15m | 100 % equity | 435 | 0.74 | -75.78 | -81.26 | 0.81 | 1 de 8 | FAIL | `runs/1ad4aa17/jup_regime_JUPUSDT_15m_ab954971d547a2f6.json` |
+
+En 15m solo pasa la comprobacion de muestra suficiente (mas de 30 trades). El unico check que pasa es ese; PF, retorno, fuera de muestra, tercios, concentracion, significancia y doble coste fallan en las cuatro variantes. Buy & hold de JUPUSDT en la misma ventana da -64.46%.
 
 ## Por que fallan
 
