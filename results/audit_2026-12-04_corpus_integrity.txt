@@ -1,0 +1,414 @@
+artifacts in results/runs: 9073   temp debris files: 0
+  engine_exact               0    0.0%
+  hash_exact              1339   14.8%
+  data_stale               141    1.6%
+  data_stale_legacy       2640   29.1%
+  data_missing               0    0.0%
+  data_unreadable            0    0.0%
+  inputs_relisted          151    1.7%
+  inputs_unresolvable        0    0.0%
+  env_drift                  0    0.0%
+  ledger_drift               0    0.0%
+  policy_drift               0    0.0%
+  version_drift              0    0.0%
+  engine_drift_code       4292   47.3%
+  engine_drift_sources     454    5.0%
+  orphaned                  49    0.5%
+  binding_broken             0    0.0%
+  snapshot_renamed           2    0.0%
+  unregistered               0    0.0%
+  unparseable                5    0.1%
+
+data hashed: 273 files, 2.06 GB, 9 s
+
+per strategy (only the statuses it has):
+  p100screen          1716  hash_exact=178  engine_drift_code=1222  engine_drift_sources=316
+  qsb                  804  data_stale_legacy=402  engine_drift_code=402
+  qs                   784  hash_exact=64  data_stale_legacy=360  engine_drift_code=360
+  pack100              714  hash_exact=10  engine_drift_code=704
+  qsf                  580  hash_exact=4  data_stale_legacy=288  engine_drift_code=288
+  qsd                  360  data_stale_legacy=360
+  qsc                  336  data_stale_legacy=336
+  dspack               288  hash_exact=51  data_stale_legacy=237
+  scalpma20            240  engine_drift_code=240
+  pack20               232  hash_exact=232
+  qpackv3              206  hash_exact=100  engine_drift_code=106
+  cbpack               201  hash_exact=8  data_stale=19  data_stale_legacy=131  inputs_relisted=43
+  pack50d              145  hash_exact=2  engine_drift_code=143
+  fingrad              145  hash_exact=7  data_stale_legacy=89  inputs_relisted=49
+  pack50               139  hash_exact=2  engine_drift_sources=137
+  s101                 133  engine_drift_code=133
+  cbpackf              117  hash_exact=15  data_stale=7  data_stale_legacy=26  inputs_relisted=2  engine_drift_code=67
+  ema921               103  hash_exact=95  data_stale=5  inputs_relisted=2  engine_drift_code=1
+  smqe                 101  hash_exact=14  data_stale_legacy=37  inputs_relisted=2  engine_drift_code=48
+  pack50b               99  hash_exact=7  data_stale_legacy=46  engine_drift_code=46
+  emavwapv2             97  hash_exact=48  engine_drift_code=49
+  qwen50                95  engine_drift_code=95
+  dspack2               94  hash_exact=16  data_stale_legacy=78
+  tspider               82  hash_exact=80  engine_drift_code=2
+  qs096                 80  hash_exact=32  data_stale=35  inputs_relisted=13
+  pack50c               76  engine_drift_code=76
+  hmatrend              74  hash_exact=27  data_stale=1  inputs_relisted=2  engine_drift_code=44
+  cvrmd                 70  hash_exact=32  data_stale_legacy=38
+  cien                  70  hash_exact=17  data_stale=2  engine_drift_code=51
+  cbot                  65  hash_exact=53  data_stale_legacy=12
+  qs097                 63  hash_exact=15  data_stale=12  inputs_relisted=12  engine_drift_code=24
+  emaadx                59  hash_exact=6  data_stale_legacy=53
+  smqe11                53  hash_exact=1  data_stale=16  engine_drift_code=36
+  sax                   49  orphaned=49
+  scalpwave             42  hash_exact=14  data_stale=4  engine_drift_code=24
+  minimax20             42  hash_exact=20  engine_drift_code=22
+  botstrat              40  hash_exact=14  data_stale_legacy=26
+  nontrend50            39  hash_exact=8  data_stale=6  inputs_relisted=25
+  cand7                 38  engine_drift_code=38
+  xsml                  34  hash_exact=12  engine_drift_code=22
+  top10                 31  hash_exact=21  data_stale=2  data_stale_legacy=8
+  hmaaoadx              27  hash_exact=3  data_stale_legacy=24
+  emavwap50             26  hash_exact=26
+  ffs                   23  hash_exact=5  data_stale_legacy=18
+  mps20                 21  data_stale_legacy=13  engine_drift_code=8
+  eqpack                21  hash_exact=21
+
+why -- the inputs that no longer hash to what their artifact recorded:
+  data_stale_legacy   BTCUSDT_funding.json            360 artifacts   most common: 7815 -> 7862 bars   (2 distinct changes)
+  data_stale_legacy   ETHUSDT_funding.json            359 artifacts   most common: 7582 -> 7629 bars   (2 distinct changes)
+  data_stale_legacy   SOLUSDT_funding.json            352 artifacts   most common: 6785 -> 6832 bars   (2 distinct changes)
+  data_stale_legacy   HYPEUSDT_funding.json           348 artifacts   most common: 3100 -> 3195 bars   (2 distinct changes)
+  data_stale_legacy   SUIUSDT_funding.json            337 artifacts   most common: 3825 -> 3872 bars   (2 distinct changes)
+  data_stale_legacy   JUPUSDT_funding.json            303 artifacts   most common: 4539 -> 4647 bars   (2 distinct changes)
+  data_stale_legacy   SOLUSDT_1h.csv                  106 artifacts   most common: 53389 -> 53770 bars   (6 distinct changes)
+  data_stale_legacy   JUPUSDT_1h.csv                  100 artifacts   most common: 17520 -> 17951 bars
+  data_stale_legacy   XRPUSDT_1h.csv                   99 artifacts   most common: 59436 -> 59817 bars   (6 distinct changes)
+  data_stale_legacy   ETHUSDT_1h.csv                   94 artifacts   most common: 60397 -> 60778 bars   (6 distinct changes)
+  data_stale_legacy   HYPEUSDT_1h.csv                  89 artifacts   most common: 11624 -> 12615 bars   (2 distinct changes)
+  data_stale_legacy   BTCUSDT_1h.csv                   87 artifacts   most common: 62307 -> 62688 bars   (5 distinct changes)
+  data_stale_legacy   SUIUSDT_1h.csv                   73 artifacts   most common: 30316 -> 30697 bars   (7 distinct changes)
+  data_stale_legacy   XRPUSDT_funding.json             73 artifacts   most common: 7444 -> 7574 bars   (3 distinct changes)
+  data_stale_legacy   AVAXUSDT_1h.csv                  65 artifacts   most common: 53173 -> 53554 bars   (5 distinct changes)
+  data_stale_legacy   LINKUSDT_1h.csv                  65 artifacts   most common: 59172 -> 59553 bars   (5 distinct changes)
+  data_stale          XRPUSDT_funding.json             51 artifacts   most common: 7466 -> 7487 bars   (10 distinct changes)
+  data_stale_legacy   BNBUSDT_1h.csv                   47 artifacts   most common: 58596 -> 58977 bars   (5 distinct changes)
+  data_stale_legacy   DOGEUSDT_1h.csv                  47 artifacts   most common: 54971 -> 55352 bars   (5 distinct changes)
+  data_stale_legacy   ADAUSDT_1h.csv                   46 artifacts   most common: 58836 -> 59217 bars   (5 distinct changes)
+  data_stale_legacy   NEARUSDT_1h.csv                  46 artifacts   most common: 52644 -> 53025 bars   (5 distinct changes)
+  data_stale_legacy   XRPUSDT_15m.csv                  27 artifacts   most common: 238707 -> 242344 bars   (7 distinct changes)
+  data_stale          HYPEUSDT_1h.csv                  18 artifacts   most common: 11624 -> 12590 bars   (3 distinct changes)
+  data_stale          SUIUSDT_funding.json             17 artifacts   most common: 3825 -> 3846 bars   (3 distinct changes)
+  data_stale          SOLUSDT_funding.json             12 artifacts   most common: 6785 -> 6806 bars   (2 distinct changes)
+  data_stale_legacy   SPXUSDT_funding.json             12 artifacts   most common: 3931 -> 4219 bars
+  data_stale          BTCUSDT_funding.json             11 artifacts   most common: 7815 -> 7842 bars   (2 distinct changes)
+  data_stale          ETHUSDT_funding.json             11 artifacts   most common: 7582 -> 7609 bars   (2 distinct changes)
+  data_stale          HYPEUSDT_funding.json            10 artifacts   most common: 3100 -> 3155 bars   (2 distinct changes)
+  data_stale_legacy   ETHUSDT_15m.csv                  10 artifacts   most common: 241306 -> 244374 bars   (5 distinct changes)
+  data_stale_legacy   BTCUSDT_15m.csv                   9 artifacts   most common: 249228 -> 252014 bars   (4 distinct changes)
+  data_stale_legacy   HYPEUSDT_15m.csv                  9 artifacts   most common: 48521 -> 51307 bars   (4 distinct changes)
+  data_stale_legacy   SOLUSDT_15m.csv                   9 artifacts   most common: 213559 -> 216345 bars   (4 distinct changes)
+  data_stale_legacy   SUIUSDT_15m.csv                   9 artifacts   most common: 121267 -> 124053 bars   (4 distinct changes)
+  data_stale          BTCUSDT_15m.csv                   8 artifacts   most common: 251540 -> 251737 bars   (4 distinct changes)
+  data_stale          JUPUSDT_funding.json              7 artifacts   most common: 4574 -> 4607 bars   (2 distinct changes)
+  data_stale          ETHUSDT_15m.csv                   5 artifacts   most common: 243900 -> 244001 bars   (3 distinct changes)
+  data_stale          HYPEUSDT_15m.csv                  5 artifacts   most common: 50833 -> 50934 bars   (3 distinct changes)
+  data_stale          SOLUSDT_15m.csv                   5 artifacts   most common: 215871 -> 215972 bars   (3 distinct changes)
+  data_stale          XRPUSDT_15m.csv                   5 artifacts   most common: 240531 -> 240927 bars   (3 distinct changes)
+  data_stale          SUIUSDT_15m.csv                   4 artifacts   most common: 123579 -> 123680 bars   (3 distinct changes)
+  data_stale          XRPUSDT_1m.csv                    2 artifacts   most common: 1972190 -> 2040480 bars   (2 distinct changes)
+  data_stale_legacy   ETHUSDT_1m.csv                    2 artifacts   most common: 675000 -> 1051201 bars
+  data_stale_legacy   XRPUSDT_1m.csv                    2 artifacts   most common: 1972190 -> 2064607 bars
+  data_stale          SPXUSDT_funding.json              1 artifacts   most common: 4124 -> 4179 bars
+
+  per artifact (data_stale_legacy is only aggregated above):
+  data_stale          00d2707b0dd74261  htffvg       SUIUSDT_15m.csv: 123579 -> 123680 bars, sha 760ef09a6e79 -> 3e8aaa8808eb
+  data_stale          047ef2f8614a37ca  qs096        BTCUSDT_funding.json: 7815 -> 7842 bars, sha 6bc8c972abfe -> 01db8316a04e
+  data_stale          074dd587c889f36f  nontrend50   XRPUSDT_funding.json: 7513 -> 7547 bars, sha 7efa8b998dc8 -> 706d65f6169b
+  data_stale          0b572cdf8ab1ed10  qs096        SUIUSDT_funding.json: 3825 -> 3852 bars, sha a2d0d6252b6a -> 19234755710c
+  data_stale          0ebdca6b532f2025  htffvg       ETHUSDT_15m.csv: 243900 -> 244001 bars, sha 9d5e233cfbc9 -> a06a5dda0682
+  data_stale          0ed422b997a5ce61  cbpack       SOLUSDT_funding.json: 6785 -> 6806 bars, sha de67eaedce00 -> d8faeddb1326
+  data_stale          11de44fd24c5ecac  qs096        SUIUSDT_funding.json: 3825 -> 3852 bars, sha a2d0d6252b6a -> 19234755710c
+  data_stale          1392a7c01bb12742  cbpack       XRPUSDT_funding.json: 7466 -> 7487 bars, sha 3ee1b28ab257 -> 1b98768cd20d
+  data_stale          13e802f38dca237a  cbpack       XRPUSDT_funding.json: 7466 -> 7487 bars, sha 3ee1b28ab257 -> 1b98768cd20d
+  data_stale          16413c6afc01ef7e  smqe11       SUIUSDT_funding.json: 3825 -> 3846 bars, sha a2d0d6252b6a -> a5dc2f62a8a8
+  data_stale          17e31ae19837a1ec  scalpwave    HYPEUSDT_15m.csv: 50833 -> 50838 bars, sha 9fb46c7f724a -> e563e70199b2
+  data_stale          198362ff2c2e25d3  qs096        ETHUSDT_15m.csv: 243487 -> 243617 bars, sha 930201d2c6a2 -> 2446529bfaaf; ETHUSDT_funding.json: 7582 -> 7609 bars, sha e66c12edb098 -> 117420e5915b
+  data_stale          1a50574b1a5469d3  ml4tfund     XRPUSDT_funding.json: 7513 -> 7535 bars, sha 7efa8b998dc8 -> ac94fff4f2f7
+  data_stale          2053d078008e9ba3  qs097        HYPEUSDT_1h.csv: 11624 -> 12590 bars, sha ff44639f5f12 -> ac7d1e6d2c7f; BTCUSDT_funding.json: 7815 -> 7836 bars, sha 6bc8c972abfe -> 7ea10872d2af
+  data_stale          207ef84dfbf98ea3  cbpackf      XRPUSDT_funding.json: 7513 -> 7538 bars, sha 7efa8b998dc8 -> 230fc747cc1e
+  data_stale          208ccf5428433e1d  cbpack       XRPUSDT_funding.json: 7466 -> 7487 bars, sha 3ee1b28ab257 -> 1b98768cd20d
+  data_stale          210cbba80b469256  hmatrend     XRPUSDT_funding.json: 7513 -> 7526 bars, sha 7efa8b998dc8 -> 3868a007440e
+  data_stale          23da5d4b40a3ddc9  qs096        JUPUSDT_funding.json: 4574 -> 4607 bars, sha 4e226a655599 -> db5baa949ac8
+  data_stale          25fe2506aa724b78  htffvg       SUIUSDT_15m.csv: 123579 -> 123680 bars, sha 760ef09a6e79 -> 3e8aaa8808eb
+  data_stale          263d31e48bd898a1  nontrend50   XRPUSDT_funding.json: 7513 -> 7547 bars, sha 7efa8b998dc8 -> 706d65f6169b
+  data_stale          263dba631eac1a84  cbpack       XRPUSDT_funding.json: 7466 -> 7487 bars, sha 3ee1b28ab257 -> 1b98768cd20d
+  data_stale          278592daf188a5d8  qs097        HYPEUSDT_1h.csv: 11624 -> 12590 bars, sha ff44639f5f12 -> ac7d1e6d2c7f; SUIUSDT_funding.json: 3825 -> 3846 bars, sha a2d0d6252b6a -> a5dc2f62a8a8
+  data_stale          2b7bc76f88084065  qs096        SOLUSDT_funding.json: 6785 -> 6812 bars, sha de67eaedce00 -> 5f9c59e245e9
+  data_stale          2bb4435b71808cbb  qs097        HYPEUSDT_1h.csv: 11624 -> 12590 bars, sha ff44639f5f12 -> ac7d1e6d2c7f; HYPEUSDT_funding.json: 3100 -> 3143 bars, sha af5b19e083d7 -> 36bbe322c761
+  data_stale          2bdc4afdf0d51f93  smqe11       SOLUSDT_funding.json: 6785 -> 6806 bars, sha de67eaedce00 -> d8faeddb1326
+  data_stale          2d4064eeea7e9785  scalpwave    SUIUSDT_15m.csv: 123579 -> 123584 bars, sha 760ef09a6e79 -> fc53990a79b2
+  data_stale          2e93a59efb8170b0  cbpackf      XRPUSDT_funding.json: 7466 -> 7487 bars, sha 3ee1b28ab257 -> 1b98768cd20d
+  data_stale          33298ec622bfbd25  scalpwave    BTCUSDT_15m.csv: 251540 -> 251545 bars, sha 6516f53b0e45 -> c57f9fd08995
+  data_stale          3a943270bf65e5ec  qs096        ETHUSDT_funding.json: 7582 -> 7609 bars, sha e66c12edb098 -> 117420e5915b
+  data_stale          3bec7a6761b21ff9  qs096        HYPEUSDT_funding.json: 3100 -> 3155 bars, sha af5b19e083d7 -> f3d52fb8edd2
+  data_stale          3ec0d54f11504814  qs096        SUIUSDT_15m.csv: 123166 -> 123296 bars, sha 116d2d75b7c7 -> 73b32dd90362; SUIUSDT_funding.json: 3825 -> 3852 bars, sha a2d0d6252b6a -> 19234755710c
+  data_stale          41826481d4dfbdeb  top10        HYPEUSDT_1h.csv: 11624 -> 12421 bars, sha ff44639f5f12 -> 2e344b51b6b0
+  data_stale          42ad81c44e9c9d0c  qs096        BTCUSDT_15m.csv: 251127 -> 251257 bars, sha 86c142354f5d -> f22bfd14d375; BTCUSDT_funding.json: 7815 -> 7842 bars, sha 6bc8c972abfe -> 01db8316a04e
+  data_stale          43c503a3fe12d917  cbpack       JUPUSDT_funding.json: 4574 -> 4595 bars, sha 4e226a655599 -> c72b1b7e903f
+  data_stale          45ffecd2da31bb02  htffvg       SOLUSDT_15m.csv: 215871 -> 215972 bars, sha 1c97fe8785f9 -> bca10a9796ae
+  data_stale          49d5af5c0f2c0259  cbpackf      SOLUSDT_funding.json: 6785 -> 6806 bars, sha de67eaedce00 -> d8faeddb1326
+  data_stale          4f94171ebf5f3ae7  smqe11       SUIUSDT_funding.json: 3825 -> 3846 bars, sha a2d0d6252b6a -> a5dc2f62a8a8
+  data_stale          5621e1453978d5f6  smqe11       XRPUSDT_funding.json: 7466 -> 7487 bars, sha 3ee1b28ab257 -> 1b98768cd20d
+  data_stale          58d3c47abbc41ee5  qs097        HYPEUSDT_1h.csv: 11624 -> 12590 bars, sha ff44639f5f12 -> ac7d1e6d2c7f; JUPUSDT_funding.json: 4574 -> 4595 bars, sha 4e226a655599 -> c72b1b7e903f
+  data_stale          58e34a754c1a0d61  qs097        HYPEUSDT_1h.csv: 11624 -> 12590 bars, sha ff44639f5f12 -> ac7d1e6d2c7f; SOLUSDT_funding.json: 6785 -> 6806 bars, sha de67eaedce00 -> d8faeddb1326
+  data_stale          58ef8fd18dfaa261  ml4tfund     XRPUSDT_funding.json: 7513 -> 7535 bars, sha 7efa8b998dc8 -> ac94fff4f2f7
+  data_stale          59565ebcad62f5b2  cbpack       XRPUSDT_funding.json: 7466 -> 7487 bars, sha 3ee1b28ab257 -> 1b98768cd20d
+  data_stale          5add329d188cd621  ml4tfund     XRPUSDT_funding.json: 7513 -> 7535 bars, sha 7efa8b998dc8 -> ac94fff4f2f7
+  data_stale          5cdb10b47424023f  qs096        HYPEUSDT_1h.csv: 11624 -> 12614 bars, sha ff44639f5f12 -> 8a0b06f6b19d; HYPEUSDT_funding.json: 3100 -> 3155 bars, sha af5b19e083d7 -> f3d52fb8edd2
+  data_stale          5e052c4ec5d6b87c  cbpack       XRPUSDT_funding.json: 7466 -> 7487 bars, sha 3ee1b28ab257 -> 1b98768cd20d
+  data_stale          5e2e3e1ef9a7a9e4  htffvg       BTCUSDT_15m.csv: 251540 -> 251641 bars, sha 6516f53b0e45 -> b7aa6a5d5535
+  data_stale          5f0167b975200f58  ema921       XRPUSDT_15m.csv: 240531 -> 240735 bars, sha 4c19d26a861d -> be471721c09b; XRPUSDT_funding.json: 7513 -> 7523 bars, sha 7efa8b998dc8 -> 74341549810b
+  data_stale          5f99330b4d4c7515  smqe11       SOLUSDT_funding.json: 6785 -> 6806 bars, sha de67eaedce00 -> d8faeddb1326
+  data_stale          5fc1257c74580c66  smqe11       ETHUSDT_funding.json: 7582 -> 7603 bars, sha e66c12edb098 -> df079f535aac
+  data_stale          628003fe77ab72f8  smqe11       SUIUSDT_funding.json: 3825 -> 3846 bars, sha a2d0d6252b6a -> a5dc2f62a8a8
+  data_stale          65e4de8b66c84aa7  cbpack       XRPUSDT_funding.json: 7466 -> 7487 bars, sha 3ee1b28ab257 -> 1b98768cd20d
+  data_stale          66e4530c48e7cbfa  ema921       XRPUSDT_funding.json: 7513 -> 7523 bars, sha 7efa8b998dc8 -> 74341549810b
+  data_stale          69099eb77c4d288c  xrpneutral   XRPUSDT_15m.csv: 240531 -> 240927 bars, sha 4c19d26a861d -> 5eb89e43f5d7; XRPUSDT_funding.json: 7513 -> 7529 bars, sha 7efa8b998dc8 -> 883543988659
+  data_stale          69d9e9bb940152d6  qs097        HYPEUSDT_1h.csv: 11624 -> 12590 bars, sha ff44639f5f12 -> ac7d1e6d2c7f; SUIUSDT_funding.json: 3825 -> 3846 bars, sha a2d0d6252b6a -> a5dc2f62a8a8
+  data_stale          6afc11a593c025d5  qs096        SPXUSDT_funding.json: 4124 -> 4179 bars, sha 0250ed186b83 -> 8d16339eccc9
+  data_stale          6dfc4f0303fb5fe1  cbpackf      XRPUSDT_funding.json: 7466 -> 7487 bars, sha 3ee1b28ab257 -> 1b98768cd20d
+  data_stale          6e6a14675e66d42b  cbpackf      XRPUSDT_funding.json: 7513 -> 7538 bars, sha 7efa8b998dc8 -> 230fc747cc1e
+  data_stale          6f5ec1d20c40a815  qs097        HYPEUSDT_1h.csv: 11624 -> 12590 bars, sha ff44639f5f12 -> ac7d1e6d2c7f; HYPEUSDT_funding.json: 3100 -> 3143 bars, sha af5b19e083d7 -> 36bbe322c761
+  data_stale          71bac4ad929d4509  nontrend50   XRPUSDT_funding.json: 7513 -> 7547 bars, sha 7efa8b998dc8 -> 706d65f6169b
+  data_stale          7307a53a5c0fea78  capfloor     XRPUSDT_funding.json: 7513 -> 7514 bars, sha 7efa8b998dc8 -> 578a8b9c7814
+  data_stale          7551f99611d9d726  qs096        SOLUSDT_funding.json: 6785 -> 6812 bars, sha de67eaedce00 -> 5f9c59e245e9
+  data_stale          7924a180df2bbb96  fvgup        BTCUSDT_15m.csv: 251540 -> 251737 bars, sha 6516f53b0e45 -> c34ce8545e45
+  data_stale          7dfd3c4de2f6765e  fvgup        BTCUSDT_15m.csv: 251540 -> 251737 bars, sha 6516f53b0e45 -> c34ce8545e45
+  data_stale          7ed9a32ba6841707  prompts100   HYPEUSDT_1h.csv: 11624 -> 12421 bars, sha ff44639f5f12 -> 2e344b51b6b0
+  data_stale          8631be9d3eea772e  qs097        HYPEUSDT_1h.csv: 11624 -> 12590 bars, sha ff44639f5f12 -> ac7d1e6d2c7f; ETHUSDT_funding.json: 7582 -> 7603 bars, sha e66c12edb098 -> df079f535aac
+  data_stale          8cbd8fbceb012a8b  qs096        JUPUSDT_funding.json: 4574 -> 4607 bars, sha 4e226a655599 -> db5baa949ac8
+  data_stale          8e71a2132bc35af3  cbpack       XRPUSDT_funding.json: 7466 -> 7487 bars, sha 3ee1b28ab257 -> 1b98768cd20d
+  data_stale          8ed036d36fd794be  qs096        SOLUSDT_funding.json: 6785 -> 6812 bars, sha de67eaedce00 -> 5f9c59e245e9
+  data_stale          905d15d469657ad8  ema921       XRPUSDT_1m.csv: 1972190 -> 2040480 bars, sha a0dbaafcbeb1 -> 66c0b4eca8df; XRPUSDT_funding.json: 7513 -> 7523 bars, sha 7efa8b998dc8 -> 74341549810b
+  data_stale          9307b3d8ba3426c8  nontrend50   XRPUSDT_funding.json: 7513 -> 7547 bars, sha 7efa8b998dc8 -> 706d65f6169b
+  data_stale          96cffffa95971b6c  htffvg       ETHUSDT_15m.csv: 243900 -> 244001 bars, sha 9d5e233cfbc9 -> a06a5dda0682
+  data_stale          97ae6b95c151a649  smqe11       XRPUSDT_funding.json: 7466 -> 7487 bars, sha 3ee1b28ab257 -> 1b98768cd20d
+  data_stale          97faaf62f2d475ae  ml4tfund     XRPUSDT_funding.json: 7513 -> 7535 bars, sha 7efa8b998dc8 -> ac94fff4f2f7
+  data_stale          9a57d2815f0ffae3  cbpack       XRPUSDT_funding.json: 7466 -> 7487 bars, sha 3ee1b28ab257 -> 1b98768cd20d
+  data_stale          9be8b04747f694c0  smqe11       SUIUSDT_funding.json: 3825 -> 3846 bars, sha a2d0d6252b6a -> a5dc2f62a8a8
+  data_stale          9e38c42795c60025  smqe11       BTCUSDT_funding.json: 7815 -> 7836 bars, sha 6bc8c972abfe -> 7ea10872d2af
+  data_stale          9fa6c0a8a3eb5bb0  qs096        BTCUSDT_funding.json: 7815 -> 7842 bars, sha 6bc8c972abfe -> 01db8316a04e
+  data_stale          a0e52120fc8bb050  qs097        HYPEUSDT_1h.csv: 11624 -> 12590 bars, sha ff44639f5f12 -> ac7d1e6d2c7f; SOLUSDT_funding.json: 6785 -> 6806 bars, sha de67eaedce00 -> d8faeddb1326
+  data_stale          a45dcec797d8721e  htffvg       HYPEUSDT_15m.csv: 50833 -> 50934 bars, sha 9fb46c7f724a -> f70cb2f11389
+  data_stale          a4a9b6964851e140  smqe11       SUIUSDT_funding.json: 3825 -> 3846 bars, sha a2d0d6252b6a -> a5dc2f62a8a8
+  data_stale          a88f971ee1527420  qs096        HYPEUSDT_15m.csv: 50420 -> 50550 bars, sha 7ce438b841f5 -> df6307d7d8c4; HYPEUSDT_funding.json: 3100 -> 3155 bars, sha af5b19e083d7 -> f3d52fb8edd2
+  data_stale          ad53d4e21c75c6ab  cbpack       BTCUSDT_funding.json: 7815 -> 7836 bars, sha 6bc8c972abfe -> 7ea10872d2af
+  data_stale          ad5dabb86b53a156  xrpneutral   XRPUSDT_funding.json: 7466 -> 7487 bars, sha 3ee1b28ab257 -> 1b98768cd20d
+  data_stale          b02f8dc02a5ed690  smqe11       SUIUSDT_funding.json: 3825 -> 3846 bars, sha a2d0d6252b6a -> a5dc2f62a8a8
+  data_stale          b1f26549049a3e42  ema921       XRPUSDT_funding.json: 7513 -> 7523 bars, sha 7efa8b998dc8 -> 74341549810b
+  data_stale          b21cd3f646b96d1b  smqe11       ETHUSDT_funding.json: 7582 -> 7603 bars, sha e66c12edb098 -> df079f535aac
+  data_stale          b2e28739c1978a00  qs096        SOLUSDT_funding.json: 6785 -> 6812 bars, sha de67eaedce00 -> 5f9c59e245e9
+  data_stale          b30047899edc8cf3  htffvg       SOLUSDT_15m.csv: 215871 -> 215972 bars, sha 1c97fe8785f9 -> bca10a9796ae
+  data_stale          b40a5849ce250b0e  qs096        HYPEUSDT_1h.csv: 11624 -> 12614 bars, sha ff44639f5f12 -> 8a0b06f6b19d; HYPEUSDT_funding.json: 3100 -> 3155 bars, sha af5b19e083d7 -> f3d52fb8edd2
+  data_stale          b55f4301053944a2  qs096        SOLUSDT_15m.csv: 215458 -> 215588 bars, sha 837a7cd032c4 -> d21081191c96; SOLUSDT_funding.json: 6785 -> 6812 bars, sha de67eaedce00 -> 5f9c59e245e9
+  data_stale          b621871d10d716de  cbpack       HYPEUSDT_funding.json: 3100 -> 3143 bars, sha af5b19e083d7 -> 36bbe322c761
+  data_stale          b84aa03cdf59242c  xrpneutral   XRPUSDT_funding.json: 7466 -> 7487 bars, sha 3ee1b28ab257 -> 1b98768cd20d
+  data_stale          b90f59d052a85790  ml4tfund     XRPUSDT_funding.json: 7513 -> 7535 bars, sha 7efa8b998dc8 -> ac94fff4f2f7
+  data_stale          b99fd9a5ef57871c  scalpwave    SOLUSDT_15m.csv: 215871 -> 215876 bars, sha 1c97fe8785f9 -> f1796543622c
+  data_stale          bafbea1b34bffb03  prompts100   HYPEUSDT_1h.csv: 11624 -> 12590 bars, sha ff44639f5f12 -> ac7d1e6d2c7f
+  data_stale          bc3d3dc1af3fcd47  fvgup        BTCUSDT_15m.csv: 251540 -> 251737 bars, sha 6516f53b0e45 -> c34ce8545e45
+  data_stale          bca91748433d0ad9  ml4tfund     XRPUSDT_funding.json: 7513 -> 7535 bars, sha 7efa8b998dc8 -> ac94fff4f2f7
+  data_stale          bca91e3734a024d5  xrpneutral   XRPUSDT_15m.csv: 240531 -> 240831 bars, sha 4c19d26a861d -> 206ab84c2203; XRPUSDT_funding.json: 7513 -> 7526 bars, sha 7efa8b998dc8 -> 3868a007440e
+  data_stale          bcc61b72e4f1dda4  cien         XRPUSDT_funding.json: 7513 -> 7556 bars, sha 7efa8b998dc8 -> 8a0b87738de1
+  data_stale          be52b88c5d390e51  qs096        HYPEUSDT_1h.csv: 11624 -> 12614 bars, sha ff44639f5f12 -> 8a0b06f6b19d; HYPEUSDT_funding.json: 3100 -> 3155 bars, sha af5b19e083d7 -> f3d52fb8edd2
+  data_stale          c047e87de832d10e  qs096        HYPEUSDT_15m.csv: 50420 -> 50550 bars, sha 7ce438b841f5 -> df6307d7d8c4; HYPEUSDT_funding.json: 3100 -> 3155 bars, sha af5b19e083d7 -> f3d52fb8edd2
+  data_stale          c07e26b442263679  qs097        HYPEUSDT_1h.csv: 11624 -> 12590 bars, sha ff44639f5f12 -> ac7d1e6d2c7f; ETHUSDT_funding.json: 7582 -> 7603 bars, sha e66c12edb098 -> df079f535aac
+  data_stale          c44289c67cc1cd3b  qs097        HYPEUSDT_1h.csv: 11624 -> 12590 bars, sha ff44639f5f12 -> ac7d1e6d2c7f; JUPUSDT_funding.json: 4574 -> 4595 bars, sha 4e226a655599 -> c72b1b7e903f
+  data_stale          c4849cd3e89641e2  smqe11       BTCUSDT_funding.json: 7815 -> 7836 bars, sha 6bc8c972abfe -> 7ea10872d2af
+  data_stale          c4ad405b3c428ce5  qs096        XRPUSDT_funding.json: 7466 -> 7493 bars, sha 3ee1b28ab257 -> 73bb609880a7
+  data_stale          c5b378e2fe5164de  qs096        SUIUSDT_funding.json: 3825 -> 3852 bars, sha a2d0d6252b6a -> 19234755710c
+  data_stale          c8a00fe20ff4ad6f  qs096        ETHUSDT_funding.json: 7582 -> 7609 bars, sha e66c12edb098 -> 117420e5915b
+  data_stale          ca6a8091520a5ca5  qs096        SUIUSDT_funding.json: 3825 -> 3852 bars, sha a2d0d6252b6a -> 19234755710c
+  data_stale          cb6eee78a42c4131  qs096        BTCUSDT_15m.csv: 251127 -> 251257 bars, sha 86c142354f5d -> f22bfd14d375; BTCUSDT_funding.json: 7815 -> 7842 bars, sha 6bc8c972abfe -> 01db8316a04e
+  data_stale          cc201b88f8e83306  cbpackf      XRPUSDT_funding.json: 7513 -> 7529 bars, sha 7efa8b998dc8 -> 883543988659
+  data_stale          d21e5693eac401b5  ml4tfund     XRPUSDT_funding.json: 7513 -> 7535 bars, sha 7efa8b998dc8 -> ac94fff4f2f7
+  data_stale          d3b59282c1454095  nontrend50   XRPUSDT_funding.json: 7513 -> 7547 bars, sha 7efa8b998dc8 -> 706d65f6169b
+  data_stale          d53c042fc53bc5e5  top10        SUIUSDT_funding.json: 3825 -> 3864 bars, sha a2d0d6252b6a -> 8b1116e2bd40
+  data_stale          d61c6b69493f23b8  cien         XRPUSDT_funding.json: 7513 -> 7556 bars, sha 7efa8b998dc8 -> 8a0b87738de1
+  data_stale          d76cd72639eb5456  cbpack       XRPUSDT_funding.json: 7466 -> 7487 bars, sha 3ee1b28ab257 -> 1b98768cd20d
+  data_stale          da87389998c1153c  smqe11       SUIUSDT_funding.json: 3825 -> 3846 bars, sha a2d0d6252b6a -> a5dc2f62a8a8
+  data_stale          dbe16834391bea01  cbpack       HYPEUSDT_funding.json: 3100 -> 3143 bars, sha af5b19e083d7 -> 36bbe322c761
+  data_stale          dc5218dfe4578177  qs096        ETHUSDT_15m.csv: 243487 -> 243617 bars, sha 930201d2c6a2 -> 2446529bfaaf; ETHUSDT_funding.json: 7582 -> 7609 bars, sha e66c12edb098 -> 117420e5915b
+  data_stale          df2da63773fd4cab  ema921       XRPUSDT_funding.json: 7513 -> 7523 bars, sha 7efa8b998dc8 -> 74341549810b
+  data_stale          e1b961d1a26c353d  xrpneutral   XRPUSDT_15m.csv: 240531 -> 240927 bars, sha 4c19d26a861d -> 5eb89e43f5d7; XRPUSDT_funding.json: 7513 -> 7529 bars, sha 7efa8b998dc8 -> 883543988659
+  data_stale          e3c4ce7d5ce1d2ce  cbpackf      XRPUSDT_funding.json: 7513 -> 7529 bars, sha 7efa8b998dc8 -> 883543988659
+  data_stale          e5ff8673c0331645  qs096        BTCUSDT_funding.json: 7815 -> 7842 bars, sha 6bc8c972abfe -> 01db8316a04e
+  data_stale          e61d0dda1c4f1705  htffvg       BTCUSDT_15m.csv: 251540 -> 251641 bars, sha 6516f53b0e45 -> b7aa6a5d5535
+  data_stale          edc5ba169c45a95d  qs096        ETHUSDT_funding.json: 7582 -> 7609 bars, sha e66c12edb098 -> 117420e5915b
+  data_stale          edd75e390e92c710  ml4tfund     XRPUSDT_funding.json: 7513 -> 7535 bars, sha 7efa8b998dc8 -> ac94fff4f2f7
+  data_stale          ee28e58b49a933d4  cbpack       XRPUSDT_funding.json: 7466 -> 7487 bars, sha 3ee1b28ab257 -> 1b98768cd20d
+  data_stale          ef3891a73cad606a  xrpneutral1m XRPUSDT_15m.csv: 240531 -> 240831 bars, sha 4c19d26a861d -> 206ab84c2203; XRPUSDT_funding.json: 7513 -> 7526 bars, sha 7efa8b998dc8 -> 3868a007440e; XRPUSDT_1m.csv: 1972190 -> 2041920 bars, sha a0dbaafcbeb1 -> d9fe5e4aa178
+  data_stale          f0c491b843b6238d  cbpack       SUIUSDT_funding.json: 3825 -> 3846 bars, sha a2d0d6252b6a -> a5dc2f62a8a8
+  data_stale          f0e225b94e3cf2df  ml4tfund     XRPUSDT_funding.json: 7513 -> 7535 bars, sha 7efa8b998dc8 -> ac94fff4f2f7
+  data_stale          f239dc56c76239d8  qs096        SOLUSDT_15m.csv: 215458 -> 215588 bars, sha 837a7cd032c4 -> d21081191c96; SOLUSDT_funding.json: 6785 -> 6812 bars, sha de67eaedce00 -> 5f9c59e245e9
+  data_stale          f309e76f4ef41aa3  nontrend50   XRPUSDT_funding.json: 7513 -> 7547 bars, sha 7efa8b998dc8 -> 706d65f6169b
+  data_stale          f35297aca084093e  qs096        JUPUSDT_funding.json: 4574 -> 4607 bars, sha 4e226a655599 -> db5baa949ac8
+  data_stale          f61f67da44e8e6f4  qs096        BTCUSDT_funding.json: 7815 -> 7842 bars, sha 6bc8c972abfe -> 01db8316a04e
+  data_stale          f621c9b57a0f76d5  cbpack       XRPUSDT_funding.json: 7466 -> 7487 bars, sha 3ee1b28ab257 -> 1b98768cd20d
+  data_stale          f74c954793301a86  cbpack       ETHUSDT_funding.json: 7582 -> 7603 bars, sha e66c12edb098 -> df079f535aac
+  data_stale          f955da402137a517  htffvg       HYPEUSDT_15m.csv: 50833 -> 50934 bars, sha 9fb46c7f724a -> f70cb2f11389
+  data_stale          f9ac0714adfcb2a4  qs097        HYPEUSDT_1h.csv: 11624 -> 12590 bars, sha ff44639f5f12 -> ac7d1e6d2c7f; BTCUSDT_funding.json: 7815 -> 7836 bars, sha 6bc8c972abfe -> 7ea10872d2af
+  data_stale          fb8af2cedb4392e7  qs096        JUPUSDT_funding.json: 4574 -> 4607 bars, sha 4e226a655599 -> db5baa949ac8
+  data_stale          fd43dd67a3068bc0  qs096        ETHUSDT_funding.json: 7582 -> 7609 bars, sha e66c12edb098 -> 117420e5915b
+  data_stale          fdf4391a289b3fd6  fvgup        ETHUSDT_15m.csv: 243900 -> 244097 bars, sha 9d5e233cfbc9 -> f77d9833bb21
+  data_stale          ffdefa4a491cb632  smqe11       SUIUSDT_funding.json: 3825 -> 3846 bars, sha a2d0d6252b6a -> a5dc2f62a8a8
+  inputs_relisted     026417912bb9d1e7  qs097        another file: JUPUSDT_15m.csv: C:\Users\Lenovo\Documents\backtest-system\data\binance_klines_15m_taker -> C:\Users\Lenovo\Documents\backtest-system\data\binance_klines_15m
+  inputs_relisted     06b860fbccb6f045  fingrad      added ['BNBUSDT_funding.json']
+  inputs_relisted     087ab8fdade0ea70  nontrend50   added ['1000PEPEUSDT_1h.csv', '1000PEPEUSDT_funding.json']
+  inputs_relisted     08d59a18157567e4  fingrad      added ['LINKUSDT_funding.json']
+  inputs_relisted     0a01daba59fc6683  qs096        added ['SPCXUSDT_funding.json']
+  inputs_relisted     0b1e2730fa8c12b8  cbpackf      added ['JUPUSDT_funding.json']
+  inputs_relisted     0b44207c0e0d5e33  fingrad      added ['AVAXUSDT_funding.json']
+  inputs_relisted     0d910a37150622a2  fingrad      added ['BNBUSDT_funding.json']
+  inputs_relisted     0e584491daa1ab8b  cbpack       added ['SIRENUSDT_funding.json']
+  inputs_relisted     0f6f287d43830c50  fingrad      added ['DOGEUSDT_funding.json']
+  inputs_relisted     0f8affb10e41645c  cbpack       added ['JUPUSDT_funding.json']
+  inputs_relisted     15d00299ee845eac  fingrad      added ['LINKUSDT_funding.json']
+  inputs_relisted     16089275ff48f91d  fingrad      added ['ADAUSDT_funding.json']
+  inputs_relisted     1611e792fe902073  nontrend50   added ['1000PEPEUSDT_1h.csv', '1000PEPEUSDT_funding.json']
+  inputs_relisted     16969105cfd00966  qs096        another file: JUPUSDT_15m.csv: C:\Users\Lenovo\Documents\backtest-system\data\binance_klines_15m_taker -> C:\Users\Lenovo\Documents\backtest-system\data\binance_klines_15m
+  inputs_relisted     19a9133b82ad2b54  cbpack       added ['RAVEUSDT_funding.json']
+  inputs_relisted     19c528aa2536da3e  qs097        another file: JUPUSDT_15m.csv: C:\Users\Lenovo\Documents\backtest-system\data\binance_klines_15m_taker -> C:\Users\Lenovo\Documents\backtest-system\data\binance_klines_15m
+  inputs_relisted     1b16336300c06827  cbpack       added ['DOGEUSDT_funding.json']
+  inputs_relisted     1b36fe43e7cee680  qs096        added ['DOGEUSDT_funding.json']
+  inputs_relisted     1d71d29db54fd3c8  fingrad      added ['BNBUSDT_funding.json']
+  inputs_relisted     1dfa207ace52daf5  cbpack       added ['JUPUSDT_funding.json']
+  inputs_relisted     20a1859383fa0e8d  nontrend50   added ['1000PEPEUSDT_1h.csv', '1000PEPEUSDT_funding.json']
+  inputs_relisted     22c3a97a69d64efa  cbpack       added ['BANKUSDT_funding.json']
+  inputs_relisted     22f99befc300660b  fingrad      added ['BNBUSDT_funding.json']
+  inputs_relisted     256a2bee063b82b4  fingrad      added ['AVAXUSDT_funding.json']
+  inputs_relisted     2770b4aba1ec4c1d  qs096        added ['BNBUSDT_funding.json']
+  inputs_relisted     27f95c9d4e0681b1  fingrad      added ['ADAUSDT_funding.json']
+  inputs_relisted     29e0c4dfb1e15619  qs097        another file: JUPUSDT_15m.csv: C:\Users\Lenovo\Documents\backtest-system\data\binance_klines_15m_taker -> C:\Users\Lenovo\Documents\backtest-system\data\binance_klines_15m
+  inputs_relisted     2ac841f385db8e10  cbpack       added ['RIVERUSDT_funding.json']
+  inputs_relisted     2b37499cbdb014f2  qs097        another file: JUPUSDT_15m.csv: C:\Users\Lenovo\Documents\backtest-system\data\binance_klines_15m_taker -> C:\Users\Lenovo\Documents\backtest-system\data\binance_klines_15m
+  inputs_relisted     2bd00a42643ef8a2  fingrad      added ['AVAXUSDT_funding.json']
+  inputs_relisted     2d49a851a590446d  smqe         another file: JUPUSDT_15m.csv: C:\Users\Lenovo\Documents\backtest-system\data\binance_klines_15m_taker -> C:\Users\Lenovo\Documents\backtest-system\data\binance_klines_15m
+  inputs_relisted     3038ee5546d7f758  cbpack       added ['JUPUSDT_funding.json']
+  inputs_relisted     30bf89e1d9c5079f  nontrend50   added ['1000PEPEUSDT_1h.csv', '1000PEPEUSDT_funding.json']
+  inputs_relisted     35862e1667abd61e  fingrad      added ['AVAXUSDT_funding.json']
+  inputs_relisted     371521fb4642449c  fingrad      added ['ADAUSDT_funding.json']
+  inputs_relisted     3a7a7ad99198080d  cbpack       added ['AVAXUSDT_funding.json']
+  inputs_relisted     3a95eb2619db6e5b  fingrad      added ['NEARUSDT_funding.json']
+  inputs_relisted     3a9dfc9747761b52  qs097        another file: JUPUSDT_15m.csv: C:\Users\Lenovo\Documents\backtest-system\data\binance_klines_15m_taker -> C:\Users\Lenovo\Documents\backtest-system\data\binance_klines_15m
+  inputs_relisted     3d5e11570a5b19d5  qs097        another file: JUPUSDT_15m.csv: C:\Users\Lenovo\Documents\backtest-system\data\binance_klines_15m_taker -> C:\Users\Lenovo\Documents\backtest-system\data\binance_klines_15m
+  inputs_relisted     3f0b5aa8fe5c731b  nontrend50   added ['1000PEPEUSDT_1h.csv', '1000PEPEUSDT_funding.json']
+  inputs_relisted     40a20583a7d3c679  cbpack       added ['JUPUSDT_funding.json']
+  inputs_relisted     415317676d8da03d  qs097        another file: JUPUSDT_15m.csv: C:\Users\Lenovo\Documents\backtest-system\data\binance_klines_15m_taker -> C:\Users\Lenovo\Documents\backtest-system\data\binance_klines_15m
+  inputs_relisted     421c6d03e4c884ee  fingrad      added ['AVAXUSDT_funding.json']
+  inputs_relisted     424ea5214eacefc3  fingrad      added ['LINKUSDT_funding.json']
+  inputs_relisted     42b86aca0fe70391  nontrend50   added ['1000PEPEUSDT_1h.csv', '1000PEPEUSDT_funding.json']
+  inputs_relisted     444e3e2600ee6c50  fingrad      added ['DOGEUSDT_funding.json']
+  inputs_relisted     456bae9f8f961700  cbpack       added ['BNBUSDT_funding.json']
+  inputs_relisted     466d07e5b9621127  cbpack       added ['UNIUSDT_funding.json']
+  inputs_relisted     4790343add706bdc  cbpack       added ['TUTUSDT_funding.json']
+  inputs_relisted     4811b1935c80999b  nontrend50   added ['1000PEPEUSDT_1h.csv', '1000PEPEUSDT_funding.json']
+  inputs_relisted     4e7ab6c6e50fe449  cbpack       added ['COAIUSDT_funding.json']
+  inputs_relisted     52481c7456789352  nontrend50   added ['1000PEPEUSDT_1h.csv', '1000PEPEUSDT_funding.json']
+  inputs_relisted     553f1097a30ce351  fingrad      added ['NEARUSDT_funding.json']
+  inputs_relisted     58b3350bea9ccbe4  cbpack       added ['JUPUSDT_funding.json']
+  inputs_relisted     5dab50cdba9874f1  cbpack       added ['AKEUSDT_funding.json']
+  inputs_relisted     5e0c8cf376d1e83a  fingrad      added ['DOGEUSDT_funding.json']
+  inputs_relisted     5e5394af6b0e6413  cbpack       added ['NEARUSDT_funding.json']
+  inputs_relisted     5ee144ba00b9dd3b  nontrend50   added ['1000PEPEUSDT_1h.csv', '1000PEPEUSDT_funding.json']
+  inputs_relisted     60a421b68e423bf0  fingrad      added ['DOGEUSDT_funding.json']
+  inputs_relisted     62fc20a4a1f349fd  ema921       another file: 1000PEPEUSDT_1h.csv: C:\Users\Lenovo\Documents\backtest-system\data\binance_klines_1h_taker -> C:\Users\Lenovo\Documents\backtest-system\data\binance_klines_1h
+  inputs_relisted     63e568fb5d260b96  fingrad      added ['AVAXUSDT_funding.json']
+  inputs_relisted     64735131708bddf3  cbpack       added ['ZECUSDT_funding.json']
+  inputs_relisted     6704f69e57803a47  fingrad      added ['NEARUSDT_funding.json']
+  inputs_relisted     693564f159acf9f1  fingrad      added ['DOGEUSDT_funding.json']
+  inputs_relisted     69718f4ee3a5dfaa  cbpack       added ['PUMPUSDT_funding.json']
+  inputs_relisted     6a288c384fb10bed  nontrend50   added ['1000PEPEUSDT_1h.csv', '1000PEPEUSDT_funding.json']
+  inputs_relisted     6a9729f901914b93  cbpack       added ['JUPUSDT_funding.json']
+  inputs_relisted     6d70c353e32ee90f  fingrad      added ['LINKUSDT_funding.json']
+  inputs_relisted     6f0486360c78b7ef  nontrend50   added ['1000PEPEUSDT_1h.csv', '1000PEPEUSDT_funding.json']
+  inputs_relisted     6fd245c24170ff8e  fingrad      added ['LINKUSDT_funding.json']
+  inputs_relisted     701f25d6ed097eb4  nontrend50   added ['1000PEPEUSDT_1h.csv', '1000PEPEUSDT_funding.json']
+  inputs_relisted     73c5156c430a98f1  fingrad      added ['ADAUSDT_funding.json']
+  inputs_relisted     77c3d227c9197073  nontrend50   added ['1000PEPEUSDT_1h.csv', '1000PEPEUSDT_funding.json']
+  inputs_relisted     786342cd3c08ec8e  nontrend50   added ['1000PEPEUSDT_1h.csv', '1000PEPEUSDT_funding.json']
+  inputs_relisted     78a537a28461a8b1  hmatrend     another file: 1000PEPEUSDT_1h.csv: C:\Users\Lenovo\Documents\backtest-system\data\binance_klines_1h_taker -> C:\Users\Lenovo\Documents\backtest-system\data\binance_klines_1h
+  inputs_relisted     79b53eeb0b4035c9  fingrad      added ['NEARUSDT_funding.json']
+  inputs_relisted     7bfdf5fec22dc920  qs097        another file: JUPUSDT_15m.csv: C:\Users\Lenovo\Documents\backtest-system\data\binance_klines_15m_taker -> C:\Users\Lenovo\Documents\backtest-system\data\binance_klines_15m
+  inputs_relisted     7ef93ad1d47c14d8  nontrend50   added ['1000PEPEUSDT_1h.csv', '1000PEPEUSDT_funding.json']
+  inputs_relisted     7f37fc425ee7d5f0  qs096        added ['ADAUSDT_funding.json']
+  inputs_relisted     8352b1e4b619bfa4  nontrend50   added ['1000PEPEUSDT_1h.csv', '1000PEPEUSDT_funding.json']
+  inputs_relisted     85086113fd18ca8d  cbpack       added ['JUPUSDT_funding.json']
+  inputs_relisted     8535602b09d31827  cbpack       added ['JUPUSDT_funding.json']
+  inputs_relisted     87d05e23be45b524  prompts100   another file: JUPUSDT_1h.csv: C:\Users\Lenovo\Documents\backtest-system\data\binance_klines_1h_taker -> C:\Users\Lenovo\Documents\backtest-system\data\binance_klines_1h
+  inputs_relisted     89c38757396ebb7a  qs097        another file: JUPUSDT_15m.csv: C:\Users\Lenovo\Documents\backtest-system\data\binance_klines_15m_taker -> C:\Users\Lenovo\Documents\backtest-system\data\binance_klines_15m
+  inputs_relisted     8b9d86275ffb13c2  nontrend50   added ['1000PEPEUSDT_1h.csv', '1000PEPEUSDT_funding.json']
+  inputs_relisted     8d8a1949328c0347  fingrad      added ['LINKUSDT_funding.json']
+  inputs_relisted     902a2f886b8f8a31  fingrad      added ['BNBUSDT_funding.json']
+  inputs_relisted     9129e62caac9b271  cbpack       added ['LABUSDT_funding.json']
+  inputs_relisted     92a62a766d246281  cbpack       added ['JUPUSDT_funding.json']
+  inputs_relisted     995342d264290c96  fingrad      added ['LINKUSDT_funding.json']
+  inputs_relisted     999b7292cf3623be  qs096        added ['SPCXUSDT_funding.json']
+  inputs_relisted     9a869c49aaa083d6  qs096        added ['NVDAUSDT_funding.json']
+  inputs_relisted     9d3df8420ecfdc36  fingrad      added ['NEARUSDT_funding.json']
+  inputs_relisted     9f388abb917f9538  qs097        another file: JUPUSDT_15m.csv: C:\Users\Lenovo\Documents\backtest-system\data\binance_klines_15m_taker -> C:\Users\Lenovo\Documents\backtest-system\data\binance_klines_15m
+  inputs_relisted     a1721cf757d44b91  fingrad      added ['NEARUSDT_funding.json']
+  inputs_relisted     a1df8c5722afc7ef  fingrad      added ['BNBUSDT_funding.json']
+  inputs_relisted     a490560fc87080c7  cbpack       added ['JUPUSDT_funding.json']
+  inputs_relisted     a6469a17012f6f7a  nontrend50   added ['1000PEPEUSDT_1h.csv', '1000PEPEUSDT_funding.json']
+  inputs_relisted     a6a5bb607e704a9e  nontrend50   added ['1000PEPEUSDT_1h.csv', '1000PEPEUSDT_funding.json']
+  inputs_relisted     a77a8026febec290  cbpack       added ['TAOUSDT_funding.json']
+  inputs_relisted     a80b4f00cb4c6024  hmatrend     another file: 1000PEPEUSDT_1h.csv: C:\Users\Lenovo\Documents\backtest-system\data\binance_klines_1h_taker -> C:\Users\Lenovo\Documents\backtest-system\data\binance_klines_1h
+  inputs_relisted     aa377a432b9055fd  cbpackf      added ['JUPUSDT_funding.json']
+  inputs_relisted     ac21784b5c63b335  cbpack       added ['ENAUSDT_funding.json']
+  inputs_relisted     aebb0d8374ddf20b  fingrad      added ['ADAUSDT_funding.json']
+  inputs_relisted     aef38c97b1d0d5c5  cbpack       added ['WLDUSDT_funding.json']
+  inputs_relisted     af22e525abec0e9f  nontrend50   added ['1000PEPEUSDT_1h.csv', '1000PEPEUSDT_funding.json']
+  inputs_relisted     b01a057355b758cd  fingrad      added ['NEARUSDT_funding.json']
+  inputs_relisted     b29f619911482c3c  qs096        added ['LINKUSDT_funding.json']
+  inputs_relisted     b3dc6d8f0c114142  fingrad      added ['NEARUSDT_funding.json']
+  inputs_relisted     b55e203bd14d6d05  fingrad      added ['BNBUSDT_funding.json']
+  inputs_relisted     b656de4f0c03f518  qs096        added ['ARBUSDT_funding.json']
+  inputs_relisted     b76b478cae5f1048  cbpack       added ['JUPUSDT_funding.json']
+  inputs_relisted     ba6af07446f23007  fingrad      added ['DOGEUSDT_funding.json']
+  inputs_relisted     ba836137eb28b0e1  fingrad      added ['LINKUSDT_funding.json']
+  inputs_relisted     bb0dfdbc397daced  nontrend50   added ['1000PEPEUSDT_1h.csv', '1000PEPEUSDT_funding.json']
+  inputs_relisted     bd0e9806c4462724  cbpack       added ['ASTERUSDT_funding.json']
+  inputs_relisted     c0fad1ec6ad653d6  cbpack       added ['JUPUSDT_funding.json']
+  inputs_relisted     c29b5798f9f69df7  qs096        added ['AVAXUSDT_funding.json']
+  inputs_relisted     c3e2aaf6afcd2422  cbpack       added ['JUPUSDT_funding.json']
+  inputs_relisted     c5d7c8d3ad8af6ac  qs096        added ['NVDAUSDT_funding.json']
+  inputs_relisted     c880ad2a720b2e88  fingrad      added ['DOGEUSDT_funding.json']
+  inputs_relisted     cde216c4803b432c  fingrad      added ['BNBUSDT_funding.json']
+  inputs_relisted     cf055c3ff45a9c9a  cbpack       added ['JUPUSDT_funding.json']
+  inputs_relisted     d0e871302d647849  smqe         another file: JUPUSDT_1h.csv: C:\Users\Lenovo\Documents\backtest-system\data\binance_klines_1h_taker -> C:\Users\Lenovo\Documents\backtest-system\data\binance_klines_1h
+  inputs_relisted     d1ed470559c21818  cbpack       added ['CYSUSDT_funding.json']
+  inputs_relisted     d2084bee13ee07ea  cbpack       added ['JUPUSDT_funding.json']
+  inputs_relisted     d37f4a5c0dc3bbf4  cbpack       added ['XPLUSDT_funding.json']
+  inputs_relisted     d3f416558ec09e59  fingrad      added ['AVAXUSDT_funding.json']
+  inputs_relisted     d538a00e5e379317  qs097        another file: JUPUSDT_15m.csv: C:\Users\Lenovo\Documents\backtest-system\data\binance_klines_15m_taker -> C:\Users\Lenovo\Documents\backtest-system\data\binance_klines_15m
+  inputs_relisted     d5be17501172e803  qs097        another file: JUPUSDT_15m.csv: C:\Users\Lenovo\Documents\backtest-system\data\binance_klines_15m_taker -> C:\Users\Lenovo\Documents\backtest-system\data\binance_klines_15m
+  inputs_relisted     d7abdded914eb33d  cbpack       added ['ADAUSDT_funding.json']
+  inputs_relisted     d87842465381feee  fingrad      added ['ADAUSDT_funding.json']
+  inputs_relisted     d96b1e85c10fb661  nontrend50   added ['1000PEPEUSDT_1h.csv', '1000PEPEUSDT_funding.json']
+  inputs_relisted     d9b7f49100445294  fingrad      added ['ADAUSDT_funding.json']
+  inputs_relisted     da0e705bd30f2787  cbpack       added ['PIPPINUSDT_funding.json']
+  inputs_relisted     da9c7be30c2fcb23  cbpack       added ['JUPUSDT_funding.json']
+  inputs_relisted     da9f1b3771077f89  qs096        added ['NEARUSDT_funding.json']
+  inputs_relisted     df7f5f0da2e70275  fingrad      added ['ADAUSDT_funding.json']
+  inputs_relisted     e607cb71be01cdff  nontrend50   added ['1000PEPEUSDT_1h.csv', '1000PEPEUSDT_funding.json']
+  inputs_relisted     e7a5cf437abbd4a4  fingrad      added ['DOGEUSDT_funding.json']
+  inputs_relisted     e821c8c2332662e3  ema921       another file: UNIUSDT_1h.csv: C:\Users\Lenovo\Documents\backtest-system\data\binance_klines_1h_taker -> C:\Users\Lenovo\Documents\backtest-system\data\binance_klines_1h
+  inputs_relisted     eb5820704009e1ce  nontrend50   added ['1000PEPEUSDT_1h.csv', '1000PEPEUSDT_funding.json']
+  inputs_relisted     ef7120886d75d229  fingrad      added ['NEARUSDT_funding.json']
+  inputs_relisted     f19065db840fbacb  cbpack       added ['JUPUSDT_funding.json']
+  inputs_relisted     f3761cb08be4f3c0  cbpack       added ['BEATUSDT_funding.json']
+  inputs_relisted     f4dd916c2faa5e36  cbpack       added ['1000PEPEUSDT_funding.json']
+  inputs_relisted     f8312403550f42fc  fingrad      added ['AVAXUSDT_funding.json']
+  inputs_relisted     fc5970f750f0cf35  cbpack       added ['JUPUSDT_funding.json']
+  inputs_relisted     fda615990b0c3387  nontrend50   added ['1000PEPEUSDT_1h.csv', '1000PEPEUSDT_funding.json']
+  inputs_relisted     ff432d2629e1024a  qs096        added ['ARBUSDT_funding.json']
+
+engine_exact is necessary, not sufficient; hash_exact still is not `verify OK`:
+only `vrun verify` re-runs the engine.

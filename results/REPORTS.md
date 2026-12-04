@@ -407,3 +407,19 @@ hayan crecido después del corte.
 | Informe | Qué | Guard hoy |
 |---|---|---|
 | `qcs_ci1_report_2026-12-03.md` | arquetipo A2: siete pares USDT-M 1h, OLS beta + ADF + half-life en cada rebalance diario, entrada z y salida por z/ADF/half-life, 11 bps RT y funding real; cinco artefactos verify, OOS mixto pero DSR negativo e inestabilidad de ventana; pre-registro `qcs_ci1_pre_registration.md`, auditoría `code/_qcs_ci1_audit.py` 6/6 | **OK (strict)** |
+
+## Auditoría del harness (2026-12-04) — el propio sistema, no una estrategia
+
+**"Guard hoy" mide procedencia de números, no que los artefactos citados sigan
+verificando.** La tabla que sí lo mide es
+`results/audit_2026-12-04_reports_integrity.txt`
+(`python code/_corpus_integrity.py --data --reports`): al 2026-12-04, de ciento
+veintisiete documentos que citan identificadores, veintiocho tienen todos sus
+artefactos re-derivables por hash y noventa y nueve citan al menos uno que no
+(engine editado, datos rellenados dentro del corte, u otra lista de inputs).
+Las filas de este índice anteriores a esa fecha describen el estado del día en
+que se escribieron.
+
+| Informe | Qué | Guard hoy |
+|---|---|---|
+| `harness_audit_report_2026-12-04.md` | auditoría del harness: G5 muerto (corregido), G7 sin cablear y con el bar de deflación contaminado (cableado; el bar abierto), Sortino/Calmar/anualización de `stats` (corregidos), `save_artifact` atómico, `verify` con seis correcciones (fail-fast, rechazo nombrado, resolución única de inputs, core entero, bandera de tercera generación, mensaje STALE preciso); estado del corpus con datos: mil trescientos treinta y nueve de nueve mil setenta y tres re-derivables; los datos no son append-only (ciento cuarenta y un artefactos), la lista de inputs es movible (ciento cincuenta y uno), el `run_id` lleva rutas absolutas (demostrado con un clon), `gates_v3.py` declara lo que no hace (sin editar: ligado por hash); herramienta contra `verify` quince de quince; selftests ochenta y siete, setenta y cuatro, nueve y los de gates y gen3; ocho decisiones abiertas para el operador | **OK (strict)** + puerta de integridad (diez citados, todos re-derivables) |

@@ -2,6 +2,9 @@
 data/
 recorder/
 backups/
+# runs/ (backtest.py): one JSON per backtest, keyed by a hash of code + params +
+# data. Not versioned: any cell recomputes in seconds.
+runs/
 # results/runs/ is VERSIONED: every backtest number is backed by a persisted
 # artifact whose run_id binds engine bytes + params + data hashes. Publishing
 # the artifacts is what makes `vrun verify` reproducible for anyone who clones.

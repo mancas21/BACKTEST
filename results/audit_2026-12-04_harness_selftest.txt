@@ -1,0 +1,89 @@
+PASS A/new artifact written as valid JSON
+PASS A/identical re-run does not rewrite the record
+PASS A/non-reproducing re-run keeps the original
+PASS A/non-reproducing re-run warns
+PASS A/truncated debris is replaced by the valid document
+PASS A/serialization failure raises
+PASS A/serialization failure leaves NO file and NO temp file
+PASS A/artifact bytes use LF, not the platform newline
+PASS B/artifact_path refuses '../../x'
+PASS B/artifact_path refuses '0123456789abcde'
+PASS B/artifact_path refuses '0123456789abcdef0'
+PASS B/artifact_path refuses 'ZZZZ'
+PASS B/artifact_path refuses ''
+PASS B/artifact_path refuses None
+PASS B/artifact_path refuses 12345
+PASS B/artifact_path accepts a run_id case-insensitively
+PASS C/truncated artifact is refused and named as debris
+PASS F/csv: cut before the first row = the header only
+PASS F/csv: cut ON a row excludes that row
+PASS F/csv: cut between rows
+PASS F/csv: cut after the last row = the whole file
+PASS F/csv: legacy whole-file hash
+PASS F/one pass over five cuts of one file = the single hashes
+PASS F/the pass read the file exactly once
+PASS F/taker csv, cut on a row: served rows are exactly ts < cut
+PASS F/taker csv, cut on a row: recorded hash == hash of the served bytes
+PASS F/taker csv, cut on a row: the tool reproduces the recorded hash
+PASS F/taker csv, cut between rows: served rows are exactly ts < cut
+PASS F/taker csv, cut between rows: recorded hash == hash of the served bytes
+PASS F/taker csv, cut between rows: the tool reproduces the recorded hash
+PASS F/taker csv, cut after the last row: served rows are exactly ts < cut
+PASS F/taker csv, cut after the last row: recorded hash == hash of the served bytes
+PASS F/taker csv, cut after the last row: the tool reproduces the recorded hash
+PASS F/taker csv: the blank line before the first excluded row is NOT in the slice (vrun idiosyncrasy, pinned)
+PASS F/taker csv: so a cut after the last row is NOT the whole-file hash
+PASS F/taker csv: cut before the first row = the header only
+PASS F/taker csv: legacy whole-file hash
+PASS F/headerless csv: tool hash = by-construction prefix
+PASS F/funding: cut before the first settlement
+PASS F/funding: cut on a settlement excludes it
+PASS F/funding: cut after the last record = all records, canonical
+PASS F/funding: legacy whole-file hash (not the canonical form)
+PASS F/static json: whole-file hash under a cut
+PASS F/static json: legacy whole-file hash
+PASS F/parquet: whole-file hash under a cut
+PASS G/gen-2 artifact: engine bytes match
+PASS G/gen-2 artifact: every hash stage matches
+PASS G/append after the cut leaves the artifact exact
+PASS G/edit inside the cut -> data_stale
+PASS G/recorded hash the bytes never had -> data_stale
+PASS G/adapter resolves another input list -> inputs_relisted
+PASS G/input resolution raises FileNotFoundError -> data_missing
+PASS G/input resolution raises KeyError -> inputs_unresolvable
+PASS G/verify refuses BY NAME (exit 2) instead of a traceback when the input list can no longer be resolved
+PASS G/data_dir: a lambda that raises is not consulted -> the alternative file resolves
+PASS G/data_dir artifact on a tf the crypto store lacks classifies hash_exact
+PASS G/data_dir artifact verifies end to end (was a KeyError traceback)
+PASS G/a core key today's command does not produce -> REFUSED, naming the key
+PASS G/adapter version moved, engine emits none -> version_drift
+PASS G/engine that mentions a version of its own: no version flag
+PASS G/engine sha that the files do not have -> engine_drift_code
+PASS G/edited engine file -> engine_drift_code
+PASS G/engine restored -> exact again
+PASS G/input file deleted -> data_missing
+PASS G/legacy artifact, file unchanged -> hash_exact
+PASS G/legacy artifact after an append -> data_stale_legacy
+PASS G/...while the gen-2 artifact is still exact
+PASS G/core that does not hash to the id -> binding_broken
+PASS G/strategy not in ADAPTERS -> unregistered
+PASS G/the fixtures above did not overwrite the good artifact
+PASS G/--report exits 2 while a cited artifact is not re-derivable
+PASS G/--report exits 0 when every cited artifact is hash_exact
+PASS G/the test left no temp slice behind in the repository
+PASS D/fixture slice is the frozen prefix
+PASS D/dict-shaped input record is read
+PASS D/series is cut to the traded window
+PASS D/len == whole window (42 daily bars incl. both ends)
+PASS D/list-shaped input record (core shape) is read
+PASS D/bytes that no longer hash to the artifact are refused
+PASS D/refusal carries the reason
+PASS D/a non-CSV input is skipped, the kline file is used
+PASS D/no kline input -> None with a reason
+PASS E/ledger is read and its chain verifies
+PASS E/ledger supplies a trial-Sharpe variance
+PASS E/compute_gates_v2 reports the ledger it used
+PASS E/G7 evaluates the DSR instead of failing for want of a count
+PASS E/the deflation bar is the one derived from the ledger's variance
+
+ALL PASS

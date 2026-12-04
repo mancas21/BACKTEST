@@ -4531,6 +4531,44 @@ ADAPTERS = {
 
 
 # ══════════════════════════════════════════════ artifact
+def _resolve_inputs(a: dict, tf: str, symbol: str, params: dict) -> list:
+    """The input files an adapter reads for one run, in the order make_artifact
+    hashes them. ONE definition, so that `verify` can ask the same question
+    before running anything.
+
+    An adapter whose INPUTS depend on its params (e.g. a book that consumes a
+    prediction file chosen by a param) declares "inputs_with_params": True.
+    The file then lands in core, so a variant that reads different
+    predictions cannot share a run_id with the base book.
+
+    ALTERNATIVE DATA SOURCE. `data_dir` re-points every input at
+    <data_dir>/<SYMBOL>_<TF>.csv, which is how the same engine can be run on
+    a market it was not written for (the equities transfer: the Alpaca daily
+    SPY/QQQ bars in data/alpaca_1d). The directory is part of the params, so
+    it lands in the artifact's core and its run_id: a run on another data
+    source can never collide with the crypto one.
+    An input that does not exist in the alternative source is DROPPED, not
+    silently replaced by the crypto file: equities carry no perp funding
+    file, and a multi-leg or fixed-universe book has nothing to read there
+    (it ends up with no inputs and fails loudly).
+
+    Audit fix 2026-12-04: under `data_dir` the adapter's own lambda is no
+    longer called. It resolves TF_DIR[tf], which has no entry for a timeframe
+    the crypto store does not carry, and its result was discarded anyway --
+    so the override used to raise KeyError for exactly the runs it exists
+    for (two stored `scalpwave` artifacts on an equities daily file could not
+    be re-derived for that reason alone). The final input list is unchanged
+    for every other artifact, so no run_id moves.
+    """
+    data_dir = params.get("data_dir")
+    if data_dir:
+        alt = os.path.join(data_dir, f"{symbol}_{tf}.csv")
+        return [alt] if os.path.exists(alt) else []
+    if a.get("inputs_with_params"):
+        return a["inputs"](tf, symbol, params)
+    return a["inputs"](tf, symbol)
+
+
 def make_artifact(strategy: str, tf: str, symbol: str, params: dict,
                   cut_ts="auto", env_gen3: bool = False,
                   ledger_gen: bool = False, policy_version: str = "",
@@ -4542,33 +4580,7 @@ def make_artifact(strategy: str, tf: str, symbol: str, params: dict,
     cut); any ISO/date value freezes that exact instant."""
     a = ADAPTERS[strategy]
     cut_iso = _resolve_cut(cut_ts)
-
-    # An adapter whose INPUTS depend on its params (e.g. a book that consumes a
-    # prediction file chosen by a param) declares "inputs_with_params": True.
-    # The file then lands in core, so a variant that reads different
-    # predictions cannot share a run_id with the base book.
-    if a.get("inputs_with_params"):
-        in_paths = a["inputs"](tf, symbol, params)
-    else:
-        in_paths = a["inputs"](tf, symbol)
-
-    # ALTERNATIVE DATA SOURCE. `data_dir` re-points every input at
-    # <data_dir>/<SYMBOL>_<TF>.csv, which is how the same engine can be run on
-    # a market it was not written for (the equities transfer: the Alpaca daily
-    # SPY/QQQ bars in data/alpaca_1d). The directory is part of the params, so
-    # it lands in the artifact's core and its run_id: a run on another data
-    # source can never collide with the crypto one.
-    # The override is applied AFTER the adapter's own inputs lambda: that
-    # lambda resolves TF_DIR[tf], which has no entry for a timeframe the
-    # crypto store does not carry.
-    # An input that does not exist in the alternative source is DROPPED, not
-    # silently replaced by the crypto file: equities carry no perp funding
-    # file, and a multi-leg or fixed-universe book has nothing to read there
-    # (it ends up with no inputs and fails loudly).
-    data_dir = params.get("data_dir")
-    if data_dir:
-        alt = os.path.join(data_dir, f"{symbol}_{tf}.csv")
-        in_paths = [alt] if os.path.exists(alt) else []
+    in_paths = _resolve_inputs(a, tf, symbol, params)
 
     inputs = []
     serve_paths = []
@@ -4659,15 +4671,68 @@ def make_artifact(strategy: str, tf: str, symbol: str, params: dict,
     }
 
 
+_RUN_ID_RE = re.compile(r"[0-9a-f]{16}")
+
+
 def artifact_path(run_id: str) -> str:
-    return os.path.join(RUNS, run_id + ".json")
+    """results/runs/<run_id>.json -- and nothing else can be built from this.
+
+    Audit fix 2026-12-04: the id is used to build a filesystem path, so it is
+    validated here, once, for every caller: sixteen hex characters (a sha256
+    prefix) or the call is refused.
+    """
+    rid = str(run_id).strip().lower()
+    if not _RUN_ID_RE.fullmatch(rid):
+        raise ValueError(f"'{run_id}' is not a run_id (16 hex characters)")
+    return os.path.join(RUNS, rid + ".json")
 
 
 def save_artifact(a: dict) -> str:
+    """Persist one artifact ATOMICALLY. Returns its path.
+
+    Audit fix 2026-12-04. `json.dump` used to stream straight into the final
+    path, so a serialization error half-way (a numpy bool, a Timestamp) or a
+    killed process left a TRUNCATED file under a real run_id: five of them
+    were on disk and the manifests counted them as artifacts. The document is
+    now serialized first (a failure writes nothing) and moved into place with
+    os.replace, which is atomic within one filesystem.
+
+    results/runs/ is an append-only record (AGENTS.md). A re-run of the same
+    core derives the same id and the same metrics; only `created_utc` would
+    differ. An existing VALID artifact is therefore left exactly as it was
+    written. If the re-run derived DIFFERENT metrics under the same id the
+    original is kept and the caller is told: that is a non-reproducible run,
+    and overwriting it would destroy the evidence. A file that is not valid
+    JSON is the debris of an interrupted save and is replaced.
+    """
     os.makedirs(RUNS, exist_ok=True)
     p = artifact_path(a["run_id"])
-    with open(p, "w", encoding="utf-8") as f:
-        json.dump(a, f, indent=2, sort_keys=True)
+    text = json.dumps(a, indent=2, sort_keys=True)
+    if os.path.exists(p):
+        try:
+            with open(p, encoding="utf-8") as f:
+                old = json.load(f)
+        except (ValueError, OSError):
+            old = None                      # truncated / unreadable: debris
+        if isinstance(old, dict) and old.get("run_id") == a["run_id"]:
+            if _same(old.get("metrics"), a.get("metrics")) and \
+                    _same(old.get("tables"), a.get("tables")):
+                return p                    # same record already on disk: untouched
+            print(f"WARNING: artifact {a['run_id']} already exists with DIFFERENT "
+                  "metrics/tables. The ORIGINAL was kept (append-only record); this "
+                  "re-run did not reproduce it -- investigate with "
+                  f"`python code/vrun.py verify {a['run_id']}`.")
+            return p
+    import tempfile
+    fd, tmp = tempfile.mkstemp(prefix=".tmp_" + a["run_id"] + "_", dir=os.path.dirname(p))
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as f:
+            f.write(text)
+        os.replace(tmp, p)
+    except BaseException:
+        with contextlib.suppress(OSError):
+            os.remove(tmp)
+        raise
     return p
 
 
@@ -4676,27 +4741,128 @@ def load_artifact(run_id: str) -> dict:
     if not os.path.exists(p):
         raise FileNotFoundError(
             f"REFUSED: no artifact {p}. A number without an artifact is not a result.")
-    with open(p, encoding="utf-8") as f:
-        return json.load(f)
+    try:
+        with open(p, encoding="utf-8") as f:
+            return json.load(f)
+    except json.JSONDecodeError as e:
+        raise ValueError(
+            f"CORRUPT: {p} is not valid JSON ({e.msg} at line {e.lineno}, column "
+            f"{e.colno}). It is the debris of a run that failed or was interrupted "
+            "while SAVING -- not a result. Do not cite it; re-run the command that "
+            "produced it to replace it.") from e
+
+
+_BENCH_NOTE: dict = {}   # run_id -> why no benchmark series could be served
+
+
+def _trades_v2_of(art: dict):
+    """The fixed-size trade ledger of an artifact, wherever the adapter put it
+    (artifact root, metrics, or a tables row of kind trades_v2)."""
+    tv2 = art.get("trades_v2")
+    if tv2 is None:
+        tv2 = (art.get("metrics") or {}).get("trades_v2")
+    if tv2 is None:
+        for t in art.get("tables", []) or []:
+            if isinstance(t, dict) and t.get("kind") == "trades_v2":
+                tv2 = t.get("rows")
+                break
+    return tv2
+
+
+def _input_field(inp, key: str, idx: int):
+    """One field of an input record in either stored shape: the dict the
+    artifact carries (`{"path":..}`) or the [path, sha256, bars] row of core."""
+    if isinstance(inp, dict):
+        return inp.get(key)
+    if isinstance(inp, (list, tuple)) and len(inp) > idx:
+        return inp[idx]
+    return None
 
 
 def _benchmark_series(art: dict):
-    """Serve the traded asset's close series to G5 from the artifact's inputs.
+    """Serve the traded asset's close series to G5/G7 from the artifact's inputs.
 
-    Without this, G5 failed closed for EVERY recomputed artifact, so the
-    "beats B&H" gate was never actually exercised in `bt one`.
+    G5 and G7 need the benchmark over the book's OWN traded window.
+
+    Audit fix 2026-12-04 (two defects, measured on the corpus):
+      1. The reader expected `inputs` rows shaped [path, sha, bars]; every
+         stored artifact records them as DICTS, so this returned None for all
+         of the trades_v2 artifacts and G5 failed closed with "no benchmark"
+         on every recomputed verdict -- the very defect this function exists
+         to remove. Both shapes are read now.
+      2. It re-read the ORIGINAL data file: the whole file as it is today,
+         not the frozen cut the engine was served, and without comparing a
+         byte against the hash in the artifact. A later append (or an edit
+         inside the cut) changed the benchmark while the strategy stayed
+         frozen. The series is now served from the SAME slice the run_id
+         binds, and refused when its bytes no longer hash to the artifact.
+    The series is cut to [first entry, last exit] of the trade ledger, so the
+    book and its benchmark are measured over the same days (zero-filled days
+    inside that window are real flat days; days outside it are not). When no
+    series can be served the reason is in `_BENCH_NOTE[run_id]`.
     """
-    for inp in (art.get("inputs") or []):
-        p = inp[0] if isinstance(inp, (list, tuple)) and inp else None
-        if not p or not str(p).lower().endswith(".csv") or not os.path.exists(p):
+    rid = str(art.get("run_id"))
+    _BENCH_NOTE.pop(rid, None)
+    core = art.get("core") or {}
+    cut_iso = core.get("cut_ts")
+    sym = str(art.get("symbol") or "").upper()
+    cands = []
+    for i in (art.get("inputs") or []):
+        p = _input_field(i, "path", 0)
+        if p and str(p).lower().endswith(".csv"):
+            cands.append(i)
+    # the traded asset first; any other kline file afterwards
+    def _rank(i):
+        base = os.path.basename(str(_input_field(i, "path", 0))).upper()
+        return 0 if sym and base.startswith(sym + "_") else 1
+    for i in sorted(cands, key=_rank):
+        p = _input_field(i, "path", 0)
+        want_sha = _input_field(i, "sha256", 1)
+        if not os.path.exists(p):
             continue
         try:
-            df = pd.read_csv(p)
-        except Exception:
+            if cut_iso:
+                rec, served = _slice_serve(p, cut_iso)
+                served_sha = rec.get("sha256")
+            else:
+                served, served_sha = p, _sha256_file(p)
+            if want_sha and served_sha != want_sha:
+                _BENCH_NOTE[rid] = (
+                    f"benchmark {os.path.basename(p)} no longer hashes to the artifact "
+                    f"({str(want_sha)[:12]} recorded vs {str(served_sha)[:12]} on disk): "
+                    "the data changed inside the frozen cut -- fail closed")
+                return None
+            df = pd.read_csv(served)
+        except Exception as e:
+            _BENCH_NOTE[rid] = f"benchmark {os.path.basename(p)} unreadable: {type(e).__name__}: {e}"
+            return None
+        if "close" not in df.columns:
             continue
-        if "close" in df.columns and "open_ts" in df.columns:
-            ts = pd.to_datetime(df["open_ts"], unit="ms", utc=True)
-            return pd.Series(df["close"].to_numpy(float), index=ts)
+        tcol = next((c for c in df.columns if str(c).strip().lower() in CUT_TCOLS), None)
+        if tcol is None:
+            continue
+        tvals = df[tcol]
+        if pd.api.types.is_numeric_dtype(tvals):
+            ts = pd.to_datetime(tvals, unit="ms", utc=True)
+        else:
+            ts = pd.to_datetime(tvals, utc=True)
+        s = pd.Series(df["close"].to_numpy(float), index=ts).sort_index()
+        tv2 = _trades_v2_of(art)
+        if tv2:
+            try:
+                t0 = pd.to_datetime([t.get("entry_time") for t in tv2 if isinstance(t, dict)],
+                                    utc=True, format="ISO8601").min()
+                t1 = pd.to_datetime([t.get("exit_time") for t in tv2 if isinstance(t, dict)],
+                                    utc=True, format="ISO8601").max()
+                s = s[(s.index >= t0.normalize()) & (s.index <= t1)]
+            except Exception as e:
+                _BENCH_NOTE[rid] = f"trade ledger timestamps unparsable: {type(e).__name__}: {e}"
+                return None
+        if len(s) < 3:
+            _BENCH_NOTE[rid] = "benchmark has fewer than 3 bars in the traded window"
+            return None
+        return s
+    _BENCH_NOTE[rid] = "no kline CSV among the artifact's inputs (fail closed)"
     return None
 
 
@@ -4745,6 +4911,32 @@ def _enrich_mark_mae(df, art: dict):
     return out
 
 
+def _trial_ledger_context() -> dict:
+    """Trial count and trial-Sharpe variance from the hash-chained ledger.
+
+    Audit fix 2026-12-04: the battery expected each ARTIFACT to declare
+    `n_trials` / `trial_sr_var` in its own metrics. No artifact on disk does,
+    so G7 failed closed with "no trial ledger count" on every recomputed
+    verdict -- the multiple-testing gate never evaluated. The ledger is the
+    independent record of how many trials the program ran; the harness reads
+    it directly now. A BROKEN chain yields nothing (fail closed: a tampered
+    ledger must not be able to set the deflation bar), and the artifact's own
+    declaration remains the declared fallback, reported as such.
+    """
+    import _gates_v2 as _G
+    for name in ("_trial_ledger_sr.jsonl", "_trial_ledger.jsonl"):
+        p = os.path.join(ROOT, "results", name)
+        if os.path.exists(p):
+            led = _G.TrialLedger(p)
+            ok, _bad = led.verify()
+            n = led.total_trials() if ok else None
+            v = led.sr_variance() if ok else None
+            return {"n_trials": n, "trial_sr_var": v, "ledger": name, "ledger_ok": ok,
+                    "source": "ledger" if n is not None else "artifact_declared"}
+    return {"n_trials": None, "trial_sr_var": None, "ledger": None, "ledger_ok": False,
+            "source": "artifact_declared"}
+
+
 def compute_gates_v2(art: dict) -> dict:
     """F1 FIX: the v2 statistical battery (G1-G11, GATES_AND_RULES.md) is the
     PROMOTION gate, not the v1 screen floor. An artifact must carry a `gates_v2`
@@ -4776,16 +4968,23 @@ def compute_gates_v2(art: dict) -> dict:
         return (ph is None) or (ph in cur_hashes)
 
     # trades_v2 present -> recompute is the source of truth (N8)
-    tv2 = art.get("trades_v2")
-    if tv2 is None:
-        # cien (and other engines) emit the ledger inside metrics, not at
-        # the artifact root; both locations are part of the same schema.
-        tv2 = (art.get("metrics") or {}).get("trades_v2")
-    if tv2 is None:
-        for t in art.get("tables", []) or []:
-            if isinstance(t, dict) and t.get("kind") == "trades_v2":
-                tv2 = t.get("rows")
-                break
+    # cien (and other engines) emit the ledger inside metrics, not at the
+    # artifact root; both locations are part of the same schema.
+    tv2 = _trades_v2_of(art)
+    # one benchmark series per artifact, served from the frozen cut and cut to
+    # the traded window (_benchmark_series); the note says when none could be
+    bench = _benchmark_series(art) if tv2 else None
+    bench_note = _BENCH_NOTE.get(str(art.get("run_id")))
+    # G7 reads the program's trial count from the hash-chained LEDGER, not from
+    # a number the artifact declares about itself
+    led = _trial_ledger_context()
+    m0 = art.get("metrics") or {}
+    n_trials = led["n_trials"] if led["n_trials"] is not None else m0.get("n_trials")
+    trial_sr_var = (led["trial_sr_var"] if led["trial_sr_var"] is not None
+                    else m0.get("trial_sr_var"))
+    ledger_info = {"n_trials": n_trials, "trial_sr_var": trial_sr_var,
+                   "source": led["source"], "ledger": led["ledger"],
+                   "ledger_chain_ok": led["ledger_ok"]}
     # v3 dispatch: a core declaring policy_version=3 binds the family-
     # parametric battery; legacy cores keep the v2 verdict below.
     core = art.get("core") or {}
@@ -4801,9 +5000,9 @@ def compute_gates_v2(art: dict) -> dict:
                 inventory_book=bool(m.get("inventory_book", False)),
                 notional_per_equity=float(m.get("notional_per_equity", 1.0)),
                 max_leverage=m.get("max_leverage"),
-                n_trials=m.get("n_trials"),
-                trial_sr_var=m.get("trial_sr_var"),
-                benchmark_close=_benchmark_series(art),
+                n_trials=n_trials,
+                trial_sr_var=trial_sr_var,
+                benchmark_close=bench,
                 bh_total_return=(lambda v: None if v is None else v / 100.0)(
                     m.get("bh_return_pct", m.get("buyhold_pct"))),
                 position_notional_usd=m.get("position_notional_usd"))
@@ -4815,7 +5014,9 @@ def compute_gates_v2(art: dict) -> dict:
                     "cleared": bool(out["cleared"]), "recomputed": True,
                     "policy_version": "3.0", "policy_hash": out["policy_hash"],
                     "v3": out, "gates": out["gates"],
-                    "failure_modes": out["failure_modes"]}
+                    "failure_modes": out["failure_modes"],
+                    "trial_ledger": ledger_info,
+                    **({} if not bench_note else {"benchmark_note": bench_note})}
         except Exception as exc:
             return {"available": False, "pass": False, "backtest_pass": False,
                     "reason": f"v3 evaluation error: {type(exc).__name__}: {exc}"}
@@ -4835,9 +5036,9 @@ def compute_gates_v2(art: dict) -> dict:
                 inventory_book=bool(m.get("inventory_book", False)),
                 notional_per_equity=float(m.get("notional_per_equity", 1.0)),
                 max_leverage=m.get("max_leverage"),
-                n_trials=m.get("n_trials"),
-                trial_sr_var=m.get("trial_sr_var"),
-                benchmark_close=_benchmark_series(art),
+                n_trials=n_trials,
+                trial_sr_var=trial_sr_var,
+                benchmark_close=bench,
                 bh_total_return=(lambda v: None if v is None else v / 100.0)(
                     m.get("bh_return_pct", m.get("buyhold_pct"))),
                 position_notional_usd=m.get("position_notional_usd"),
@@ -4846,6 +5047,9 @@ def compute_gates_v2(art: dict) -> dict:
             res["available"] = True
             res["pass"] = bool(res.get("backtest_pass"))
             res["recomputed"] = True
+            res["trial_ledger"] = ledger_info
+            if bench_note:
+                res["benchmark_note"] = bench_note
             if isinstance(gv2, dict) and "backtest_pass" in gv2:
                 if bool(gv2.get("backtest_pass")) != bool(res["backtest_pass"]):
                     res["pass"] = False
@@ -4990,12 +5194,46 @@ def cmd_verify(args):
                 print(f"ORPHANED: engine source is missing from disk ({os.path.basename(src)}). "
                       f"Artifact {args.run_id} is permanently orphaned (known killed).")
                 return 4
+        # Audit fix 2026-12-04: fail FAST on engine drift. The comparison below
+        # used to run the whole engine first and refuse afterwards; for the
+        # half of the corpus whose engine changed since, that is one full run
+        # per artifact to learn what the two hashes already say.
+        _core0 = a.get("core") or {}
+        _cur = _sha256_engine(sources)
+        if _core0.get("engine_sha256") != _cur:
+            _then = (a.get("provenance") or {}).get("engine_files")
+            _why = ("the adapter now hashes different files than it did when this "
+                    "artifact was written (the sources list grew)"
+                    if _then is None or sorted(_then) != sorted(os.path.basename(s) for s in sources)
+                    else "those engine files were EDITED after this artifact was written")
+            print(f"REFUSED: engine_sha256 drifted since the artifact was written "
+                  f"({str(_core0.get('engine_sha256'))[:24]} -> {str(_cur)[:24]}): {_why}. "
+                  "It is a frozen snapshot of the OLD engine bytes, which are not on "
+                  "disk; re-run to refresh. Not a fabrication, but its numbers are "
+                  "not re-derivable from this repository as it stands.")
+            return 2
+    # Audit fix 2026-12-04: an adapter whose input resolution no longer covers
+    # this artifact (a timeframe it no longer maps, a file set it no longer
+    # builds) escaped as a bare KeyError traceback. It is a refusal, named like
+    # the others, and it is decided BEFORE the engine runs.
+    try:
+        _resolve_inputs(ADAPTERS[strat], a["timeframe"], a["symbol"], a["params"])
+    except (FileNotFoundError, KeyError, ValueError, TypeError, IndexError) as e:
+        print(f"REFUSED: the adapter can no longer resolve the inputs of this artifact "
+              f"({type(e).__name__}: {e}). It stays a frozen snapshot of a resolution "
+              "that no longer exists; it cannot be re-derived.")
+        return 2
     try:
         # generation 2: re-derive the artifact's OWN data cut; a legacy artifact
-        # (no cut_ts in core) keeps the full-file comparison, unchanged
+        # (no cut_ts in core) keeps the full-file comparison, unchanged.
+        # The artifact is rebuilt under ITS OWN generation flags. Audit fix
+        # 2026-12-04: env_gen3 was not passed, so the re-derived core of a gen-3
+        # artifact silently dropped env_sha256 and was not its own id -- unseen
+        # while only five keys were compared, exposed by the whole-core check.
         _core = a.get("core") or {}
         b = make_artifact(a["strategy"], a["timeframe"], a["symbol"], a["params"],
                           cut_ts=_core.get("cut_ts"),
+                          env_gen3=("env_sha256" in _core),
                           ledger_gen=("ledger_sha256" in _core),
                           policy_version=_core.get("policy_version", ""),
                           edge_family=_core.get("edge_family", ""))
@@ -5009,16 +5247,39 @@ def cmd_verify(args):
                   f"({str(ca.get(k))[:24]} -> {str(cb.get(k))[:24]}). Treat as tampering.")
             return 2
     if ca["inputs"] != cb["inputs"]:
+        # Audit fix 2026-12-04: say WHAT moved. The same basename in another
+        # directory is another file (a symbol that lived only in the taker
+        # directory and later grew a native one reads a different history),
+        # and an input the adapter reads today that the artifact never read
+        # is named, not left to be inferred from a positional compare.
         for x, y in zip(ca["inputs"], cb["inputs"]):
-            if x != y:
-                print(f"STALE: data changed since the artifact: {os.path.basename(x[0])} "
+            if x != y and os.path.dirname(str(x[0])) != os.path.dirname(str(y[0])):
+                print(f"STALE: the adapter now reads ANOTHER FILE for "
+                      f"{os.path.basename(str(x[0]))}: {x[0]} -> {y[0]} "
+                      f"({x[2]} -> {y[2]} bars, sha {x[1][:12]} -> {y[1][:12]}).")
+            elif x != y:
+                print(f"STALE: data changed since the artifact: {os.path.basename(str(x[0]))} "
                       f"{x[2]} -> {y[2]} bars (sha {x[1][:12]} -> {y[1][:12]}).")
+        _then, _now = [str(x[0]) for x in ca["inputs"]], [str(y[0]) for y in cb["inputs"]]
+        if [os.path.basename(p) for p in _then] != [os.path.basename(p) for p in _now]:
+            print(f"STALE: input list moved: the artifact read {[os.path.basename(p) for p in _then]}; "
+                  f"the adapter reads {[os.path.basename(p) for p in _now]} today.")
         if ca.get("cut_ts"):
             print(f"(cut {ca['cut_ts']}: an edit INSIDE the cut, or an added/removed "
                   "input file, changed the frozen bytes.)")
         print("The artifact is a frozen snapshot of the OLD bytes; re-run to refresh. "
               "Not a fabrication.")
         return 3
+    # Audit fix 2026-12-04: every OTHER key of core (policy_hash, edge_family,
+    # policy_version, cut_enforced) is part of the run_id too. The loop above
+    # named five of them; a policy edit used to pass as OK although the
+    # command no longer produces this id. The re-derived id is the whole core.
+    if b["run_id"] != a["run_id"]:
+        moved = sorted(k for k in set(ca) | set(cb) if ca.get(k) != cb.get(k))
+        print(f"REFUSED: the core re-derived today differs in {moved}: this command now "
+              f"produces run_id {b['run_id']}, not {a['run_id']}. The artifact binds the "
+              "OLD policy/declaration; re-run to refresh.")
+        return 2
     if not _same(a["metrics"], b["metrics"]) or not _same(a.get("tables"), b.get("tables")):
         print("REFUSED: metrics do not reproduce (engine non-determinism).")
         for k in sorted(set(a["metrics"]) | set(b["metrics"])):

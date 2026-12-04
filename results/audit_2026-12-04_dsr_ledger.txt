@@ -1,0 +1,19 @@
+ledger _trial_ledger_sr.jsonl  chain ok: True
+trials counted: 1486   with sr_daily: 415   with a readable T: 415
+sr_daily  min -0.9847  p05 -0.4854  median -0.0413  p95 0.0517  max 0.0871  mean -0.0941  sd 0.1654
+trials with |sr_daily| >= 0.5: 19; they carry 58.7% of the sum of squares
+T (days) of trials: min 31  median 1271  max 2604
+E[max] of 1486 standard normals: 3.366 sigma
+
+estimator of V[SR_trials]                 sd  bar/day  x best realized    t@250    t@500   t@1000   t@2000
+cross_section_stored                  0.1654   0.5568             6.4x     8.80    12.45    17.61    24.90
+winsorized_abs_le_0.5                 0.1052   0.3541             4.1x     5.60     7.92    11.20    15.84
+iqr_over_1.349                        0.0793   0.2670             3.1x     4.22     5.97     8.44    11.94
+mad_1.4826                            0.0808   0.2721             3.1x     4.30     6.08     8.60    12.17
+sampling_mean_1_over_T_minus_1        0.0394   0.1327             1.5x     2.10     2.97     4.20     5.94
+
+t@T = the t-statistic a candidate with T daily observations needs just to REACH the bar
+(G7 then asks for 1.645 more on top for its one-sided 95 %).
+best sr_daily any trial ever produced: 0.0871
+The cross-sectional estimator presumes exchangeable noise around zero; a bar that sits
+several times above the best realized trial is not measuring selection among noise.

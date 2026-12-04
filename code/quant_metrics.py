@@ -14,6 +14,7 @@ Provides rigorous financial and statistical tools for systematic strategy resear
 from __future__ import annotations
 
 import math
+import re
 from statistics import NormalDist
 from typing import Dict, List, Optional, Tuple, Union
 
@@ -43,16 +44,30 @@ def annualized_sharpe(returns: Union[np.ndarray, pd.Series],
 def annualized_sortino(returns: Union[np.ndarray, pd.Series],
                        periods_per_year: float = 365.25 * 24,
                        target_return: float = 0.0) -> float:
-    """Annualized Sortino Ratio (downside risk only)."""
+    """Annualized Sortino Ratio (downside risk only).
+
+    The denominator is the TARGET DOWNSIDE DEVIATION: the root mean square of
+    the shortfalls below the target, averaged over ALL n observations
+    (Sortino & Price 1994):
+
+        dd = sqrt( (1/n) * sum_t min(r_t - target, 0)^2 )
+
+    Audit fix 2026-12-04: it used to average the squared shortfalls over the
+    count of observations BELOW target only. That is the semi-deviation
+    conditional on being under water, not the Sortino denominator, and it
+    understated the ratio by sqrt(n_below / n) -- about 0.71x on a book with
+    half its bars negative and 0.39x on an 85 %-win book. Scorecard-only
+    metric: no gate reads it.
+    """
     r = np.asarray(returns, dtype=float)
     r = r[np.isfinite(r)]
     if len(r) < 3:
         return float("nan")
     excess = r - target_return / periods_per_year
-    downside = excess[excess < 0]
-    if len(downside) < 2:
+    if int((excess < 0).sum()) < 2:
+        # a tail estimated from fewer than two observations is not a measurement
         return float("inf") if np.mean(excess) > 0 else float("nan")
-    downside_dev = math.sqrt(np.mean(downside ** 2))
+    downside_dev = math.sqrt(float(np.mean(np.minimum(excess, 0.0) ** 2)))
     if downside_dev <= 1e-14:
         return float("nan")
     return float((np.mean(excess) / downside_dev) * math.sqrt(periods_per_year))
@@ -61,10 +76,24 @@ def annualized_sortino(returns: Union[np.ndarray, pd.Series],
 def calmar_ratio(net_return_pct: float,
                  max_dd_pct: float,
                  years: float) -> float:
-    """Annualized Calmar Ratio: CAGR / abs(MaxDrawdown)."""
+    """Annualized Calmar Ratio: CAGR / abs(MaxDrawdown).
+
+    Audit fix 2026-12-04: a book that lost MORE than all of its capital
+    (net < -100 %) raised TypeError -- a fractional power of a negative base
+    is a complex number in Python -- and took the whole scorecard down with
+    it. Ruin is -100 % (CAGR -100 %); below that the account is insolvent and
+    no finite CAGR exists, which is reported as -inf (the caller maps a
+    non-finite ratio to None).
+    """
+    if (not math.isfinite(net_return_pct) or not math.isfinite(max_dd_pct)
+            or not math.isfinite(years)):
+        return float("nan")
     if years <= 0 or abs(max_dd_pct) <= 1e-6:
         return float("nan")
-    cagr_pct = (((1.0 + net_return_pct / 100.0) ** (1.0 / years)) - 1.0) * 100.0
+    growth = 1.0 + net_return_pct / 100.0
+    if growth < 0.0:
+        return float("-inf")
+    cagr_pct = ((growth ** (1.0 / years)) - 1.0) * 100.0
     return float(cagr_pct / abs(max_dd_pct))
 
 
@@ -374,6 +403,77 @@ def pbo_cscv(perf_matrix: np.ndarray, n_splits: int = 8) -> Dict[str, float]:
 
 
 # ═════════════════════════════════════════════════════════════════════════════
+# 6b. BAR CALENDAR (annualization of the scorecard)
+# ═════════════════════════════════════════════════════════════════════════════
+# Audit fix 2026-12-04. The scorecard used to read observations-per-year from
+# a six-label table and fall back to the 1h factor for anything else:
+#   * 3m, 30m, 8h, 65m, 120m, 240m and 1w books were annualized as if hourly
+#     (a weekly Sharpe was inflated by sqrt(365.25*24 / 52.18) = 12.96x);
+#   * every EQUITIES book was annualized on the crypto 24/7 calendar: 365.25
+#     sessions a year for a daily stock bar (about 252 in reality), 1.20x on
+#     the annualized Sharpe and 1.45x on the Calmar horizon;
+#   * the "daily" VaR bucket assumed 24/7 bars for every calendar.
+# The factor is now parsed from the label and chosen by calendar. A bar that
+# is not a time interval (renko, range, dollar bars) has no annualization:
+# the ratio is reported as not computable instead of a wrong number.
+
+_TF_UNIT_MINUTES = {"m": 1.0, "h": 60.0, "d": 1440.0, "w": 10080.0, "M": 43830.0}
+_TF_RE = re.compile(r"\s*(\d+(?:\.\d+)?)\s*([mhdwM])\s*")
+
+CRYPTO_MINUTES_PER_YEAR = 365.25 * 1440.0          # 24/7 market
+EQ_SESSIONS_PER_YEAR = 252.0                      # NYSE trading days
+EQ_MINUTES_PER_SESSION = 390.0                    # 09:30-16:00 regular session
+
+
+def bar_minutes(tf: str) -> Optional[float]:
+    """Minutes in one bar of timeframe label `tf`; None for a non-time bar or
+    an unparseable label. `m` is a minute, `M` is a month (case-sensitive)."""
+    m = _TF_RE.fullmatch(str(tf if tf is not None else ""))
+    return float(m.group(1)) * _TF_UNIT_MINUTES[m.group(2)] if m else None
+
+
+def bars_per_year(tf: str, equities: bool = False) -> Optional[float]:
+    """Observations per year for one bar of `tf` (None when not computable).
+
+    equities=False: the 24/7 crypto calendar. equities=True: one observation
+    per 390-minute regular session, 252 sessions a year.
+    """
+    mins = bar_minutes(tf)
+    if mins is None:
+        return None
+    if equities:
+        if mins >= 1440.0:                        # one bar per session or slower
+            return EQ_SESSIONS_PER_YEAR * 1440.0 / mins
+        return EQ_SESSIONS_PER_YEAR * EQ_MINUTES_PER_SESSION / mins
+    return CRYPTO_MINUTES_PER_YEAR / mins
+
+
+def bars_per_day(tf: str, equities: bool = False) -> Optional[int]:
+    """Whole bars inside one calendar day (24/7) or one trading session
+    (equities). None when a day cannot be split into whole bars."""
+    mins = bar_minutes(tf)
+    if mins is None:
+        return None
+    span = EQ_MINUTES_PER_SESSION if equities else 1440.0
+    if equities and mins == 1440.0:
+        return 1                               # a daily bar IS the session
+    if mins > span or span % mins != 0.0:
+        return None
+    return int(round(span / mins))
+
+
+def _is_equities_book(artifact: dict) -> bool:
+    """True when the book reads an equities store (data/alpaca_*). The crypto
+    24/7 calendar does not apply to it."""
+    for inp in (artifact.get("inputs") or []):
+        if isinstance(inp, dict):
+            path = str(inp.get("path", "")).replace("\\", "/").lower()
+            if "/alpaca" in path or path.startswith("alpaca"):
+                return True
+    return False
+
+
+# ═════════════════════════════════════════════════════════════════════════════
 # 7. ARTIFACT AUDIT SCORECARD GENERATOR
 # ═════════════════════════════════════════════════════════════════════════════
 
@@ -412,15 +512,11 @@ def compute_artifact_scorecard(artifact: dict) -> Dict[str, Union[float, int, st
     if max_dd_val is None and headline_strat and "maxDD_%" in headline_strat:
         max_dd_val = headline_strat.get("maxDD_%")
 
-    # Timeframe to periods per year mapping
-    tf_annual = {
-        "1m": 365.25 * 24 * 60,
-        "5m": 365.25 * 24 * 12,
-        "15m": 365.25 * 24 * 4,
-        "1h": 365.25 * 24,
-        "4h": 365.25 * 6,
-        "1d": 365.25,
-    }.get(tf, 365.25 * 24)
+    # Observations per year, parsed from the timeframe label and chosen by
+    # calendar (crypto 24/7 vs equities sessions); None = not computable.
+    tf_label = str(tf or "")
+    equities = _is_equities_book(artifact)
+    ppy = bars_per_year(tf_label, equities)
 
     # 1. Closed trade statistics & block bootstrap
     trades = artifact.get("trades") or artifact.get("closed_trades") or []
@@ -457,25 +553,27 @@ def compute_artifact_scorecard(artifact: dict) -> Dict[str, Union[float, int, st
     if eqc and len(eqc) > 2:
         eq_arr = np.asarray(eqc, dtype=float)
         bar_rets = np.diff(eq_arr) / np.maximum(eq_arr[:-1], 1e-12)
-        sharpe_ann = annualized_sharpe(bar_rets, periods_per_year=tf_annual)
-        sortino_ann = annualized_sortino(bar_rets, periods_per_year=tf_annual)
         bars_count = len(eq_arr)
-        years = bars_count / tf_annual
-        ret_pct = float(metrics.get("return_pct", 0.0))
-        max_dd = abs(float(metrics.get("max_dd_pct", 1.0)))
-        calmar_ann = calmar_ratio(ret_pct, max_dd, years)
+        if ppy is not None:
+            sharpe_ann = annualized_sharpe(bar_rets, periods_per_year=ppy)
+            sortino_ann = annualized_sortino(bar_rets, periods_per_year=ppy)
+            years = bars_count / ppy
+            ret_pct = float(metrics.get("return_pct", 0.0))
+            max_dd = abs(float(metrics.get("max_dd_pct", 1.0)))
+            calmar_ann = calmar_ratio(ret_pct, max_dd, years)
 
         # Tail risk: daily-resampled returns (compound within each day) plus
         # the raw per-bar series. Daily needs at least one full day of bars.
-        bpd = max(1, int(round(tf_annual / 365.25)))
-        n_full = (len(bar_rets) // bpd) * bpd
+        bpd = bars_per_day(tf_label, equities)
         vc = {}
-        if n_full >= bpd:
-            daily = np.prod(1.0 + bar_rets[:n_full].reshape(-1, bpd), axis=1) - 1.0
-            vc = historical_var_cvar(daily, levels=(0.95, 0.99))
-            if vc:
-                vc["n_days"] = int(n_full // bpd)
-                vc["bars_per_day"] = int(bpd)
+        if bpd is not None:
+            n_full = (len(bar_rets) // bpd) * bpd
+            if n_full >= bpd:
+                daily = np.prod(1.0 + bar_rets[:n_full].reshape(-1, bpd), axis=1) - 1.0
+                vc = historical_var_cvar(daily, levels=(0.95, 0.99))
+                if vc:
+                    vc["n_days"] = int(n_full // bpd)
+                    vc["bars_per_day"] = int(bpd)
         bar_vc = historical_var_cvar(bar_rets, levels=(0.95, 0.99))
         if bar_vc:
             vc["bar_n_obs"] = bar_vc["n_obs"]
@@ -550,4 +648,10 @@ def compute_artifact_scorecard(artifact: dict) -> Dict[str, Union[float, int, st
         "block_bootstrap": boot_res,
         "autocorrelation_ljung_box": autocorr_res,
         "liquidation_check": liq_res,
+        # what the three ratios above were annualized with
+        "annualization": {
+            "bars_per_year": ppy,
+            "calendar": (("equities_rth" if equities else "crypto_247")
+                         if ppy is not None else "unknown"),
+        },
     }
