@@ -1,4 +1,4 @@
-# Por par: ARBUSDT — 18 estrategias
+# Por par: ARBUSDT — 19 estrategias
 
 
 | # | TF | Estrategia | Ret declarado | Ret costo cero | Ret 11bps RT | PF | n | maxDD | Ventana (años) | Veredicto | run_id |
@@ -15,9 +15,10 @@
 | 10 | 1h | qs096 | -14.05 | -12.93 | — | 0.424 | 67 | -14.37 | — | SIN VEREDICTO | b656de4f0c03f518 |
 | 11 | 1h | S05 HTF Trend Pullback (RSI-2) | -16.12 | — | — | 0.89 | 616 | -21.36 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 10eba614697a8f9c |
 | 12 | 1h | S01 Taker-Flow Drift Bands | -20.85 | — | — | 0.89 | 302 | -22.95 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 10eba614697a8f9c |
-| 13 | 1h | card=ARBUSDT | -28.53 | -28.53 | — | 0.727 | 114 | 37.65 | 0.34 | KILLED 0/11 (PF ex-cost 0.69-1.01, OOS PF < 1.11, CI bootstrap negativo x11; el claim externo es irreproducible desde sus propios outputs) | 3e144011ed676dcf |
+| 13 | 1h | card=ARBUSDT | -28.53 | -28.53 | — | 0.727 | 114 | 37.65 | 0.34 | KILLED 0/11 (PF ex-cost 0.69-1.01, OOS PF < 1.11, CI bootstrap negativo x11; el claim externo es irreproducible desde sus propios outputs) | ad4b85891b38412e |
 | 14 | 1h | S06 Session Range Breakout (UTC) | -33.84 | — | — | 0.862 | 508 | -46.91 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 10eba614697a8f9c |
 | 15 | 1d | weekend-gap fade | -34.41 | -31.86 | — | 0.57 | 32 | 44.12 | 0.87 | KILLED 0/48 | 1f43030f517d71d5 |
 | 16 | 1h | ema921 | -38.36 | -18.73 | — | 0.836 | 820 | -42.71 | 2.0 | KILLED 0/101 (ninguna celda pasa la bateria; las 2 con PF>1.2 mueren por CI bootstrap y por B&H; ruina por coste de giro en 1m-1h; 1d sin muestra) | c5fd2fe692693968 |
 | 17 | 15m | ema921 | -88.3 | 26.72 | — | 0.826 | 3160 | -90.42 | 2.0 | KILLED 0/101 (ninguna celda pasa la bateria; las 2 con PF>1.2 mueren por CI bootstrap y por B&H; ruina por coste de giro en 1m-1h; 1d sin muestra) | da0c387b3e8aaf3e |
-| 18 | 5m | ema921 | -100.0 | 146.96 | — | 0.749 | 9800 | -100.0 | 2.0 | KILLED 0/101 (ninguna celda pasa la bateria; las 2 con PF>1.2 mueren por CI bootstrap y por B&H; ruina por coste de giro en 1m-1h; 1d sin muestra) | 936be43e12f25203 |
+| 18 | 15m | id=17 | -96.01 | -53.93 | — | 0.634 | 3410 | -96.3 | — | SIN VEREDICTO | 6a42fda9e8858d0d |
+| 19 | 5m | ema921 | -100.0 | 146.96 | — | 0.749 | 9800 | -100.0 | 2.0 | KILLED 0/101 (ninguna celda pasa la bateria; las 2 con PF>1.2 mueren por CI bootstrap y por B&H; ruina por coste de giro en 1m-1h; 1d sin muestra) | 936be43e12f25203 |

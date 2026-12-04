@@ -10,7 +10,7 @@
 | 5 | 15m | A15-15m EMA(50) overextension reversion | 12.28 | — | — | — | 229 | 40.51 | 0.28 | KILLED 0/100 | 8389ecb85a1a8d1a |
 | 6 | 1h | A06-1h Stochastic(14,3,3) reversion | -0.37 | — | — | — | 712 | 65.72 | 1.79 | KILLED 0/100 | 0c29bf1a131c0dc6 |
 | 7 | 1h | cvrmd | -4.12 | — | — | 0.654 | 21 | -4.56 | — | FRAGILE/SUSPENDED (PF ~1.02 historia completa) | aa84ff4de9e1dbd9 |
-| 8 | 1h | smqe | -4.23 | -3.53 | — | 0.624 | 21 | 4.66 | 1.79 | SUSPENDED (sin OOS posible) | 43ec33d730c4a800 |
+| 8 | 1h | smqe | -4.23 | -3.53 | — | 0.624 | 21 | 4.66 | 1.79 | SUSPENDED (sin OOS posible) | 50e947ec96e952f7 |
 | 9 | 1h | fingrad | -9.88 | -5.05 | — | 0.838 | 226 | 18.74 | 1.79 | KILLED (y sin funding en perps: SUI 17.3%->1.6% con funding) | d4558eb5be021fa6 |
 | 10 | 15m | F71-15m engulfing-at-extreme | -9.95 | — | — | — | 97 | 17.27 | 0.28 | KILLED 0/100 | 1ef2b8ead85852f3 |
 | 11 | 1h | qs096 | -11.74 | -9.78 | — | 0.7 | 106 | -15.37 | — | SIN VEREDICTO | 6afc11a593c025d5 |
@@ -31,7 +31,7 @@
 | 26 | 1h | F71-1h engulfing-at-extreme | -38.73 | — | — | — | 130 | 55.78 | 1.79 | KILLED 0/100 | 2bae2e2cca86cfe3 |
 | 27 | 15m | C31-15m opening-range breakout | -40.32 | — | — | — | 14 | 50.83 | 0.28 | KILLED 0/100 | 43b47d1a733582a6 |
 | 28 | 5m | A01-5m RSI14 L/S mean-reversion | -42.55 | — | — | — | 792 | 58.92 | 0.28 | KILLED 0/100 | 541c360f4a84015f |
-| 29 | 1h | D07 previous-day high/low breakout | -42.85 | 11.55 | — | 0.957 | 477 | 73.28 | 1.79 | KILLED 0/46 | 009abf69321e2e2c |
+| 29 | 1h | D07 previous-day high/low breakout | -42.85 | 11.55 | — | 0.957 | 477 | 73.28 | 1.79 | KILLED 0/46 | 74525c721c1e5df7 |
 | 30 | 1h | sax | -49.4 | — | — | 0.908 | 843 | -60.56 | — | UNRUNNABLE (engine borrado; 49 artefactos huerfanos) | e20a0831d386796c |
 | 31 | 15m | B23-15m Parabolic SAR + EMA100 (long) | -52.51 | — | — | — | 215 | 54.82 | 0.28 | KILLED 0/100 | 11a2b3c3f17be2a4 |
 | 32 | 1h | emaadx | -56.8 | -54.18 | — | 0.678 | 58 | 64.86 | 1.79 | KILLED | 7f4ef32199ee451b |
@@ -52,9 +52,9 @@
 | 47 | 1h | A03-1h Bollinger(20,2) reversion | -84.56 | — | — | — | 832 | 92.64 | 1.79 | KILLED 0/100 | 4a465af2c64c9605 |
 | 48 | 15m | D55-15m momentum acceleration | -91.44 | — | — | — | 1511 | 91.99 | 0.28 | KILLED 0/100 | 3a3e56c989d5270b |
 | 49 | 1h | ds3 | -95.27 | — | — | 0.328 | 98 | -97.12 | — | SIN MEDIR A COSTOS REPO (preset author = costo cero) | dd1e158a5b503d1c |
-| 50 | 5m | S15 EMA 20 pullback | -95.81 | -30.23 | — | 0.585 | 2008 | 95.82 | 0.28 | KILLED 0/46 | 28a77d2d9511e838 |
+| 50 | 5m | S15 EMA 20 pullback | -95.81 | -30.23 | — | 0.585 | 2008 | 95.82 | 0.28 | KILLED 0/46 | 53ce51b561957871 |
 | 51 | 5m | D55-5m momentum acceleration | -99.1 | — | — | — | 4394 | 99.15 | 0.28 | KILLED 0/100 | 4b1141a4c0a4e0fe |
 | 52 | 1m | sax | -99.76 | — | — | 0.427 | 7900 | -99.76 | — | UNRUNNABLE (engine borrado; 49 artefactos huerfanos) | 5f3fa0b72c7203b7 |
 | 53 | 1h | D55-1h momentum acceleration | -99.91 | — | — | — | 2378 | 99.95 | 1.79 | KILLED 0/100 | ab53dde01e54511c |
-| 54 | 1m | S25 Bollinger mean reversion | -99.99 | 29.94 | — | 0.56 | 7193 | 99.99 | 0.28 | KILLED 0/46 | 0718e20940498821 |
+| 54 | 1m | S25 Bollinger mean reversion | -99.99 | 29.94 | — | 0.56 | 7193 | 99.99 | 0.28 | KILLED 0/46 | 9ab5abaa4b0c0aa5 |
 | 55 | 1m | ema921 | -100.0 | 33.17 | — | 0.397 | 6678 | -100.0 | 0.28 | KILLED 0/101 (ninguna celda pasa la bateria; las 2 con PF>1.2 mueren por CI bootstrap y por B&H; ruina por coste de giro en 1m-1h; 1d sin muestra) | 67d8a9a9cd843510 |

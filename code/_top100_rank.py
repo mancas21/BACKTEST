@@ -11,10 +11,50 @@ Output: code/_top100_rank.json (all rows) + stdout top-N table.
 """
 
 import glob
+import hashlib
 import json
 import os
 
 RUNS = os.path.join(os.path.dirname(__file__), "..", "results", "runs")
+CODE = os.path.dirname(__file__)
+
+
+def current_engine_sha(adapter):
+    """Current engine sha256 for an adapter, or None if unavailable (e.g. the
+    orphaned sax engine). Used so the dedupe prefers artifacts that verify over
+    stale ones from earlier engine versions (REGLA 0: no unbacked numbers)."""
+    try:
+        import vrun
+    except Exception:
+        return None
+    a = vrun.ADAPTERS.get(adapter)
+    if not a:
+        return None
+    srcs = a.get("sources", [])
+    if not srcs or not all(os.path.exists(p) for p in srcs):
+        return None
+    h = hashlib.sha256()
+    for p in sorted(srcs, key=lambda p: os.path.basename(p)):
+        with open(p, "rb") as f:
+            for chunk in iter(lambda: f.read(1 << 20), b""):
+                h.update(chunk)
+    return h.hexdigest()
+
+
+_ENGINE_SHA_CACHE = {}
+
+
+def is_verifying(d, adapter, rid):
+    if adapter not in _ENGINE_SHA_CACHE:
+        _ENGINE_SHA_CACHE[adapter] = current_engine_sha(adapter)
+    cur = _ENGINE_SHA_CACHE[adapter]
+    if cur is None:
+        return True   # unknown engine state -> don't prefer/demote
+    stored = (d.get("provenance") or {}).get("engine_sha256")
+    # prefer artifacts whose stored core hashes to the id (tamper check)
+    core = d.get("core") or {}
+    bound = hashlib.sha256(json.dumps(core, sort_keys=True, separators=(",", ":")).encode()).hexdigest()[:16]
+    return stored == cur and core.get("cut_ts", "present") is not None and bound == rid
 
 EXCLUDE_ADAPTERS = {"gatecal", "q10diag", "gate2", "mp20", "mps20", "cbot", "cbpack"}
 
@@ -46,6 +86,11 @@ def net_return(m):
         v = m.get(k)
         if isinstance(v, (int, float)):
             return float(v)
+    # qpackv3 publishes total_return as a FRACTION (equity[-1]-1) inside its
+    # equity metrics; convert to percent. Only qpackv3 artifacts carry this key.
+    v = m.get("total_return")
+    if isinstance(v, (int, float)):
+        return float(v) * 100.0
     # top10 adapter: full_pct is a dict of percent mirrors
     fp = m.get("full_pct")
     if isinstance(fp, dict) and isinstance(fp.get("net_pct"), (int, float)):
@@ -175,7 +220,7 @@ def main():
             if ret is None:
                 continue
             out.append({
-                "run_id": rid, "adapter": adapter,
+                "run_id": rid, "adapter": adapter, "valid": is_verifying(d, adapter, rid),
                 "symbol": d.get("symbol"), "tf": d.get("timeframe"),
                 "label": "XRP delta-neutral grid "
                          + ("v1 (10k, 0.25x/lvl)" if rid == "295c21687960fadd" else "v2 (25 USDT x 10x)"),
@@ -204,7 +249,8 @@ def main():
             if isinstance(r.get("n"), (int, float)) and r["n"] < 10:
                 continue
             out.append({
-                "run_id": rid, "adapter": adapter, "symbol": symbol, "tf": tf,
+                "run_id": rid, "adapter": adapter, "valid": is_verifying(d, adapter, rid),
+                "symbol": symbol, "tf": tf,
                 "label": r["label"], "ret": r["ret"], "pf": r["pf"], "n": r["n"],
                 "dd": r["dd"], "bh": r["bh"], "window": m.get("window"),
                 "fee": m.get("fee_bps_per_side") or m.get("cost_bps_per_side"),
@@ -223,6 +269,13 @@ def main():
         cur = best.get(key)
         if cur is None:
             best[key] = r
+            continue
+        # REGLA 0: an artifact that verifies beats a stale one from an older
+        # engine version, regardless of return. Then full window, then return.
+        rv, cv = bool(r.get("valid")), bool(cur.get("valid"))
+        if rv != cv:
+            if rv:
+                best[key] = r
             continue
         r_full = r.get("window") == "full"
         c_full = cur.get("window") == "full"

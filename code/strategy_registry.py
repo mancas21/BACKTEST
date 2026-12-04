@@ -79,6 +79,9 @@ FAMILY = {
     "hmaaoadx": ("trend_hma_ao_adx", "taker_next_open"),
     "cand7": ("prespecified_candidates", "taker_next_open"),
     "top10": ("llm_pack_shortlist", "taker_next_open"),
+    "qpackv3": ("quantpack_v3", "taker_next_open"),
+    "minimax20": ("minimax_multi_pair", "taker_next_open"),
+    "trendmagic": ("trend_magic_cci_atr", "taker_next_open"),
 }
 
 VERDICT = {
@@ -115,6 +118,9 @@ VERDICT = {
     "hmatrend": "KILLED 0/11 (PF ex-cost 0.69-1.01, OOS PF < 1.11, CI bootstrap negativo x11; el claim externo es irreproducible desde sus propios outputs)",
     "ffs": "KILLED (window-pick)",
     "scalpma20": "KILLED 0/120 (PF neto 0.32-0.94, net -100% a -4.5%, OOS PF<1 salvo 1 celda degenerada inf/16 trades; zero-cost PF max 1.1195 < gate 1.2: sin filo bruto sobre el gate + ruina por turnover a 11 bps; paridad de senal 100/100 vs fuente adjunta, self-test 40/40, 120 artefactos verify bit-a-bit)",
+    "qpackv3": "KILLED 0/100 (G10 False por construccion = research run; aun ignorando G10, nadie pasa: G1 83, G3 81, G4 94, G6 97, G5 89, G7 90 fallos; PREREG pack+registry sha verificado, selftest 43/43 sintetico)",
+    "minimax20": "KILLED 0/20 (ningun PF supera el gate, ninguno bate B&H; MP-STRAT-29 PF 1.116 < gate y pierde a B&H; 2 libros con short tienen contabilidad de cash rota y se excluyen; serial+engine byte-idénticos, glue indicadores/precompute RECONSTRUIDO declarado, auditoría 9/9)",
+    "trendmagic": "KILLED (PF ~1.0-1.03 en BTC 1h, ETH 1h, SOL 1h; pierde a B&H por ordenes de magnitud; DD -87% a -97%; 20/20 tests sinteticos PASS)",
 }
 
 # dspack cells re-measured at repo6x5 (11 bps RT) on 2026-10-31

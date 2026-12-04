@@ -72,11 +72,11 @@
 | 67 | 1h | S07 Funding Extreme Fade | -12.12 | — | — | 0.548 | 35 | -15.63 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 10f3696f3f726a90 |
 | 68 | 1d | S04 VWAP Fade (range regime only) | -13.1 | — | — | 0.619 | 50 | -16.07 | 7.45 | KILLED 0/7 (QQQ; ninguna bate B&H) | 7f204f1a85300b6a |
 | 69 | 1h | S07 Funding Extreme Fade | -13.52 | — | — | 0.614 | 48 | -17.43 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 2d4b2a301d098ef6 |
-| 70 | 1h | S07 Funding Extreme Fade | -13.71 | — | — | 0.543 | 41 | -16.0 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 13c4f7e196bc27a0 |
-| 71 | 15m | S10 Vol-Targeted Time-Series Momentum | -13.88 | — | — | 0.97 | 751 | -43.41 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 08a4f5bf32043d15 |
-| 72 | 1h | S09 Liquidity Sweep Reversal | -14.13 | — | — | 0.886 | 217 | -20.65 | 2.03 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 6e6a14675e66d42b |
-| 73 | 5m | S07 Funding Extreme Fade | -14.21 | — | — | 0.934 | 291 | -35.14 | 1.38 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 27eed74ea2276ce1 |
-| 74 | 15m | S07 Funding Extreme Fade | -14.21 | — | — | 0.811 | 101 | -23.99 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | b6dc3abb12963368 |
+| 70 | 15m | S10 Vol-Targeted Time-Series Momentum | -13.88 | — | — | 0.97 | 751 | -43.41 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 08a4f5bf32043d15 |
+| 71 | 1h | S09 Liquidity Sweep Reversal | -14.13 | — | — | 0.886 | 217 | -20.65 | 2.03 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 6e6a14675e66d42b |
+| 72 | 5m | S07 Funding Extreme Fade | -14.21 | — | — | 0.934 | 291 | -35.14 | 1.38 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 27eed74ea2276ce1 |
+| 73 | 15m | S07 Funding Extreme Fade | -14.21 | — | — | 0.811 | 101 | -23.99 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | b6dc3abb12963368 |
+| 74 | 1h | S07 Funding Extreme Fade | -14.42 | — | — | 0.531 | 42 | -15.8 | 2.03 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 207ef84dfbf98ea3 |
 | 75 | 15m | S04 VWAP Fade (range regime only) | -14.69 | — | — | 0.96 | 641 | -34.47 | 1.38 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | ff5e05876de4f879 |
 | 76 | 1h | S05 HTF Trend Pullback (RSI-2) | -16.12 | — | — | 0.89 | 616 | -21.36 | 2.0 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 10eba614697a8f9c |
 | 77 | 1h | S04 VWAP Fade (range regime only) | -16.63 | — | — | 0.812 | 179 | -24.93 | 2.03 | KILLED (<1h por costos; 1h cae por concentracion con funding cobrado) | 5228fb785c9a334e |

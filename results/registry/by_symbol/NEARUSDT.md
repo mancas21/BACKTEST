@@ -12,7 +12,7 @@
 | 7 | 1h | cvrmd | -6.45 | — | — | 0.858 | 81 | -8.97 | — | FRAGILE/SUSPENDED (PF ~1.02 historia completa) | 2a295b1756338181 |
 | 8 | 1h | emaadx | -6.69 | 14.83 | — | 0.989 | 207 | 49.43 | 6.01 | KILLED | 7d13b9d8f0bce6a4 |
 | 9 | 1h | ema921 | -6.99 | 109.61 | — | 0.99 | 2388 | -43.13 | 6.05 | KILLED 0/101 (ninguna celda pasa la bateria; las 2 con PF>1.2 mueren por CI bootstrap y por B&H; ruina por coste de giro en 1m-1h; 1d sin muestra) | fda8a5fbb6ace66b |
-| 10 | 1h | smqe | -7.79 | -5.59 | — | 0.687 | 45 | 8.24 | 6.02 | SUSPENDED (sin OOS posible) | 34052e48cc7eb503 |
+| 10 | 1h | smqe | -7.79 | -5.59 | — | 0.687 | 45 | 8.24 | 6.02 | SUSPENDED (sin OOS posible) | 8e3535be0e16fc7e |
 | 11 | 1h | hmaaoadx | -34.78 | — | — | 0.795 | 811 | -38.85 | 6.02 | SIN VEREDICTO | 23fefd761dbdbed7 |
 | 12 | 1h | ffs | -55.52 | — | — | 0.67 | 324 | -58.35 | — | KILLED (window-pick) | 3001e53cce8648a4 |
 | 13 | 1h | ds5 | -63.26 | — | — | 0.86 | 1116 | -75.42 | — | SIN MEDIR A COSTOS REPO (preset author = costo cero) | 12d65f65333e8b98 |

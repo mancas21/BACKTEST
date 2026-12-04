@@ -12,6 +12,6 @@
 | 7 | 5m | id=97 | -13.85 | — | — | 0.769 | 203 | -14.9 | — | SIN VEREDICTO | 643bea5d8dd96dad |
 | 8 | 15m | id=96 | -16.92 | — | — | 0.595 | 117 | -17.18 | — | SIN VEREDICTO | 6f30fce78a26f918 |
 | 9 | 5m | id=100 | -21.07 | — | — | 0.3 | 75 | -21.58 | — | SIN VEREDICTO | 863d8609f330009b |
-| 10 | 1h | card=SPCXUSDT | -25.55 | -25.55 | — | 0.765 | 120 | 41.92 | 0.34 | KILLED 0/11 (PF ex-cost 0.69-1.01, OOS PF < 1.11, CI bootstrap negativo x11; el claim externo es irreproducible desde sus propios outputs) | 634f1688adbf209b |
+| 10 | 1h | card=SPCXUSDT | -25.55 | -25.55 | — | 0.765 | 120 | 41.92 | 0.34 | KILLED 0/11 (PF ex-cost 0.69-1.01, OOS PF < 1.11, CI bootstrap negativo x11; el claim externo es irreproducible desde sus propios outputs) | 671cf42e5afe8d9a |
 | 11 | 15m | ema921 | -76.55 | -18.26 | — | 0.487 | 647 | -78.11 | 0.42 | KILLED 0/101 (ninguna celda pasa la bateria; las 2 con PF>1.2 mueren por CI bootstrap y por B&H; ruina por coste de giro en 1m-1h; 1d sin muestra) | d951ff1f11b14448 |
 | 12 | 5m | ema921 | -98.09 | 107.15 | — | 0.558 | 1708 | -98.13 | 0.42 | KILLED 0/101 (ninguna celda pasa la bateria; las 2 con PF>1.2 mueren por CI bootstrap y por B&H; ruina por coste de giro en 1m-1h; 1d sin muestra) | 07054c31ab45418c |

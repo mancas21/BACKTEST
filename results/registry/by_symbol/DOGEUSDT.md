@@ -9,7 +9,7 @@
 | 4 | 1h | qs096 | 31.16 | 42.52 | — | 1.318 | 241 | -13.95 | — | SIN VEREDICTO | 1b36fe43e7cee680 |
 | 5 | 1h | botstrat | -2.18 | — | — | 1.02 | 135 | -20.69 | — | SIN VEREDICTO (15m = duplicado del 1h: engine hardcodea 1h) | 75c101d35f97fce0 |
 | 6 | 1h | fingrad | -2.23 | 33.15 | — | 0.989 | 708 | 26.65 | 6.27 | KILLED (y sin funding en perps: SUI 17.3%->1.6% con funding) | 444e3e2600ee6c50 |
-| 7 | 1h | smqe | -6.77 | -4.57 | — | 0.639 | 37 | 9.57 | 6.29 | SUSPENDED (sin OOS posible) | 52a357c549d6a1a7 |
+| 7 | 1h | smqe | -6.77 | -4.57 | — | 0.639 | 37 | 9.57 | 6.29 | SUSPENDED (sin OOS posible) | e086b95d285b32fe |
 | 8 | 1h | cvrmd | -14.14 | — | — | 0.652 | 73 | -17.78 | — | FRAGILE/SUSPENDED (PF ~1.02 historia completa) | 3f8c5dd54278825c |
 | 9 | 1h | ds2 | -24.42 | — | — | 0.962 | 1069 | -65.73 | — | SIN MEDIR A COSTOS REPO (preset author = costo cero) | 4d494de14888b1d3 |
 | 10 | 1h | ds5 | -28.53 | — | — | 0.94 | 1183 | -71.21 | — | SIN MEDIR A COSTOS REPO (preset author = costo cero) | 961ef9b0a3e251cd |

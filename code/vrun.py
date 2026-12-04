@@ -2856,6 +2856,21 @@ def run_top10(paths, params):
     return m.run(paths, dict(params))
 
 
+def run_minimax20(paths, params):
+    """Minimax "20 multi-pair strategies" (MP-STRAT-21..40). Byte-identical signal
+    source + engine from a foreign pack, with DECLARED reconstruction of the
+    missing indicators.py / precompute_v3.py glue. Audit 9/9 on synthetic data.
+    Author HTML/PDF numbers are NOT evidence and are never cited. One artifact
+    per strategy id (--symbol). Author engine defects (entry-fee omitted from
+    trade PnL; 100x-inflated R) are measured and corrected in the reporting layer.
+    """
+    import importlib
+
+    sys.path.insert(0, CODE)
+    m = importlib.import_module("minimax20_engine")
+    return m.run_one(paths, dict(params))
+
+
 def run_qpackv3(paths, params):
     """QUANTPACK v3 (code/quantpack_v3/, byte-identical from Downloads/): a
     100-strategy pack with its own audited signal engine, event/weights books,
@@ -4116,6 +4131,32 @@ ADAPTERS = {
         "version": "top10-1",
         "inputs": _top10_inputs,
         "run": run_top10, "matrix": False, "needs_tf": True,
+    },
+    "minimax20": {
+        # Minimax 20 multi-pair strategies (MP-STRAT-21..40). Signal source
+        # byte-identical to attachment + trading-engines; engine/strategies_v2
+        # byte-identical to sibling MINIMAX-3.1 folder. Missing indicators.py +
+        # precompute are a DECLARED reconstruction (code/minimax20_v3/), audited
+        # 9/9 on synthetic data before any real-data run. One artifact per
+        # strategy id (--symbol). Inputs: the 5 repo 1h USDT-M klines the pack
+        # reads (mapped to the author's /USDC keys). Author HTML/PDF numbers are
+        # NOT evidence; never cited.
+        "sources": [
+            os.path.join(CODE, "minimax20_engine.py"),
+            os.path.join(CODE, "minimax20_v3", "strategies_v3.py"),
+            os.path.join(CODE, "minimax20_v3", "engine.py"),
+            os.path.join(CODE, "minimax20_v3", "strategies_v2.py"),
+            os.path.join(CODE, "minimax20_v3", "indicators.py"),
+            os.path.join(CODE, "minimax20_v3", "precompute_v3.py"),
+            os.path.join(CODE, "minimax20_v3", "_audit.py"),
+        ],
+        "version": "minimax20-recon-1",
+        "inputs": lambda tf, sym: [
+            os.path.join(TF_DIR["1h"][0], f"{s}_1h.csv")
+            for s in ("BTCUSDT", "ETHUSDT", "SOLUSDT", "AVAXUSDT", "LINKUSDT")
+        ],
+        "run": run_minimax20, "matrix": False, "needs_tf": False,
+        "card_from_symbol": True,
     },
     "qpackv3": {
         # QUANTPACK v3: 100 strategies (code/quantpack_v3/, byte-identical from

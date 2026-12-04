@@ -21,6 +21,7 @@ subyacentes cambian — regenerar este índice re-corriendo los comandos.
 
 | Informe | Familia | Veredicto | Guard hoy |
 |---|---|---|---|
+| `minimax20_report_2026-12-04.md` | minimax20 (MP-STRAT-21..40, 20 estrategias multi-par; señal byte-idéntica al adjunto + trading-engines, engine/helpers byte-idénticos al folder hermano; indicators+precompute RECONSTRUIDOS declarados, auditoría 9/9 sintética) | KILLED 0/20 (ningún PF supera el gate, ninguno bate B&H; MP-STRAT-29, el "top" del autor, PF 1.116 < gate y pierde a B&H; 2 libros con short tienen contabilidad de cash rota y se excluyen) | **OK (strict)** |
 | `qpackv3_report_2026-11-30.md` | qpackv3 (100 estrategias QUANTPACK v3, 81 event / 19 weights; PREREG pack+registry sha verificado, selftest 43/43 sintético) | KILLED 0/100 (G10 False por construcción = research run; aun ignorando G10, nadie pasa: G1 83, G3 81, G4 94, G6 97, G5 89, G7 90 fallos) | **OK (strict)** |
 | `pack50_report.md` | llm_pack (48 prompts) | KILLED 0/48 | **OK** |
 | `pack50b_report.md` | llm_pack claude2 | KILLED 0/46 | OK |

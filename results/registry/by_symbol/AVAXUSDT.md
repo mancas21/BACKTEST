@@ -9,7 +9,7 @@
 | 4 | 1h | qs096 | 4.51 | 13.64 | — | 1.049 | 255 | -14.0 | — | SIN VEREDICTO | c29b5798f9f69df7 |
 | 5 | 1h | fingrad | 4.28 | 39.58 | — | 1.025 | 764 | 18.07 | 6.07 | KILLED (y sin funding en perps: SUI 17.3%->1.6% con funding) | d3f416558ec09e59 |
 | 6 | 1h | cvrmd | 0.5 | — | — | 1.019 | 90 | -12.38 | — | FRAGILE/SUSPENDED (PF ~1.02 historia completa) | c86439c3c5534fac |
-| 7 | 1h | smqe | -1.33 | 3.76 | — | 0.97 | 91 | 12.58 | 6.08 | SUSPENDED (sin OOS posible) | 8084f24e5fde8ec5 |
+| 7 | 1h | smqe | -1.33 | 3.76 | — | 0.97 | 91 | 12.58 | 6.08 | SUSPENDED (sin OOS posible) | d4e020ead976a627 |
 | 8 | 1h | emaadx | -9.61 | 11.84 | — | 0.981 | 213 | 44.28 | 6.07 | KILLED | 8af35224ae3770d5 |
 | 9 | 1h | hmaaoadx | -22.97 | — | — | 0.87 | 787 | -27.75 | 6.08 | SIN VEREDICTO | 1d2762499a8ab429 |
 | 10 | 1h | ema921 | -27.04 | 79.77 | — | 0.96 | 2391 | -36.98 | 6.11 | KILLED 0/101 (ninguna celda pasa la bateria; las 2 con PF>1.2 mueren por CI bootstrap y por B&H; ruina por coste de giro en 1m-1h; 1d sin muestra) | 24b242051b5957a7 |

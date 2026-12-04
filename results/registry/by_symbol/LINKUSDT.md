@@ -8,7 +8,7 @@
 | 3 | 1h | ds5 | 55.0 | 55.0 | -90.41 | 1.111 | 1241 | -62.82 | — | medido a 11 bps RT: -90.4% | 365bef751f370f6c |
 | 4 | 1h | qs096 | 1.87 | 7.59 | — | 1.02 | 291 | -18.68 | — | SIN VEREDICTO | b29f619911482c3c |
 | 5 | 1h | botstrat | -7.75 | — | — | 0.934 | 160 | -27.95 | — | SIN VEREDICTO (15m = duplicado del 1h: engine hardcodea 1h) | 9118223dee1efba7 |
-| 6 | 1h | smqe | -12.3 | -9.81 | — | 0.456 | 41 | 13.72 | 6.77 | SUSPENDED (sin OOS posible) | 496eff6efc05029e |
+| 6 | 1h | smqe | -12.3 | -9.81 | — | 0.456 | 41 | 13.72 | 6.77 | SUSPENDED (sin OOS posible) | 8110fc841638b620 |
 | 7 | 1h | cvrmd | -13.02 | — | — | 0.757 | 97 | -17.54 | — | FRAGILE/SUSPENDED (PF ~1.02 historia completa) | f483544f77f343d0 |
 | 8 | 1h | fingrad | -21.93 | -1.26 | — | 0.805 | 578 | 23.16 | 6.75 | KILLED (y sin funding en perps: SUI 17.3%->1.6% con funding) | 6fd245c24170ff8e |
 | 9 | 1h | ffs | -35.91 | — | — | 0.833 | 328 | -37.9 | — | KILLED (window-pick) | 413474ab8e691aee |
