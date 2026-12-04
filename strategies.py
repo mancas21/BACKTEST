@@ -139,3 +139,87 @@ def dip_buy(b, drop=0.05, atr_n=14, atr_mult=3.0, max_bars=72):
     pos = np.nan_to_num(b.ffill(np.where(b.close / past - 1.0 > -drop / 2.0, 0.0,
                                          np.where(b.close / past - 1.0 < -drop, 1.0, np.nan))), nan=0.0)
     return {"pos": pos, "stop_dist": atr_mult * b.atr(atr_n), "max_bars": max_bars}
+
+
+# -- JUP regime engine (ported from the MISTRAL derivation) --------------------
+def _funding_gate_long(b, threshold=4e-5, median_n=3):
+    """Causal funding gate: median of last `median_n` settlements < threshold.
+    Only settlements known at the bar are used (merge_asof backward). Missing
+    funding file -> gate open (True), like the source strategy."""
+    import json
+    from pathlib import Path
+    n = len(b)
+    ok = np.ones(n, bool)
+    p = Path(__file__).parent / "data" / "binance_funding" / f"{b.symbol}_funding.json"
+    if not p.exists():
+        return ok
+    try:
+        raw = json.loads(p.read_text())
+        f = pd.Series({int(x["t"]): float(x["r"]) for x in raw}).sort_index()
+        f3 = f.rolling(median_n, min_periods=1).median()
+        frm = pd.DataFrame({"ts": f3.index.values.astype("int64"), "v": f3.values})
+        al = pd.merge_asof(pd.DataFrame({"ts": b.ts.astype("int64")}), frm,
+                           on="ts", direction="backward")
+        v = al["v"].to_numpy()
+        ok = np.where(np.isnan(v), True, v < threshold)
+    except Exception:
+        pass
+    return ok
+
+
+@strategy
+def jup_regime(b, hh_n=30, cvd_n=96, vwap_n=48, fund_max=4e-5,
+               stop_atr=3.0, trail_atr=3.0):
+    """JUP long-only regime engine: Donchian(N) breakout OR EMA20/50 bull cross
+    in the 14-17 UTC session, gated by close>VWAP(48), CVD z(96)>0 and real
+    funding median-3 < 4e-5. Stop 3 ATR, chandelier trail 3 ATR.
+    Ported from 'Estrategia JUP regime engine, deriv-MISTRAL.txt' (cards 901/902)."""
+    close, high, low, vol = b.close, b.high, b.low, b.volume
+    a = b.atr(14)
+    # rolling VWAP of typical price (causal, includes the current bar)
+    tp = (high + low + close) / 3.0
+    pv = pd.Series(tp * vol).rolling(int(vwap_n), min_periods=int(vwap_n)).sum().to_numpy()
+    vv = pd.Series(vol).rolling(int(vwap_n), min_periods=int(vwap_n)).sum().to_numpy()
+    with np.errstate(divide="ignore", invalid="ignore"):
+        vwap = pv / np.where(vv > 0, vv, np.nan)
+    rng = np.where(high - low > 0, high - low, np.nan)
+    clv = ((close - low) - (high - close)) / rng
+    cvd = pd.Series(clv * vol).rolling(int(cvd_n), min_periods=int(cvd_n)).sum().to_numpy()
+    cmean = pd.Series(cvd).rolling(int(cvd_n), min_periods=int(cvd_n)).mean().to_numpy()
+    csd = pd.Series(cvd).rolling(int(cvd_n), min_periods=int(cvd_n)).std(ddof=0).to_numpy()
+    with np.errstate(divide="ignore", invalid="ignore"):
+        cvd_z = (cvd - cmean) / np.where(csd > 0, csd, np.nan)
+    f_long = _funding_gate_long(b, fund_max)
+    e20, e50 = b.ema(20), b.ema(50)
+    ts = pd.to_datetime(b.ts, unit="ms", utc=True)
+    win = np.isin(ts.hour, [14, 15, 16, 17])
+
+    base = (close > vwap) & (cvd_z > 0) & f_long & (a > 0)
+    donch = (close > b.prev(b.highest(int(hh_n)))) & base
+    ema = (e20 > e50) & (b.prev(e20) <= b.prev(e50)) & base & win
+    entry = donch | ema
+
+    # Causal chandelier trailing stop. The engine has no trail_dist; it accepts
+    # a per-bar `stop` price level and checks intrabar touches, so we keep the
+    # position flat on the bar the trail is hit (letting the engine fill the
+    # stop) and allow a fresh entry on the next signal -- the source's behavior.
+    n = len(b)
+    pos = np.zeros(n, dtype=float)
+    stop_levels = np.full(n, np.nan)
+    in_pos = False
+    sl = np.nan
+    for i in range(n):
+        if not in_pos:
+            if entry[i] and np.isfinite(a[i]):
+                in_pos = True
+                sl = close[i] - stop_atr * a[i]
+        if in_pos:
+            cand = close[i] - trail_atr * a[i]
+            if cand > sl:
+                sl = cand
+            stop_levels[i] = sl
+            if low[i] <= sl:                    # trail touched: flat this bar
+                in_pos = False
+            else:
+                pos[i] = 1.0
+    return {"pos": pos, "stop": stop_levels, "stop_dist": stop_atr * a}
