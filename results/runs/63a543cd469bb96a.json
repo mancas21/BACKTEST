@@ -1,0 +1,261 @@
+{
+  "cmd": "python code/vrun.py run --strategy qsf --tf 15m --symbol JUPUSDT --params '{\"strat\": \"QS-050\", \"variant\": \"two-sided\"}'",
+  "core": {
+    "engine_sha256": "ff323e0e119ffd66eea28bab88b52e854c6c193e51fdabe8e58db445d0ae3bd2",
+    "engine_version": "qs-1",
+    "inputs": [
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_15m_taker\\JUPUSDT_15m.csv",
+        "ba9c18eb8c1b205eedcf9ba1748617346bf9b738022aa559e7c33dc399bf0f18",
+        70080
+      ],
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\JUPUSDT_funding.json",
+        "42c6509156d5d0e39ba99bae56d779936099771956c46afdaf7e662d0d8b85d3",
+        4539
+      ]
+    ],
+    "params": {
+      "strat": "QS-050",
+      "variant": "two-sided"
+    },
+    "strategy": "qsf"
+  },
+  "created_utc": "2026-10-30T23:24:51+00:00",
+  "inputs": [
+    {
+      "bars": 70080,
+      "end": "2026-10-15 13:15:00+00:00",
+      "gap_breach": false,
+      "max_gap_bars": 1.0,
+      "missing_bars": 0,
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_15m_taker\\JUPUSDT_15m.csv",
+      "sha256": "ba9c18eb8c1b205eedcf9ba1748617346bf9b738022aa559e7c33dc399bf0f18",
+      "start": "2024-10-15 13:30:00+00:00"
+    },
+    {
+      "bars": 4539,
+      "end": "2026-10-27 12:00:00.004000+00:00",
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\JUPUSDT_funding.json",
+      "sha256": "42c6509156d5d0e39ba99bae56d779936099771956c46afdaf7e662d0d8b85d3",
+      "start": "2024-10-01 00:00:00+00:00"
+    }
+  ],
+  "metrics": {
+    "bars": 70080,
+    "bh_return_pct": -70.87,
+    "costs_primary": "base(14bps RT)",
+    "dsr_method": "PSR(N=1); grid-DSR pending calibrate pass",
+    "dsr_psr": 0.0048,
+    "execution_sensitive": false,
+    "exp_adverse_bps": -12.75,
+    "exp_base_bps": -10.79,
+    "exp_gate_bps": -10.05,
+    "exp_lb95_bps": -16.89,
+    "exp_t": -2.724,
+    "fold_exp_bps": [
+      24.69,
+      -10.28,
+      1.55,
+      -18.89,
+      -15.89
+    ],
+    "fold_n": [
+      10,
+      11,
+      16,
+      14,
+      10
+    ],
+    "folds_profitable": 2,
+    "funding_paid": 2.89,
+    "gates": {
+      "g1_data": true,
+      "g2_causality": true,
+      "g3_implementation": true,
+      "g4_econ": false,
+      "g5_stat": false,
+      "g6_robust": false,
+      "g7_oper": true
+    },
+    "holdout_exp_bps": -0.748166548395921,
+    "holdout_n": 35,
+    "holdout_pf": 0.9603716537327492,
+    "max_dd_pct": -21.19,
+    "max_leverage": 1.014,
+    "n_daily_halts": 0,
+    "n_funding_events": 79,
+    "n_gap_stop_fills": 0,
+    "n_holdout": 35,
+    "n_months": 24,
+    "n_null_seeded": 7,
+    "n_oos": 96,
+    "n_review_halt": 0,
+    "n_stop_fills": 54,
+    "n_target_fills": 0,
+    "n_trades": 221,
+    "n_train": 78,
+    "n_val": 47,
+    "null_exp_bps": -12.31,
+    "null_n": 225,
+    "null_pf": 0.6793492589237339,
+    "null_sharpe": -0.0088,
+    "p95_dd_pct": -33.2,
+    "pf": 0.620637663132239,
+    "pf_adverse": 0.5451519784269564,
+    "pf_gate": 0.6493257523377971,
+    "plan_note": "",
+    "pos_month_frac": 0.333,
+    "return_adverse_pct": -24.43,
+    "return_base_pct": -21.07,
+    "return_gate_pct": -19.76,
+    "return_stress_pct": -25.07,
+    "sharpe_bar": -0.0098,
+    "strategy_id": "QS-050",
+    "strategy_name": "Trade-flow and price-displacement divergence",
+    "symbol": "JUPUSDT",
+    "timeframe": "15m",
+    "train_exp_bps": -12.044552233724627,
+    "truncated_to": 33.3,
+    "val_exp_bps": -24.57852731416885,
+    "variant": "two-sided",
+    "verdict": "REJECT",
+    "warmup": 1500,
+    "win_rate": 38.91402714932127,
+    "worst_month_pct": -4.76
+  },
+  "params": {
+    "strat": "QS-050",
+    "variant": "two-sided"
+  },
+  "provenance": {
+    "adapter": "qs",
+    "catalog_source": "Downloads/100 strategies-claude.zip (strategy_catalog_100.json, QS-001..010)",
+    "engine_files": [
+      "qs_engine.py",
+      "qs_strats.py",
+      "qs_flow_strats.py",
+      "qs_run.py"
+    ],
+    "engine_sha256": "ff323e0e119ffd66eea28bab88b52e854c6c193e51fdabe8e58db445d0ae3bd2",
+    "engine_version": "qs-1",
+    "harness_sha256": "f1106cb053cca6c0e34272e82c5a5912d00467316b00398e244cd129f929cd48"
+  },
+  "run_id": "63a543cd469bb96a",
+  "schema": "bt-artifact/1",
+  "strategy": "qsf",
+  "symbol": "JUPUSDT",
+  "tables": [
+    {
+      "exp_bps": 24.69117070248048,
+      "k": 0,
+      "kind": "fold",
+      "n": 10,
+      "pf": 8.116335392640394
+    },
+    {
+      "exp_bps": -10.276678160596369,
+      "k": 1,
+      "kind": "fold",
+      "n": 11,
+      "pf": 0.5804256990400276
+    },
+    {
+      "exp_bps": 1.5475392265999783,
+      "k": 2,
+      "kind": "fold",
+      "n": 16,
+      "pf": 1.1056978076818011
+    },
+    {
+      "exp_bps": -18.889073948990372,
+      "k": 3,
+      "kind": "fold",
+      "n": 14,
+      "pf": 0.242911896430372
+    },
+    {
+      "exp_bps": -15.885004632633553,
+      "k": 4,
+      "kind": "fold",
+      "n": 10,
+      "pf": 0.3333166967405422
+    },
+    {
+      "bars": 70080,
+      "bh_return_pct": -70.87,
+      "costs_primary": "base(14bps RT)",
+      "dsr_method": "PSR(N=1); grid-DSR pending calibrate pass",
+      "dsr_psr": 0.0048,
+      "execution_sensitive": false,
+      "exp_adverse_bps": -12.75,
+      "exp_base_bps": -10.79,
+      "exp_gate_bps": -10.05,
+      "exp_lb95_bps": -16.89,
+      "exp_t": -2.724,
+      "fold_exp_bps": [
+        24.69,
+        -10.28,
+        1.55,
+        -18.89,
+        -15.89
+      ],
+      "fold_n": [
+        10,
+        11,
+        16,
+        14,
+        10
+      ],
+      "folds_profitable": 2,
+      "funding_paid": 2.89,
+      "holdout_exp_bps": -0.748166548395921,
+      "holdout_n": 35,
+      "holdout_pf": 0.9603716537327492,
+      "kind": "summary",
+      "max_dd_pct": -21.19,
+      "max_leverage": 1.014,
+      "n_daily_halts": 0,
+      "n_funding_events": 79,
+      "n_gap_stop_fills": 0,
+      "n_holdout": 35,
+      "n_months": 24,
+      "n_null_seeded": 7,
+      "n_oos": 96,
+      "n_review_halt": 0,
+      "n_stop_fills": 54,
+      "n_target_fills": 0,
+      "n_trades": 221,
+      "n_train": 78,
+      "n_val": 47,
+      "null_exp_bps": -12.31,
+      "null_n": 225,
+      "null_pf": 0.6793492589237339,
+      "null_sharpe": -0.0088,
+      "p95_dd_pct": -33.2,
+      "pf": 0.620637663132239,
+      "pf_adverse": 0.5451519784269564,
+      "pf_gate": 0.6493257523377971,
+      "plan_note": "",
+      "pos_month_frac": 0.333,
+      "return_adverse_pct": -24.43,
+      "return_base_pct": -21.07,
+      "return_gate_pct": -19.76,
+      "return_stress_pct": -25.07,
+      "sharpe_bar": -0.0098,
+      "strategy_id": "QS-050",
+      "strategy_name": "Trade-flow and price-displacement divergence",
+      "symbol": "JUPUSDT",
+      "timeframe": "15m",
+      "train_exp_bps": -12.044552233724627,
+      "truncated_to": 33.3,
+      "val_exp_bps": -24.57852731416885,
+      "variant": "two-sided",
+      "verdict": "REJECT",
+      "warmup": 1500,
+      "win_rate": 38.91402714932127,
+      "worst_month_pct": -4.76
+    }
+  ],
+  "timeframe": "15m"
+}

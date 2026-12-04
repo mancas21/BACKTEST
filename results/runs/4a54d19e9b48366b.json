@@ -1,0 +1,1907 @@
+{
+  "cmd": "python code/vrun.py run --strategy emavwapv2 --tf 15m --symbol BTCUSDT --params '{\"id\": 123}' --cut-ts 2026-11-26T00:00:00+00:00",
+  "core": {
+    "cut_ts": "2026-11-26T00:00:00+00:00",
+    "engine_sha256": "e40df1e1186f3894cf3827ea0d1f7537fd58b7a9a46b839b2a9df81669ed0b38",
+    "engine_version": "emavwapv2-1",
+    "inputs": [
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_15m\\BTCUSDT_15m.csv",
+        "38ec27a2ce4c4d5e39c2eb2825b5103da9b2cd2fd07cd3f322eb23e7e342abcf",
+        252013
+      ],
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\BTCUSDT_funding.json",
+        "cc6b25fe92735d03585a3b39544009092a56a8bfd5cdc28f0f9c4232b4b8f9ee",
+        7862
+      ]
+    ],
+    "params": {
+      "id": 123
+    },
+    "strategy": "emavwapv2"
+  },
+  "created_utc": "2026-11-26T21:26:52+00:00",
+  "inputs": [
+    {
+      "bars": 252013,
+      "cut_ts": "2026-11-26T00:00:00+00:00",
+      "end": "2026-11-15 20:45:00+00:00",
+      "gap_breach": false,
+      "max_gap_bars": 1.0,
+      "missing_bars": 0,
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_15m\\BTCUSDT_15m.csv",
+      "sha256": "38ec27a2ce4c4d5e39c2eb2825b5103da9b2cd2fd07cd3f322eb23e7e342abcf",
+      "start": "2019-09-08 17:45:00+00:00"
+    },
+    {
+      "bars": 7862,
+      "cut_ts": "2026-11-26T00:00:00+00:00",
+      "end": "2026-11-14 08:00:00.001000+00:00",
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\BTCUSDT_funding.json",
+      "sha256": "cc6b25fe92735d03585a3b39544009092a56a8bfd5cdc28f0f9c4232b4b8f9ee",
+      "start": "2019-09-10 08:00:00+00:00"
+    }
+  ],
+  "metrics": {
+    "bars": 252013,
+    "bh_return_pct": 551.031,
+    "boot_exp_lb": -1.681938,
+    "conc_top5_share_pct": 11.7279,
+    "control_net_pct": -99.9999,
+    "control_pf": 0.531309,
+    "cost_bp_roundtrip": 11.0,
+    "costs": "repo",
+    "dsr_proxy": -14.596273,
+    "fee_bps_per_side": 5.0,
+    "fees_paid": -9999.6442,
+    "funding_charged": true,
+    "funding_paid": 255.9433,
+    "gate_pass": false,
+    "gates": {
+      "boot": false,
+      "conc": true,
+      "control": true,
+      "n": true,
+      "net": false,
+      "oos": false,
+      "pf": false
+    },
+    "max_dd_pct": -99.9966,
+    "n_missed": 0,
+    "n_trades": 8754,
+    "net_pct": -99.9964,
+    "pnl_identity_resid": -0.0,
+    "profit_factor": 0.612968,
+    "resampled_3m": false,
+    "row": 123,
+    "slippage_bps_per_side": 0.5,
+    "test_n": 2198,
+    "test_net_pct": -0.0402,
+    "test_pf": 0.592721,
+    "win_pct": 29.895,
+    "zero_cost_ret_pct": -72.7949
+  },
+  "params": {
+    "id": 123
+  },
+  "provenance": {
+    "adapter": "emavwapv2",
+    "definition": "Downloads/EMA\u00d7VWAP Suite 2 (#101\u2013150)-claude.md",
+    "engine_files": [
+      "emavwapv2_engine.py",
+      "emavwap50_engine.py"
+    ],
+    "engine_sha256": "e40df1e1186f3894cf3827ea0d1f7537fd58b7a9a46b839b2a9df81669ed0b38",
+    "engine_version": "emavwapv2-1",
+    "harness_sha256": "ee4b1f484712129e3865e418789d361c5139764d4cd013a8a35b31ccc406ee1e",
+    "row": 123
+  },
+  "run_id": "4a54d19e9b48366b",
+  "schema": "bt-artifact/1",
+  "strategy": "emavwapv2",
+  "symbol": "BTCUSDT",
+  "tables": [
+    {
+      "entry_i": 55,
+      "exit_i": 62,
+      "kind": "trade",
+      "pnl": 17.339067575586245,
+      "reason": "ema",
+      "ret": 0.17339067575586245,
+      "side": -1
+    },
+    {
+      "entry_i": 71,
+      "exit_i": 77,
+      "kind": "trade",
+      "pnl": -105.89716354716535,
+      "reason": "ema",
+      "ret": -1.0589716354716534,
+      "side": 1
+    },
+    {
+      "entry_i": 96,
+      "exit_i": 97,
+      "kind": "trade",
+      "pnl": -2.621608583136326,
+      "reason": "ema",
+      "ret": -0.026216085831363263,
+      "side": -1
+    },
+    {
+      "entry_i": 99,
+      "exit_i": 104,
+      "kind": "trade",
+      "pnl": -11.02261306939554,
+      "reason": "ema",
+      "ret": -0.11022613069395541,
+      "side": -1
+    },
+    {
+      "entry_i": 107,
+      "exit_i": 107,
+      "kind": "trade",
+      "pnl": -10.88703309896016,
+      "reason": "ema",
+      "ret": -0.10887033098960161,
+      "side": 1
+    },
+    {
+      "entry_i": 109,
+      "exit_i": 111,
+      "kind": "trade",
+      "pnl": 32.26791787977158,
+      "reason": "ema",
+      "ret": 0.3226791787977158,
+      "side": -1
+    },
+    {
+      "entry_i": 112,
+      "exit_i": 120,
+      "kind": "trade",
+      "pnl": 27.966249829260516,
+      "reason": "ema",
+      "ret": 0.27966249829260514,
+      "side": 1
+    },
+    {
+      "entry_i": 122,
+      "exit_i": 128,
+      "kind": "trade",
+      "pnl": -2.01871365379371,
+      "reason": "ema",
+      "ret": -0.020187136537937096,
+      "side": 1
+    },
+    {
+      "entry_i": 264,
+      "exit_i": 264,
+      "kind": "trade",
+      "pnl": -10.93909175907853,
+      "reason": "ema",
+      "ret": -0.10939091759078529,
+      "side": 1
+    },
+    {
+      "entry_i": 265,
+      "exit_i": 267,
+      "kind": "trade",
+      "pnl": -13.224227467905154,
+      "reason": "ema",
+      "ret": -0.13224227467905156,
+      "side": -1
+    },
+    {
+      "entry_i": 268,
+      "exit_i": 269,
+      "kind": "trade",
+      "pnl": 7.920069907017212,
+      "reason": "ema",
+      "ret": 0.07920069907017212,
+      "side": 1
+    },
+    {
+      "entry_i": 270,
+      "exit_i": 282,
+      "kind": "trade",
+      "pnl": -56.82295643138717,
+      "reason": "ema",
+      "ret": -0.5682295643138717,
+      "side": -1
+    },
+    {
+      "entry_i": 292,
+      "exit_i": 310,
+      "kind": "trade",
+      "pnl": 28.13076180678158,
+      "reason": "ema",
+      "ret": 0.2813076180678158,
+      "side": 1
+    },
+    {
+      "entry_i": 318,
+      "exit_i": 318,
+      "kind": "trade",
+      "pnl": -10.889665242065611,
+      "reason": "ema",
+      "ret": -0.10889665242065612,
+      "side": 1
+    },
+    {
+      "entry_i": 319,
+      "exit_i": 325,
+      "kind": "trade",
+      "pnl": -41.82594876063054,
+      "reason": "ema",
+      "ret": -0.41825948760630544,
+      "side": -1
+    },
+    {
+      "entry_i": 351,
+      "exit_i": 378,
+      "kind": "trade",
+      "pnl": 144.50776271319884,
+      "reason": "ema",
+      "ret": 1.4450776271319885,
+      "side": 1
+    },
+    {
+      "entry_i": 412,
+      "exit_i": 419,
+      "kind": "trade",
+      "pnl": -23.316211209188587,
+      "reason": "ema",
+      "ret": -0.23316211209188586,
+      "side": -1
+    },
+    {
+      "entry_i": 565,
+      "exit_i": 571,
+      "kind": "trade",
+      "pnl": -10.074034795891693,
+      "reason": "ema",
+      "ret": -0.10074034795891694,
+      "side": 1
+    },
+    {
+      "entry_i": 602,
+      "exit_i": 603,
+      "kind": "trade",
+      "pnl": -18.056662730385856,
+      "reason": "ema",
+      "ret": -0.18056662730385858,
+      "side": 1
+    },
+    {
+      "entry_i": 604,
+      "exit_i": 620,
+      "kind": "trade",
+      "pnl": -43.531009310567235,
+      "reason": "ema",
+      "ret": -0.43531009310567237,
+      "side": -1
+    },
+    {
+      "entry_i": 621,
+      "exit_i": 621,
+      "kind": "trade",
+      "pnl": -10.8861610710048,
+      "reason": "ema",
+      "ret": -0.10886161071004799,
+      "side": 1
+    },
+    {
+      "entry_i": 622,
+      "exit_i": 622,
+      "kind": "trade",
+      "pnl": -8.897951753669647,
+      "reason": "ema",
+      "ret": -0.08897951753669646,
+      "side": -1
+    },
+    {
+      "entry_i": 624,
+      "exit_i": 627,
+      "kind": "trade",
+      "pnl": -20.555608429128057,
+      "reason": "ema",
+      "ret": -0.20555608429128056,
+      "side": 1
+    },
+    {
+      "entry_i": 787,
+      "exit_i": 790,
+      "kind": "trade",
+      "pnl": -27.986024466493397,
+      "reason": "ema",
+      "ret": -0.279860244664934,
+      "side": 1
+    },
+    {
+      "entry_i": 792,
+      "exit_i": 803,
+      "kind": "trade",
+      "pnl": -29.626437381461752,
+      "reason": "ema",
+      "ret": -0.2962643738146175,
+      "side": -1
+    },
+    {
+      "entry_i": 858,
+      "exit_i": 866,
+      "kind": "trade",
+      "pnl": -20.204345029003193,
+      "reason": "ema",
+      "ret": -0.20204345029003193,
+      "side": 1
+    },
+    {
+      "entry_i": 998,
+      "exit_i": 1007,
+      "kind": "trade",
+      "pnl": 120.17958448209126,
+      "reason": "ema",
+      "ret": 1.2017958448209127,
+      "side": -1
+    },
+    {
+      "entry_i": 1052,
+      "exit_i": 1076,
+      "kind": "trade",
+      "pnl": 193.21969657354467,
+      "reason": "ema",
+      "ret": 1.9321969657354467,
+      "side": 1
+    },
+    {
+      "entry_i": 1085,
+      "exit_i": 1086,
+      "kind": "trade",
+      "pnl": -8.915728667002561,
+      "reason": "ema",
+      "ret": -0.08915728667002562,
+      "side": -1
+    },
+    {
+      "entry_i": 1276,
+      "exit_i": 1293,
+      "kind": "trade",
+      "pnl": -78.05672641565582,
+      "reason": "ema",
+      "ret": -0.7805672641565582,
+      "side": -1
+    },
+    {
+      "entry_i": 1300,
+      "exit_i": 1310,
+      "kind": "trade",
+      "pnl": 54.01410091804363,
+      "reason": "ema",
+      "ret": 0.5401410091804363,
+      "side": 1
+    },
+    {
+      "entry_i": 1370,
+      "exit_i": 1370,
+      "kind": "trade",
+      "pnl": -11.064664984446427,
+      "reason": "ema",
+      "ret": -0.11064664984446428,
+      "side": 1
+    },
+    {
+      "entry_i": 1371,
+      "exit_i": 1386,
+      "kind": "trade",
+      "pnl": -40.50754887619332,
+      "reason": "ema",
+      "ret": -0.40507548876193317,
+      "side": -1
+    },
+    {
+      "entry_i": 1466,
+      "exit_i": 1467,
+      "kind": "trade",
+      "pnl": 58.3591811962193,
+      "reason": "ema",
+      "ret": 0.583591811962193,
+      "side": -1
+    },
+    {
+      "entry_i": 1468,
+      "exit_i": 1472,
+      "kind": "trade",
+      "pnl": 23.44316200819332,
+      "reason": "ema",
+      "ret": 0.2344316200819332,
+      "side": 1
+    },
+    {
+      "entry_i": 1515,
+      "exit_i": 1529,
+      "kind": "trade",
+      "pnl": -180.9875806171512,
+      "reason": "ema",
+      "ret": -1.809875806171512,
+      "side": -1
+    },
+    {
+      "entry_i": 1563,
+      "exit_i": 1570,
+      "kind": "trade",
+      "pnl": 93.85449865312488,
+      "reason": "ema",
+      "ret": 0.9385449865312487,
+      "side": 1
+    },
+    {
+      "entry_i": 1574,
+      "exit_i": 1585,
+      "kind": "trade",
+      "pnl": -132.64547435688098,
+      "reason": "ema",
+      "ret": -1.3264547435688099,
+      "side": -1
+    },
+    {
+      "entry_i": 1647,
+      "exit_i": 1651,
+      "kind": "trade",
+      "pnl": -62.52495275841008,
+      "reason": "ema",
+      "ret": -0.6252495275841008,
+      "side": 1
+    },
+    {
+      "entry_i": 1666,
+      "exit_i": 1670,
+      "kind": "trade",
+      "pnl": -13.193977394259814,
+      "reason": "ema",
+      "ret": -0.13193977394259815,
+      "side": -1
+    },
+    {
+      "entry_i": 1680,
+      "exit_i": 1684,
+      "kind": "trade",
+      "pnl": -4.685947108683677,
+      "reason": "ema",
+      "ret": -0.04685947108683677,
+      "side": 1
+    },
+    {
+      "entry_i": 1715,
+      "exit_i": 1731,
+      "kind": "trade",
+      "pnl": -429.9216995570196,
+      "reason": "ema",
+      "ret": -4.2992169955701955,
+      "side": -1
+    },
+    {
+      "entry_i": 1754,
+      "exit_i": 1765,
+      "kind": "trade",
+      "pnl": -91.39663820620554,
+      "reason": "ema",
+      "ret": -0.9139663820620554,
+      "side": -1
+    },
+    {
+      "entry_i": 1772,
+      "exit_i": 1777,
+      "kind": "trade",
+      "pnl": -9.073167950433096,
+      "reason": "ema",
+      "ret": -0.09073167950433095,
+      "side": -1
+    },
+    {
+      "entry_i": 1782,
+      "exit_i": 1789,
+      "kind": "trade",
+      "pnl": 16.432506862395137,
+      "reason": "ema",
+      "ret": 0.16432506862395138,
+      "side": 1
+    },
+    {
+      "entry_i": 1802,
+      "exit_i": 1806,
+      "kind": "trade",
+      "pnl": -9.496469355453408,
+      "reason": "ema",
+      "ret": -0.09496469355453407,
+      "side": -1
+    },
+    {
+      "entry_i": 1807,
+      "exit_i": 1807,
+      "kind": "trade",
+      "pnl": -10.191958970056795,
+      "reason": "ema",
+      "ret": -0.10191958970056794,
+      "side": 1
+    },
+    {
+      "entry_i": 1825,
+      "exit_i": 1829,
+      "kind": "trade",
+      "pnl": -12.265484549481332,
+      "reason": "ema",
+      "ret": -0.12265484549481333,
+      "side": 1
+    },
+    {
+      "entry_i": 1851,
+      "exit_i": 1854,
+      "kind": "trade",
+      "pnl": 2.8983290626397498,
+      "reason": "ema",
+      "ret": 0.028983290626397495,
+      "side": 1
+    },
+    {
+      "entry_i": 1855,
+      "exit_i": 1860,
+      "kind": "trade",
+      "pnl": -16.31169726683767,
+      "reason": "ema",
+      "ret": -0.16311697266837671,
+      "side": -1
+    },
+    {
+      "entry_i": 1868,
+      "exit_i": 1869,
+      "kind": "trade",
+      "pnl": -16.6961542012779,
+      "reason": "ema",
+      "ret": -0.166961542012779,
+      "side": 1
+    },
+    {
+      "entry_i": 1870,
+      "exit_i": 1871,
+      "kind": "trade",
+      "pnl": -13.48556252712312,
+      "reason": "ema",
+      "ret": -0.13485562527123118,
+      "side": -1
+    },
+    {
+      "entry_i": 1873,
+      "exit_i": 1877,
+      "kind": "trade",
+      "pnl": -9.554724610706183,
+      "reason": "ema",
+      "ret": -0.09554724610706183,
+      "side": -1
+    },
+    {
+      "entry_i": 1879,
+      "exit_i": 1889,
+      "kind": "trade",
+      "pnl": 17.881445043172945,
+      "reason": "ema",
+      "ret": 0.17881445043172944,
+      "side": 1
+    },
+    {
+      "entry_i": 1897,
+      "exit_i": 1904,
+      "kind": "trade",
+      "pnl": -74.96139484796645,
+      "reason": "ema",
+      "ret": -0.7496139484796644,
+      "side": -1
+    },
+    {
+      "entry_i": 1930,
+      "exit_i": 1936,
+      "kind": "trade",
+      "pnl": 6.078196492150165,
+      "reason": "ema",
+      "ret": 0.06078196492150165,
+      "side": 1
+    },
+    {
+      "entry_i": 1939,
+      "exit_i": 1939,
+      "kind": "trade",
+      "pnl": -8.225755646773123,
+      "reason": "ema",
+      "ret": -0.08225755646773124,
+      "side": -1
+    },
+    {
+      "entry_i": 1940,
+      "exit_i": 1940,
+      "kind": "trade",
+      "pnl": -10.04364814737246,
+      "reason": "ema",
+      "ret": -0.1004364814737246,
+      "side": 1
+    },
+    {
+      "entry_i": 1943,
+      "exit_i": 1949,
+      "kind": "trade",
+      "pnl": 20.784246907452854,
+      "reason": "ema",
+      "ret": 0.20784246907452852,
+      "side": 1
+    },
+    {
+      "entry_i": 1950,
+      "exit_i": 1954,
+      "kind": "trade",
+      "pnl": -18.576571338236576,
+      "reason": "ema",
+      "ret": -0.18576571338236578,
+      "side": -1
+    },
+    {
+      "entry_i": 2039,
+      "exit_i": 2040,
+      "kind": "trade",
+      "pnl": -17.42698663927669,
+      "reason": "ema",
+      "ret": -0.17426986639276693,
+      "side": 1
+    },
+    {
+      "entry_i": 2041,
+      "exit_i": 2048,
+      "kind": "trade",
+      "pnl": -57.34409107670409,
+      "reason": "ema",
+      "ret": -0.573440910767041,
+      "side": -1
+    },
+    {
+      "entry_i": 2053,
+      "exit_i": 2071,
+      "kind": "trade",
+      "pnl": -250.5055538148636,
+      "reason": "ema",
+      "ret": -2.505055538148636,
+      "side": -1
+    },
+    {
+      "entry_i": 2082,
+      "exit_i": 2091,
+      "kind": "trade",
+      "pnl": -34.84894470724191,
+      "reason": "ema",
+      "ret": -0.34848944707241913,
+      "side": 1
+    },
+    {
+      "entry_i": 2139,
+      "exit_i": 2143,
+      "kind": "trade",
+      "pnl": -25.960087452272994,
+      "reason": "ema",
+      "ret": -0.25960087452272995,
+      "side": -1
+    },
+    {
+      "entry_i": 2149,
+      "exit_i": 2161,
+      "kind": "trade",
+      "pnl": -7.49353605471969,
+      "reason": "ema",
+      "ret": -0.0749353605471969,
+      "side": 1
+    },
+    {
+      "entry_i": 2175,
+      "exit_i": 2182,
+      "kind": "trade",
+      "pnl": 11.174419263021495,
+      "reason": "ema",
+      "ret": 0.11174419263021494,
+      "side": -1
+    },
+    {
+      "entry_i": 2204,
+      "exit_i": 2207,
+      "kind": "trade",
+      "pnl": -59.83694836321589,
+      "reason": "ema",
+      "ret": -0.5983694836321589,
+      "side": 1
+    },
+    {
+      "entry_i": 2208,
+      "exit_i": 2219,
+      "kind": "trade",
+      "pnl": -60.423908814872526,
+      "reason": "ema",
+      "ret": -0.6042390881487253,
+      "side": -1
+    },
+    {
+      "entry_i": 2234,
+      "exit_i": 2234,
+      "kind": "trade",
+      "pnl": -7.758877673578398,
+      "reason": "ema",
+      "ret": -0.07758877673578399,
+      "side": -1
+    },
+    {
+      "entry_i": 2235,
+      "exit_i": 2235,
+      "kind": "trade",
+      "pnl": -9.473590113571072,
+      "reason": "ema",
+      "ret": -0.09473590113571073,
+      "side": 1
+    },
+    {
+      "entry_i": 2236,
+      "exit_i": 2237,
+      "kind": "trade",
+      "pnl": -6.767255525520394,
+      "reason": "ema",
+      "ret": -0.06767255525520394,
+      "side": -1
+    },
+    {
+      "entry_i": 2238,
+      "exit_i": 2239,
+      "kind": "trade",
+      "pnl": -10.366413840172568,
+      "reason": "ema",
+      "ret": -0.10366413840172568,
+      "side": 1
+    },
+    {
+      "entry_i": 2241,
+      "exit_i": 2260,
+      "kind": "trade",
+      "pnl": -103.23728754115758,
+      "reason": "ema",
+      "ret": -1.0323728754115757,
+      "side": -1
+    },
+    {
+      "entry_i": 2280,
+      "exit_i": 2282,
+      "kind": "trade",
+      "pnl": -20.085760787149155,
+      "reason": "ema",
+      "ret": -0.20085760787149154,
+      "side": 1
+    },
+    {
+      "entry_i": 2283,
+      "exit_i": 2286,
+      "kind": "trade",
+      "pnl": -23.92701442254647,
+      "reason": "ema",
+      "ret": -0.23927014422546472,
+      "side": -1
+    },
+    {
+      "entry_i": 2287,
+      "exit_i": 2287,
+      "kind": "trade",
+      "pnl": -9.282356620792367,
+      "reason": "ema",
+      "ret": -0.09282356620792367,
+      "side": 1
+    },
+    {
+      "entry_i": 2288,
+      "exit_i": 2291,
+      "kind": "trade",
+      "pnl": -21.27674617740264,
+      "reason": "ema",
+      "ret": -0.2127674617740264,
+      "side": -1
+    },
+    {
+      "entry_i": 2299,
+      "exit_i": 2300,
+      "kind": "trade",
+      "pnl": -13.901921541328742,
+      "reason": "ema",
+      "ret": -0.1390192154132874,
+      "side": 1
+    },
+    {
+      "entry_i": 2301,
+      "exit_i": 2304,
+      "kind": "trade",
+      "pnl": -9.659874265795978,
+      "reason": "ema",
+      "ret": -0.09659874265795979,
+      "side": -1
+    },
+    {
+      "entry_i": 2307,
+      "exit_i": 2309,
+      "kind": "trade",
+      "pnl": -14.301954109223328,
+      "reason": "ema",
+      "ret": -0.14301954109223328,
+      "side": 1
+    },
+    {
+      "entry_i": 2313,
+      "exit_i": 2315,
+      "kind": "trade",
+      "pnl": -17.70358462748019,
+      "reason": "ema",
+      "ret": -0.1770358462748019,
+      "side": 1
+    },
+    {
+      "entry_i": 2316,
+      "exit_i": 2317,
+      "kind": "trade",
+      "pnl": -10.51391329616716,
+      "reason": "ema",
+      "ret": -0.10513913296167161,
+      "side": -1
+    },
+    {
+      "entry_i": 2318,
+      "exit_i": 2322,
+      "kind": "trade",
+      "pnl": -5.368695388055156,
+      "reason": "ema",
+      "ret": -0.05368695388055156,
+      "side": 1
+    },
+    {
+      "entry_i": 2427,
+      "exit_i": 2446,
+      "kind": "trade",
+      "pnl": -77.23972087003419,
+      "reason": "ema",
+      "ret": -0.7723972087003419,
+      "side": -1
+    },
+    {
+      "entry_i": 2457,
+      "exit_i": 2459,
+      "kind": "trade",
+      "pnl": -31.962323782383997,
+      "reason": "ema",
+      "ret": -0.31962323782383995,
+      "side": 1
+    },
+    {
+      "entry_i": 2460,
+      "exit_i": 2463,
+      "kind": "trade",
+      "pnl": -9.629167777729414,
+      "reason": "ema",
+      "ret": -0.09629167777729414,
+      "side": -1
+    },
+    {
+      "entry_i": 2464,
+      "exit_i": 2475,
+      "kind": "trade",
+      "pnl": 18.303989142796567,
+      "reason": "ema",
+      "ret": 0.18303989142796567,
+      "side": 1
+    },
+    {
+      "entry_i": 2607,
+      "exit_i": 2612,
+      "kind": "trade",
+      "pnl": -28.166922850983525,
+      "reason": "ema",
+      "ret": -0.2816692285098352,
+      "side": 1
+    },
+    {
+      "entry_i": 2622,
+      "exit_i": 2635,
+      "kind": "trade",
+      "pnl": -67.08664506882839,
+      "reason": "ema",
+      "ret": -0.6708664506882839,
+      "side": -1
+    },
+    {
+      "entry_i": 2714,
+      "exit_i": 2721,
+      "kind": "trade",
+      "pnl": -26.842768307749555,
+      "reason": "ema",
+      "ret": -0.26842768307749554,
+      "side": -1
+    },
+    {
+      "entry_i": 2811,
+      "exit_i": 2811,
+      "kind": "trade",
+      "pnl": -8.925278608597493,
+      "reason": "ema",
+      "ret": -0.08925278608597494,
+      "side": 1
+    },
+    {
+      "entry_i": 2812,
+      "exit_i": 2812,
+      "kind": "trade",
+      "pnl": -7.295197813937751,
+      "reason": "ema",
+      "ret": -0.07295197813937751,
+      "side": -1
+    },
+    {
+      "entry_i": 2813,
+      "exit_i": 2821,
+      "kind": "trade",
+      "pnl": 27.753075547756612,
+      "reason": "ema",
+      "ret": 0.2775307554775661,
+      "side": 1
+    },
+    {
+      "entry_i": 2826,
+      "exit_i": 2826,
+      "kind": "trade",
+      "pnl": -8.937963833374022,
+      "reason": "ema",
+      "ret": -0.08937963833374021,
+      "side": 1
+    },
+    {
+      "entry_i": 2827,
+      "exit_i": 2832,
+      "kind": "trade",
+      "pnl": -20.62574508224194,
+      "reason": "ema",
+      "ret": -0.20625745082241942,
+      "side": -1
+    },
+    {
+      "entry_i": 2909,
+      "exit_i": 2909,
+      "kind": "trade",
+      "pnl": -8.905445379491052,
+      "reason": "ema",
+      "ret": -0.08905445379491052,
+      "side": 1
+    },
+    {
+      "entry_i": 2910,
+      "exit_i": 2927,
+      "kind": "trade",
+      "pnl": -43.185739635079,
+      "reason": "ema",
+      "ret": -0.43185739635079,
+      "side": -1
+    },
+    {
+      "entry_i": 2936,
+      "exit_i": 2949,
+      "kind": "trade",
+      "pnl": 11.876183822795245,
+      "reason": "ema",
+      "ret": 0.11876183822795246,
+      "side": 1
+    },
+    {
+      "entry_i": 3002,
+      "exit_i": 3002,
+      "kind": "trade",
+      "pnl": -8.861211089894137,
+      "reason": "ema",
+      "ret": -0.08861211089894137,
+      "side": 1
+    },
+    {
+      "entry_i": 3003,
+      "exit_i": 3012,
+      "kind": "trade",
+      "pnl": -37.03001838508451,
+      "reason": "ema",
+      "ret": -0.3703001838508451,
+      "side": -1
+    },
+    {
+      "entry_i": 3014,
+      "exit_i": 3016,
+      "kind": "trade",
+      "pnl": -14.133919900244175,
+      "reason": "ema",
+      "ret": -0.14133919900244174,
+      "side": 1
+    },
+    {
+      "entry_i": 3017,
+      "exit_i": 3017,
+      "kind": "trade",
+      "pnl": -7.196781509549304,
+      "reason": "ema",
+      "ret": -0.07196781509549303,
+      "side": -1
+    },
+    {
+      "entry_i": 3018,
+      "exit_i": 3023,
+      "kind": "trade",
+      "pnl": -10.232716100000715,
+      "reason": "ema",
+      "ret": -0.10232716100000716,
+      "side": 1
+    },
+    {
+      "entry_i": 3040,
+      "exit_i": 3048,
+      "kind": "trade",
+      "pnl": 1.3261220509093579,
+      "reason": "ema",
+      "ret": 0.013261220509093579,
+      "side": -1
+    },
+    {
+      "entry_i": 3081,
+      "exit_i": 3083,
+      "kind": "trade",
+      "pnl": 0.06254511658628248,
+      "reason": "ema",
+      "ret": 0.0006254511658628247,
+      "side": 1
+    },
+    {
+      "entry_i": 3085,
+      "exit_i": 3087,
+      "kind": "trade",
+      "pnl": -15.091223745525884,
+      "reason": "ema",
+      "ret": -0.15091223745525884,
+      "side": 1
+    },
+    {
+      "entry_i": 3118,
+      "exit_i": 3118,
+      "kind": "trade",
+      "pnl": -8.760943179371019,
+      "reason": "ema",
+      "ret": -0.08760943179371018,
+      "side": 1
+    },
+    {
+      "entry_i": 3119,
+      "exit_i": 3139,
+      "kind": "trade",
+      "pnl": -55.49981001954351,
+      "reason": "ema",
+      "ret": -0.554998100195435,
+      "side": -1
+    },
+    {
+      "entry_i": 3197,
+      "exit_i": 3199,
+      "kind": "trade",
+      "pnl": 12.479997248331957,
+      "reason": "ema",
+      "ret": 0.12479997248331957,
+      "side": -1
+    },
+    {
+      "entry_i": 3268,
+      "exit_i": 3273,
+      "kind": "trade",
+      "pnl": -17.410359985380904,
+      "reason": "ema",
+      "ret": -0.17410359985380905,
+      "side": -1
+    },
+    {
+      "entry_i": 3373,
+      "exit_i": 3381,
+      "kind": "trade",
+      "pnl": 16.73955453324639,
+      "reason": "ema",
+      "ret": 0.1673955453324639,
+      "side": -1
+    },
+    {
+      "entry_i": 3388,
+      "exit_i": 3390,
+      "kind": "trade",
+      "pnl": 5.91085800029532,
+      "reason": "ema",
+      "ret": 0.05910858000295321,
+      "side": -1
+    },
+    {
+      "entry_i": 3391,
+      "exit_i": 3395,
+      "kind": "trade",
+      "pnl": 5.226750891034026,
+      "reason": "ema",
+      "ret": 0.05226750891034026,
+      "side": 1
+    },
+    {
+      "entry_i": 3455,
+      "exit_i": 3464,
+      "kind": "trade",
+      "pnl": 8.009415366622102,
+      "reason": "ema",
+      "ret": 0.08009415366622102,
+      "side": 1
+    },
+    {
+      "entry_i": 3483,
+      "exit_i": 3486,
+      "kind": "trade",
+      "pnl": -34.770068623604004,
+      "reason": "ema",
+      "ret": -0.34770068623604006,
+      "side": 1
+    },
+    {
+      "entry_i": 3487,
+      "exit_i": 3500,
+      "kind": "trade",
+      "pnl": -39.00551150072349,
+      "reason": "ema",
+      "ret": -0.39005511500723494,
+      "side": -1
+    },
+    {
+      "entry_i": 3584,
+      "exit_i": 3587,
+      "kind": "trade",
+      "pnl": -23.25070036103788,
+      "reason": "ema",
+      "ret": -0.23250700361037877,
+      "side": 1
+    },
+    {
+      "entry_i": 3676,
+      "exit_i": 3683,
+      "kind": "trade",
+      "pnl": -6.441691989024999,
+      "reason": "ema",
+      "ret": -0.06441691989024999,
+      "side": -1
+    },
+    {
+      "entry_i": 3707,
+      "exit_i": 3720,
+      "kind": "trade",
+      "pnl": 22.63722394623577,
+      "reason": "ema",
+      "ret": 0.2263722394623577,
+      "side": 1
+    },
+    {
+      "entry_i": 3778,
+      "exit_i": 3779,
+      "kind": "trade",
+      "pnl": -2.113098515959091,
+      "reason": "ema",
+      "ret": -0.02113098515959091,
+      "side": -1
+    },
+    {
+      "entry_i": 3792,
+      "exit_i": 3806,
+      "kind": "trade",
+      "pnl": -11.180256981103941,
+      "reason": "ema",
+      "ret": -0.1118025698110394,
+      "side": -1
+    },
+    {
+      "entry_i": 3861,
+      "exit_i": 3862,
+      "kind": "trade",
+      "pnl": -12.163674194368156,
+      "reason": "ema",
+      "ret": -0.12163674194368157,
+      "side": 1
+    },
+    {
+      "entry_i": 3864,
+      "exit_i": 3878,
+      "kind": "trade",
+      "pnl": -28.503848545061395,
+      "reason": "ema",
+      "ret": -0.28503848545061394,
+      "side": -1
+    },
+    {
+      "entry_i": 3914,
+      "exit_i": 3916,
+      "kind": "trade",
+      "pnl": 4.989501210751296,
+      "reason": "ema",
+      "ret": 0.04989501210751296,
+      "side": -1
+    },
+    {
+      "entry_i": 3917,
+      "exit_i": 3928,
+      "kind": "trade",
+      "pnl": -44.98741929366766,
+      "reason": "ema",
+      "ret": -0.4498741929366766,
+      "side": 1
+    },
+    {
+      "entry_i": 3948,
+      "exit_i": 3960,
+      "kind": "trade",
+      "pnl": -6.561237122335244,
+      "reason": "ema",
+      "ret": -0.06561237122335244,
+      "side": -1
+    },
+    {
+      "entry_i": 3964,
+      "exit_i": 3977,
+      "kind": "trade",
+      "pnl": -15.766877266819762,
+      "reason": "ema",
+      "ret": -0.15766877266819762,
+      "side": -1
+    },
+    {
+      "entry_i": 3980,
+      "exit_i": 3984,
+      "kind": "trade",
+      "pnl": -13.309403764644268,
+      "reason": "ema",
+      "ret": -0.13309403764644268,
+      "side": 1
+    },
+    {
+      "entry_i": 4058,
+      "exit_i": 4058,
+      "kind": "trade",
+      "pnl": -8.492851823776958,
+      "reason": "ema",
+      "ret": -0.08492851823776958,
+      "side": 1
+    },
+    {
+      "entry_i": 4059,
+      "exit_i": 4059,
+      "kind": "trade",
+      "pnl": -6.941747902326378,
+      "reason": "ema",
+      "ret": -0.06941747902326378,
+      "side": -1
+    },
+    {
+      "entry_i": 4061,
+      "exit_i": 4064,
+      "kind": "trade",
+      "pnl": -7.931746982050781,
+      "reason": "ema",
+      "ret": -0.0793174698205078,
+      "side": -1
+    },
+    {
+      "entry_i": 4067,
+      "exit_i": 4070,
+      "kind": "trade",
+      "pnl": -12.519638122454086,
+      "reason": "ema",
+      "ret": -0.12519638122454085,
+      "side": 1
+    },
+    {
+      "entry_i": 4071,
+      "exit_i": 4072,
+      "kind": "trade",
+      "pnl": -6.814173997266267,
+      "reason": "ema",
+      "ret": -0.06814173997266267,
+      "side": -1
+    },
+    {
+      "entry_i": 4102,
+      "exit_i": 4103,
+      "kind": "trade",
+      "pnl": -20.31196438716954,
+      "reason": "ema",
+      "ret": -0.20311964387169537,
+      "side": 1
+    },
+    {
+      "entry_i": 4121,
+      "exit_i": 4134,
+      "kind": "trade",
+      "pnl": -38.48189717683816,
+      "reason": "ema",
+      "ret": -0.3848189717683816,
+      "side": -1
+    },
+    {
+      "entry_i": 4214,
+      "exit_i": 4275,
+      "kind": "trade",
+      "pnl": -222.7292435731618,
+      "reason": "ema",
+      "ret": -2.227292435731618,
+      "side": -1
+    },
+    {
+      "entry_i": 4298,
+      "exit_i": 4320,
+      "kind": "trade",
+      "pnl": -458.59110396457737,
+      "reason": "ema",
+      "ret": -4.585911039645774,
+      "side": -1
+    },
+    {
+      "entry_i": 4382,
+      "exit_i": 4388,
+      "kind": "trade",
+      "pnl": 4.859418092522372,
+      "reason": "ema",
+      "ret": 0.04859418092522372,
+      "side": 1
+    },
+    {
+      "entry_i": 4539,
+      "exit_i": 4550,
+      "kind": "trade",
+      "pnl": 661.0521213702868,
+      "reason": "ema",
+      "ret": 6.610521213702869,
+      "side": 1
+    },
+    {
+      "entry_i": 4551,
+      "exit_i": 4551,
+      "kind": "trade",
+      "pnl": -6.844174044654558,
+      "reason": "ema",
+      "ret": -0.06844174044654558,
+      "side": -1
+    },
+    {
+      "entry_i": 4552,
+      "exit_i": 4552,
+      "kind": "trade",
+      "pnl": -8.356736926759421,
+      "reason": "ema",
+      "ret": -0.08356736926759421,
+      "side": 1
+    },
+    {
+      "entry_i": 4555,
+      "exit_i": 4560,
+      "kind": "trade",
+      "pnl": 26.757422917515996,
+      "reason": "ema",
+      "ret": 0.26757422917515994,
+      "side": 1
+    },
+    {
+      "entry_i": 4568,
+      "exit_i": 4577,
+      "kind": "trade",
+      "pnl": -205.35359502004624,
+      "reason": "ema",
+      "ret": -2.0535359502004624,
+      "side": -1
+    },
+    {
+      "entry_i": 4672,
+      "exit_i": 4680,
+      "kind": "trade",
+      "pnl": 89.15285959300549,
+      "reason": "ema",
+      "ret": 0.8915285959300548,
+      "side": 1
+    },
+    {
+      "entry_i": 4732,
+      "exit_i": 4741,
+      "kind": "trade",
+      "pnl": 68.48673415573579,
+      "reason": "ema",
+      "ret": 0.6848673415573578,
+      "side": 1
+    },
+    {
+      "entry_i": 4830,
+      "exit_i": 4839,
+      "kind": "trade",
+      "pnl": 3.9290053804890372,
+      "reason": "ema",
+      "ret": 0.039290053804890375,
+      "side": -1
+    },
+    {
+      "entry_i": 4880,
+      "exit_i": 4884,
+      "kind": "trade",
+      "pnl": 6.88636147554481,
+      "reason": "ema",
+      "ret": 0.0688636147554481,
+      "side": -1
+    },
+    {
+      "entry_i": 4910,
+      "exit_i": 4918,
+      "kind": "trade",
+      "pnl": 4.850408532222376,
+      "reason": "ema",
+      "ret": 0.048504085322223764,
+      "side": 1
+    },
+    {
+      "entry_i": 4936,
+      "exit_i": 4949,
+      "kind": "trade",
+      "pnl": -52.78636498529259,
+      "reason": "ema",
+      "ret": -0.5278636498529259,
+      "side": -1
+    },
+    {
+      "entry_i": 5022,
+      "exit_i": 5029,
+      "kind": "trade",
+      "pnl": -9.936226355799597,
+      "reason": "ema",
+      "ret": -0.09936226355799598,
+      "side": -1
+    },
+    {
+      "entry_i": 5030,
+      "exit_i": 5030,
+      "kind": "trade",
+      "pnl": -8.27273398254928,
+      "reason": "ema",
+      "ret": -0.0827273398254928,
+      "side": 1
+    },
+    {
+      "entry_i": 5042,
+      "exit_i": 5042,
+      "kind": "trade",
+      "pnl": -8.263634430147313,
+      "reason": "ema",
+      "ret": -0.08263634430147314,
+      "side": 1
+    },
+    {
+      "entry_i": 5044,
+      "exit_i": 5051,
+      "kind": "trade",
+      "pnl": -8.36386420698613,
+      "reason": "ema",
+      "ret": -0.08363864206986131,
+      "side": -1
+    },
+    {
+      "entry_i": 5066,
+      "exit_i": 5073,
+      "kind": "trade",
+      "pnl": -86.26870492485754,
+      "reason": "ema",
+      "ret": -0.8626870492485755,
+      "side": 1
+    },
+    {
+      "entry_i": 5103,
+      "exit_i": 5111,
+      "kind": "trade",
+      "pnl": 15.432884640115734,
+      "reason": "ema",
+      "ret": 0.15432884640115735,
+      "side": -1
+    },
+    {
+      "entry_i": 5115,
+      "exit_i": 5117,
+      "kind": "trade",
+      "pnl": 7.0738964624866405,
+      "reason": "ema",
+      "ret": 0.07073896462486641,
+      "side": -1
+    },
+    {
+      "entry_i": 5118,
+      "exit_i": 5118,
+      "kind": "trade",
+      "pnl": -8.175210486638637,
+      "reason": "ema",
+      "ret": -0.08175210486638637,
+      "side": 1
+    },
+    {
+      "entry_i": 5123,
+      "exit_i": 5124,
+      "kind": "trade",
+      "pnl": -13.452054923734485,
+      "reason": "ema",
+      "ret": -0.13452054923734486,
+      "side": -1
+    },
+    {
+      "entry_i": 5125,
+      "exit_i": 5125,
+      "kind": "trade",
+      "pnl": -8.1514216841275,
+      "reason": "ema",
+      "ret": -0.08151421684127501,
+      "side": 1
+    },
+    {
+      "entry_i": 5126,
+      "exit_i": 5131,
+      "kind": "trade",
+      "pnl": -30.48735886707568,
+      "reason": "ema",
+      "ret": -0.3048735886707568,
+      "side": -1
+    },
+    {
+      "entry_i": 5146,
+      "exit_i": 5149,
+      "kind": "trade",
+      "pnl": -18.844070337374127,
+      "reason": "ema",
+      "ret": -0.18844070337374128,
+      "side": 1
+    },
+    {
+      "entry_i": 5151,
+      "exit_i": 5153,
+      "kind": "trade",
+      "pnl": -8.0456485224522,
+      "reason": "ema",
+      "ret": -0.080456485224522,
+      "side": -1
+    },
+    {
+      "entry_i": 5170,
+      "exit_i": 5173,
+      "kind": "trade",
+      "pnl": 5.6156204109279235,
+      "reason": "ema",
+      "ret": 0.05615620410927924,
+      "side": -1
+    },
+    {
+      "entry_i": 5174,
+      "exit_i": 5175,
+      "kind": "trade",
+      "pnl": -11.998534921222763,
+      "reason": "ema",
+      "ret": -0.11998534921222764,
+      "side": 1
+    },
+    {
+      "entry_i": 5183,
+      "exit_i": 5204,
+      "kind": "trade",
+      "pnl": 25.94429125729349,
+      "reason": "ema",
+      "ret": 0.2594429125729349,
+      "side": 1
+    },
+    {
+      "entry_i": 5210,
+      "exit_i": 5217,
+      "kind": "trade",
+      "pnl": -15.19305456572693,
+      "reason": "ema",
+      "ret": -0.1519305456572693,
+      "side": 1
+    },
+    {
+      "entry_i": 5259,
+      "exit_i": 5269,
+      "kind": "trade",
+      "pnl": 32.124745325995974,
+      "reason": "ema",
+      "ret": 0.32124745325995974,
+      "side": 1
+    },
+    {
+      "entry_i": 5324,
+      "exit_i": 5330,
+      "kind": "trade",
+      "pnl": -12.933354737214305,
+      "reason": "ema",
+      "ret": -0.12933354737214303,
+      "side": -1
+    },
+    {
+      "entry_i": 5404,
+      "exit_i": 5409,
+      "kind": "trade",
+      "pnl": -13.740328826351076,
+      "reason": "ema",
+      "ret": -0.13740328826351075,
+      "side": -1
+    },
+    {
+      "entry_i": 5410,
+      "exit_i": 5410,
+      "kind": "trade",
+      "pnl": -8.090144720962156,
+      "reason": "ema",
+      "ret": -0.08090144720962156,
+      "side": 1
+    },
+    {
+      "entry_i": 5411,
+      "exit_i": 5413,
+      "kind": "trade",
+      "pnl": -12.00213745885693,
+      "reason": "ema",
+      "ret": -0.12002137458856932,
+      "side": -1
+    },
+    {
+      "entry_i": 5504,
+      "exit_i": 5510,
+      "kind": "trade",
+      "pnl": -20.537149372146523,
+      "reason": "ema",
+      "ret": -0.2053714937214652,
+      "side": 1
+    },
+    {
+      "entry_i": 5511,
+      "exit_i": 5533,
+      "kind": "trade",
+      "pnl": -128.3833398600322,
+      "reason": "ema",
+      "ret": -1.283833398600322,
+      "side": -1
+    },
+    {
+      "entry_i": 5559,
+      "exit_i": 5561,
+      "kind": "trade",
+      "pnl": 10.239908849799384,
+      "reason": "ema",
+      "ret": 0.10239908849799385,
+      "side": 1
+    },
+    {
+      "entry_i": 5563,
+      "exit_i": 5568,
+      "kind": "trade",
+      "pnl": 9.057514914755515,
+      "reason": "ema",
+      "ret": 0.09057514914755516,
+      "side": 1
+    },
+    {
+      "entry_i": 5608,
+      "exit_i": 5608,
+      "kind": "trade",
+      "pnl": -6.485120720767615,
+      "reason": "ema",
+      "ret": -0.06485120720767615,
+      "side": -1
+    },
+    {
+      "entry_i": 5609,
+      "exit_i": 5617,
+      "kind": "trade",
+      "pnl": 13.332950531446492,
+      "reason": "ema",
+      "ret": 0.1333295053144649,
+      "side": 1
+    },
+    {
+      "entry_i": 5786,
+      "exit_i": 5789,
+      "kind": "trade",
+      "pnl": 3.212446837775095,
+      "reason": "ema",
+      "ret": 0.032124468377750945,
+      "side": -1
+    },
+    {
+      "entry_i": 5790,
+      "exit_i": 5803,
+      "kind": "trade",
+      "pnl": 4.858960032929661,
+      "reason": "ema",
+      "ret": 0.048589600329296614,
+      "side": 1
+    },
+    {
+      "entry_i": 5884,
+      "exit_i": 5888,
+      "kind": "trade",
+      "pnl": -2.0696175309423213,
+      "reason": "ema",
+      "ret": -0.020696175309423213,
+      "side": 1
+    },
+    {
+      "entry_i": 5944,
+      "exit_i": 5951,
+      "kind": "trade",
+      "pnl": -34.48665083729764,
+      "reason": "ema",
+      "ret": -0.3448665083729764,
+      "side": -1
+    },
+    {
+      "entry_i": 6002,
+      "exit_i": 6010,
+      "kind": "trade",
+      "pnl": -8.571303506133557,
+      "reason": "ema",
+      "ret": -0.08571303506133557,
+      "side": 1
+    },
+    {
+      "entry_i": 6043,
+      "exit_i": 6061,
+      "kind": "trade",
+      "pnl": -21.15426038092304,
+      "reason": "ema",
+      "ret": -0.21154260380923043,
+      "side": 1
+    },
+    {
+      "entry_i": 6092,
+      "exit_i": 6120,
+      "kind": "trade",
+      "pnl": -210.05880591971643,
+      "reason": "ema",
+      "ret": -2.100588059197164,
+      "side": -1
+    },
+    {
+      "entry_i": 6218,
+      "exit_i": 6218,
+      "kind": "trade",
+      "pnl": -7.637916908297479,
+      "reason": "ema",
+      "ret": -0.07637916908297479,
+      "side": 1
+    },
+    {
+      "entry_i": 6219,
+      "exit_i": 6232,
+      "kind": "trade",
+      "pnl": -48.680111283220604,
+      "reason": "ema",
+      "ret": -0.48680111283220606,
+      "side": -1
+    },
+    {
+      "entry_i": 6244,
+      "exit_i": 6256,
+      "kind": "trade",
+      "pnl": 27.017437886576275,
+      "reason": "ema",
+      "ret": 0.27017437886576273,
+      "side": 1
+    },
+    {
+      "entry_i": 6268,
+      "exit_i": 6268,
+      "kind": "trade",
+      "pnl": -6.223457845006299,
+      "reason": "ema",
+      "ret": -0.062234578450063,
+      "side": -1
+    },
+    {
+      "entry_i": 6270,
+      "exit_i": 6285,
+      "kind": "trade",
+      "pnl": -39.853967293114955,
+      "reason": "ema",
+      "ret": -0.39853967293114956,
+      "side": -1
+    },
+    {
+      "entry_i": 6471,
+      "exit_i": 6479,
+      "kind": "trade",
+      "pnl": -6.157913728239915,
+      "reason": "ema",
+      "ret": -0.06157913728239915,
+      "side": -1
+    },
+    {
+      "entry_i": 6517,
+      "exit_i": 6530,
+      "kind": "trade",
+      "pnl": 2.9320682239643996,
+      "reason": "ema",
+      "ret": 0.029320682239643996,
+      "side": -1
+    },
+    {
+      "entry_i": 6554,
+      "exit_i": 6558,
+      "kind": "trade",
+      "pnl": -4.014493722185998,
+      "reason": "ema",
+      "ret": -0.04014493722185998,
+      "side": -1
+    },
+    {
+      "entry_i": 6559,
+      "exit_i": 6562,
+      "kind": "trade",
+      "pnl": -3.2820512475890746,
+      "reason": "ema",
+      "ret": -0.03282051247589075,
+      "side": 1
+    },
+    {
+      "entry_i": 6610,
+      "exit_i": 6610,
+      "kind": "trade",
+      "pnl": -6.1725154638360165,
+      "reason": "ema",
+      "ret": -0.06172515463836016,
+      "side": -1
+    },
+    {
+      "entry_i": 6683,
+      "exit_i": 6696,
+      "kind": "trade",
+      "pnl": 30.22787904162083,
+      "reason": "ema",
+      "ret": 0.3022787904162083,
+      "side": 1
+    },
+    {
+      "entry_i": 6760,
+      "exit_i": 6760,
+      "kind": "trade",
+      "pnl": -6.194166373601612,
+      "reason": "ema",
+      "ret": -0.06194166373601612,
+      "side": -1
+    },
+    {
+      "entry_i": 6761,
+      "exit_i": 6763,
+      "kind": "trade",
+      "pnl": -11.251200765029203,
+      "reason": "ema",
+      "ret": -0.11251200765029204,
+      "side": 1
+    },
+    {
+      "entry_i": 6764,
+      "exit_i": 6764,
+      "kind": "trade",
+      "pnl": -6.178464758095336,
+      "reason": "ema",
+      "ret": -0.06178464758095336,
+      "side": -1
+    },
+    {
+      "entry_i": 6765,
+      "exit_i": 6765,
+      "kind": "trade",
+      "pnl": -7.543905847190567,
+      "reason": "ema",
+      "ret": -0.07543905847190567,
+      "side": 1
+    }
+  ],
+  "timeframe": "15m"
+}

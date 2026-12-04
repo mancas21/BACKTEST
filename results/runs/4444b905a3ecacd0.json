@@ -1,0 +1,245 @@
+{
+  "cmd": "python code/vrun.py run --strategy cbpack --tf 1h --symbol XRPUSDT --params '{\"fee_bps\": 5.0, \"slippage_bps\": 0.5}'",
+  "core": {
+    "engine_sha256": "055b584de9aa23c2695934cc50ac0b612f9b374b0c1fa19600072a4fef4e1fde",
+    "engine_version": "cbpack-1",
+    "inputs": [
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1h_taker\\XRPUSDT_1h.csv",
+        "58db23869650e1a39b2eb826c72a88a92e18f060553c93e6798125aa7aea2431",
+        17520
+      ],
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\XRPUSDT_funding.json",
+        "915d897a14ef9cc037bbd0608d26ed5f799ac790fc566230a2614b30edd448a7",
+        7444
+      ]
+    ],
+    "params": {
+      "fee_bps": 5.0,
+      "slippage_bps": 0.5
+    },
+    "strategy": "cbpack"
+  },
+  "created_utc": "2026-10-25T14:56:36+00:00",
+  "inputs": [
+    {
+      "bars": 17520,
+      "end": "2026-10-14 21:00:00+00:00",
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1h_taker\\XRPUSDT_1h.csv",
+      "sha256": "58db23869650e1a39b2eb826c72a88a92e18f060553c93e6798125aa7aea2431",
+      "start": "2024-10-14 22:00:00+00:00"
+    },
+    {
+      "bars": 7444,
+      "end": "2026-10-22 08:00:00.003000+00:00",
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\XRPUSDT_funding.json",
+      "sha256": "915d897a14ef9cc037bbd0608d26ed5f799ac790fc566230a2614b30edd448a7",
+      "start": "2020-01-06 08:00:00+00:00"
+    }
+  ],
+  "metrics": {
+    "bars": 17520,
+    "best_net_id": "S02",
+    "best_net_pct": 197.11501941071538,
+    "best_pf": 1.8479848647576422,
+    "best_pf_id": "S10",
+    "bh_return_pct": 142.8285402257008,
+    "cost_bp_roundtrip": 11.0,
+    "fee_bps_per_side": 5.0,
+    "funding_attached": true,
+    "n_net_positive": 3,
+    "n_ok": 9,
+    "n_pf_gt_1p2_n30": 2,
+    "n_skipped": 1,
+    "n_strategies": 10,
+    "slippage_bps_per_side": 0.5
+  },
+  "params": {
+    "fee_bps": 5.0,
+    "slippage_bps": 0.5
+  },
+  "provenance": {
+    "adapter": "cbpack",
+    "costs": {
+      "fee_bps": 5.0,
+      "slippage_bps": 0.5
+    },
+    "engine_files": [
+      "cbpack_engine.py"
+    ],
+    "engine_sha256": "055b584de9aa23c2695934cc50ac0b612f9b374b0c1fa19600072a4fef4e1fde",
+    "engine_version": "cbpack-1",
+    "flow": "taker_buy_base",
+    "harness_sha256": "3538ae5f5a01ccce685b055b064a5e259f433a00f766bd63fb740f9da8b60da6",
+    "mode": "full",
+    "source_file": "Downloads/strategy_pack.py"
+  },
+  "run_id": "4444b905a3ecacd0",
+  "schema": "bt-artifact/1",
+  "strategy": "cbpack",
+  "symbol": "XRPUSDT",
+  "tables": [
+    {
+      "PF": 0.9601795201551651,
+      "buy_hold_%": 142.8285402257008,
+      "excess_%": -149.68872473496825,
+      "exp_R": -0.015762493277004037,
+      "exposure_%": 17.899543378995432,
+      "gross_%": 11.739614106663,
+      "id": "S01",
+      "maxDD_%": -22.403158947530077,
+      "name": "Taker-Flow Drift Bands",
+      "net_%": -6.860184509267453,
+      "sharpe": -0.13532192846191168,
+      "status": "ok",
+      "trades": 274.0,
+      "win_%": 35.4014598540146
+    },
+    {
+      "PF": 1.6498670489768388,
+      "buy_hold_%": 142.8285402257008,
+      "excess_%": 54.28647918501457,
+      "exp_R": 0.6116052998589123,
+      "exposure_%": 34.8458904109589,
+      "gross_%": 222.95947202647432,
+      "id": "S02",
+      "maxDD_%": -26.483933314298923,
+      "name": "Donchian + Flow Breakout",
+      "net_%": 197.11501941071538,
+      "sharpe": 1.7385939648243627,
+      "status": "ok",
+      "trades": 223.0,
+      "win_%": 27.802690582959645
+    },
+    {
+      "PF": 1.1832391557465884,
+      "buy_hold_%": 142.8285402257008,
+      "excess_%": -115.7035887003044,
+      "exp_R": 0.1349064096247908,
+      "exposure_%": 11.695205479452055,
+      "gross_%": 46.476926304629636,
+      "id": "S03",
+      "maxDD_%": -11.995364667322805,
+      "name": "Squeeze Release",
+      "net_%": 27.1249515253964,
+      "sharpe": 0.941931465419454,
+      "status": "ok",
+      "trades": 193.0,
+      "win_%": 41.968911917098445
+    },
+    {
+      "PF": 0.6463886055364944,
+      "buy_hold_%": 142.8285402257008,
+      "excess_%": -173.4595374748708,
+      "exp_R": -0.2044046433190986,
+      "exposure_%": 17.62557077625571,
+      "gross_%": -25.26336147236811,
+      "id": "S04",
+      "maxDD_%": -34.019695493456126,
+      "name": "VWAP Fade (range regime only)",
+      "net_%": -30.630997249170033,
+      "sharpe": -1.8405816049158839,
+      "status": "ok",
+      "trades": 174.0,
+      "win_%": 38.50574712643678
+    },
+    {
+      "PF": 0.8516930188690564,
+      "buy_hold_%": 142.8285402257008,
+      "excess_%": -164.1951689820433,
+      "exp_R": -0.03910310190220698,
+      "exposure_%": 15.0513698630137,
+      "gross_%": 8.692922431604302,
+      "id": "S05",
+      "maxDD_%": -26.41137563981286,
+      "name": "HTF Trend Pullback (RSI-2)",
+      "net_%": -21.366628756342486,
+      "sharpe": -0.9593693520047648,
+      "status": "ok",
+      "trades": 581.0,
+      "win_%": 58.69191049913941
+    },
+    {
+      "PF": 0.9193160465666969,
+      "buy_hold_%": 142.8285402257008,
+      "excess_%": -163.50797450166888,
+      "exp_R": -0.03825112261692349,
+      "exposure_%": 12.585616438356166,
+      "gross_%": 18.39432375640629,
+      "id": "S06",
+      "maxDD_%": -35.492274425771065,
+      "name": "Session Range Breakout (UTC)",
+      "net_%": -20.6794342759681,
+      "sharpe": -0.5645457846995006,
+      "status": "ok",
+      "trades": 523.0,
+      "win_%": 39.961759082217974
+    },
+    {
+      "PF": 0.5316640728402858,
+      "buy_hold_%": 142.8285402257008,
+      "excess_%": -157.26768975465157,
+      "exp_R": -0.36311568594565413,
+      "exposure_%": 7.374429223744292,
+      "gross_%": -12.665270845552767,
+      "id": "S07",
+      "maxDD_%": -15.829790575814616,
+      "name": "Funding Extreme Fade",
+      "net_%": -14.439149528950768,
+      "sharpe": -1.297147815229027,
+      "status": "ok",
+      "trades": 42.0,
+      "win_%": 23.809523809523807
+    },
+    {
+      "PF": NaN,
+      "buy_hold_%": NaN,
+      "excess_%": NaN,
+      "exp_R": NaN,
+      "exposure_%": NaN,
+      "gross_%": NaN,
+      "id": "S08",
+      "maxDD_%": NaN,
+      "name": "OI / Price Regime",
+      "net_%": NaN,
+      "sharpe": NaN,
+      "status": "SKIPPED: S08 needs an open_interest column (use attach_oi)",
+      "trades": NaN,
+      "win_%": NaN
+    },
+    {
+      "PF": 0.7509681856506903,
+      "buy_hold_%": 142.8285402257008,
+      "excess_%": -173.8009005050385,
+      "exp_R": -0.16347857422927398,
+      "exposure_%": 9.634703196347031,
+      "gross_%": -15.118615441211183,
+      "id": "S09",
+      "maxDD_%": -34.799329278630175,
+      "name": "Liquidity Sweep Reversal",
+      "net_%": -30.972360279337696,
+      "sharpe": -1.2813257841419998,
+      "status": "ok",
+      "trades": 215.0,
+      "win_%": 33.48837209302326
+    },
+    {
+      "PF": 1.8479848647576422,
+      "buy_hold_%": 142.8285402257008,
+      "excess_%": 47.07564849830517,
+      "exp_R": 0.9354575120037716,
+      "exposure_%": 71.3755707762557,
+      "gross_%": 205.0844584801764,
+      "id": "S10",
+      "maxDD_%": -20.162324916319186,
+      "name": "Vol-Targeted Time-Series Momentum",
+      "net_%": 189.90418872400596,
+      "sharpe": 1.7525782469032336,
+      "status": "ok",
+      "trades": 168.0,
+      "win_%": 30.952380952380953
+    }
+  ],
+  "timeframe": "1h"
+}

@@ -1,0 +1,100 @@
+{
+  "cmd": "python code/vrun.py run --strategy p100screen --tf 1h --symbol BTCUSDT --params '{\"id\": 25, \"segment\": \"OOS\"}' --cut-ts 2026-11-12T00:00:00+00:00",
+  "core": {
+    "cut_ts": "2026-11-12T00:00:00+00:00",
+    "engine_sha256": "03564f99df80ff4a69b1e8e9e0db757fef7240c3f9418cf066bb72fe86f4a49a",
+    "engine_version": "p100-screen-1",
+    "inputs": [
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1h\\BTCUSDT_1h.csv",
+        "4637f6fee8629cc2a01be427420af80569dbbdde2ffb405b559fedb29c9d4ee5",
+        62687
+      ]
+    ],
+    "params": {
+      "id": 25,
+      "segment": "OOS"
+    },
+    "strategy": "p100screen"
+  },
+  "created_utc": "2026-11-12T17:21:32+00:00",
+  "inputs": [
+    {
+      "bars": 62687,
+      "cut_ts": "2026-11-12T00:00:00+00:00",
+      "end": "2026-11-02 15:00:00+00:00",
+      "gap_breach": false,
+      "max_gap_bars": 1.0,
+      "missing_bars": 0,
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1h\\BTCUSDT_1h.csv",
+      "sha256": "4637f6fee8629cc2a01be427420af80569dbbdde2ffb405b559fedb29c9d4ee5",
+      "start": "2019-09-08 17:00:00+00:00"
+    }
+  ],
+  "metrics": {
+    "bh_return_pct": -29.09450631106654,
+    "boot_ci_hi": -0.06317933884393298,
+    "boot_ci_lo": -0.2811620784159084,
+    "boot_mean_r": -0.17407582279258849,
+    "boot_n": 2000,
+    "boot_t_stat": -3.2069702196235106,
+    "cost_bp_roundtrip": 11.0,
+    "excess_pct": -1.9784522978289338,
+    "fees_paid_usdt": 1435.7057412167942,
+    "final_equity": 6892.704139110452,
+    "funding_charged": true,
+    "funding_paid_usdt": 26.60925973297395,
+    "gross_loss_usdt": 7433.8972581259695,
+    "gross_profit_usdt": 4353.210656969393,
+    "init_equity": 10000.0,
+    "max_dd_pct": -31.938374343307895,
+    "n_exits_end": 0,
+    "n_exits_reverse": 0,
+    "n_exits_signal": 85,
+    "n_exits_stop": 75,
+    "n_exits_target": 48,
+    "n_exits_time": 0,
+    "n_periods_green": 0,
+    "n_settlements": 7815,
+    "n_signals": 5002,
+    "n_skipped_gap_entries": 0,
+    "n_trades": 208,
+    "net_without_top5_pct": -36.59576009717287,
+    "pack_conventions": false,
+    "period1_pct": -16.627577335076072,
+    "period2_pct": -11.045592019243067,
+    "period3_pct": -7.060626174575169,
+    "pf_without_top5": 0.5077177040996879,
+    "pnl_identity_resid": 2.2737367544323206e-12,
+    "profit_factor": 0.5855892953337379,
+    "return_pct": -31.072958608895473,
+    "segment": "OOS",
+    "strategy_id": 25,
+    "symbol": "BTCUSDT",
+    "timeframe": "1h",
+    "top5_pnl_share": null,
+    "win_rate": 48.07692307692308
+  },
+  "params": {
+    "id": 25,
+    "segment": "OOS"
+  },
+  "provenance": {
+    "adapter": "p100screen",
+    "engine_files": [
+      "p100_screen_engine.py"
+    ],
+    "engine_sha256": "03564f99df80ff4a69b1e8e9e0db757fef7240c3f9418cf066bb72fe86f4a49a",
+    "engine_version": "p100-screen-1",
+    "fill_model": "taker_next_open",
+    "harness_sha256": "4270c4843d0dcae51f4b148a1410785a4f34f0c61be5e1a3e3ef75966e019a01",
+    "note": "the pack's signal, the repo's execution (next open, stop first, gap fills at the open, 11 bps RT per leg, funding at the real settlements); the accounting invariant is asserted inside the artifact",
+    "signal_source": "code/prompts100/backtest100_strategies.py (verbatim)"
+  },
+  "run_id": "1fcd46224e0a96b3",
+  "schema": "bt-artifact/1",
+  "strategy": "p100screen",
+  "symbol": "BTCUSDT",
+  "tables": [],
+  "timeframe": "1h"
+}

@@ -1,0 +1,135 @@
+{
+  "cmd": "python code/vrun.py run --strategy pack50b --tf 1h --symbol SUIUSDT --params '{\"strat\": 30}' --cut-ts 2026-11-19T00:00:00+00:00",
+  "core": {
+    "cut_ts": "2026-11-19T00:00:00+00:00",
+    "engine_sha256": "8bacb68efc463c9769f4730a189f15b544c8e61e8a1959c577744797a98b2e3b",
+    "engine_version": "pack50b-1",
+    "inputs": [
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1h_taker\\SUIUSDT_1h.csv",
+        "8c961e21d12a2060d1da1e8792b24691fb385f20ba7a8c12df6fc3af9c35b81a",
+        17803
+      ],
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\SUIUSDT_funding.json",
+        "eddf38ce8ebfadd9e72069a1817bf5b83931a429bf7ed8e0ebfb3b53b738d699",
+        3872
+      ]
+    ],
+    "params": {
+      "strat": 30
+    },
+    "strategy": "pack50b"
+  },
+  "created_utc": "2026-11-19T18:51:23+00:00",
+  "inputs": [
+    {
+      "bars": 17803,
+      "cut_ts": "2026-11-19T00:00:00+00:00",
+      "end": "2026-10-26 16:00:00+00:00",
+      "gap_breach": false,
+      "max_gap_bars": 1.0,
+      "missing_bars": 0,
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1h_taker\\SUIUSDT_1h.csv",
+      "sha256": "8c961e21d12a2060d1da1e8792b24691fb385f20ba7a8c12df6fc3af9c35b81a",
+      "start": "2024-10-14 22:00:00+00:00"
+    },
+    {
+      "bars": 3872,
+      "cut_ts": "2026-11-19T00:00:00+00:00",
+      "end": "2026-11-14 08:00:00.001000+00:00",
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\SUIUSDT_funding.json",
+      "sha256": "eddf38ce8ebfadd9e72069a1817bf5b83931a429bf7ed8e0ebfb3b53b738d699",
+      "start": "2023-05-03 16:00:00.011000+00:00"
+    }
+  ],
+  "metrics": {
+    "avg_trade_pct": 0.179842385151792,
+    "bars": 17803,
+    "bh_max_dd_pct": 87.94542596197036,
+    "bh_oos_return_pct": -12.60640841702536,
+    "bh_return_pct": -59.0819525302284,
+    "conc_net_without_top5_pct": -3.7968125167003426,
+    "conc_top5_share_pct": 109.55162596842185,
+    "cost_bp_roundtrip": 14.0,
+    "cost_swap_pp": 14.355856771989565,
+    "expectancy_R": 1.2730254875467686,
+    "fee_bps_per_side": 5.0,
+    "fees_paid": 3174.860358126637,
+    "final_equity": 13975.04312800019,
+    "funding_charged": true,
+    "funding_paid": -15.625043878211992,
+    "g1_pf": false,
+    "g2_n": true,
+    "g3_halves": true,
+    "g4_years": true,
+    "g5_beats_bh": true,
+    "g6_conc": false,
+    "green_years": 2,
+    "green_years_map": {
+      "2024": -1864.434608100694,
+      "2025": 2866.941856049524,
+      "2026": 2972.535880051358
+    },
+    "gross_edge_exists": false,
+    "is_n": 229,
+    "is_pf": 1.056759369415813,
+    "is_ret_pct": 20.875027177827892,
+    "max_dd_pct": 48.66849082437395,
+    "n_trades": 328,
+    "n_years": 3,
+    "os_n": 99,
+    "os_pf": 1.1057835784487113,
+    "os_ret_pct": 18.875404102174006,
+    "pf_no_losses": false,
+    "plan_note": "momentum = residual of the close against its 12-bar line",
+    "profit_factor": 1.0727742872585126,
+    "prompt_code": "D05",
+    "repo_cost_n": 328,
+    "repo_cost_pf": 1.0953170172822675,
+    "repo_cost_ret_pct": 54.10628805199147,
+    "return_pct": 39.750431280001905,
+    "slip_bps_per_side": 2.0,
+    "strategy_id": 30,
+    "strategy_name": "TTM squeeze release",
+    "symbol": "SUIUSDT",
+    "timeframe": "1h",
+    "win_rate": 45.73170731707317,
+    "zero_cost_pf": 1.1836004718700275,
+    "zero_cost_ret_pct": 120.77586021915448,
+    "zero_cost_win_rate": 45.73170731707317
+  },
+  "params": {
+    "strat": 30
+  },
+  "provenance": {
+    "adapter": "pack50b",
+    "engine_files": [
+      "pack50b_engine.py",
+      "pack50_core.py",
+      "pack50b_strats.py"
+    ],
+    "engine_sha256": "8bacb68efc463c9769f4730a189f15b544c8e61e8a1959c577744797a98b2e3b",
+    "engine_version": "pack50b-1",
+    "harness_sha256": "9a67368e24fff1cd6d9fe039973ff6fb6e3b0b478107e68d0988dcdc470ae2c0"
+  },
+  "run_id": "84ce9708a08ba88c",
+  "schema": "bt-artifact/1",
+  "strategy": "pack50b",
+  "symbol": "SUIUSDT",
+  "tables": [
+    {
+      "pnl": -1864.434608100694,
+      "year": 2024
+    },
+    {
+      "pnl": 2866.941856049524,
+      "year": 2025
+    },
+    {
+      "pnl": 2972.535880051358,
+      "year": 2026
+    }
+  ],
+  "timeframe": "1h"
+}

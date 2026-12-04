@@ -1,0 +1,138 @@
+{
+  "cmd": "python code/vrun.py run --strategy smqe11 --tf 1h --symbol SUIUSDT --params '{\"atr_mult\": 2.0, \"cost_mode\": \"repo\", \"funding\": \"real\"}' --cut-ts 2026-11-06T00:00:00+00:00",
+  "core": {
+    "cut_ts": "2026-11-06T00:00:00+00:00",
+    "engine_sha256": "1477066497d33937fa5682eaba88e391d4ac593f91627b5363e3c18a73f9e5fd",
+    "engine_version": "smqe11-1",
+    "inputs": [
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1h\\SUIUSDT_1h.csv",
+        "2d3880abaca9a763bac9a3eb234aac3b9c7e271904b7288a24368a0e19adb605",
+        30696
+      ],
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\SUIUSDT_funding.json",
+        "a2d0d6252b6ac053a911f50302d88bae911baa9c640495318f9c30fc3c9e8099",
+        3825
+      ]
+    ],
+    "params": {
+      "atr_mult": 2.0,
+      "cost_mode": "repo",
+      "funding": "real"
+    },
+    "strategy": "smqe11"
+  },
+  "created_utc": "2026-11-06T20:01:57+00:00",
+  "inputs": [
+    {
+      "bars": 30696,
+      "cut_ts": "2026-11-06T00:00:00+00:00",
+      "end": "2026-11-02 15:00:00+00:00",
+      "gap_breach": false,
+      "max_gap_bars": 1.0,
+      "missing_bars": 0,
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1h\\SUIUSDT_1h.csv",
+      "sha256": "2d3880abaca9a763bac9a3eb234aac3b9c7e271904b7288a24368a0e19adb605",
+      "start": "2023-05-03 16:00:00+00:00"
+    },
+    {
+      "bars": 3825,
+      "cut_ts": "2026-11-06T00:00:00+00:00",
+      "end": "2026-10-29 16:00:00+00:00",
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\SUIUSDT_funding.json",
+      "sha256": "a2d0d6252b6ac053a911f50302d88bae911baa9c640495318f9c30fc3c9e8099",
+      "start": "2023-05-03 16:00:00.011000+00:00"
+    }
+  ],
+  "metrics": {
+    "bars": 30696,
+    "best5_share_pct": 78.40271322098673,
+    "bh_oos_pct": -68.60832239526056,
+    "bh_return_pct": -35.563969999271826,
+    "cost_bp_roundtrip": 11.0,
+    "cost_mode": "repo",
+    "drag_pp": 4.657942665508452,
+    "equity_final": 11218.4470255831,
+    "excess_pp": 47.74844025510283,
+    "expectancy_r": 0.22284981279233773,
+    "fill_mode": "stop",
+    "funding_model": "real settlements",
+    "funding_paid": 228.37696005221235,
+    "gate_all": false,
+    "gate_conc": true,
+    "gate_n": true,
+    "gate_net": true,
+    "gate_oos": false,
+    "gate_pf": true,
+    "gate_thirds": true,
+    "max_dd_pct": 5.129475385122309,
+    "n_flip": 2,
+    "n_funding_events": 3822,
+    "n_periods_green": 3,
+    "n_stop": 29,
+    "n_tp1": 41,
+    "n_tp2": 22,
+    "n_trades": 53,
+    "n_zero": 53,
+    "net_without_best5_pct": 2.6315149836549883,
+    "oos_n_trades": 18,
+    "oos_profit_factor": 1.0429364465114124,
+    "oos_return_pct": 0.3722876862174207,
+    "oos_split_bar": 21487,
+    "pf_zero": 1.8235001823595638,
+    "profit_factor": 1.5650718600378541,
+    "ret_zero_pct": 16.842412921339456,
+    "return_pct": 12.184470255831004,
+    "thirds_net_pct": [
+      4.502999455001833,
+      5.100055193842867,
+      2.1412201766886296
+    ],
+    "win_rate": 45.283018867924525
+  },
+  "params": {
+    "atr_mult": 2.0,
+    "cost_mode": "repo",
+    "funding": "real"
+  },
+  "provenance": {
+    "adapter": "smqe11",
+    "confluence_gates": "all OFF (shipped baseline)",
+    "engine_files": [
+      "smqe11_engine.py",
+      "smqe_engine.py",
+      "smqe_v1_1_strategy.pine"
+    ],
+    "engine_sha256": "1477066497d33937fa5682eaba88e391d4ac593f91627b5363e3c18a73f9e5fd",
+    "engine_version": "smqe11-1",
+    "funding": "real settlements",
+    "harness_sha256": "6d4aaae0e02a6befe5c712e28e22bd4efbb79fc3ab64aad749e6abec4d9e93a3",
+    "source_of_record": "code/smqe_v1_1_strategy.pine"
+  },
+  "run_id": "51c8ac44aede7cac",
+  "schema": "bt-artifact/1",
+  "strategy": "smqe11",
+  "symbol": "SUIUSDT",
+  "tables": [
+    {
+      "drag_pp": 4.657942665508452,
+      "id": "repo",
+      "kind": "cost",
+      "maxDD_pct": 5.129475385122309,
+      "n": 53,
+      "pf": 1.5650718600378541,
+      "ret_pct": 12.184470255831004,
+      "wr_pct": 45.283018867924525
+    },
+    {
+      "flip": 2,
+      "id": "exits",
+      "kind": "exits",
+      "stop": 29,
+      "tp1": 41,
+      "tp2": 22
+    }
+  ],
+  "timeframe": "1h"
+}

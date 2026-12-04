@@ -1,0 +1,90 @@
+{
+  "cmd": "python code/vrun.py run --strategy scalpwave --tf 5m --symbol SOLUSDT --cut-ts 2026-11-11T00:00:00+00:00",
+  "core": {
+    "cut_ts": "2026-11-11T00:00:00+00:00",
+    "engine_sha256": "9140c09154988a9e83dae28570af21304413a1cac30d7a9590010312d17b9dd9",
+    "engine_version": "scalpwave-1",
+    "inputs": [
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines\\SOLUSDT_5m.csv",
+        "4de5e0846cfa9334ecfa933768e01a91e9645be99a0909c05c4ce63e860f60d4",
+        8640
+      ]
+    ],
+    "params": {},
+    "strategy": "scalpwave"
+  },
+  "created_utc": "2026-11-11T17:39:14+00:00",
+  "inputs": [
+    {
+      "bars": 8640,
+      "cut_ts": "2026-11-11T00:00:00+00:00",
+      "end": "2026-09-17 13:00:00+00:00",
+      "gap_breach": false,
+      "max_gap_bars": 1.0,
+      "missing_bars": 0,
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines\\SOLUSDT_5m.csv",
+      "sha256": "4de5e0846cfa9334ecfa933768e01a91e9645be99a0909c05c4ce63e860f60d4",
+      "start": "2026-08-18 13:05:00+00:00"
+    }
+  ],
+  "metrics": {
+    "commission_gross_pct": 0.08037720191372273,
+    "cost_bp_roundtrip": 11.0,
+    "drag_pp": 0.27738486924594463,
+    "max_dd_pct": -9.33825359932301,
+    "n_trades": 209,
+    "profit_factor": 0.949726641386824,
+    "ret_zero_pct": -0.0376155666378275,
+    "return_pct": -0.31500043588377213,
+    "signal_gate_pass": 411,
+    "signal_rows": 411,
+    "win_rate": 31.100478468899524
+  },
+  "params": {},
+  "provenance": {
+    "adapter": "scalpwave",
+    "engine_files": [
+      "scalp_wave_engine.py"
+    ],
+    "engine_sha256": "9140c09154988a9e83dae28570af21304413a1cac30d7a9590010312d17b9dd9",
+    "engine_version": "scalpwave-1",
+    "fill_model": "taker_next_open",
+    "funding_charged": false,
+    "gate_cost_mode": "repo",
+    "gate_rt_cost_bps": 11.0,
+    "harness_sha256": "8796768fc19bb00e410a3e2adcbdc322f58f27e6880d24ca3a678dccf19ffe30",
+    "note": "kline-only NATIVE signals; the pack carries no funding input, so funding is not charged (declared limit)",
+    "regime_filter": false,
+    "signal_source": "scalp_wave1 v1.1.0 WAVE_1 (IND-04/06/07a)"
+  },
+  "run_id": "4c4cf4db8894f510",
+  "schema": "bt-artifact/1",
+  "strategy": "scalpwave",
+  "symbol": "SOLUSDT",
+  "tables": [
+    {
+      "commission_gross_pct": 0.08037720191372273,
+      "cost": "repo",
+      "id": "repo",
+      "kind": "cost",
+      "maxDD_pct": -9.33825359932301,
+      "n": 209,
+      "net_pct": -0.31500043588377213,
+      "pf": 0.949726641386824,
+      "win_rate_pct": 31.100478468899524
+    },
+    {
+      "commission_gross_pct": 0.0,
+      "cost": "zero",
+      "id": "zero",
+      "kind": "cost",
+      "maxDD_pct": -9.293457437486818,
+      "n": 208,
+      "net_pct": -0.0376155666378275,
+      "pf": 0.9738992464358993,
+      "win_rate_pct": 31.25
+    }
+  ],
+  "timeframe": "5m"
+}

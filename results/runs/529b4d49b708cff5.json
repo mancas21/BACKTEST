@@ -1,0 +1,171 @@
+{
+  "cmd": "python code/vrun.py run --strategy pack20 --tf 15m --symbol XRPUSDT --params '{\"id\": 5}' --cut-ts 2026-11-08T00:00:00+00:00",
+  "core": {
+    "cut_ts": "2026-11-08T00:00:00+00:00",
+    "engine_sha256": "dd89ed4d84fd718152db2c1738aae1067504208a744a1461980874f9526f1577",
+    "engine_version": "pack20-1",
+    "inputs": [
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_15m\\XRPUSDT_15m.csv",
+        "f2c0d662f77f26a57c06dd1532c095b2779059a8893e3d14690df592b337a350",
+        239775
+      ]
+    ],
+    "params": {
+      "id": 5
+    },
+    "strategy": "pack20"
+  },
+  "created_utc": "2026-11-08T22:27:45+00:00",
+  "inputs": [
+    {
+      "bars": 239775,
+      "cut_ts": "2026-11-08T00:00:00+00:00",
+      "end": "2026-11-07 23:45:00+00:00",
+      "gap_breach": false,
+      "max_gap_bars": 1.0,
+      "missing_bars": 0,
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_15m\\XRPUSDT_15m.csv",
+      "sha256": "f2c0d662f77f26a57c06dd1532c095b2779059a8893e3d14690df592b337a350",
+      "start": "2020-01-06 08:15:00+00:00"
+    }
+  ],
+  "metrics": {
+    "bars": 239775,
+    "bh_return_pct": 490.55837563451774,
+    "boot_ci_hi": -10.249227342475042,
+    "boot_ci_lo": -23.25844821799446,
+    "boot_ci_units": "bps of entry cash per trade",
+    "boot_draws": 10000,
+    "boot_seed": 20261108,
+    "conc_net_without_top5_pct": -132.26339929174986,
+    "cost_bp_roundtrip": 11.0,
+    "drag_pp": 19.834914316577354,
+    "equity_model": "realized-cash (no mark-to-market; maxDD understated)",
+    "fee_bps_per_side": 5.0,
+    "fill_model": "taker_next_open_brackets_intrabar",
+    "funding_charged": false,
+    "funding_model": "none (declared; engine has no funding ledger)",
+    "gap_fill": "bracket fills AT THE LEVEL even when the open gaps through (pack convention, optimistic on gap bars)",
+    "ins_profit_factor": 0.6813414773769514,
+    "max_dd_pct": -98.2863732381252,
+    "max_hold_bars": 192,
+    "n_periods_green": 0,
+    "n_trades": 2172,
+    "oos_n_trades": 734,
+    "oos_profit_factor": 0.7311286427077023,
+    "oos_return_pct": -64.88309560974338,
+    "pack_cost_ret_pct": -98.95965926344509,
+    "pack_default_cost_bp_roundtrip": 14.0,
+    "pf_no_losses": false,
+    "profit_factor": 0.6836011685521294,
+    "return_pct": -98.00198591036059,
+    "sizing": "full-equity compounding, 1x, one position at a time",
+    "slippage_bps_per_side": 0.5,
+    "strategy_id": 5,
+    "strategy_name": "05_asian_sweep",
+    "thirds_map_pct": {
+      "t1": -79.4506,
+      "t2": -70.8566,
+      "t3": -66.6375
+    },
+    "win_rate_pct": 20.027624309392262,
+    "window_end": "2026-11-07 23:45:00+00:00",
+    "window_start": "2020-01-06 08:15:00+00:00",
+    "zero_cost_pf": 0.8333946286402141,
+    "zero_cost_ret_pct": -78.16707159378323
+  },
+  "params": {
+    "id": 5
+  },
+  "provenance": {
+    "adapter": "pack20",
+    "audit": "code/_pack20_audit.py ALL PASS before any real-data artifact",
+    "engine_files": [
+      "pack20_engine.py",
+      "pack20_wrap.py"
+    ],
+    "engine_sha256": "dd89ed4d84fd718152db2c1738aae1067504208a744a1461980874f9526f1577",
+    "engine_version": "pack20-1",
+    "executor": "the pack's own run_backtest, verbatim",
+    "funding": "not charged (declared)",
+    "harness_sha256": "b60da94bc4ebb38932e4673799e26802f9e292ab0e915a0d90af3b16eca95d98",
+    "source": "Downloads/strategy_pack_20.py (byte-identical copy, sha256 48aecbdddd21f874...)"
+  },
+  "run_id": "529b4d49b708cff5",
+  "schema": "bt-artifact/1",
+  "strategy": "pack20",
+  "symbol": "XRPUSDT",
+  "tables": [
+    {
+      "id": "repo",
+      "kind": "cost",
+      "n": 2172,
+      "net_pct": -98.00198591036059,
+      "pf": 0.6836011685521294,
+      "pf_no_losses": false,
+      "win_rate_pct": 20.027624309392262
+    },
+    {
+      "id": "zero",
+      "kind": "cost",
+      "n": 2172,
+      "net_pct": -78.16707159378323,
+      "pf": 0.8333946286402141,
+      "pf_no_losses": false,
+      "win_rate_pct": 20.027624309392262
+    },
+    {
+      "id": "pack_default",
+      "kind": "cost",
+      "n": 2172,
+      "net_pct": -98.95965926344509,
+      "pf": 0.655156221428098,
+      "pf_no_losses": false,
+      "win_rate_pct": 20.027624309392262
+    },
+    {
+      "id": "year_2020",
+      "kind": "year",
+      "pnl": -0.5705793466292423,
+      "year": 2020
+    },
+    {
+      "id": "year_2021",
+      "kind": "year",
+      "pnl": -0.24526433161399963,
+      "year": 2021
+    },
+    {
+      "id": "year_2022",
+      "kind": "year",
+      "pnl": -0.0475307196235997,
+      "year": 2022
+    },
+    {
+      "id": "year_2023",
+      "kind": "year",
+      "pnl": -0.061772059352339176,
+      "year": 2023
+    },
+    {
+      "id": "year_2024",
+      "kind": "year",
+      "pnl": -0.01795284796332573,
+      "year": 2024
+    },
+    {
+      "id": "year_2025",
+      "kind": "year",
+      "pnl": -0.02709619278567659,
+      "year": 2025
+    },
+    {
+      "id": "year_2026",
+      "kind": "year",
+      "pnl": -0.009824361135422743,
+      "year": 2026
+    }
+  ],
+  "timeframe": "15m"
+}

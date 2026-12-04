@@ -1,0 +1,204 @@
+{
+  "cmd": "python code/vrun.py run --strategy xrpneutral --tf 15m --symbol XRPUSDT --params '{\"trend_band\": 0.12}'",
+  "core": {
+    "engine_sha256": "e6f7422f53d30d8718d6ad3d337d0dca8e342512390be7f75b009ed2df3d636f",
+    "engine_version": "xrp-neutral-1",
+    "inputs": [
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_15m\\XRPUSDT_15m.csv",
+        "b2236cdc54b7e220b563f125b6920dc0f7712033a31473ee4ecf02d9cb6e7dd3",
+        238381
+      ],
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\XRPUSDT_funding.json",
+        "915d897a14ef9cc037bbd0608d26ed5f799ac790fc566230a2614b30edd448a7",
+        7444
+      ]
+    ],
+    "params": {
+      "trend_band": 0.12
+    },
+    "strategy": "xrpneutral"
+  },
+  "created_utc": "2026-10-25T21:44:51+00:00",
+  "inputs": [
+    {
+      "bars": 238381,
+      "end": "2026-10-24 11:15:00+00:00",
+      "gap_breach": false,
+      "max_gap_bars": 1.0,
+      "missing_bars": 0,
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_15m\\XRPUSDT_15m.csv",
+      "sha256": "b2236cdc54b7e220b563f125b6920dc0f7712033a31473ee4ecf02d9cb6e7dd3",
+      "start": "2020-01-06 08:15:00+00:00"
+    },
+    {
+      "bars": 7444,
+      "end": "2026-10-22 08:00:00.003000+00:00",
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\XRPUSDT_funding.json",
+      "sha256": "915d897a14ef9cc037bbd0608d26ed5f799ac790fc566230a2614b30edd448a7",
+      "start": "2020-01-06 08:00:00+00:00"
+    }
+  ],
+  "metrics": {
+    "avg_abs_delta_pct": 3.93020483843551,
+    "bars": 238381,
+    "bars_over_leverage": 0,
+    "best5_share_pct": 2.1215416791617727,
+    "bh_return_pct": 549.0355329949238,
+    "boot_ci_hi": 33.66545520665258,
+    "boot_ci_lo": 20.261419069762475,
+    "boot_draws": 20000,
+    "boot_p_le_zero": 0.0,
+    "boot_seed": 7,
+    "boot_t": 7.842581693037701,
+    "closed_pnl_usd": 160753.0540023974,
+    "commission_gross_pct": 5.8649543933663395,
+    "cost_bp_roundtrip": 14.0,
+    "cover_mult": 1.0,
+    "cycles": 5096,
+    "delta_cap_hits": 21141,
+    "delta_cap_pct": 50.0,
+    "equity_pct_per_level": 0.25,
+    "expectancy_per_trade": 27.058248443426596,
+    "fee_bps_per_side": 2.0,
+    "fees": 51019.79559755715,
+    "fills": 5941,
+    "final_equity": 170560.69074399167,
+    "flag": "OK",
+    "flat_fee_bps_per_side": 5.0,
+    "funding_attached": true,
+    "funding_charged": true,
+    "funding_covers_bars": false,
+    "funding_paid": 192.36325840561972,
+    "funding_prints": 7444,
+    "grid_levels_per_side": 5,
+    "grids_built": 1220,
+    "gross_capacity_usdt": 25000.0,
+    "identity_gap_usd": 1.1641532182693481e-10,
+    "init_equity": 10000.0,
+    "leverage_cap": 3.0,
+    "long_only_return_pct": 809.5983536952565,
+    "maint_margin_pct": 0.5,
+    "max_abs_delta_pct": 50.00321459562769,
+    "max_dd_pct": 10.827682640661312,
+    "max_delta_at_fill_pct": 50.49995667020669,
+    "max_gross_leverage": 0.5000321459562769,
+    "min_margin_buffer_pct": 99.74998392702186,
+    "n_funding_events": 7444,
+    "n_periods_green": 3,
+    "n_trades": 5941,
+    "net_pnl_usd": 160560.69074399167,
+    "net_without_best5_pct": 1573.426109612111,
+    "neutral_minus_long_pp": 796.0085537446603,
+    "open_lots": 0,
+    "period1_pct": 222.97292251007013,
+    "period2_pct": 237.34123040256958,
+    "period3_pct": 56.445224526770545,
+    "profit_factor": 1.4533641463604972,
+    "return_pct": 1605.6069074399168,
+    "slippage_bps": 5.0,
+    "split_date": "2023-01-01",
+    "stand_down_bars": 14940,
+    "stop_atr_mult": 0.5,
+    "test_max_dd_pct": 8.97013525673557,
+    "test_n_trades": 3362,
+    "test_profit_factor": 1.4131610181645453,
+    "test_return_pct": 240.83650712157717,
+    "test_win_rate": 86.64485425342058,
+    "train_return_pct": 400.4179047145096,
+    "trend_band": 0.12,
+    "win_rate": 86.83723278909275
+  },
+  "params": {
+    "trend_band": 0.12
+  },
+  "provenance": {
+    "adapter": "xrpneutral",
+    "bootstrap": {
+      "draws": 20000,
+      "seed": 7,
+      "stat": "mean per closed trade"
+    },
+    "deployed_bot": {
+      "cron": "*/5 * * * * /home/ubuntu/xrp-paper-bot/run.sh",
+      "name": "XRP paper bot",
+      "paper_only": true,
+      "symbol": "XRPUSDT",
+      "timeframe": "15m",
+      "vps_dir": "/home/ubuntu/xrp-paper-bot"
+    },
+    "engine_files": [
+      "xrp_neutral_engine.py"
+    ],
+    "engine_is_not": "grid_audit.simulate (that file is the validated long-grid engine; modifying it would invalidate 300+ artifacts)",
+    "engine_sha256": "e6f7422f53d30d8718d6ad3d337d0dca8e342512390be7f75b009ed2df3d636f",
+    "engine_version": "xrp-neutral-1",
+    "funding": {
+      "charged": true,
+      "convention": "settlement at t charged on the first bar with open >= t, against the NET position",
+      "covers_bars": false,
+      "first_print": "2020-01-06T08:00:00+00:00",
+      "last_print": "2026-10-22T08:00:00+00:00"
+    },
+    "harness_sha256": "340e8ddd31178a11a0812e4e974ac327b826d45c61ba01f660988633699f0223",
+    "mode": "forward-paper-mirror",
+    "neutrality": {
+      "cap": 50.0,
+      "cap_enforced_at": "fill time, against contemporaneous equity",
+      "definition": "average |net notional| / equity, per bar",
+      "falsification_control": "long_only_return_pct (same book, short side off)"
+    },
+    "sizing": {
+      "equity_pct_per_level": 0.25,
+      "gross_capacity_usdt": 30000.0,
+      "init_usdt": 10000.0,
+      "leverage_cap": 3.0,
+      "note": "leverage is a CEILING (init x leverage max gross), not the average exposure; max_gross_leverage is measured from the run"
+    }
+  },
+  "run_id": "f09b5576a00950d7",
+  "schema": "bt-artifact/1",
+  "strategy": "xrpneutral",
+  "symbol": "XRPUSDT",
+  "tables": [
+    {
+      "PF": 1.5631476493550807,
+      "kind": "side",
+      "pnl": 114771.12112908284,
+      "side": "long",
+      "trades": 3582,
+      "win_rate_pct": 87.52093802345058
+    },
+    {
+      "PF": 1.3049698714253288,
+      "kind": "side",
+      "pnl": 45981.93287331456,
+      "side": "short",
+      "trades": 2359,
+      "win_rate_pct": 85.79906740144129
+    },
+    {
+      "closed_pnl": 509688.3094627315,
+      "count": 5096,
+      "kind": "exit",
+      "reason": "cover",
+      "win_rate_pct": 100.0
+    },
+    {
+      "closed_pnl": -340435.44318557135,
+      "count": 713,
+      "kind": "exit",
+      "reason": "stop",
+      "win_rate_pct": 0.0
+    },
+    {
+      "closed_pnl": -8499.812274762426,
+      "count": 132,
+      "kind": "exit",
+      "reason": "trend",
+      "win_rate_pct": 47.72727272727273
+    }
+  ],
+  "timeframe": "15m"
+}

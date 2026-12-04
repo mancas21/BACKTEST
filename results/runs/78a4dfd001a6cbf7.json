@@ -1,0 +1,148 @@
+{
+  "cmd": "python code/vrun.py run --strategy pack50c --tf 15m --symbol SPCX --params '{\"strat\": 12}'",
+  "core": {
+    "engine_sha256": "87dc2c3619c84f176560daa6a196a5a834f0d8cc7471c856048ede1f79e3d90b",
+    "engine_version": "pack50c-1",
+    "inputs": [
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1m\\SPXUSDT_1m.csv",
+        "9bbbc37b973929c3cb8d7c1652cc14d473484b6b1326faba7709e7c58e9eb93e",
+        149228
+      ],
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\SPXUSDT_funding.json",
+        "ab244d993414ba487075613fe891b791dfe749db3b9848a52e3f1102fcc12721",
+        3931
+      ]
+    ],
+    "params": {
+      "strat": 12
+    },
+    "strategy": "pack50c"
+  },
+  "created_utc": "2026-10-27T21:45:30+00:00",
+  "inputs": [
+    {
+      "bars": 149228,
+      "end": "2026-10-01 13:49:00+00:00",
+      "gap_breach": false,
+      "max_gap_bars": 1.0,
+      "missing_bars": 0,
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1m\\SPXUSDT_1m.csv",
+      "sha256": "9bbbc37b973929c3cb8d7c1652cc14d473484b6b1326faba7709e7c58e9eb93e",
+      "start": "2026-06-19 22:42:00+00:00"
+    },
+    {
+      "bars": 3931,
+      "end": "2026-09-27 12:00:00.001000+00:00",
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\SPXUSDT_funding.json",
+      "sha256": "ab244d993414ba487075613fe891b791dfe749db3b9848a52e3f1102fcc12721",
+      "start": "2024-12-10 16:00:00+00:00"
+    }
+  ],
+  "metrics": {
+    "alpha_t": -2.646,
+    "bars": 9950,
+    "bh_return_pct": 18.894636536890808,
+    "breakeven_side_cost_bps": 0.0,
+    "buckets_green_frac": 0.0,
+    "buckets_scored": 4,
+    "buckets_worst_pct": null,
+    "conc_top5pct_net_pct": -1.16,
+    "cost_bps_per_side": 5.5,
+    "cost_share_strict_gross": 0.2355,
+    "effective_n": 385.1,
+    "expectancy_bps": -13.665,
+    "expectancy_lb95_bps": -24.041,
+    "expectancy_lb_method": "moving_block",
+    "folds_pf_gt1_frac": 0.2,
+    "folds_purged_trades": 1,
+    "funding_charged": true,
+    "funding_paid": 5.301428221542426,
+    "g1v2_lb_pos": false,
+    "g2v2_n": true,
+    "g3v2_split_folds": false,
+    "g4v2_buckets": false,
+    "g5v2_alpha_t": false,
+    "g6v2_conc": false,
+    "g8_cost": false,
+    "g9v2_dd": false,
+    "leverage_declared": 1.0,
+    "liquidated_trades": 0,
+    "liquidation_threshold_move_pct": 99.5,
+    "longest_underwater_bars": 8478,
+    "mae_median_pct": 0.667,
+    "mae_p95_pct": 2.14,
+    "max_dd_pct": 55.39,
+    "n_bar_obs": 9949,
+    "n_trades": 487,
+    "net_without_best_month_pct": -68.03,
+    "net_without_best_week_pct": -74.74,
+    "p95_max_dd_pct": 69.02,
+    "pack_cost_bps_per_side": [
+      5.0,
+      2.0
+    ],
+    "pack_pf": 0.6947,
+    "pack_ret_pct": -56.78595164907805,
+    "pf_at_2x_cost": 0.5874,
+    "pf_pct": 0.7405,
+    "plan_note": "trailing emulated as a close-cross exit, one bar late (ema50)",
+    "policy_hash": "6bc4e74936a26a1e",
+    "pre_registered": false,
+    "prompt_code": "Q12",
+    "return_pct": -49.972911705588395,
+    "split_n_oos": 155,
+    "split_pf_is": 0.7757,
+    "split_pf_oos": 0.6846,
+    "split_purged": 0,
+    "sr_per_bar": -0.0296,
+    "strategy_id": 12,
+    "strategy_name": "EMA 9/21 cross",
+    "symbol": "SPCX",
+    "timeframe": "15m",
+    "v1": {
+      "g1_pf": false,
+      "g2_n": true,
+      "g3_halves": false,
+      "g4_years": false,
+      "g5_beats_bh": false,
+      "g6_conc": false,
+      "green_years": 0,
+      "is_pf": 0.7712,
+      "n_years": 1,
+      "os_pf": 0.6808,
+      "years_map": {
+        "2026": -4997.29
+      }
+    },
+    "versions": {
+      "numpy": "2.4.6",
+      "pandas": "3.0.5",
+      "python": "3.12.9"
+    },
+    "zero_cost_pf": 0.9419
+  },
+  "params": {
+    "strat": 12
+  },
+  "provenance": {
+    "adapter": "pack50c",
+    "engine_files": [
+      "pack50c_engine.py",
+      "pack50_core.py",
+      "pack50b_engine.py",
+      "pack50c_strats.py",
+      "gate2.py"
+    ],
+    "engine_sha256": "87dc2c3619c84f176560daa6a196a5a834f0d8cc7471c856048ede1f79e3d90b",
+    "engine_version": "pack50c-1",
+    "harness_sha256": "4968db845293b727e464bab60c794e4426e1ae1e064c9055eae52840d0d8be51"
+  },
+  "run_id": "78a4dfd001a6cbf7",
+  "schema": "bt-artifact/1",
+  "strategy": "pack50c",
+  "symbol": "SPCX",
+  "tables": [],
+  "timeframe": "15m"
+}

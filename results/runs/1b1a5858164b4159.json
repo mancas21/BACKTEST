@@ -1,0 +1,135 @@
+{
+  "cmd": "python code/vrun.py run --strategy pack50b --tf 1h --symbol JUPUSDT --params '{\"strat\": 39}' --cut-ts 2026-11-19T00:00:00+00:00",
+  "core": {
+    "cut_ts": "2026-11-19T00:00:00+00:00",
+    "engine_sha256": "8bacb68efc463c9769f4730a189f15b544c8e61e8a1959c577744797a98b2e3b",
+    "engine_version": "pack50b-1",
+    "inputs": [
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1h_taker\\JUPUSDT_1h.csv",
+        "1e3e6834154880a18fb40c52de147ea4f791617b7636abbe52daae17b0693f45",
+        17950
+      ],
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\JUPUSDT_funding.json",
+        "f1556dcd36da435a789871f4354b240a02875291dddfea6f1fa4eef95bb8123f",
+        4647
+      ]
+    ],
+    "params": {
+      "strat": 39
+    },
+    "strategy": "pack50b"
+  },
+  "created_utc": "2026-11-19T18:51:52+00:00",
+  "inputs": [
+    {
+      "bars": 17950,
+      "cut_ts": "2026-11-19T00:00:00+00:00",
+      "end": "2026-11-02 10:00:00+00:00",
+      "gap_breach": false,
+      "max_gap_bars": 1.0,
+      "missing_bars": 0,
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1h_taker\\JUPUSDT_1h.csv",
+      "sha256": "1e3e6834154880a18fb40c52de147ea4f791617b7636abbe52daae17b0693f45",
+      "start": "2024-10-15 13:00:00+00:00"
+    },
+    {
+      "bars": 4647,
+      "cut_ts": "2026-11-19T00:00:00+00:00",
+      "end": "2026-11-14 12:00:00+00:00",
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\JUPUSDT_funding.json",
+      "sha256": "f1556dcd36da435a789871f4354b240a02875291dddfea6f1fa4eef95bb8123f",
+      "start": "2024-10-01 00:00:00+00:00"
+    }
+  ],
+  "metrics": {
+    "avg_trade_pct": 0.0961092037258998,
+    "bars": 17950,
+    "bh_max_dd_pct": 90.37399065023375,
+    "bh_oos_return_pct": 64.9088541666667,
+    "bh_return_pct": -70.50535631113182,
+    "conc_net_without_top5_pct": -146.80179560918123,
+    "conc_top5_share_pct": -935.5016746561276,
+    "cost_bp_roundtrip": 14.0,
+    "cost_swap_pp": 10.761927492451573,
+    "expectancy_R": 1.748207084260809,
+    "fee_bps_per_side": 5.0,
+    "fees_paid": 4946.028474822066,
+    "final_equity": 8582.312330321123,
+    "funding_charged": true,
+    "funding_paid": -218.41887878362365,
+    "g1_pf": false,
+    "g2_n": true,
+    "g3_halves": false,
+    "g4_years": false,
+    "g5_beats_bh": true,
+    "g6_conc": false,
+    "green_years": 1,
+    "green_years_map": {
+      "2024": -2845.5542362961633,
+      "2025": 5834.393306205884,
+      "2026": -4406.526739588595
+    },
+    "gross_edge_exists": false,
+    "is_n": 272,
+    "is_pf": 1.0789907361337108,
+    "is_ret_pct": 49.870144880213616,
+    "max_dd_pct": 64.07978240918706,
+    "n_trades": 394,
+    "n_years": 3,
+    "os_n": 122,
+    "os_pf": 0.7999647889555308,
+    "os_ret_pct": -64.04702157700233,
+    "pf_no_losses": false,
+    "plan_note": "the Chandelier exit is a close cross of the rolling line; the 2.5x ATR(14) initial stop works intrabar",
+    "profit_factor": 0.9851008173215671,
+    "prompt_code": "D14",
+    "repo_cost_n": 394,
+    "repo_cost_pf": 0.996592405202144,
+    "repo_cost_ret_pct": -3.414949204337192,
+    "return_pct": -14.176876696788765,
+    "slip_bps_per_side": 2.0,
+    "strategy_id": 39,
+    "strategy_name": "Chandelier trend follower",
+    "symbol": "JUPUSDT",
+    "timeframe": "1h",
+    "win_rate": 36.04060913705584,
+    "zero_cost_pf": 1.0400984063745424,
+    "zero_cost_ret_pct": 48.9960537728263,
+    "zero_cost_win_rate": 37.055837563451774
+  },
+  "params": {
+    "strat": 39
+  },
+  "provenance": {
+    "adapter": "pack50b",
+    "engine_files": [
+      "pack50b_engine.py",
+      "pack50_core.py",
+      "pack50b_strats.py"
+    ],
+    "engine_sha256": "8bacb68efc463c9769f4730a189f15b544c8e61e8a1959c577744797a98b2e3b",
+    "engine_version": "pack50b-1",
+    "harness_sha256": "9a67368e24fff1cd6d9fe039973ff6fb6e3b0b478107e68d0988dcdc470ae2c0"
+  },
+  "run_id": "1b1a5858164b4159",
+  "schema": "bt-artifact/1",
+  "strategy": "pack50b",
+  "symbol": "JUPUSDT",
+  "tables": [
+    {
+      "pnl": -2845.5542362961633,
+      "year": 2024
+    },
+    {
+      "pnl": 5834.393306205884,
+      "year": 2025
+    },
+    {
+      "pnl": -4406.526739588595,
+      "year": 2026
+    }
+  ],
+  "timeframe": "1h"
+}

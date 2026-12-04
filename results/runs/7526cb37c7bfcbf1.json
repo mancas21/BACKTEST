@@ -1,0 +1,152 @@
+{
+  "cmd": "python code/vrun.py run --strategy hmatrend --tf 1h --symbol 1000PEPEUSDT --params '{\"card\": \"1000PEPEUSDT\"}' --cut-ts 2026-11-14T00:00:00+00:00",
+  "core": {
+    "cut_ts": "2026-11-14T00:00:00+00:00",
+    "engine_sha256": "64d8393f5f8f9058fd048dcdf74428bbadb442b74c8a4fdb6092e369057f0267",
+    "engine_version": "hmatrend-1",
+    "inputs": [
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1h_taker\\1000PEPEUSDT_1h.csv",
+        "87ef07c774f4af62b50027ea727eae0ec7210f7cdcbb75b3f07d13a620f0f509",
+        9696
+      ],
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\1000PEPEUSDT_funding.json",
+        "756292bbedbf6ebd33cf414886c22db77ca9469a9bacc7667d951cbbb1d6de91",
+        498
+      ]
+    ],
+    "params": {
+      "card": "1000PEPEUSDT"
+    },
+    "strategy": "hmatrend"
+  },
+  "created_utc": "2026-11-14T22:22:40+00:00",
+  "inputs": [
+    {
+      "bars": 9696,
+      "cut_ts": "2026-11-14T00:00:00+00:00",
+      "end": "2026-10-09 23:00:00+00:00",
+      "gap_breach": false,
+      "max_gap_bars": 1.0,
+      "missing_bars": 0,
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1h_taker\\1000PEPEUSDT_1h.csv",
+      "sha256": "87ef07c774f4af62b50027ea727eae0ec7210f7cdcbb75b3f07d13a620f0f509",
+      "start": "2025-09-01 00:00:00+00:00"
+    },
+    {
+      "bars": 498,
+      "cut_ts": "2026-11-14T00:00:00+00:00",
+      "end": "2026-11-13 16:00:00+00:00",
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\1000PEPEUSDT_funding.json",
+      "sha256": "756292bbedbf6ebd33cf414886c22db77ca9469a9bacc7667d951cbbb1d6de91",
+      "start": "2026-06-01 00:00:00.001000+00:00"
+    }
+  ],
+  "metrics": {
+    "adapter": "hmatrend",
+    "atr_p": 14,
+    "bars": 9696,
+    "best5_share_pct": -158.82183944291936,
+    "bh_return_pct": -58.83956913149815,
+    "boot_ci_hi": 15.297123233243285,
+    "boot_ci_lo": -40.37059560553681,
+    "boot_t_stat": -0.9798755314489144,
+    "cost_bp_roundtrip": 11.0,
+    "cost_drag_pp": 25.72942356950406,
+    "engine_version": "hmatrend-1",
+    "entry_rule": "hma_rising (declared)",
+    "excess_return_pct": 6.326400828079265,
+    "exit_rule": "hma_falling (declared; exit_below sensitivity available)",
+    "fee_bps_per_side": 5.0,
+    "fill_model": "next_open_stop_first_gap_through",
+    "final_equity": 4748.683169658111,
+    "funding_charged": true,
+    "funding_model": "real settlements on open notional",
+    "funding_paid": 48.63909108944995,
+    "gross_loss": 30945.983118708835,
+    "gross_profit": 25694.666288366945,
+    "hma_p": 34,
+    "max_dd_pct": 73.72730563051346,
+    "mode": "repo",
+    "n_losses": 275,
+    "n_trades": 383,
+    "n_wins": 108,
+    "oos_n_trades": 117,
+    "oos_profit_factor": 1.0734624881538846,
+    "oos_return_pct": 3.8382127961405335,
+    "pnl_identity_resid": 0.0,
+    "profit_factor": 0.8303069962199026,
+    "reconstruction": "MEASURED: next-open fills 100%, stop=entry-3.0*ATR14(signal) exact (18/18), zero fees, long-only, full-equity compounding. DECLARED: entry=hma_rising, exit=hma_falling (source engine's exact exit predicate not recoverable from the 247-trade sample; 'close<hma' kept as exit_below sensitivity; zero-pnl same-bar quirk not reproduced). See code/_hma_trend_parity.py.",
+    "return_pct": -52.51316830341889,
+    "sizing": "100% equity per trade, compounding",
+    "slippage_bps_per_side": 0.5,
+    "split_date_utc": "2026-06-10",
+    "split_idx": 6787,
+    "stop_mult": 3.0,
+    "strategy": "HMA(34) Trend (declared reconstruction of the hermes pack)",
+    "symbol": "1000PEPEUSDT",
+    "thirds_green": 0,
+    "timeframe": "1h",
+    "win_rate_pct": 28.198433420365536,
+    "window_end_utc": "2026-10-09",
+    "window_start_utc": "2025-09-01",
+    "zero_cost_n_trades": 383,
+    "zero_cost_pf": 0.922596385370129,
+    "zero_cost_return_pct": -26.783744733914826
+  },
+  "params": {
+    "card": "1000PEPEUSDT"
+  },
+  "provenance": {
+    "adapter": "hmatrend",
+    "declared_spec": true,
+    "engine_files": [
+      "hma_trend_engine.py",
+      "hma_backtest_oos_consolidado.json",
+      "hma_backtest_is_oos_all_pairs.json",
+      "hma_backtest_results.json",
+      "hma_backtest_all_pairs.json",
+      "hma_backtest_OOS_JUPUSDT.json",
+      "jup_1h_2026.json",
+      "MANIFEST.json"
+    ],
+    "engine_sha256": "64d8393f5f8f9058fd048dcdf74428bbadb442b74c8a4fdb6092e369057f0267",
+    "engine_version": "hmatrend-1",
+    "harness_sha256": "14f36ed5db2542835563746b8eeab824cee5cbd425837d5f9ec939c574398179",
+    "parity_tool": "code/_hma_trend_parity.py",
+    "source": "code/hma_trend_sources/ (external hermes session outputs)"
+  },
+  "run_id": "7526cb37c7bfcbf1",
+  "schema": "bt-artifact/1",
+  "strategy": "hmatrend",
+  "symbol": "1000PEPEUSDT",
+  "tables": [
+    {
+      "kind": "thirds",
+      "t1_n": 123,
+      "t1_pf": 0.9736,
+      "t1_pnl": -362.19,
+      "t2_n": 128,
+      "t2_pf": 0.6265,
+      "t2_pnl": -3992.91,
+      "t3_n": 132,
+      "t3_pf": 0.863,
+      "t3_pnl": -896.22
+    },
+    {
+      "cost_drag_pp": 25.7294,
+      "kind": "zero_cost_control",
+      "pf": 0.9226,
+      "return_pct": -26.7837
+    },
+    {
+      "kind": "split",
+      "oos_n": 117,
+      "oos_pf": 1.0735,
+      "oos_return_pct": 3.8382,
+      "split_date_utc": "2026-06-10"
+    }
+  ],
+  "timeframe": "1h"
+}

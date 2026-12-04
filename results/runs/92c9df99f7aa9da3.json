@@ -1,0 +1,151 @@
+{
+  "cmd": "python code/vrun.py run --strategy pack50d --tf 3m --symbol HYPEUSDT --params '{\"strat\": 40}'",
+  "core": {
+    "engine_sha256": "4429a253ae2769d36502d92d96fd6bb76b5c27d5de79b356b077c3bab54f010b",
+    "engine_version": "pack50d-1",
+    "inputs": [
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1m_taker\\HYPEUSDT_1m.csv",
+        "d09d9ee6ab3d48e5ad578532d46c0c197b4173e317ae4eda82d0725ad7b8d9c0",
+        724524
+      ],
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\HYPEUSDT_funding.json",
+        "caf99a523a09ae1bbab357902d096824b1e616ba51c6cb2e356fa09c40617a14",
+        2932
+      ]
+    ],
+    "params": {
+      "strat": 40
+    },
+    "strategy": "pack50d"
+  },
+  "created_utc": "2026-10-28T00:01:23+00:00",
+  "inputs": [
+    {
+      "bars": 724524,
+      "end": "2026-10-15 13:53:00+00:00",
+      "gap_breach": false,
+      "max_gap_bars": 1.0,
+      "missing_bars": 0,
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1m_taker\\HYPEUSDT_1m.csv",
+      "sha256": "d09d9ee6ab3d48e5ad578532d46c0c197b4173e317ae4eda82d0725ad7b8d9c0",
+      "start": "2025-05-30 10:30:00+00:00"
+    },
+    {
+      "bars": 2932,
+      "end": "2026-10-01 16:00:00.003000+00:00",
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\HYPEUSDT_funding.json",
+      "sha256": "caf99a523a09ae1bbab357902d096824b1e616ba51c6cb2e356fa09c40617a14",
+      "start": "2025-05-30 12:00:00.006000+00:00"
+    }
+  ],
+  "metrics": {
+    "alpha_basis": "daily",
+    "alpha_t": -9.12,
+    "bars": 241508,
+    "bh_return_pct": 132.52164015934346,
+    "breakeven_side_cost_bps": 0.59,
+    "buckets_green_frac": 0.1111,
+    "buckets_scored": 18,
+    "buckets_worst_pct": -81.33,
+    "conc_top5pct_net_pct": -13.89,
+    "cost_bps_per_side": 5.5,
+    "cost_share_strict_gross": 0.2017,
+    "effective_n": 7393.0,
+    "expectancy_bps": -9.674,
+    "expectancy_lb95_bps": -11.906,
+    "expectancy_lb_method": "moving_block",
+    "folds_pf_gt1_frac": 0.0,
+    "folds_purged_trades": 3,
+    "funding_charged": true,
+    "funding_paid": -14.413881460712513,
+    "g1v2_lb_pos": false,
+    "g2v2_n": true,
+    "g3v2_split_folds": false,
+    "g4v2_buckets": false,
+    "g5v2_alpha_t": false,
+    "g6v2_conc": false,
+    "g8_cost": false,
+    "g9v2_dd": false,
+    "is_pair": false,
+    "leverage_declared": 1.0,
+    "liquidated_trades": 0,
+    "liquidation_threshold_move_pct": 99.5,
+    "longest_underwater_bars": 241069,
+    "mae_median_pct": 0.629,
+    "mae_p95_pct": 1.908,
+    "max_dd_pct": 99.95,
+    "n_bar_obs": 241507,
+    "n_trades": 7393,
+    "net_without_best_month_pct": -717.02,
+    "net_without_best_week_pct": -729.84,
+    "p95_max_dd_pct": 99.99,
+    "pack_cost_bps_per_side": [
+      5.0,
+      2.0
+    ],
+    "pack_pf": 0.752,
+    "pack_ret_pct": -99.99421539319927,
+    "pf_at_2x_cost": 0.6225,
+    "pf_pct": 0.8055,
+    "plan_note": "",
+    "policy_hash": "6bc4e74936a26a1e",
+    "pre_registered": false,
+    "prompt_code": "P40",
+    "return_pct": -99.94670145399675,
+    "split_n_oos": 2166,
+    "split_pf_is": 0.8169,
+    "split_pf_oos": 0.7746,
+    "split_purged": 1,
+    "sr_per_bar": -0.01594,
+    "strategy_id": 40,
+    "strategy_name": "ATR envelope fade",
+    "symbol": "HYPEUSDT",
+    "timeframe": "3m",
+    "v1": {
+      "g1_pf": false,
+      "g2_n": true,
+      "g3_halves": false,
+      "g4_years": false,
+      "g5_beats_bh": false,
+      "g6_conc": false,
+      "green_years": 0,
+      "is_pf": 0.7996,
+      "n_years": 2,
+      "os_pf": 0.7879,
+      "years_map": {
+        "2025": -9785.64,
+        "2026": -209.03
+      }
+    },
+    "versions": {
+      "numpy": "2.4.6",
+      "pandas": "3.0.5",
+      "python": "3.12.9"
+    },
+    "zero_cost_pf": 1.0298
+  },
+  "params": {
+    "strat": 40
+  },
+  "provenance": {
+    "adapter": "pack50d",
+    "engine_files": [
+      "pack50d_engine.py",
+      "pack50_core.py",
+      "pack50b_engine.py",
+      "pack50d_strats.py",
+      "gate2.py"
+    ],
+    "engine_sha256": "4429a253ae2769d36502d92d96fd6bb76b5c27d5de79b356b077c3bab54f010b",
+    "engine_version": "pack50d-1",
+    "harness_sha256": "b3dfaf4545e61332508e09eaded0cf7c76ea425783a2dbb24684dfc614812fb9"
+  },
+  "run_id": "92c9df99f7aa9da3",
+  "schema": "bt-artifact/1",
+  "strategy": "pack50d",
+  "symbol": "HYPEUSDT",
+  "tables": [],
+  "timeframe": "3m"
+}

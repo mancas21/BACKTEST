@@ -1,0 +1,137 @@
+{
+  "cmd": "python code/vrun.py run --strategy pack20 --tf 1d --symbol QQQ --params '{\"data_dir\": \"data\\\\alpaca_1d\"}' --cut-ts 2026-11-11T00:00:00+00:00",
+  "core": {
+    "cut_ts": "2026-11-11T00:00:00+00:00",
+    "engine_sha256": "dd89ed4d84fd718152db2c1738aae1067504208a744a1461980874f9526f1577",
+    "engine_version": "pack20-1",
+    "inputs": [
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\alpaca_1d\\QQQ_1d.csv",
+        "844adcc1e80e09739bb04c34f31abd3995d37eeb67790ddec6c0190fb514d665",
+        2722
+      ]
+    ],
+    "params": {
+      "data_dir": "data\\alpaca_1d"
+    },
+    "strategy": "pack20"
+  },
+  "created_utc": "2026-11-11T19:13:06+00:00",
+  "inputs": [
+    {
+      "bars": 2722,
+      "cut_ts": "2026-11-11T00:00:00+00:00",
+      "end": "2026-10-29 04:00:00+00:00",
+      "gap_breach": false,
+      "max_gap_bars": 4.0,
+      "missing_bars": 1230,
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\alpaca_1d\\QQQ_1d.csv",
+      "sha256": "844adcc1e80e09739bb04c34f31abd3995d37eeb67790ddec6c0190fb514d665",
+      "start": "2016-01-04 05:00:00+00:00"
+    }
+  ],
+  "metrics": {
+    "audit_note": "A1: _levels_htf exposes the 4h pivot one 4h-bar early (inflationary, run verbatim)",
+    "bars": 2722,
+    "best5_share_pct": 100.0,
+    "bh_return_pct": 607.4868954603896,
+    "boot_ci_hi": 684.1212627318083,
+    "boot_ci_lo": -71.8722040311337,
+    "boot_ci_units": "bps of entry cash per trade",
+    "boot_draws": 10000,
+    "boot_seed": 20261108,
+    "conc_net_without_top5_pct": 0.0,
+    "cost_bp_roundtrip": 11.0,
+    "drag_pp": 0.3541188097672574,
+    "equity_model": "realized-cash (no mark-to-market; maxDD understated)",
+    "fee_bps_per_side": 5.0,
+    "fill_model": "taker_next_open_brackets_intrabar",
+    "funding_charged": false,
+    "funding_model": "none (declared; engine has no funding ledger)",
+    "gap_fill": "bracket fills AT THE LEVEL even when the open gaps through (pack convention, optimistic on gap bars)",
+    "ins_profit_factor": 15.747162158124656,
+    "max_dd_pct": -0.7187220403113259,
+    "max_hold_bars": 192,
+    "n_periods_green": 1,
+    "n_trades": 3,
+    "oos_n_trades": 0,
+    "oos_profit_factor": null,
+    "oos_return_pct": 0.0,
+    "pack_cost_ret_pct": 11.85537230681042,
+    "pack_default_cost_bp_roundtrip": 14.0,
+    "pf_no_losses": false,
+    "profit_factor": 15.747162158124656,
+    "return_pct": 11.951794566737583,
+    "sizing": "full-equity compounding, 1x, one position at a time",
+    "slippage_bps_per_side": 0.5,
+    "strategy_id": 1,
+    "strategy_name": "01_liq_fvg",
+    "thirds_map_pct": {
+      "t1": 11.9518,
+      "t2": 0.0,
+      "t3": 0.0
+    },
+    "win_rate_pct": 66.66666666666666,
+    "window_end": "2026-10-29 04:00:00+00:00",
+    "window_start": "2016-01-04 05:00:00+00:00",
+    "zero_cost_pf": 18.869665514274878,
+    "zero_cost_ret_pct": 12.30591337650484
+  },
+  "params": {
+    "data_dir": "data\\alpaca_1d"
+  },
+  "provenance": {
+    "adapter": "pack20",
+    "audit": "code/_pack20_audit.py ALL PASS before any real-data artifact",
+    "engine_files": [
+      "pack20_engine.py",
+      "pack20_wrap.py"
+    ],
+    "engine_sha256": "dd89ed4d84fd718152db2c1738aae1067504208a744a1461980874f9526f1577",
+    "engine_version": "pack20-1",
+    "executor": "the pack's own run_backtest, verbatim",
+    "funding": "not charged (declared)",
+    "harness_sha256": "f21a603d3c75e985dd8e9f3270852e1ec89e6a0ed6b1c5484293c513de19978c",
+    "source": "Downloads/strategy_pack_20.py (byte-identical copy, sha256 48aecbdddd21f874...)"
+  },
+  "run_id": "bfc192689b9e23bf",
+  "schema": "bt-artifact/1",
+  "strategy": "pack20",
+  "symbol": "QQQ",
+  "tables": [
+    {
+      "id": "repo",
+      "kind": "cost",
+      "n": 3,
+      "net_pct": 11.951794566737583,
+      "pf": 15.747162158124656,
+      "pf_no_losses": false,
+      "win_rate_pct": 66.66666666666666
+    },
+    {
+      "id": "zero",
+      "kind": "cost",
+      "n": 3,
+      "net_pct": 12.30591337650484,
+      "pf": 18.869665514274878,
+      "pf_no_losses": false,
+      "win_rate_pct": 66.66666666666666
+    },
+    {
+      "id": "pack_default",
+      "kind": "cost",
+      "n": 3,
+      "net_pct": 11.85537230681042,
+      "pf": 15.054081678854853,
+      "pf_no_losses": false,
+      "win_rate_pct": 66.66666666666666
+    },
+    {
+      "id": "year_2016",
+      "kind": "year",
+      "pnl": 0.11951794566737574,
+      "year": 2016
+    }
+  ],
+  "timeframe": "1d"
+}

@@ -1,0 +1,348 @@
+{
+  "cmd": "python code/vrun.py run --strategy cbpack --tf 1h --symbol JUPUSDT --params '{\"ids\": \"S02,S10\", \"mode\": \"wf\", \"test_bars\": 1440, \"train_bars\": 2880}'",
+  "core": {
+    "engine_sha256": "055b584de9aa23c2695934cc50ac0b612f9b374b0c1fa19600072a4fef4e1fde",
+    "engine_version": "cbpack-1",
+    "inputs": [
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1h_taker\\JUPUSDT_1h.csv",
+        "cb26f389f2acdc44ad01936b5e175c05ba6499abc2dbb64efeb54af3d8b3a7a5",
+        17520
+      ]
+    ],
+    "params": {
+      "ids": "S02,S10",
+      "mode": "wf",
+      "test_bars": 1440,
+      "train_bars": 2880
+    },
+    "strategy": "cbpack"
+  },
+  "created_utc": "2026-10-17T20:20:50+00:00",
+  "inputs": [
+    {
+      "bars": 17520,
+      "end": "2026-10-15 12:00:00+00:00",
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1h_taker\\JUPUSDT_1h.csv",
+      "sha256": "cb26f389f2acdc44ad01936b5e175c05ba6499abc2dbb64efeb54af3d8b3a7a5",
+      "start": "2024-10-15 13:00:00+00:00"
+    }
+  ],
+  "metrics": {
+    "bars": 17520,
+    "best_oos_id": "S02",
+    "best_oos_net_pct": 7.062034577574061,
+    "cost_bp_roundtrip": 14.0,
+    "fee_bps_per_side": 5.0,
+    "funding_attached": false,
+    "min_trades": 20,
+    "n_oos_positive": 1,
+    "n_strategies": 2,
+    "objective": "sharpe_annualised",
+    "oos_bh_mean_pct": -2.0221621312477227,
+    "slippage_bps_per_side": 2.0,
+    "sum_folds_profitable": 11,
+    "test_bars": 1440,
+    "total_folds": 20,
+    "train_bars": 2880
+  },
+  "params": {
+    "ids": "S02,S10",
+    "mode": "wf",
+    "test_bars": 1440,
+    "train_bars": 2880
+  },
+  "provenance": {
+    "adapter": "cbpack",
+    "costs": {
+      "fee_bps": 5.0,
+      "slippage_bps": 2.0
+    },
+    "engine_files": [
+      "cbpack_engine.py"
+    ],
+    "engine_sha256": "055b584de9aa23c2695934cc50ac0b612f9b374b0c1fa19600072a4fef4e1fde",
+    "engine_version": "cbpack-1",
+    "flow": "taker_buy_base",
+    "harness_sha256": "5251044c312077e282651294b83efe968a983f9a77bb8a7b6495c3a5964b64ac",
+    "mode": "wf",
+    "source_file": "Downloads/strategy_pack.py"
+  },
+  "run_id": "58b3350bea9ccbe4",
+  "schema": "bt-artifact/1",
+  "strategy": "cbpack",
+  "symbol": "JUPUSDT",
+  "tables": [
+    {
+      "folds": 10,
+      "folds_profitable": 6,
+      "grid_combos": 12,
+      "id": "S02",
+      "kind": "summary",
+      "mean_test_net_%": 0.788951088998554,
+      "mean_train_net_%": 8.942156033937788,
+      "min_trades": 20,
+      "name": "Donchian + Flow Breakout",
+      "objective": "sharpe_annualised",
+      "oos_net_%": 7.062034577574061,
+      "test_bars": 1440,
+      "train_bars": 2880
+    },
+    {
+      "fold": 0,
+      "id": "S02",
+      "kind": "fold",
+      "params": "m=12,n=48,z_thr=0.25",
+      "test_PF": 1.1757212155116212,
+      "test_buy_hold_%": -50.499691548426895,
+      "test_net_%": 2.4070752981568244,
+      "test_trades": 24,
+      "train_net_%": 3.9967204898719855,
+      "train_obj": 0.6856384203842476
+    },
+    {
+      "fold": 1,
+      "id": "S02",
+      "kind": "fold",
+      "params": "m=12,n=48,z_thr=0.5",
+      "test_PF": 1.5998861932906614,
+      "test_buy_hold_%": 16.83647478349466,
+      "test_net_%": 7.488269319438867,
+      "test_trades": 22,
+      "train_net_%": 10.225894215970111,
+      "train_obj": 1.6390492665185943
+    },
+    {
+      "fold": 2,
+      "id": "S02",
+      "kind": "fold",
+      "params": "m=12,n=32,z_thr=0.5",
+      "test_PF": 1.415140193518925,
+      "test_buy_hold_%": 9.44383860414395,
+      "test_net_%": 3.971462795159786,
+      "test_trades": 25,
+      "train_net_%": 18.285621894702775,
+      "train_obj": 2.6226152865039953
+    },
+    {
+      "fold": 3,
+      "id": "S02",
+      "kind": "fold",
+      "params": "m=24,n=32,z_thr=0.5",
+      "test_PF": 0.4681232443224963,
+      "test_buy_hold_%": -14.361389052383766,
+      "test_net_%": -8.530906742888167,
+      "test_trades": 23,
+      "train_net_%": 18.440119307543345,
+      "train_obj": 2.12394616918751
+    },
+    {
+      "fold": 4,
+      "id": "S02",
+      "kind": "fold",
+      "params": "m=24,n=32,z_thr=0.25",
+      "test_PF": 1.4389722428377798,
+      "test_buy_hold_%": -48.82554161915622,
+      "test_net_%": 5.995222405411771,
+      "test_trades": 19,
+      "train_net_%": -0.07098808258111378,
+      "train_obj": 0.12171439405920427
+    },
+    {
+      "fold": 5,
+      "id": "S02",
+      "kind": "fold",
+      "params": "m=24,n=96,z_thr=0.5",
+      "test_PF": 0.5235606563830874,
+      "test_buy_hold_%": -27.158836689038036,
+      "test_net_%": -2.6650075275314156,
+      "test_trades": 11,
+      "train_net_%": 4.956009265930739,
+      "train_obj": 0.8209694556849151
+    },
+    {
+      "fold": 6,
+      "id": "S02",
+      "kind": "fold",
+      "params": "m=12,n=96,z_thr=0.5",
+      "test_PF": 0.8040666849530197,
+      "test_buy_hold_%": 2.664188351920682,
+      "test_net_%": -1.4521512224830446,
+      "test_trades": 14,
+      "train_net_%": 7.4319513270315385,
+      "train_obj": 1.280653370981939
+    },
+    {
+      "fold": 7,
+      "id": "S02",
+      "kind": "fold",
+      "params": "m=12,n=48,z_thr=0.5",
+      "test_PF": 1.026739916012292,
+      "test_buy_hold_%": -7.414104882459316,
+      "test_net_%": 0.3949794657158723,
+      "test_trades": 24,
+      "train_net_%": 7.020821460258064,
+      "train_obj": 1.1991371871874525
+    },
+    {
+      "fold": 8,
+      "id": "S02",
+      "kind": "fold",
+      "params": "m=12,n=32,z_thr=0.25",
+      "test_PF": 0.8240219503373314,
+      "test_buy_hold_%": 17.31517509727627,
+      "test_net_%": -2.8061409619544064,
+      "test_trades": 25,
+      "train_net_%": 12.214411588082141,
+      "train_obj": 1.6760762449634545
+    },
+    {
+      "fold": 9,
+      "id": "S02",
+      "kind": "fold",
+      "params": "m=12,n=96,z_thr=0.25",
+      "test_PF": 1.3350643832368696,
+      "test_buy_hold_%": 81.77826564215147,
+      "test_net_%": 3.0867080609594533,
+      "test_trades": 16,
+      "train_net_%": 6.920998872568296,
+      "train_obj": 1.1141422490651078
+    },
+    {
+      "folds": 10,
+      "folds_profitable": 5,
+      "grid_combos": 9,
+      "id": "S10",
+      "kind": "summary",
+      "mean_test_net_%": -0.2359227894219841,
+      "mean_train_net_%": 5.128736232782859,
+      "min_trades": 20,
+      "name": "Vol-Targeted Time-Series Momentum",
+      "objective": "sharpe_annualised",
+      "oos_net_%": -4.691576710455337,
+      "test_bars": 1440,
+      "train_bars": 2880
+    },
+    {
+      "fold": 0,
+      "id": "S10",
+      "kind": "fold",
+      "params": "lookback=84,thr=0.8",
+      "test_PF": 1.59454842726197,
+      "test_buy_hold_%": -50.499691548426895,
+      "test_net_%": 5.102454796355382,
+      "test_trades": 15,
+      "train_net_%": 1.7547219977541273,
+      "train_obj": 0.34175312927002327
+    },
+    {
+      "fold": 1,
+      "id": "S10",
+      "kind": "fold",
+      "params": "lookback=84,thr=0.8",
+      "test_PF": 1.2545033723009973,
+      "test_buy_hold_%": 16.83647478349466,
+      "test_net_%": 2.251764963344338,
+      "test_trades": 16,
+      "train_net_%": 10.264534430354999,
+      "train_obj": 1.3811607224024973
+    },
+    {
+      "fold": 2,
+      "id": "S10",
+      "kind": "fold",
+      "params": "lookback=84,thr=0.5",
+      "test_PF": 0.5962502668483104,
+      "test_buy_hold_%": 9.44383860414395,
+      "test_net_%": -5.117326633451413,
+      "test_trades": 25,
+      "train_net_%": 12.476591996655584,
+      "train_obj": 1.7969901213321253
+    },
+    {
+      "fold": 3,
+      "id": "S10",
+      "kind": "fold",
+      "params": "lookback=168,thr=0.5",
+      "test_PF": 0.2646298140456484,
+      "test_buy_hold_%": -14.361389052383766,
+      "test_net_%": -6.845386004847898,
+      "test_trades": 16,
+      "train_net_%": 5.957979485415943,
+      "train_obj": 0.9800830101035226
+    },
+    {
+      "fold": 4,
+      "id": "S10",
+      "kind": "fold",
+      "params": "lookback=168,thr=0.3",
+      "test_PF": 2.1065319896671566,
+      "test_buy_hold_%": -48.82554161915622,
+      "test_net_%": 7.57022466661883,
+      "test_trades": 16,
+      "train_net_%": -3.1605209492474917,
+      "train_obj": -0.40101514906356067
+    },
+    {
+      "fold": 5,
+      "id": "S10",
+      "kind": "fold",
+      "params": "lookback=168,thr=0.3",
+      "test_PF": 0.43196014071827454,
+      "test_buy_hold_%": -27.158836689038036,
+      "test_net_%": -7.768724629969325,
+      "test_trades": 24,
+      "train_net_%": 8.088122472787319,
+      "train_obj": 1.1967375979779076
+    },
+    {
+      "fold": 6,
+      "id": "S10",
+      "kind": "fold",
+      "params": "lookback=84,thr=0.8",
+      "test_PF": 0.5452515452566474,
+      "test_buy_hold_%": 2.664188351920682,
+      "test_net_%": -4.472026014289499,
+      "test_trades": 20,
+      "train_net_%": 0.2621124362309324,
+      "train_obj": 0.13251454152847983
+    },
+    {
+      "fold": 7,
+      "id": "S10",
+      "kind": "fold",
+      "params": "lookback=336,thr=0.3",
+      "test_PF": 45.58749584369164,
+      "test_buy_hold_%": -7.414104882459316,
+      "test_net_%": 11.503471287795186,
+      "test_trades": 7,
+      "train_net_%": 7.831872469994061,
+      "train_obj": 1.4190459328663467
+    },
+    {
+      "fold": 8,
+      "id": "S10",
+      "kind": "fold",
+      "params": "lookback=84,thr=0.3",
+      "test_PF": 0.4194759424232142,
+      "test_buy_hold_%": 17.31517509727627,
+      "test_net_%": -9.537123150529137,
+      "test_trades": 40,
+      "train_net_%": 9.10839786487998,
+      "train_obj": 1.2679085162899466
+    },
+    {
+      "fold": 9,
+      "id": "S10",
+      "kind": "fold",
+      "params": "lookback=84,thr=0.8",
+      "test_PF": 1.7575773918888165,
+      "test_buy_hold_%": 81.77826564215147,
+      "test_net_%": 4.9534428247536955,
+      "test_trades": 13,
+      "train_net_%": -1.2964498769968635,
+      "train_obj": -0.1387853521105889
+    }
+  ],
+  "timeframe": "1h"
+}

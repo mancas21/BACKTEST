@@ -1,0 +1,260 @@
+{
+  "cmd": "python code/vrun.py run --strategy qs --tf 1h --symbol BTCUSDT --params '{\"strat\": \"QS-005\", \"variant\": \"two-sided\"}'",
+  "core": {
+    "engine_sha256": "3a3315517428686ebea01490730541e4d668ee8109a04d90f77eb8d397b21a12",
+    "engine_version": "qs-1",
+    "inputs": [
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1h_taker\\BTCUSDT_1h.csv",
+        "14c0c7247264a12131b093d89ea452b1dd15a121e3d56d8124ee6ceb5e4a85c7",
+        17520
+      ],
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\BTCUSDT_funding.json",
+        "7a0cdfef3e6926265753b7478f5cfccd6e44f03ca3553a0938b7c0b9f0613f87",
+        7815
+      ]
+    ],
+    "params": {
+      "strat": "QS-005",
+      "variant": "two-sided"
+    },
+    "strategy": "qs"
+  },
+  "created_utc": "2026-10-30T22:25:02+00:00",
+  "inputs": [
+    {
+      "bars": 17520,
+      "end": "2026-10-14 21:00:00+00:00",
+      "gap_breach": false,
+      "max_gap_bars": 1.0,
+      "missing_bars": 0,
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1h_taker\\BTCUSDT_1h.csv",
+      "sha256": "14c0c7247264a12131b093d89ea452b1dd15a121e3d56d8124ee6ceb5e4a85c7",
+      "start": "2024-10-14 22:00:00+00:00"
+    },
+    {
+      "bars": 7815,
+      "end": "2026-10-29 16:00:00+00:00",
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\BTCUSDT_funding.json",
+      "sha256": "7a0cdfef3e6926265753b7478f5cfccd6e44f03ca3553a0938b7c0b9f0613f87",
+      "start": "2019-09-10 08:00:00+00:00"
+    }
+  ],
+  "metrics": {
+    "bars": 17520,
+    "bh_return_pct": -21.9,
+    "costs_primary": "base(14bps RT)",
+    "dsr_method": "PSR(N=1); grid-DSR pending calibrate pass",
+    "dsr_psr": 0.2684,
+    "execution_sensitive": false,
+    "exp_adverse_bps": -12.17,
+    "exp_base_bps": -9.99,
+    "exp_gate_bps": -8.45,
+    "exp_lb95_bps": -26.43,
+    "exp_t": -0.93,
+    "fold_exp_bps": [
+      -49.49,
+      -34.18,
+      -32.03,
+      -40.98,
+      -49.25
+    ],
+    "fold_n": [
+      3,
+      3,
+      4,
+      5,
+      4
+    ],
+    "folds_profitable": 0,
+    "funding_paid": 3.16,
+    "gates": {
+      "g1_data": true,
+      "g2_causality": true,
+      "g3_implementation": true,
+      "g4_econ": false,
+      "g5_stat": false,
+      "g6_robust": false,
+      "g7_oper": true
+    },
+    "holdout_exp_bps": -9.224039306760764,
+    "holdout_n": 36,
+    "holdout_pf": 0.8378250005333759,
+    "max_dd_pct": -18.09,
+    "max_leverage": 1.054,
+    "n_daily_halts": 4,
+    "n_funding_events": 783,
+    "n_gap_stop_fills": 0,
+    "n_holdout": 36,
+    "n_months": 24,
+    "n_null_seeded": 7,
+    "n_oos": 55,
+    "n_review_halt": 0,
+    "n_stop_fills": 103,
+    "n_target_fills": 0,
+    "n_trades": 148,
+    "n_train": 53,
+    "n_val": 23,
+    "null_exp_bps": -17.38,
+    "null_n": 93,
+    "null_pf": 0.6707269205790763,
+    "null_sharpe": -0.0074,
+    "p95_dd_pct": -41.36,
+    "pf": 0.7748179729404132,
+    "pf_adverse": 0.7148540029682846,
+    "pf_gate": 0.8135586527162577,
+    "plan_note": "",
+    "pos_month_frac": 0.375,
+    "return_adverse_pct": -15.71,
+    "return_base_pct": -12.8,
+    "return_gate_pct": -10.74,
+    "return_stress_pct": -23.77,
+    "sharpe_bar": -0.0047,
+    "strategy_id": "QS-005",
+    "strategy_name": "Time-series momentum",
+    "symbol": "BTCUSDT",
+    "timeframe": "1h",
+    "train_exp_bps": -28.400250513663238,
+    "truncated_to": 8.3,
+    "val_exp_bps": 19.917105805634407,
+    "variant": "two-sided",
+    "verdict": "REJECT",
+    "warmup": 1500,
+    "win_rate": 20.27027027027027,
+    "worst_month_pct": -9.49
+  },
+  "params": {
+    "strat": "QS-005",
+    "variant": "two-sided"
+  },
+  "provenance": {
+    "adapter": "qs",
+    "catalog_source": "Downloads/100 strategies-claude.zip (strategy_catalog_100.json, QS-001..010)",
+    "engine_files": [
+      "qs_engine.py",
+      "qs_strats.py",
+      "qs_run.py"
+    ],
+    "engine_sha256": "3a3315517428686ebea01490730541e4d668ee8109a04d90f77eb8d397b21a12",
+    "engine_version": "qs-1",
+    "harness_sha256": "ceb353f5e54ced72dc8fe873401313c9c54987b970dd1ef02da4cd77e458d69f"
+  },
+  "run_id": "1d0eacba897c2a1e",
+  "schema": "bt-artifact/1",
+  "strategy": "qs",
+  "symbol": "BTCUSDT",
+  "tables": [
+    {
+      "exp_bps": -49.4858190651243,
+      "k": 0,
+      "kind": "fold",
+      "n": 3,
+      "pf": 0.0
+    },
+    {
+      "exp_bps": -34.178059675118014,
+      "k": 1,
+      "kind": "fold",
+      "n": 3,
+      "pf": 0.0
+    },
+    {
+      "exp_bps": -32.025360519159044,
+      "k": 2,
+      "kind": "fold",
+      "n": 4,
+      "pf": 0.13858158535615864
+    },
+    {
+      "exp_bps": -40.979146318506224,
+      "k": 3,
+      "kind": "fold",
+      "n": 5,
+      "pf": 0.0
+    },
+    {
+      "exp_bps": -49.25089381915759,
+      "k": 4,
+      "kind": "fold",
+      "n": 4,
+      "pf": 0.0
+    },
+    {
+      "bars": 17520,
+      "bh_return_pct": -21.9,
+      "costs_primary": "base(14bps RT)",
+      "dsr_method": "PSR(N=1); grid-DSR pending calibrate pass",
+      "dsr_psr": 0.2684,
+      "execution_sensitive": false,
+      "exp_adverse_bps": -12.17,
+      "exp_base_bps": -9.99,
+      "exp_gate_bps": -8.45,
+      "exp_lb95_bps": -26.43,
+      "exp_t": -0.93,
+      "fold_exp_bps": [
+        -49.49,
+        -34.18,
+        -32.03,
+        -40.98,
+        -49.25
+      ],
+      "fold_n": [
+        3,
+        3,
+        4,
+        5,
+        4
+      ],
+      "folds_profitable": 0,
+      "funding_paid": 3.16,
+      "holdout_exp_bps": -9.224039306760764,
+      "holdout_n": 36,
+      "holdout_pf": 0.8378250005333759,
+      "kind": "summary",
+      "max_dd_pct": -18.09,
+      "max_leverage": 1.054,
+      "n_daily_halts": 4,
+      "n_funding_events": 783,
+      "n_gap_stop_fills": 0,
+      "n_holdout": 36,
+      "n_months": 24,
+      "n_null_seeded": 7,
+      "n_oos": 55,
+      "n_review_halt": 0,
+      "n_stop_fills": 103,
+      "n_target_fills": 0,
+      "n_trades": 148,
+      "n_train": 53,
+      "n_val": 23,
+      "null_exp_bps": -17.38,
+      "null_n": 93,
+      "null_pf": 0.6707269205790763,
+      "null_sharpe": -0.0074,
+      "p95_dd_pct": -41.36,
+      "pf": 0.7748179729404132,
+      "pf_adverse": 0.7148540029682846,
+      "pf_gate": 0.8135586527162577,
+      "plan_note": "",
+      "pos_month_frac": 0.375,
+      "return_adverse_pct": -15.71,
+      "return_base_pct": -12.8,
+      "return_gate_pct": -10.74,
+      "return_stress_pct": -23.77,
+      "sharpe_bar": -0.0047,
+      "strategy_id": "QS-005",
+      "strategy_name": "Time-series momentum",
+      "symbol": "BTCUSDT",
+      "timeframe": "1h",
+      "train_exp_bps": -28.400250513663238,
+      "truncated_to": 8.3,
+      "val_exp_bps": 19.917105805634407,
+      "variant": "two-sided",
+      "verdict": "REJECT",
+      "warmup": 1500,
+      "win_rate": 20.27027027027027,
+      "worst_month_pct": -9.49
+    }
+  ],
+  "timeframe": "1h"
+}

@@ -1,0 +1,137 @@
+{
+  "cmd": "python code/vrun.py run --strategy pack20 --tf 1d --symbol XRPUSDT --params '{\"id\": 1}' --cut-ts 2026-11-14T00:00:00+00:00",
+  "core": {
+    "cut_ts": "2026-11-14T00:00:00+00:00",
+    "engine_sha256": "dd89ed4d84fd718152db2c1738aae1067504208a744a1461980874f9526f1577",
+    "engine_version": "pack20-1",
+    "inputs": [
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1d\\XRPUSDT_1d.csv",
+        "587945e4259a17b76a5c367a5951e5eca5275f2775bc81e7f8bafaa4c29958a4",
+        317
+      ]
+    ],
+    "params": {
+      "id": 1
+    },
+    "strategy": "pack20"
+  },
+  "created_utc": "2026-11-14T14:53:14+00:00",
+  "inputs": [
+    {
+      "bars": 317,
+      "cut_ts": "2026-11-14T00:00:00+00:00",
+      "end": "2026-11-13 00:00:00+00:00",
+      "gap_breach": false,
+      "max_gap_bars": 1.0,
+      "missing_bars": 0,
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1d\\XRPUSDT_1d.csv",
+      "sha256": "587945e4259a17b76a5c367a5951e5eca5275f2775bc81e7f8bafaa4c29958a4",
+      "start": "2026-01-01 00:00:00+00:00"
+    }
+  ],
+  "metrics": {
+    "audit_note": "A1: _levels_htf exposes the 4h pivot one 4h-bar early (inflationary, run verbatim)",
+    "bars": 317,
+    "best5_share_pct": 100.0,
+    "bh_return_pct": -45.10890228667645,
+    "boot_ci_hi": 2210.589395065188,
+    "boot_ci_lo": -548.7399565601958,
+    "boot_ci_units": "bps of entry cash per trade",
+    "boot_draws": 10000,
+    "boot_seed": 20261108,
+    "conc_net_without_top5_pct": 0.0,
+    "cost_bp_roundtrip": 11.0,
+    "drag_pp": 0.3724967187643813,
+    "equity_model": "realized-cash (no mark-to-market; maxDD understated)",
+    "fee_bps_per_side": 5.0,
+    "fill_model": "taker_next_open_brackets_intrabar",
+    "funding_charged": false,
+    "funding_model": "none (declared; engine has no funding ledger)",
+    "gap_fill": "bracket fills AT THE LEVEL even when the open gaps through (pack convention, optimistic on gap bars)",
+    "ins_profit_factor": 4.7900112085153745,
+    "max_dd_pct": -5.487399565601969,
+    "max_hold_bars": 192,
+    "n_periods_green": 1,
+    "n_trades": 3,
+    "oos_n_trades": 0,
+    "oos_profit_factor": null,
+    "oos_return_pct": 0.0,
+    "pack_cost_ret_pct": 28.1115825678214,
+    "pack_default_cost_bp_roundtrip": 14.0,
+    "pf_no_losses": false,
+    "profit_factor": 4.7900112085153745,
+    "return_pct": 28.213013295399293,
+    "sizing": "full-equity compounding, 1x, one position at a time",
+    "slippage_bps_per_side": 0.5,
+    "strategy_id": 1,
+    "strategy_name": "01_liq_fvg",
+    "thirds_map_pct": {
+      "t1": 0.0,
+      "t2": 35.6571,
+      "t3": -5.4874
+    },
+    "win_rate_pct": 66.66666666666666,
+    "window_end": "2026-11-13 00:00:00+00:00",
+    "window_start": "2026-01-01 00:00:00+00:00",
+    "zero_cost_pf": 4.907207129997344,
+    "zero_cost_ret_pct": 28.585510014163674
+  },
+  "params": {
+    "id": 1
+  },
+  "provenance": {
+    "adapter": "pack20",
+    "audit": "code/_pack20_audit.py ALL PASS before any real-data artifact",
+    "engine_files": [
+      "pack20_engine.py",
+      "pack20_wrap.py"
+    ],
+    "engine_sha256": "dd89ed4d84fd718152db2c1738aae1067504208a744a1461980874f9526f1577",
+    "engine_version": "pack20-1",
+    "executor": "the pack's own run_backtest, verbatim",
+    "funding": "not charged (declared)",
+    "harness_sha256": "0bc79561715eab5694d48e858455650d37cc6462c124905ad84fb15df97a7943",
+    "source": "Downloads/strategy_pack_20.py (byte-identical copy, sha256 48aecbdddd21f874...)"
+  },
+  "run_id": "595a4705857164f2",
+  "schema": "bt-artifact/1",
+  "strategy": "pack20",
+  "symbol": "XRPUSDT",
+  "tables": [
+    {
+      "id": "repo",
+      "kind": "cost",
+      "n": 3,
+      "net_pct": 28.213013295399293,
+      "pf": 4.7900112085153745,
+      "pf_no_losses": false,
+      "win_rate_pct": 66.66666666666666
+    },
+    {
+      "id": "zero",
+      "kind": "cost",
+      "n": 3,
+      "net_pct": 28.585510014163674,
+      "pf": 4.907207129997344,
+      "pf_no_losses": false,
+      "win_rate_pct": 66.66666666666666
+    },
+    {
+      "id": "pack_default",
+      "kind": "cost",
+      "n": 3,
+      "net_pct": 28.1115825678214,
+      "pf": 4.758822521090111,
+      "pf_no_losses": false,
+      "win_rate_pct": 66.66666666666666
+    },
+    {
+      "id": "year_2026",
+      "kind": "year",
+      "pnl": 0.282130132953993,
+      "year": 2026
+    }
+  ],
+  "timeframe": "1d"
+}

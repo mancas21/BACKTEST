@@ -1,0 +1,358 @@
+{
+  "cmd": "python code/vrun.py run --strategy eqpack --tf 1d --symbol 1000PEPEUSDT --params '{\"data_dir\": \"data/binance_klines_1d\"}' --cut-ts 2026-11-14T00:00:00+00:00",
+  "core": {
+    "cut_ts": "2026-11-14T00:00:00+00:00",
+    "engine_sha256": "055b584de9aa23c2695934cc50ac0b612f9b374b0c1fa19600072a4fef4e1fde",
+    "engine_version": "cbpack-1-eq",
+    "inputs": [
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1d\\1000PEPEUSDT_1d.csv",
+        "251cf99b48e76646ab85bd69e6152b6d470801c55f2392c439d53aaa09704b7f",
+        317
+      ]
+    ],
+    "params": {
+      "data_dir": "data/binance_klines_1d"
+    },
+    "strategy": "eqpack"
+  },
+  "created_utc": "2026-11-14T14:47:24+00:00",
+  "inputs": [
+    {
+      "bars": 317,
+      "cut_ts": "2026-11-14T00:00:00+00:00",
+      "end": "2026-11-13 00:00:00+00:00",
+      "gap_breach": false,
+      "max_gap_bars": 1.0,
+      "missing_bars": 0,
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1d\\1000PEPEUSDT_1d.csv",
+      "sha256": "251cf99b48e76646ab85bd69e6152b6d470801c55f2392c439d53aaa09704b7f",
+      "start": "2026-01-01 00:00:00+00:00"
+    }
+  ],
+  "metrics": {
+    "bars": 317,
+    "best_net_id": "S01",
+    "best_net_pct": 2.9656783903253325,
+    "bh_return_pct": -10.463651509610305,
+    "cost_bp_roundtrip": 1.2,
+    "costs": "eq",
+    "engine_note": "cbpack_engine.py used UNMODIFIED (hash-locked); audit code/_eqpack_audit.py E1-E7",
+    "fee_bps_per_side": 0.1,
+    "first": "2026-01-01",
+    "flow_source": "candle_proxy",
+    "htf_minutes_declared": 1440,
+    "last": "2026-11-13",
+    "n_beat_bh": 7,
+    "n_excluded": 3,
+    "n_net_positive": 4,
+    "n_pass_all_gates": 0,
+    "n_pf_gt_1p2_n30": 0,
+    "n_run": 7,
+    "sizing": "pack default: stop_risk 1%, max leverage 3x",
+    "slip_bps_per_side": 0.5,
+    "symbol": "1000PEPEUSDT"
+  },
+  "params": {
+    "data_dir": "data/binance_klines_1d"
+  },
+  "provenance": {
+    "adaptations": {
+      "excluded": [
+        "S06 sessions",
+        "S07 funding",
+        "S08 OI"
+      ],
+      "flow_source": "candle_proxy",
+      "htf_minutes": 1440
+    },
+    "adapter": "eqpack",
+    "costs": {
+      "fee_bps": 0.1,
+      "slippage_bps": 0.5
+    },
+    "data_manifest": "data/ALPACA_EQUITIES_IMPORT.json",
+    "engine_files": [
+      "cbpack_engine.py"
+    ],
+    "engine_sha256": "055b584de9aa23c2695934cc50ac0b612f9b374b0c1fa19600072a4fef4e1fde",
+    "engine_version": "cbpack-1-eq",
+    "harness_sha256": "0bc79561715eab5694d48e858455650d37cc6462c124905ad84fb15df97a7943",
+    "source_file": "code/cbpack_engine.py (unmodified)"
+  },
+  "run_id": "414e9c18cca81997",
+  "schema": "bt-artifact/1",
+  "strategy": "eqpack",
+  "symbol": "1000PEPEUSDT",
+  "tables": [
+    {
+      "PF": 1.9911479355158321,
+      "avg_bars": 4.833333333333333,
+      "buy_hold_%": -10.463651509610305,
+      "conc_net_without_top5_pct": -100.89311233641027,
+      "conc_top5_share_pct": 200.89311233641027,
+      "cost_gross_pct": 0.04461147697184919,
+      "drag_pp": 0.003227728874666269,
+      "excess_%": 13.429329899935638,
+      "exit_reasons": {
+        "sl": 3,
+        "tp": 3
+      },
+      "exp_R": 0.499479714911039,
+      "exposure_%": 9.14826498422713,
+      "fees_paid": 0.1323623420116346,
+      "gates_pass": false,
+      "gross_%": 2.9670020137454345,
+      "htf_minutes": 1440,
+      "id": "S01",
+      "kind": "strategy",
+      "maxDD_%": -2.077412015132718,
+      "n_green_years": 1,
+      "n_years": 1,
+      "name": "Taker-Flow Drift Bands",
+      "net_%": 2.9656783903253325,
+      "ret_h1_pct": -1.9915797061784923,
+      "ret_h2_pct": 5.057992039502679,
+      "sharpe": 1.0262441943054084,
+      "status": "ok",
+      "trades": 6,
+      "win_%": 50.0,
+      "year_returns": {
+        "2026": 2.9656783903253325
+      }
+    },
+    {
+      "PF": 0.33859481339999364,
+      "avg_bars": 30.5,
+      "buy_hold_%": -10.463651509610305,
+      "conc_net_without_top5_pct": null,
+      "conc_top5_share_pct": null,
+      "cost_gross_pct": null,
+      "drag_pp": 0.0013445595694605572,
+      "excess_%": 9.79971733426056,
+      "exit_reasons": {
+        "exit_signal": 1,
+        "sl": 1
+      },
+      "exp_R": -0.33026692082884407,
+      "exposure_%": 19.242902208201894,
+      "fees_paid": 0.0283373928230276,
+      "gates_pass": false,
+      "gross_%": -0.663650801421497,
+      "htf_minutes": 1440,
+      "id": "S02",
+      "kind": "strategy",
+      "maxDD_%": -2.619426500942479,
+      "n_green_years": 0,
+      "n_years": 1,
+      "name": "Donchian + Flow Breakout",
+      "net_%": -0.6639341753497452,
+      "ret_h1_pct": 0.7632536504030396,
+      "ret_h2_pct": -1.416377274501679,
+      "sharpe": -0.3310826570466907,
+      "status": "ok",
+      "trades": 2,
+      "win_%": 50.0,
+      "year_returns": {
+        "2026": -0.6639341753497452
+      }
+    },
+    {
+      "PF": 1.977820475957621,
+      "avg_bars": 3.5,
+      "buy_hold_%": -10.463651509610305,
+      "conc_net_without_top5_pct": -102.26826136164286,
+      "conc_top5_share_pct": 202.26826136164289,
+      "cost_gross_pct": 0.047793379815995234,
+      "drag_pp": 0.001206125321262519,
+      "excess_%": 11.442445384289046,
+      "exit_reasons": {
+        "sl": 1,
+        "tp": 1
+      },
+      "exp_R": 0.49940592782788806,
+      "exposure_%": 2.2082018927444795,
+      "fees_paid": 0.04680223578440072,
+      "gates_pass": false,
+      "gross_%": 0.9792618970365683,
+      "htf_minutes": null,
+      "id": "S03",
+      "kind": "strategy",
+      "maxDD_%": -1.541437119251965,
+      "n_green_years": 1,
+      "n_years": 1,
+      "name": "Squeeze Release",
+      "net_%": 0.9787938746787406,
+      "ret_h1_pct": 0.0,
+      "ret_h2_pct": 0.9787938746787406,
+      "sharpe": 0.5877782544356114,
+      "status": "ok",
+      "trades": 2,
+      "win_%": 50.0,
+      "year_returns": {
+        "2026": 0.9787938746787406
+      }
+    },
+    {
+      "PF": NaN,
+      "avg_bars": null,
+      "buy_hold_%": -10.463651509610305,
+      "conc_net_without_top5_pct": null,
+      "conc_top5_share_pct": null,
+      "cost_gross_pct": null,
+      "drag_pp": 0.0,
+      "excess_%": 10.463651509610305,
+      "exit_reasons": {},
+      "exp_R": NaN,
+      "exposure_%": 0.0,
+      "fees_paid": 0.0,
+      "gates_pass": false,
+      "gross_%": 0.0,
+      "htf_minutes": null,
+      "id": "S04",
+      "kind": "strategy",
+      "maxDD_%": 0.0,
+      "n_green_years": 0,
+      "n_years": 1,
+      "name": "VWAP Fade (range regime only)",
+      "net_%": 0.0,
+      "ret_h1_pct": 0.0,
+      "ret_h2_pct": 0.0,
+      "sharpe": NaN,
+      "status": "ok",
+      "trades": 0,
+      "win_%": NaN,
+      "year_returns": {
+        "2026": 0.0
+      }
+    },
+    {
+      "PF": 1.0231462220105736,
+      "avg_bars": 2.875,
+      "buy_hold_%": -10.463651509610305,
+      "conc_net_without_top5_pct": -3922.8585762970088,
+      "conc_top5_share_pct": 4022.8585762970088,
+      "cost_gross_pct": 2.670974061400713,
+      "drag_pp": 0.0067533805479191855,
+      "excess_%": 10.510001642135535,
+      "exit_reasons": {
+        "exit_signal": 6,
+        "sl": 2
+      },
+      "exp_R": 0.007551739376437369,
+      "exposure_%": 7.255520504731862,
+      "fees_paid": 0.12719741158759026,
+      "gates_pass": false,
+      "gross_%": 0.047622106641082594,
+      "htf_minutes": 1440,
+      "id": "S05",
+      "kind": "strategy",
+      "maxDD_%": -1.255890285392458,
+      "n_green_years": 1,
+      "n_years": 1,
+      "name": "HTF Trend Pullback (RSI-2)",
+      "net_%": 0.046350132525230237,
+      "ret_h1_pct": 0.0,
+      "ret_h2_pct": 0.046350132525230237,
+      "sharpe": 0.03802233694382105,
+      "status": "ok",
+      "trades": 8,
+      "win_%": 75.0,
+      "year_returns": {
+        "2026": 0.046350132525230237
+      }
+    },
+    {
+      "PF": 1.0432103384696603,
+      "avg_bars": 11.75,
+      "buy_hold_%": -10.463651509610305,
+      "conc_net_without_top5_pct": -2314.2609741465885,
+      "conc_top5_share_pct": 2414.260974146589,
+      "cost_gross_pct": 1.0161913796182787,
+      "drag_pp": 0.0025239155553746784,
+      "excess_%": 10.550571620999417,
+      "exit_reasons": {
+        "end_of_data": 1,
+        "sl": 2,
+        "tp": 1
+      },
+      "exp_R": 0.02919222785174015,
+      "exposure_%": 15.141955835962145,
+      "fees_paid": 0.08923425875417709,
+      "gates_pass": false,
+      "gross_%": 0.08781245397662887,
+      "htf_minutes": null,
+      "id": "S09",
+      "kind": "strategy",
+      "maxDD_%": -2.533558646591949,
+      "n_green_years": 1,
+      "n_years": 1,
+      "name": "Liquidity Sweep Reversal",
+      "net_%": 0.08692011138911049,
+      "ret_h1_pct": 0.5779796151897054,
+      "ret_h2_pct": -0.4882375900563729,
+      "sharpe": 0.04735276838727714,
+      "status": "ok",
+      "trades": 4,
+      "win_%": 50.0,
+      "year_returns": {
+        "2026": 0.08692011138911049
+      }
+    },
+    {
+      "PF": 0.0,
+      "avg_bars": 27.333333333333332,
+      "buy_hold_%": -10.463651509610305,
+      "conc_net_without_top5_pct": null,
+      "conc_top5_share_pct": null,
+      "cost_gross_pct": null,
+      "drag_pp": 0.0010984189231399988,
+      "excess_%": 7.9322516679076855,
+      "exit_reasons": {
+        "end_of_data": 1,
+        "sl": 2
+      },
+      "exp_R": -0.8507964566108205,
+      "exposure_%": 26.18296529968454,
+      "fees_paid": 0.026505097409951456,
+      "gates_pass": false,
+      "gross_%": -2.5311347907284905,
+      "htf_minutes": null,
+      "id": "S10",
+      "kind": "strategy",
+      "maxDD_%": -3.4433029753171973,
+      "n_green_years": 0,
+      "n_years": 1,
+      "name": "Vol-Targeted Time-Series Momentum",
+      "net_%": -2.5313998417026196,
+      "ret_h1_pct": 0.0,
+      "ret_h2_pct": -2.5313998417026196,
+      "sharpe": -1.4885538946815442,
+      "status": "ok",
+      "trades": 3,
+      "win_%": 0.0,
+      "year_returns": {
+        "2026": -2.5313998417026196
+      }
+    },
+    {
+      "id": "S06",
+      "kind": "strategy",
+      "name": "Session Range Breakout (UTC)",
+      "status": "intraday UTC session strategy; daily bars carry no session structure (declared exclusion)"
+    },
+    {
+      "id": "S07",
+      "kind": "strategy",
+      "name": "Funding Extreme Fade",
+      "status": "SKIPPED: missing ['funding_rate']"
+    },
+    {
+      "id": "S08",
+      "kind": "strategy",
+      "name": "OI / Price Regime",
+      "status": "SKIPPED: missing ['open_interest']"
+    }
+  ],
+  "timeframe": "1d"
+}

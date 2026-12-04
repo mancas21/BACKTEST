@@ -1,0 +1,145 @@
+{
+  "cmd": "python code/vrun.py run --strategy pack50 --tf 4h --symbol BTCUSDT+ETHUSDT --params '{\"strat\": 28}'",
+  "core": {
+    "engine_sha256": "d4d6edf26b22a25c41c49601f3708295d67dc7f0ab817acce4a38a6fe57b4b97",
+    "engine_version": "pack50-1",
+    "inputs": [
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1h_taker\\BTCUSDT_1h.csv",
+        "14c0c7247264a12131b093d89ea452b1dd15a121e3d56d8124ee6ceb5e4a85c7",
+        17520
+      ],
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1h_taker\\ETHUSDT_1h.csv",
+        "63099238cc308265c55a3a038d477c662e154e18feed5192a6d25934739b5e2d",
+        17520
+      ],
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\BTCUSDT_funding.json",
+        "7a3f630036745d317d353e0ed7317093215f6b062e2c41555e6fba00e2b1a1c4",
+        7731
+      ],
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\ETHUSDT_funding.json",
+        "5fec57e8b961f5183af452fe2d2dd9cf68622036fdffcb3fbfc7558da39e1999",
+        7498
+      ]
+    ],
+    "params": {
+      "strat": 28
+    },
+    "strategy": "pack50"
+  },
+  "created_utc": "2026-10-27T14:32:58+00:00",
+  "inputs": [
+    {
+      "bars": 17520,
+      "end": "2026-10-14 21:00:00+00:00",
+      "gap_breach": false,
+      "max_gap_bars": 1.0,
+      "missing_bars": 0,
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1h_taker\\BTCUSDT_1h.csv",
+      "sha256": "14c0c7247264a12131b093d89ea452b1dd15a121e3d56d8124ee6ceb5e4a85c7",
+      "start": "2024-10-14 22:00:00+00:00"
+    },
+    {
+      "bars": 17520,
+      "end": "2026-10-14 21:00:00+00:00",
+      "gap_breach": false,
+      "max_gap_bars": 1.0,
+      "missing_bars": 0,
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1h_taker\\ETHUSDT_1h.csv",
+      "sha256": "63099238cc308265c55a3a038d477c662e154e18feed5192a6d25934739b5e2d",
+      "start": "2024-10-14 22:00:00+00:00"
+    },
+    {
+      "bars": 7731,
+      "end": "2026-10-01 16:00:00.003000+00:00",
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\BTCUSDT_funding.json",
+      "sha256": "7a3f630036745d317d353e0ed7317093215f6b062e2c41555e6fba00e2b1a1c4",
+      "start": "2019-09-10 08:00:00+00:00"
+    },
+    {
+      "bars": 7498,
+      "end": "2026-10-01 16:00:00.003000+00:00",
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\ETHUSDT_funding.json",
+      "sha256": "5fec57e8b961f5183af452fe2d2dd9cf68622036fdffcb3fbfc7558da39e1999",
+      "start": "2019-11-27 08:00:00+00:00"
+    }
+  ],
+  "metrics": {
+    "avg_trade_pct": 0.8616298955225321,
+    "bars": 4381,
+    "bh_leg_a_return_pct": 24.296178920267852,
+    "bh_leg_b_return_pct": -7.516885757861869,
+    "bh_max_dd_pct": 59.96937932282395,
+    "bh_return_pct": 8.389646581203003,
+    "conc_net_without_top5_pct": 0.0,
+    "conc_top5_share_pct": 100.0,
+    "cost_bp_roundtrip": 12.0,
+    "cost_swap_pp": 0.041417547832112156,
+    "expectancy_R": 8.539886388413674,
+    "fee_bps_per_side": 4.0,
+    "fees_paid": 48.92755667219055,
+    "final_equity": 10346.362444139744,
+    "funding_charged": true,
+    "funding_paid": 6.856372358596692,
+    "g1_pf": true,
+    "g2_n": false,
+    "g3_halves": false,
+    "g4_years": true,
+    "g5_beats_bh": false,
+    "g6_conc": false,
+    "green_years": 1,
+    "green_years_map": {
+      "2026": 346.3624441397442
+    },
+    "is_n": 0,
+    "is_pf": 0.0,
+    "is_ret_pct": 0.0,
+    "max_dd_pct": 1.4991006733333274,
+    "n_trades": 4,
+    "n_years": 1,
+    "os_n": 4,
+    "os_pf": 25.619659165241025,
+    "os_ret_pct": 3.463624441397442,
+    "pf_no_losses": false,
+    "plan_note": "rolling 300-bar OLS hedge ratio; ADF gate every 500 bars (p>0.10 stops trading)",
+    "profit_factor": 25.619659165241025,
+    "repo_cost_n": 4,
+    "repo_cost_pf": 27.874458351286577,
+    "repo_cost_ret_pct": 3.5050419892295626,
+    "return_pct": 3.4636244413974504,
+    "slip_bps_per_side": 2.0,
+    "strategy_id": 28,
+    "strategy_name": "BTC/ETH cointegration",
+    "symbol": "BTCUSDT+ETHUSDT",
+    "timeframe": "4h",
+    "win_rate": 75.0
+  },
+  "params": {
+    "strat": 28
+  },
+  "provenance": {
+    "adapter": "pack50",
+    "engine_files": [
+      "pack50_engine.py",
+      "pack50_core.py",
+      "pack50_strats.py"
+    ],
+    "engine_sha256": "d4d6edf26b22a25c41c49601f3708295d67dc7f0ab817acce4a38a6fe57b4b97",
+    "engine_version": "pack50-1",
+    "harness_sha256": "8acb02e4c635dcccf988479ff869f6ee7643bc5d7c152805e9a4ca406ad03050"
+  },
+  "run_id": "e8808df017a53e22",
+  "schema": "bt-artifact/1",
+  "strategy": "pack50",
+  "symbol": "BTCUSDT+ETHUSDT",
+  "tables": [
+    {
+      "pnl": 346.3624441397442,
+      "year": 2026
+    }
+  ],
+  "timeframe": "4h"
+}

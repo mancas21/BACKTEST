@@ -1,0 +1,143 @@
+{
+  "cmd": "python code/vrun.py run --strategy p100screen --tf 15m --symbol JUPUSDT --params '{\"id\": 31, \"segment\": \"OOS\"}' --cut-ts 2026-11-21T00:00:00+00:00",
+  "core": {
+    "cut_ts": "2026-11-21T00:00:00+00:00",
+    "engine_sha256": "d6ad0c38716b95cbf0c5311485b95dca25ef47cfe078889a3e853c7de400f28a",
+    "engine_version": "p100-screen-1",
+    "inputs": [
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_15m\\JUPUSDT_15m.csv",
+        "637ab31edc4defe404ab50800873540369489251dc0adb36124d35696f49d92e",
+        96982
+      ],
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\JUPUSDT_funding.json",
+        "f1556dcd36da435a789871f4354b240a02875291dddfea6f1fa4eef95bb8123f",
+        4647
+      ],
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\results\\cost_model_2026-10-25.json",
+        "8774be12b2efba8a696529d431c1f1756c990ebf9a726cc059fbc212bbe5a0ea",
+        0
+      ]
+    ],
+    "params": {
+      "id": 31,
+      "segment": "OOS"
+    },
+    "strategy": "p100screen"
+  },
+  "created_utc": "2026-11-21T18:53:15+00:00",
+  "inputs": [
+    {
+      "bars": 96982,
+      "cut_ts": "2026-11-21T00:00:00+00:00",
+      "end": "2026-11-06 23:45:00+00:00",
+      "gap_breach": false,
+      "max_gap_bars": 1.0,
+      "missing_bars": 0,
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_15m\\JUPUSDT_15m.csv",
+      "sha256": "637ab31edc4defe404ab50800873540369489251dc0adb36124d35696f49d92e",
+      "start": "2024-01-31 18:30:00+00:00"
+    },
+    {
+      "bars": 4647,
+      "cut_ts": "2026-11-21T00:00:00+00:00",
+      "end": "2026-11-14 12:00:00+00:00",
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\JUPUSDT_funding.json",
+      "sha256": "f1556dcd36da435a789871f4354b240a02875291dddfea6f1fa4eef95bb8123f",
+      "start": "2024-10-01 00:00:00+00:00"
+    },
+    {
+      "bars": 0,
+      "end": "",
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\results\\cost_model_2026-10-25.json",
+      "sha256": "8774be12b2efba8a696529d431c1f1756c990ebf9a726cc059fbc212bbe5a0ea",
+      "start": ""
+    }
+  ],
+  "metrics": {
+    "bh_return_pct": -38.91118916206724,
+    "boot_ci_hi": -1.036916644306713,
+    "boot_ci_lo": -1.839185363393271,
+    "boot_mean_r": -1.221945012274492,
+    "boot_n": 2000,
+    "boot_small_sample": false,
+    "boot_t_stat": -3.038452269619969,
+    "boot_trades_n": 95,
+    "conc_top5_share_pct": null,
+    "cost_bp_roundtrip": 22.57,
+    "cost_source": "measured (JUPUSDT)",
+    "cost_symbols_resolved": [
+      "JUPUSDT"
+    ],
+    "excess_pct": -31.226675315553102,
+    "fee_bps_per_side": 5.0,
+    "fees_paid_usdt": 1363.6836103038884,
+    "final_equity": 2986.213552237966,
+    "funding_charged": true,
+    "funding_paid_usdt": -86.12061825329322,
+    "gross_loss_usdt": 7890.172438416285,
+    "gross_profit_usdt": 790.2653724009615,
+    "init_equity": 10000.0,
+    "max_dd_pct": -77.97056274838032,
+    "n_exits_end": 1,
+    "n_exits_reverse": 0,
+    "n_exits_signal": 0,
+    "n_exits_stop": 94,
+    "n_exits_target": 0,
+    "n_exits_time": 0,
+    "n_periods_green": 1,
+    "n_settlements": 4601,
+    "n_signals": 3715,
+    "n_skipped_gap_entries": 0,
+    "n_trades": 95,
+    "net_without_top5_pct": -77.7672995540761,
+    "pack_conventions": false,
+    "pack_cost_constant": 5.5e-05,
+    "pack_cost_per_side_bps": 0.55,
+    "pack_cost_roundtrip_bps": 2.2,
+    "period1_pct": -62.71101138113497,
+    "period2_pct": -17.816037640319117,
+    "period3_pct": 0.5886872020620881,
+    "pf_without_top5": 0.0,
+    "pnl_identity_resid": -3.637978807091713e-12,
+    "profit_factor": 0.10015818774165898,
+    "return_pct": -70.13786447762034,
+    "segment": "OOS",
+    "slippage_bps_per_side": 6.285,
+    "strategy_id": 31,
+    "symbol": "JUPUSDT",
+    "timeframe": "15m",
+    "top5_pnl_share": null,
+    "win_rate": 1.0526315789473684
+  },
+  "params": {
+    "id": 31,
+    "segment": "OOS"
+  },
+  "provenance": {
+    "adapter": "p100screen",
+    "engine_files": [
+      "p100_screen_engine.py",
+      "backtest100_strategies.py",
+      "backtest100_engine.py",
+      "backtest100_pairs_engine.py",
+      "backtest100_funding_strategies.py",
+      "pairs_signals.py",
+      "MANIFEST.json"
+    ],
+    "engine_sha256": "d6ad0c38716b95cbf0c5311485b95dca25ef47cfe078889a3e853c7de400f28a",
+    "engine_version": "p100-screen-1",
+    "fill_model": "taker_next_open",
+    "harness_sha256": "1691406d2dc17a9b985bdc1d7818118aebfdd4865dbe8458fb9a74db780b0fd6",
+    "note": "the pack's signal, the repo's execution (next open, stop first, gap fills at the open; resolved gate cost 22.57 bps RT per leg -- measured (JUPUSDT); funding at the real settlements, charged before intrabar stops); the accounting invariant is asserted inside the artifact",
+    "signal_source": "code/prompts100/backtest100_strategies.py (verbatim)"
+  },
+  "run_id": "53b3bda2d237373d",
+  "schema": "bt-artifact/1",
+  "strategy": "p100screen",
+  "symbol": "JUPUSDT",
+  "tables": [],
+  "timeframe": "15m"
+}

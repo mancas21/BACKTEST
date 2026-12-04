@@ -1,0 +1,141 @@
+{
+  "cmd": "python code/vrun.py run --strategy cbpack --tf 1h --symbol HYPEUSDT --params '{\"ids\": \"S07\", \"mode\": \"wf\", \"test_bars\": 2160, \"train_bars\": 4320}'",
+  "core": {
+    "engine_sha256": "055b584de9aa23c2695934cc50ac0b612f9b374b0c1fa19600072a4fef4e1fde",
+    "engine_version": "cbpack-1",
+    "inputs": [
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1h_taker\\HYPEUSDT_1h.csv",
+        "a137c5491d3c202ef16bad744a8c1c5583fa01dc4519a7314755a29321d81ab8",
+        12075
+      ],
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\HYPEUSDT_funding.json",
+        "caf99a523a09ae1bbab357902d096824b1e616ba51c6cb2e356fa09c40617a14",
+        2932
+      ]
+    ],
+    "params": {
+      "ids": "S07",
+      "mode": "wf",
+      "test_bars": 2160,
+      "train_bars": 4320
+    },
+    "strategy": "cbpack"
+  },
+  "created_utc": "2026-10-25T15:01:46+00:00",
+  "inputs": [
+    {
+      "bars": 12075,
+      "end": "2026-10-15 12:00:00+00:00",
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1h_taker\\HYPEUSDT_1h.csv",
+      "sha256": "a137c5491d3c202ef16bad744a8c1c5583fa01dc4519a7314755a29321d81ab8",
+      "start": "2025-05-30 10:00:00+00:00"
+    },
+    {
+      "bars": 2932,
+      "end": "2026-10-01 16:00:00.003000+00:00",
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\HYPEUSDT_funding.json",
+      "sha256": "caf99a523a09ae1bbab357902d096824b1e616ba51c6cb2e356fa09c40617a14",
+      "start": "2025-05-30 12:00:00.006000+00:00"
+    }
+  ],
+  "metrics": {
+    "bars": 12075,
+    "best_oos_id": "S07",
+    "best_oos_net_pct": 3.4327785354081986,
+    "cost_bp_roundtrip": 11.0,
+    "fee_bps_per_side": 5.0,
+    "funding_attached": true,
+    "min_trades": 20,
+    "n_oos_positive": 1,
+    "n_strategies": 1,
+    "objective": "sharpe_annualised",
+    "oos_bh_mean_pct": 81.45442948875495,
+    "slippage_bps_per_side": 0.5,
+    "sum_folds_profitable": 1,
+    "test_bars": 2160,
+    "total_folds": 3,
+    "train_bars": 4320
+  },
+  "params": {
+    "ids": "S07",
+    "mode": "wf",
+    "test_bars": 2160,
+    "train_bars": 4320
+  },
+  "provenance": {
+    "adapter": "cbpack",
+    "costs": {
+      "fee_bps": 5.0,
+      "slippage_bps": 0.5
+    },
+    "engine_files": [
+      "cbpack_engine.py"
+    ],
+    "engine_sha256": "055b584de9aa23c2695934cc50ac0b612f9b374b0c1fa19600072a4fef4e1fde",
+    "engine_version": "cbpack-1",
+    "flow": "taker_buy_base",
+    "harness_sha256": "3538ae5f5a01ccce685b055b064a5e259f433a00f766bd63fb740f9da8b60da6",
+    "mode": "wf",
+    "source_file": "Downloads/strategy_pack.py"
+  },
+  "run_id": "8876c38a2564326a",
+  "schema": "bt-artifact/1",
+  "strategy": "cbpack",
+  "symbol": "HYPEUSDT",
+  "tables": [
+    {
+      "folds": 3,
+      "folds_profitable": 1,
+      "grid_combos": 6,
+      "id": "S07",
+      "kind": "summary",
+      "mean_test_net_%": 1.1616324241382,
+      "mean_train_net_%": -5.157046253737335,
+      "min_trades": 20,
+      "name": "Funding Extreme Fade",
+      "objective": "sharpe_annualised",
+      "oos_net_%": 3.4327785354081986,
+      "test_bars": 2160,
+      "train_bars": 4320
+    },
+    {
+      "fold": 0,
+      "id": "S07",
+      "kind": "fold",
+      "params": "",
+      "test_PF": NaN,
+      "test_buy_hold_%": NaN,
+      "test_net_%": 0.0,
+      "test_trades": 0,
+      "train_net_%": NaN,
+      "train_obj": NaN
+    },
+    {
+      "fold": 1,
+      "id": "S07",
+      "kind": "fold",
+      "params": "max_hold=48,thr=1.5",
+      "test_PF": 1.883950065678366,
+      "test_buy_hold_%": 138.4398177779451,
+      "test_net_%": 4.6143819485356286,
+      "test_trades": 10,
+      "train_net_%": -6.10101218952428,
+      "train_obj": -1.5512351154114528
+    },
+    {
+      "fold": 2,
+      "id": "S07",
+      "kind": "fold",
+      "params": "max_hold=48,thr=1.5",
+      "test_PF": 0.8530348468104211,
+      "test_buy_hold_%": 24.469041199564813,
+      "test_net_%": -1.1294846761210287,
+      "test_trades": 12,
+      "train_net_%": -4.213080317950391,
+      "train_obj": -0.9549543519466668
+    }
+  ],
+  "timeframe": "1h"
+}

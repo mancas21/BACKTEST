@@ -1,0 +1,263 @@
+{
+  "cmd": "python code/vrun.py run --strategy qsb --tf 1h --symbol SOLUSDT --params '{\"strat\": \"QS-013\", \"variant\": \"two-sided\"}'",
+  "core": {
+    "engine_sha256": "350ba2389e218fda29df50951ebe5330c49cda44c3a1da3a2c2a9ecd90f374c0",
+    "engine_version": "qs-1",
+    "inputs": [
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1h_taker\\SOLUSDT_1h.csv",
+        "99c891698c5a52c083b12724706685e8573a515379ee69dd2a03d315bbc8ab91",
+        17803
+      ],
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\SOLUSDT_funding.json",
+        "fcc95e5fd4bc21ec7829ee01c2b04133c7878420d5eb4ff43766d3429733cb6f",
+        6785
+      ]
+    ],
+    "params": {
+      "strat": "QS-013",
+      "variant": "two-sided"
+    },
+    "strategy": "qsb"
+  },
+  "created_utc": "2026-10-31T21:40:30+00:00",
+  "inputs": [
+    {
+      "bars": 17803,
+      "end": "2026-10-26 16:00:00+00:00",
+      "gap_breach": false,
+      "max_gap_bars": 1.0,
+      "missing_bars": 0,
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1h_taker\\SOLUSDT_1h.csv",
+      "sha256": "99c891698c5a52c083b12724706685e8573a515379ee69dd2a03d315bbc8ab91",
+      "start": "2024-10-14 22:00:00+00:00"
+    },
+    {
+      "bars": 6785,
+      "end": "2026-10-29 16:00:00+00:00",
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\SOLUSDT_funding.json",
+      "sha256": "fcc95e5fd4bc21ec7829ee01c2b04133c7878420d5eb4ff43766d3429733cb6f",
+      "start": "2020-09-13 16:00:00.004000+00:00"
+    }
+  ],
+  "metrics": {
+    "bars": 17803,
+    "bh_return_pct": -53.44,
+    "costs_primary": "base(14bps RT)",
+    "dsr_method": "PSR(N=1); grid-DSR pending calibrate pass",
+    "dsr_psr": 0.0176,
+    "execution_sensitive": false,
+    "exp_adverse_bps": -15.92,
+    "exp_base_bps": -15.63,
+    "exp_gate_bps": -15.51,
+    "exp_lb95_bps": -27.69,
+    "exp_t": -2.281,
+    "fold_exp_bps": [
+      4.57,
+      -26.84,
+      32.88,
+      -19.06,
+      -21.52
+    ],
+    "fold_n": [
+      3,
+      6,
+      8,
+      7,
+      4
+    ],
+    "folds_profitable": 2,
+    "funding_paid": -20.6,
+    "gates": {
+      "g1_data": true,
+      "g2_causality": true,
+      "g3_implementation": true,
+      "g4_econ": false,
+      "g5_stat": false,
+      "g6_robust": false,
+      "g7_oper": true
+    },
+    "holdout_exp_bps": -19.72350853129189,
+    "holdout_n": 17,
+    "holdout_pf": 0.4853885776134255,
+    "max_dd_pct": -25.09,
+    "max_leverage": 0.62,
+    "n_daily_halts": 0,
+    "n_funding_events": 361,
+    "n_gap_stop_fills": 0,
+    "n_holdout": 17,
+    "n_months": 24,
+    "n_null_seeded": 7,
+    "n_oos": 45,
+    "n_review_halt": 1,
+    "n_stop_fills": 118,
+    "n_target_fills": 0,
+    "n_trades": 173,
+    "n_train": 83,
+    "n_val": 36,
+    "null_exp_bps": -5.93,
+    "null_n": 258,
+    "null_pf": 0.8789312863432371,
+    "null_sharpe": -0.0052,
+    "p95_dd_pct": -40.27,
+    "pf": 0.690609552763849,
+    "pf_adverse": 0.6765104859406667,
+    "pf_gate": 0.6965349657815089,
+    "plan_note": "",
+    "pos_month_frac": 0.25,
+    "return_adverse_pct": -23.46,
+    "return_base_pct": -23.28,
+    "return_gate_pct": -23.46,
+    "return_stress_pct": -23.8,
+    "sharpe_bar": -0.0158,
+    "strategy_id": "QS-013",
+    "strategy_name": "Z-score deviation reversion",
+    "symbol": "SOLUSDT",
+    "timeframe": "1h",
+    "train_exp_bps": -16.973866073271672,
+    "truncated_to": 8.5,
+    "val_exp_bps": -18.66297357328647,
+    "variant": "two-sided",
+    "verdict": "REJECT",
+    "warmup": 1500,
+    "win_rate": 31.213872832369944,
+    "worst_month_pct": -7.83
+  },
+  "params": {
+    "strat": "QS-013",
+    "variant": "two-sided"
+  },
+  "provenance": {
+    "adapter": "qs",
+    "catalog_source": "Downloads/100 strategies-claude.zip (strategy_catalog_100.json, QS-001..010)",
+    "engine_files": [
+      "qs_engine.py",
+      "qs_strats.py",
+      "qs_b_strats.py",
+      "qs_run.py",
+      "qs_pair_run.py",
+      "pack50_core.py"
+    ],
+    "engine_sha256": "350ba2389e218fda29df50951ebe5330c49cda44c3a1da3a2c2a9ecd90f374c0",
+    "engine_version": "qs-1",
+    "harness_sha256": "b76132cf08cbe4a30f7bf047d26b9aaf076a03c1771957e3c9451ad86f016362"
+  },
+  "run_id": "7fa4d6b006d348ba",
+  "schema": "bt-artifact/1",
+  "strategy": "qsb",
+  "symbol": "SOLUSDT",
+  "tables": [
+    {
+      "exp_bps": 4.570825190621005,
+      "k": 0,
+      "kind": "fold",
+      "n": 3,
+      "pf": 1.14490920433027
+    },
+    {
+      "exp_bps": -26.844956828295157,
+      "k": 1,
+      "kind": "fold",
+      "n": 6,
+      "pf": 0.3537486763505441
+    },
+    {
+      "exp_bps": 32.884600868039534,
+      "k": 2,
+      "kind": "fold",
+      "n": 8,
+      "pf": 3.6503261231746063
+    },
+    {
+      "exp_bps": -19.06417068126178,
+      "k": 3,
+      "kind": "fold",
+      "n": 7,
+      "pf": 0.46445281653513093
+    },
+    {
+      "exp_bps": -21.52130638303068,
+      "k": 4,
+      "kind": "fold",
+      "n": 4,
+      "pf": 0.42340754908437644
+    },
+    {
+      "bars": 17803,
+      "bh_return_pct": -53.44,
+      "costs_primary": "base(14bps RT)",
+      "dsr_method": "PSR(N=1); grid-DSR pending calibrate pass",
+      "dsr_psr": 0.0176,
+      "execution_sensitive": false,
+      "exp_adverse_bps": -15.92,
+      "exp_base_bps": -15.63,
+      "exp_gate_bps": -15.51,
+      "exp_lb95_bps": -27.69,
+      "exp_t": -2.281,
+      "fold_exp_bps": [
+        4.57,
+        -26.84,
+        32.88,
+        -19.06,
+        -21.52
+      ],
+      "fold_n": [
+        3,
+        6,
+        8,
+        7,
+        4
+      ],
+      "folds_profitable": 2,
+      "funding_paid": -20.6,
+      "holdout_exp_bps": -19.72350853129189,
+      "holdout_n": 17,
+      "holdout_pf": 0.4853885776134255,
+      "kind": "summary",
+      "max_dd_pct": -25.09,
+      "max_leverage": 0.62,
+      "n_daily_halts": 0,
+      "n_funding_events": 361,
+      "n_gap_stop_fills": 0,
+      "n_holdout": 17,
+      "n_months": 24,
+      "n_null_seeded": 7,
+      "n_oos": 45,
+      "n_review_halt": 1,
+      "n_stop_fills": 118,
+      "n_target_fills": 0,
+      "n_trades": 173,
+      "n_train": 83,
+      "n_val": 36,
+      "null_exp_bps": -5.93,
+      "null_n": 258,
+      "null_pf": 0.8789312863432371,
+      "null_sharpe": -0.0052,
+      "p95_dd_pct": -40.27,
+      "pf": 0.690609552763849,
+      "pf_adverse": 0.6765104859406667,
+      "pf_gate": 0.6965349657815089,
+      "plan_note": "",
+      "pos_month_frac": 0.25,
+      "return_adverse_pct": -23.46,
+      "return_base_pct": -23.28,
+      "return_gate_pct": -23.46,
+      "return_stress_pct": -23.8,
+      "sharpe_bar": -0.0158,
+      "strategy_id": "QS-013",
+      "strategy_name": "Z-score deviation reversion",
+      "symbol": "SOLUSDT",
+      "timeframe": "1h",
+      "train_exp_bps": -16.973866073271672,
+      "truncated_to": 8.5,
+      "val_exp_bps": -18.66297357328647,
+      "variant": "two-sided",
+      "verdict": "REJECT",
+      "warmup": 1500,
+      "win_rate": 31.213872832369944,
+      "worst_month_pct": -7.83
+    }
+  ],
+  "timeframe": "1h"
+}

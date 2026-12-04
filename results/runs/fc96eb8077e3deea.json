@@ -1,0 +1,152 @@
+{
+  "cmd": "python code/vrun.py run --strategy pack50d --tf 30m --symbol SUIUSDT --params '{\"strat\": 5}'",
+  "core": {
+    "engine_sha256": "4429a253ae2769d36502d92d96fd6bb76b5c27d5de79b356b077c3bab54f010b",
+    "engine_version": "pack50d-1",
+    "inputs": [
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_15m_taker\\SUIUSDT_15m.csv",
+        "e92c7e4d875f331a55e716f3167454d5412cb3ddd0dcc6eff9732c8018eb7bae",
+        70080
+      ],
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\SUIUSDT_funding.json",
+        "9433b0e25a90978de0bc1f00dc01f35add54106990c94e508ec99f8f42091764",
+        3741
+      ]
+    ],
+    "params": {
+      "strat": 5
+    },
+    "strategy": "pack50d"
+  },
+  "created_utc": "2026-10-27T23:56:42+00:00",
+  "inputs": [
+    {
+      "bars": 70080,
+      "end": "2026-10-14 21:45:00+00:00",
+      "gap_breach": false,
+      "max_gap_bars": 1.0,
+      "missing_bars": 0,
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_15m_taker\\SUIUSDT_15m.csv",
+      "sha256": "e92c7e4d875f331a55e716f3167454d5412cb3ddd0dcc6eff9732c8018eb7bae",
+      "start": "2024-10-14 22:00:00+00:00"
+    },
+    {
+      "bars": 3741,
+      "end": "2026-10-01 16:00:00.003000+00:00",
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\SUIUSDT_funding.json",
+      "sha256": "9433b0e25a90978de0bc1f00dc01f35add54106990c94e508ec99f8f42091764",
+      "start": "2023-05-03 16:00:00.011000+00:00"
+    }
+  ],
+  "metrics": {
+    "alpha_basis": "daily",
+    "alpha_t": 1.28,
+    "bars": 35040,
+    "bh_return_pct": -54.120017913121366,
+    "breakeven_side_cost_bps": 12.3,
+    "buckets_green_frac": 0.64,
+    "buckets_scored": 25,
+    "buckets_worst_pct": -41.39,
+    "conc_top5pct_net_pct": -6.59,
+    "cost_bps_per_side": 5.5,
+    "cost_share_strict_gross": 0.0992,
+    "effective_n": 971.0,
+    "expectancy_bps": 13.412,
+    "expectancy_lb95_bps": -2.717,
+    "expectancy_lb_method": "moving_block",
+    "folds_pf_gt1_frac": 1.0,
+    "folds_purged_trades": 3,
+    "funding_charged": true,
+    "funding_paid": -802.8270553436116,
+    "g1v2_lb_pos": false,
+    "g2v2_n": true,
+    "g3v2_split_folds": true,
+    "g4v2_buckets": false,
+    "g5v2_alpha_t": false,
+    "g6v2_conc": false,
+    "g8_cost": true,
+    "g9v2_dd": false,
+    "is_pair": false,
+    "leverage_declared": 1.0,
+    "liquidated_trades": 0,
+    "liquidation_threshold_move_pct": 99.5,
+    "longest_underwater_bars": 17566,
+    "mae_median_pct": 0.918,
+    "mae_p95_pct": 4.431,
+    "max_dd_pct": 70.56,
+    "n_bar_obs": 35039,
+    "n_trades": 1971,
+    "net_without_best_month_pct": 122.83,
+    "net_without_best_week_pct": 85.69,
+    "p95_max_dd_pct": 88.95,
+    "pack_cost_bps_per_side": [
+      5.0,
+      2.0
+    ],
+    "pack_pf": 1.1111,
+    "pack_ret_pct": 202.60868450883893,
+    "pf_at_2x_cost": 1.0246,
+    "pf_pct": 1.1456,
+    "plan_note": "Chikou read no-look-ahead: close vs the close 26 bars ago",
+    "policy_hash": "6bc4e74936a26a1e",
+    "pre_registered": false,
+    "prompt_code": "P05",
+    "return_pct": 446.0636487606902,
+    "split_n_oos": 677,
+    "split_pf_is": 1.1655,
+    "split_pf_oos": 1.0884,
+    "split_purged": 0,
+    "sr_per_bar": 0.01011,
+    "strategy_id": 5,
+    "strategy_name": "Ichimoku Kumo breakout",
+    "symbol": "SUIUSDT",
+    "timeframe": "30m",
+    "v1": {
+      "g1_pf": false,
+      "g2_n": true,
+      "g3_halves": true,
+      "g4_years": true,
+      "g5_beats_bh": true,
+      "g6_conc": false,
+      "green_years": 3,
+      "is_pf": 1.0969,
+      "n_years": 3,
+      "os_pf": 1.051,
+      "years_map": {
+        "2024": 366.09,
+        "2025": 26644.49,
+        "2026": 17595.78
+      }
+    },
+    "versions": {
+      "numpy": "2.4.6",
+      "pandas": "3.0.5",
+      "python": "3.12.9"
+    },
+    "zero_cost_pf": 1.2821
+  },
+  "params": {
+    "strat": 5
+  },
+  "provenance": {
+    "adapter": "pack50d",
+    "engine_files": [
+      "pack50d_engine.py",
+      "pack50_core.py",
+      "pack50b_engine.py",
+      "pack50d_strats.py",
+      "gate2.py"
+    ],
+    "engine_sha256": "4429a253ae2769d36502d92d96fd6bb76b5c27d5de79b356b077c3bab54f010b",
+    "engine_version": "pack50d-1",
+    "harness_sha256": "b3dfaf4545e61332508e09eaded0cf7c76ea425783a2dbb24684dfc614812fb9"
+  },
+  "run_id": "fc96eb8077e3deea",
+  "schema": "bt-artifact/1",
+  "strategy": "pack50d",
+  "symbol": "SUIUSDT",
+  "tables": [],
+  "timeframe": "30m"
+}

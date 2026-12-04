@@ -1,0 +1,185 @@
+{
+  "cmd": "python code/vrun.py run --strategy scalpma20 --tf 1m --symbol SOLUSDT --params '{\"id\": 18, \"slice_from\": \"2026-05-01\"}' --cut-ts 2026-11-19T00:00:00+00:00",
+  "core": {
+    "cut_ts": "2026-11-19T00:00:00+00:00",
+    "engine_sha256": "cbe3954bd6ab8626eb39fff0b214b94e63e4f2d96d1a919fb13df4a01728d817",
+    "engine_version": "scalpma20-1",
+    "inputs": [
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1m\\SOLUSDT_1m.csv",
+        "ed3e8bfefd3798cd568aa5a487a2be3a295c619b2fd3dfaf5f36c47b5837f0f1",
+        1972190
+      ],
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\SOLUSDT_funding.json",
+        "bbe8a6957060ef437590cc40c58be642ff26e876bb0d2d2eb27cfb71ef24c806",
+        6832
+      ]
+    ],
+    "params": {
+      "id": 18,
+      "slice_from": "2026-05-01"
+    },
+    "strategy": "scalpma20"
+  },
+  "created_utc": "2026-11-19T14:25:01+00:00",
+  "inputs": [
+    {
+      "bars": 1972190,
+      "cut_ts": "2026-11-19T00:00:00+00:00",
+      "end": "2026-10-01 13:49:00+00:00",
+      "gap_breach": false,
+      "max_gap_bars": 1.0,
+      "missing_bars": 0,
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1m\\SOLUSDT_1m.csv",
+      "sha256": "ed3e8bfefd3798cd568aa5a487a2be3a295c619b2fd3dfaf5f36c47b5837f0f1",
+      "start": "2023-01-01 00:00:00+00:00"
+    },
+    {
+      "bars": 6832,
+      "cut_ts": "2026-11-19T00:00:00+00:00",
+      "end": "2026-11-14 08:00:00.001000+00:00",
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\SOLUSDT_funding.json",
+      "sha256": "bbe8a6957060ef437590cc40c58be642ff26e876bb0d2d2eb27cfb71ef24c806",
+      "start": "2020-09-13 16:00:00.004000+00:00"
+    }
+  ],
+  "metrics": {
+    "avg_bars_held": 4.5625,
+    "best5_share_pct": NaN,
+    "boot_ci_hi": 8.793051949968548,
+    "boot_ci_lo": -66.47642427689841,
+    "boot_draws": 20000,
+    "boot_p_le_zero": 0.9285,
+    "boot_seed": 7,
+    "closed_pnl": [
+      -115.36539250205462,
+      -117.2712245521551,
+      -118.2286526948634,
+      -113.43830886869087,
+      -112.39080135963304,
+      -111.035695355099,
+      -108.7712319723862,
+      45.629291685035476,
+      50.28691932217377,
+      47.909910734397016,
+      45.187709300758584,
+      0.4508362302970603,
+      46.62774140372698,
+      15.256937988117276,
+      45.457038920492494,
+      46.499986365116605
+    ],
+    "cost_bp_roundtrip": 11.0,
+    "drag_pp": 2.684861311642594,
+    "exits": {
+      "signal": 2,
+      "stop": 7,
+      "tp": 7
+    },
+    "fee_bps_per_side": 5.0,
+    "fees_paid_usdt": 238.93000893962457,
+    "funding_charged": true,
+    "funding_covers_bars": true,
+    "funding_internal_hole": false,
+    "funding_max_gap_days": 0.33402777777777776,
+    "funding_model": "real settlements",
+    "funding_paid_usdt": 0.0,
+    "gate_all": false,
+    "gate_boot_ci": false,
+    "gate_conc": false,
+    "gate_n": false,
+    "gate_net": false,
+    "gate_oos": true,
+    "gate_pf": false,
+    "gate_thirds": true,
+    "geometry": {
+      "atr_len": 14,
+      "cost_gate_mult": 3.0,
+      "max_hold": 40,
+      "sl_atr": 1.5,
+      "tp_atr": 1.0
+    },
+    "inv_gap_usd": -4.604316927725449e-12,
+    "max_dd_pct": -7.965013073048855,
+    "n_bars": 221150,
+    "n_long": 2,
+    "n_periods_green": 2,
+    "n_settlements": 6700,
+    "n_short": 14,
+    "n_trades": 16,
+    "n_zero": 16,
+    "oos_frac": 0.3,
+    "oos_n_trades": 4,
+    "oos_pf_degenerate": true,
+    "oos_profit_factor": Infinity,
+    "oos_return_pct": 1.6378399316781644,
+    "oos_split_bar": 154895,
+    "pf_zero": 0.728108117875359,
+    "profit_factor": 0.43101796419111915,
+    "ret_zero_pct": -1.8470880419051205,
+    "return_pct": -4.531949353547715,
+    "signal_gate_pass": 17,
+    "signal_gated": 2191,
+    "signal_rows": 2208,
+    "slippage_bps_per_side": 0.5,
+    "strategy_id": 18,
+    "strategy_name": "rsi7_meanrev_ema200",
+    "symbol": "SOLUSDT",
+    "thirds_net_pct": [
+      -7.005850962976778,
+      1.0059606677857769,
+      1.6378399316781644
+    ],
+    "timeframe": "1m",
+    "warm_bars": 300,
+    "win_rate": 56.25
+  },
+  "params": {
+    "id": 18,
+    "slice_from": "2026-05-01"
+  },
+  "provenance": {
+    "adapter": "scalpma20",
+    "description": "RSI(7) dip/rip recovery in EMA200 trend (mean reversion)",
+    "engine_files": [
+      "scalpma20_engine.py",
+      "p100_screen_engine.py"
+    ],
+    "engine_sha256": "cbe3954bd6ab8626eb39fff0b214b94e63e4f2d96d1a919fb13df4a01728d817",
+    "engine_version": "scalpma20-1",
+    "executor": "code/p100_screen_engine.py Book (unchanged)",
+    "fill_model": "taker_next_open",
+    "flip": false,
+    "harness_sha256": "b418d8f268067120c5b37362d20cfc5f1596af3ad25cdf6fb512ec50fbab514f",
+    "multiple_testing": "20-id family on one dataset: cite per-id artifacts only",
+    "note": "ATR-based SL/TP frozen at the signal bar; cost gate declared; zero-cost control and accounting invariant asserted inside the artifact",
+    "signal_source": "DECLARED in this engine (no external source); see docstring",
+    "strategy": "18_rsi7_meanrev_ema200"
+  },
+  "run_id": "badee3dad8714a92",
+  "schema": "bt-artifact/1",
+  "strategy": "scalpma20",
+  "symbol": "SOLUSDT",
+  "tables": [
+    {
+      "cost": "repo",
+      "id": "repo",
+      "kind": "cost",
+      "maxDD_pct": -7.965013073048855,
+      "n": 16,
+      "net_pct": -4.531949353547715,
+      "pf": 0.43101796419111915
+    },
+    {
+      "cost": "zero",
+      "id": "zero",
+      "kind": "cost",
+      "maxDD_pct": -6.793465209301052,
+      "n": 16,
+      "net_pct": -1.8470880419051205,
+      "pf": 0.728108117875359
+    }
+  ],
+  "timeframe": "1m"
+}

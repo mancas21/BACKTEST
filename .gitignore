@@ -2,7 +2,10 @@
 data/
 recorder/
 backups/
-results/runs/
+# results/runs/ is VERSIONED: every backtest number is backed by a persisted
+# artifact whose run_id binds engine bytes + params + data hashes. Publishing
+# the artifacts is what makes `vrun verify` reproducible for anyone who clones.
+# (The data/ files they reference are still local; verify needs those too.)
 forward/XRPUSDT/
 forward/*.log
 forward/*.old

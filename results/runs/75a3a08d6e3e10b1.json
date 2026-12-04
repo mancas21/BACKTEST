@@ -1,0 +1,543 @@
+{
+  "cmd": "python code/vrun.py run --strategy gatecal --tf 1h --symbol BTCUSDT --cut-ts 2026-11-22T00:00:00+00:00",
+  "core": {
+    "cut_ts": "2026-11-22T00:00:00+00:00",
+    "engine_sha256": "259a20d426ac83cef9e489854ba6818cef0fb67cf6a85ef11cb9b4f3040941d0",
+    "engine_version": "gatecal-1",
+    "inputs": [
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1h_taker\\BTCUSDT_1h.csv",
+        "14c0c7247264a12131b093d89ea452b1dd15a121e3d56d8124ee6ceb5e4a85c7",
+        17520
+      ],
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\BTCUSDT_funding.json",
+        "cc6b25fe92735d03585a3b39544009092a56a8bfd5cdc28f0f9c4232b4b8f9ee",
+        7862
+      ]
+    ],
+    "params": {},
+    "strategy": "gatecal"
+  },
+  "created_utc": "2026-11-22T17:51:42+00:00",
+  "inputs": [
+    {
+      "bars": 17520,
+      "cut_ts": "2026-11-22T00:00:00+00:00",
+      "end": "2026-10-14 21:00:00+00:00",
+      "gap_breach": false,
+      "max_gap_bars": 1.0,
+      "missing_bars": 0,
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1h_taker\\BTCUSDT_1h.csv",
+      "sha256": "14c0c7247264a12131b093d89ea452b1dd15a121e3d56d8124ee6ceb5e4a85c7",
+      "start": "2024-10-14 22:00:00+00:00"
+    },
+    {
+      "bars": 7862,
+      "cut_ts": "2026-11-22T00:00:00+00:00",
+      "end": "2026-11-14 08:00:00.001000+00:00",
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\BTCUSDT_funding.json",
+      "sha256": "cc6b25fe92735d03585a3b39544009092a56a8bfd5cdc28f0f9c4232b4b8f9ee",
+      "start": "2019-09-10 08:00:00+00:00"
+    }
+  ],
+  "metrics": {
+    "bars": 17520,
+    "bh_return_pct": 24.296178920267852,
+    "cells": {
+      "n100_d0": {
+        "by_gate": {
+          "G1": 0.02,
+          "G11": 1.0,
+          "G2": 1.0,
+          "G3": 0.0225,
+          "G4": 0.1775,
+          "G5": 0.005,
+          "G6": 0.0275,
+          "G7": 0.0125,
+          "G8": 0.0375,
+          "G9": 0.525
+        },
+        "edge_is": "GROSS bps/trade; net = gross - cost - funding",
+        "expectancy_net_bps": -9.743286698300452,
+        "implied_t": -0.58,
+        "joint": 0.0,
+        "joint_ex_g7": 0.0,
+        "net_std_bps": 166.7153852945517,
+        "upper95": 0.0074613555287995625
+      },
+      "n100_d20": {
+        "by_gate": {
+          "G1": 0.185,
+          "G11": 1.0,
+          "G2": 1.0,
+          "G3": 0.1925,
+          "G4": 0.475,
+          "G5": 0.105,
+          "G6": 0.245,
+          "G7": 0.1625,
+          "G8": 0.2575,
+          "G9": 0.8675
+        },
+        "edge_is": "GROSS bps/trade; net = gross - cost - funding",
+        "expectancy_net_bps": 10.256713301699554,
+        "implied_t": 0.62,
+        "joint": 0.065,
+        "joint_ex_g7": 0.065,
+        "net_std_bps": 166.7153852945517,
+        "upper95": 0.0883418431063216
+      },
+      "n300_d0": {
+        "by_gate": {
+          "G1": 0.0,
+          "G11": 1.0,
+          "G2": 1.0,
+          "G3": 0.0175,
+          "G4": 0.0175,
+          "G5": 0.0,
+          "G6": 0.0,
+          "G7": 0.0,
+          "G8": 0.0,
+          "G9": 0.025
+        },
+        "edge_is": "GROSS bps/trade; net = gross - cost - funding",
+        "expectancy_net_bps": -10.564229700308085,
+        "implied_t": -1.09,
+        "joint": 0.0,
+        "joint_ex_g7": 0.0,
+        "net_std_bps": 167.68268495866877,
+        "upper95": 0.0074613555287995625
+      },
+      "n300_d20": {
+        "by_gate": {
+          "G1": 0.2725,
+          "G11": 1.0,
+          "G2": 1.0,
+          "G3": 0.39,
+          "G4": 0.425,
+          "G5": 0.1525,
+          "G6": 0.0925,
+          "G7": 0.2575,
+          "G8": 0.115,
+          "G9": 0.43
+        },
+        "edge_is": "GROSS bps/trade; net = gross - cost - funding",
+        "expectancy_net_bps": 9.435770299691919,
+        "implied_t": 0.97,
+        "joint": 0.0825,
+        "joint_ex_g7": 0.0825,
+        "net_std_bps": 167.68268495866877,
+        "upper95": 0.10803212569637761
+      },
+      "n30_d0": {
+        "by_gate": {
+          "G1": 0.025,
+          "G11": 1.0,
+          "G2": 0.0,
+          "G3": 0.0,
+          "G4": 0.0,
+          "G5": 0.0025,
+          "G6": 0.015,
+          "G7": 0.04,
+          "G8": 0.13,
+          "G9": 0.9825
+        },
+        "edge_is": "GROSS bps/trade; net = gross - cost - funding",
+        "expectancy_net_bps": -12.065415293242658,
+        "implied_t": -0.4,
+        "joint": 0.0,
+        "joint_ex_g7": 0.0,
+        "net_std_bps": 166.26546227472437,
+        "upper95": 0.0074613555287995625
+      },
+      "n30_d20": {
+        "by_gate": {
+          "G1": 0.12,
+          "G11": 1.0,
+          "G2": 0.0,
+          "G3": 0.0,
+          "G4": 0.0,
+          "G5": 0.01,
+          "G6": 0.0575,
+          "G7": 0.1175,
+          "G8": 0.3575,
+          "G9": 0.995
+        },
+        "edge_is": "GROSS bps/trade; net = gross - cost - funding",
+        "expectancy_net_bps": 7.934584706757346,
+        "implied_t": 0.26,
+        "joint": 0.0,
+        "joint_ex_g7": 0.0,
+        "net_std_bps": 166.26546227472437,
+        "upper95": 0.0074613555287995625
+      }
+    },
+    "cost_bps_per_side": 5.5,
+    "data": "BTCUSDT 1h taker + funding",
+    "deltas_bps": [
+      0.0,
+      5.0,
+      10.0,
+      20.0
+    ],
+    "g5_design_note": "A2 fix 2026-11-21: the drift chain is rebuilt per trade, so the planted edge now compounds into ret_pct (the old chain kept only the last trade's drift and G5 measured an effectively un-drifted book). DESIGN LIMITATION that no code fix removes: G5 compares the FULL-WINDOW buy & hold; on a window where BTC rose ~10x, a random-entry book at any realistic per-trade edge cannot pass G5 by design. Read the G5 column as that design property (and the conjunction's ceiling), not as a residual bug.",
+    "g9v2_null_p95_dd_median": 31.67971775448806,
+    "g9v2_null_p95_dd_p90": 47.756967884716644,
+    "n_targets": [
+      30,
+      100,
+      300
+    ],
+    "n_trials_per_cell": 400,
+    "null": "random 50/50 entries on real BTCUSDT 1h bars, next-open fills, 2xATR stop, time stop, funding charged",
+    "policy_hash": "6bc4e74936a26a1e",
+    "power_by_t": {
+      "cells": {
+        "n100_t1": {
+          "by_gate": {
+            "G1": 0.3,
+            "G11": 1.0,
+            "G2": 1.0,
+            "G3": 0.24,
+            "G4": 0.6,
+            "G5": 0.185,
+            "G6": 0.405,
+            "G7": 0.2975,
+            "G8": 0.43,
+            "G9": 0.92
+          },
+          "gross_drift_bps": 27.94,
+          "implied_t": 1.06,
+          "joint": 0.095,
+          "joint_ex_g7": 0.095,
+          "joint_le_min_gate": true,
+          "net_expectancy_bps": 17.8,
+          "net_required_bps": 16.94,
+          "sigma_net_bps": 169.4
+        },
+        "n100_t2": {
+          "by_gate": {
+            "G1": 0.7175,
+            "G11": 1.0,
+            "G2": 1.0,
+            "G3": 0.42,
+            "G4": 0.82,
+            "G5": 0.5425,
+            "G6": 0.8325,
+            "G7": 0.6875,
+            "G8": 0.825,
+            "G9": 0.9725
+          },
+          "gross_drift_bps": 44.88,
+          "implied_t": 2.06,
+          "joint": 0.265,
+          "joint_ex_g7": 0.265,
+          "joint_le_min_gate": true,
+          "net_expectancy_bps": 34.74,
+          "net_required_bps": 33.88,
+          "sigma_net_bps": 169.4
+        },
+        "n100_t3": {
+          "by_gate": {
+            "G1": 0.9275,
+            "G11": 1.0,
+            "G2": 1.0,
+            "G3": 0.5475,
+            "G4": 0.9125,
+            "G5": 0.8675,
+            "G6": 0.975,
+            "G7": 0.9075,
+            "G8": 0.9625,
+            "G9": 0.9975
+          },
+          "gross_drift_bps": 61.82,
+          "implied_t": 3.07,
+          "joint": 0.49,
+          "joint_ex_g7": 0.49,
+          "joint_le_min_gate": true,
+          "net_expectancy_bps": 51.68,
+          "net_required_bps": 50.82,
+          "sigma_net_bps": 169.4
+        },
+        "n100_t5": {
+          "by_gate": {
+            "G1": 1.0,
+            "G11": 1.0,
+            "G2": 1.0,
+            "G3": 0.5925,
+            "G4": 0.9875,
+            "G5": 0.9925,
+            "G6": 1.0,
+            "G7": 1.0,
+            "G8": 1.0,
+            "G9": 1.0
+          },
+          "gross_drift_bps": 95.7,
+          "implied_t": 5.08,
+          "joint": 0.585,
+          "joint_ex_g7": 0.585,
+          "joint_le_min_gate": true,
+          "net_expectancy_bps": 85.56,
+          "net_required_bps": 84.7,
+          "sigma_net_bps": 169.4
+        },
+        "n300_t1": {
+          "by_gate": {
+            "G1": 0.3225,
+            "G11": 1.0,
+            "G2": 1.0,
+            "G3": 0.4225,
+            "G4": 0.47,
+            "G5": 0.21,
+            "G6": 0.1425,
+            "G7": 0.315,
+            "G8": 0.175,
+            "G9": 0.4575
+          },
+          "gross_drift_bps": 20.67,
+          "implied_t": 1.09,
+          "joint": 0.1025,
+          "joint_ex_g7": 0.1025,
+          "joint_le_min_gate": true,
+          "net_expectancy_bps": 10.58,
+          "net_required_bps": 9.67,
+          "sigma_net_bps": 167.52
+        },
+        "n300_t2": {
+          "by_gate": {
+            "G1": 0.6675,
+            "G11": 1.0,
+            "G2": 1.0,
+            "G3": 0.7225,
+            "G4": 0.755,
+            "G5": 0.52,
+            "G6": 0.46,
+            "G7": 0.645,
+            "G8": 0.47,
+            "G9": 0.7675
+          },
+          "gross_drift_bps": 30.34,
+          "implied_t": 2.09,
+          "joint": 0.395,
+          "joint_ex_g7": 0.395,
+          "joint_le_min_gate": true,
+          "net_expectancy_bps": 20.25,
+          "net_required_bps": 19.34,
+          "sigma_net_bps": 167.52
+        },
+        "n300_t3": {
+          "by_gate": {
+            "G1": 0.9225,
+            "G11": 1.0,
+            "G2": 1.0,
+            "G3": 0.8975,
+            "G4": 0.8925,
+            "G5": 0.8575,
+            "G6": 0.8375,
+            "G7": 0.91,
+            "G8": 0.8275,
+            "G9": 0.9175
+          },
+          "gross_drift_bps": 40.02,
+          "implied_t": 3.09,
+          "joint": 0.735,
+          "joint_ex_g7": 0.735,
+          "joint_le_min_gate": true,
+          "net_expectancy_bps": 29.92,
+          "net_required_bps": 29.02,
+          "sigma_net_bps": 167.52
+        },
+        "n300_t5": {
+          "by_gate": {
+            "G1": 1.0,
+            "G11": 1.0,
+            "G2": 1.0,
+            "G3": 0.9975,
+            "G4": 0.97,
+            "G5": 1.0,
+            "G6": 1.0,
+            "G7": 1.0,
+            "G8": 1.0,
+            "G9": 1.0
+          },
+          "gross_drift_bps": 59.36,
+          "implied_t": 5.09,
+          "joint": 0.9675,
+          "joint_ex_g7": 0.9675,
+          "joint_le_min_gate": true,
+          "net_expectancy_bps": 49.26,
+          "net_required_bps": 48.36,
+          "sigma_net_bps": 167.52
+        }
+      },
+      "g8_min_gross_drift_bps": 11.0,
+      "note": "power at detectable edges, planted in t-units; sigma_net from the d0 pilot of the same generator"
+    },
+    "pre_registered": false,
+    "purpose": "empirical false-positive rate and power of the v1 (G1-G6) and v2 gate sets",
+    "reference_layer_cross_check": {
+      "cells": {
+        "n100_d0": {
+          "by_gate": {
+            "G1": 0.02,
+            "G11": 1.0,
+            "G2": 1.0,
+            "G3": 0.0225,
+            "G4": 0.1775,
+            "G5": 0.005,
+            "G6": 0.0275,
+            "G7": 0.0125,
+            "G8": 0.0375,
+            "G9": 0.525
+          },
+          "edge_is": "GROSS bps/trade; net = gross - cost - funding",
+          "expectancy_net_bps": -9.743286698300452,
+          "implied_t": -0.58,
+          "joint": 0.0,
+          "joint_ex_g7": 0.0,
+          "net_std_bps": 166.7153852945517,
+          "upper95": 0.0074613555287995625
+        },
+        "n100_d20": {
+          "by_gate": {
+            "G1": 0.185,
+            "G11": 1.0,
+            "G2": 1.0,
+            "G3": 0.1925,
+            "G4": 0.475,
+            "G5": 0.105,
+            "G6": 0.245,
+            "G7": 0.1625,
+            "G8": 0.2575,
+            "G9": 0.8675
+          },
+          "edge_is": "GROSS bps/trade; net = gross - cost - funding",
+          "expectancy_net_bps": 10.256713301699554,
+          "implied_t": 0.62,
+          "joint": 0.065,
+          "joint_ex_g7": 0.065,
+          "net_std_bps": 166.7153852945517,
+          "upper95": 0.0883418431063216
+        },
+        "n300_d0": {
+          "by_gate": {
+            "G1": 0.0,
+            "G11": 1.0,
+            "G2": 1.0,
+            "G3": 0.0175,
+            "G4": 0.0175,
+            "G5": 0.0,
+            "G6": 0.0,
+            "G7": 0.0,
+            "G8": 0.0,
+            "G9": 0.025
+          },
+          "edge_is": "GROSS bps/trade; net = gross - cost - funding",
+          "expectancy_net_bps": -10.564229700308085,
+          "implied_t": -1.09,
+          "joint": 0.0,
+          "joint_ex_g7": 0.0,
+          "net_std_bps": 167.68268495866877,
+          "upper95": 0.0074613555287995625
+        },
+        "n300_d20": {
+          "by_gate": {
+            "G1": 0.2725,
+            "G11": 1.0,
+            "G2": 1.0,
+            "G3": 0.39,
+            "G4": 0.425,
+            "G5": 0.1525,
+            "G6": 0.0925,
+            "G7": 0.2575,
+            "G8": 0.115,
+            "G9": 0.43
+          },
+          "edge_is": "GROSS bps/trade; net = gross - cost - funding",
+          "expectancy_net_bps": 9.435770299691919,
+          "implied_t": 0.97,
+          "joint": 0.0825,
+          "joint_ex_g7": 0.0825,
+          "net_std_bps": 167.68268495866877,
+          "upper95": 0.10803212569637761
+        },
+        "n30_d0": {
+          "by_gate": {
+            "G1": 0.025,
+            "G11": 1.0,
+            "G2": 0.0,
+            "G3": 0.0,
+            "G4": 0.0,
+            "G5": 0.0025,
+            "G6": 0.015,
+            "G7": 0.04,
+            "G8": 0.13,
+            "G9": 0.9825
+          },
+          "edge_is": "GROSS bps/trade; net = gross - cost - funding",
+          "expectancy_net_bps": -12.065415293242658,
+          "implied_t": -0.4,
+          "joint": 0.0,
+          "joint_ex_g7": 0.0,
+          "net_std_bps": 166.26546227472437,
+          "upper95": 0.0074613555287995625
+        },
+        "n30_d20": {
+          "by_gate": {
+            "G1": 0.12,
+            "G11": 1.0,
+            "G2": 0.0,
+            "G3": 0.0,
+            "G4": 0.0,
+            "G5": 0.01,
+            "G6": 0.0575,
+            "G7": 0.1175,
+            "G8": 0.3575,
+            "G9": 0.995
+          },
+          "edge_is": "GROSS bps/trade; net = gross - cost - funding",
+          "expectancy_net_bps": 7.934584706757346,
+          "implied_t": 0.26,
+          "joint": 0.0,
+          "joint_ex_g7": 0.0,
+          "net_std_bps": 166.26546227472437,
+          "upper95": 0.0074613555287995625
+        }
+      },
+      "expectancy_sanity": {
+        "d0_bps": -10.564229700308085,
+        "d20_bps": 9.435770299691919,
+        "delta_bps": 20.000000000000004,
+        "note": "d20 minus d0 must be ~20 bps: if it is not, the v2 path is scoring the wrong trades and the table is void"
+      },
+      "n_sims_per_cell": 400,
+      "note": "reference layer _gates_v2.null_calibration, same real BTCUSDT 1h bars; reps=2000 (>= boot_reps_floor), n_sims=400 per cell",
+      "reps": 2000
+    },
+    "seed": 20261027,
+    "versions": {
+      "numpy": "2.4.6",
+      "pandas": "3.0.5",
+      "python": "3.12.9"
+    }
+  },
+  "params": {},
+  "provenance": {
+    "adapter": "gatecal",
+    "engine_files": [
+      "gatecal_engine.py",
+      "gate2.py",
+      "pack50_core.py",
+      "_gates_v2.py"
+    ],
+    "engine_sha256": "259a20d426ac83cef9e489854ba6818cef0fb67cf6a85ef11cb9b4f3040941d0",
+    "engine_version": "gatecal-1",
+    "harness_sha256": "1691406d2dc17a9b985bdc1d7818118aebfdd4865dbe8458fb9a74db780b0fd6"
+  },
+  "run_id": "75a3a08d6e3e10b1",
+  "schema": "bt-artifact/1",
+  "strategy": "gatecal",
+  "symbol": "BTCUSDT",
+  "tables": [],
+  "timeframe": "1h"
+}

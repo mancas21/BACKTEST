@@ -1,0 +1,276 @@
+{
+  "cmd": "python code/vrun.py run --strategy s101 --tf 5m --symbol SPCXUSDT --params '{\"id\": 150}' --cut-ts 2026-11-13T00:00:00+00:00",
+  "core": {
+    "cut_ts": "2026-11-13T00:00:00+00:00",
+    "engine_sha256": "b422e16bf91c2fa91ab30efec664ed8319eab7f2644dec3d0aff194c944b8956",
+    "engine_version": "s101-1",
+    "inputs": [
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_5m\\SPCXUSDT_5m.csv",
+        "5915e78e711b7a7505c6c3359a32e6cfc0bc217c766dd105c667e6820f1b4add",
+        47623
+      ]
+    ],
+    "params": {
+      "id": 150
+    },
+    "strategy": "s101"
+  },
+  "created_utc": "2026-11-13T23:51:59+00:00",
+  "inputs": [
+    {
+      "bars": 47623,
+      "cut_ts": "2026-11-13T00:00:00+00:00",
+      "end": "2026-11-02 13:15:00+00:00",
+      "gap_breach": false,
+      "max_gap_bars": 1.0,
+      "missing_bars": 0,
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_5m\\SPCXUSDT_5m.csv",
+      "sha256": "5915e78e711b7a7505c6c3359a32e6cfc0bc217c766dd105c667e6820f1b4add",
+      "start": "2026-05-21 04:45:00+00:00"
+    }
+  ],
+  "metrics": {
+    "boot_ci_hi": -1.0604720394926348,
+    "boot_ci_lo": -1.1877148908320065,
+    "boot_mean_r": -1.1184418696472447,
+    "boot_n": 2000,
+    "boot_t_stat": -19.488937321360897,
+    "cost_bp_roundtrip": 11.0,
+    "engine_version": "s101-1",
+    "fee_per_side_bps": 5.0,
+    "fees_paid_usdt": 458.03782615700726,
+    "final_equity": 9090.586462048726,
+    "fragile_label": true,
+    "funding_charged": true,
+    "funding_paid_usdt": 0.0,
+    "gross_loss_usdt": 909.4135379512746,
+    "gross_profit_usdt": 0.0,
+    "id": 150,
+    "init_equity": 10000.0,
+    "max_dd_pct": -9.094135379512736,
+    "n_exits_end": 0,
+    "n_exits_reverse": 0,
+    "n_exits_signal": 0,
+    "n_exits_stop": 1,
+    "n_exits_target": 16,
+    "n_exits_time": 0,
+    "n_periods_green": 0,
+    "n_settlements": 0,
+    "n_signals": 17,
+    "n_skipped_gap_entries": 0,
+    "n_trades": 17,
+    "net_without_top5_pct": -6.902078518854492,
+    "oos_boot_ci_lo": -1.1885642154464913,
+    "oos_max_dd_pct": -5.223145462228751,
+    "oos_n_trades": 9,
+    "oos_profit_factor": 0.0,
+    "oos_return_pct": -5.223145462228751,
+    "pack_cost_constant": 5.5e-05,
+    "pack_cost_per_side_bps": 0.55,
+    "pack_cost_roundtrip_bps": 2.2,
+    "pack_rules": "signal close/enter next open; stop-first; 0.5% risk; 3 losses/day cap; 6 trades/day cap on 1m-3m; no trailing; funding at settlements (perps only)",
+    "period1_pct": -3.51750810774345,
+    "period2_pct": -0.5874763049922072,
+    "period3_pct": -5.2231454622287625,
+    "pf_without_top5": 0.0,
+    "pnl_identity_resid": 1.0231815394945443e-12,
+    "profit_factor": 0.0,
+    "return_pct": -9.094135379512736,
+    "slip_per_side_bps": 5.0,
+    "symbol": "SPCXUSDT",
+    "tf": "5m",
+    "top5_pnl_share": null,
+    "win_rate": 0.0
+  },
+  "params": {
+    "id": 150
+  },
+  "provenance": {
+    "conventions": {
+      "costs": "5 bps fee + 0.5 bps slip per side (repo uniform 11 bps RT; the pack's own 10-18 bps schedule deviates, declared)",
+      "daily": "max 3 losing trades per UTC day; max 6 trades/day on 1m-3m books",
+      "fragile": "pack rule #18 label when OOS n < 200",
+      "funding": "at real settlements for the perps; NVDA/SPCX not charged (no file)",
+      "gap": "gap-through stop fills at the open",
+      "risk": "0.5% equity/trade, max 3x leverage",
+      "signal": "close of bar j, fill at open of j+1",
+      "split": "70/30 chronological, no purge (pack rule #17)",
+      "ties": "stop first"
+    },
+    "core": "p100_screen_engine.Book (audited by the p100 campaign)",
+    "engine_files": [
+      "s101_engine.py",
+      "p100_screen_engine.py",
+      "prompts_101_150.txt"
+    ],
+    "engine_sha256": "b422e16bf91c2fa91ab30efec664ed8319eab7f2644dec3d0aff194c944b8956",
+    "engine_version": "s101-1",
+    "harness_sha256": "2c9f8d9a2b062cbbf6e0ef70f7f03131d8d441d45b2ccc1afd338882905c5939",
+    "sources_of_record": [
+      "code/prompts_101_150.txt"
+    ]
+  },
+  "run_id": "c4338b91b314ee72",
+  "schema": "bt-artifact/1",
+  "strategy": "s101",
+  "symbol": "SPCXUSDT",
+  "tables": {
+    "trades": [
+      {
+        "entry": 208.08398999999997,
+        "entry_time": "2026-05-26 00:30:00+00:00",
+        "exit": 207.84602499900052,
+        "exit_time": "2026-05-26 00:30:00+00:00",
+        "pnl": -64.3230130539887,
+        "reason": "stop",
+        "side": "long"
+      },
+      {
+        "entry": 198.068985,
+        "entry_time": "2026-06-02 00:25:00+00:00",
+        "exit": 197.88136711733597,
+        "exit_time": "2026-06-02 00:25:00+00:00",
+        "pnl": -43.53554626329795,
+        "reason": "tp",
+        "side": "long"
+      },
+      {
+        "entry": 160.810365,
+        "entry_time": "2026-07-03 05:45:00+00:00",
+        "exit": 160.64986394155733,
+        "exit_time": "2026-07-03 05:45:00+00:00",
+        "pnl": -59.310599096923355,
+        "reason": "tp",
+        "side": "long"
+      },
+      {
+        "entry": 150.19505999999998,
+        "entry_time": "2026-07-09 13:55:00+00:00",
+        "exit": 150.04631616893167,
+        "exit_time": "2026-07-09 13:55:00+00:00",
+        "pnl": -12.558479738758425,
+        "reason": "tp",
+        "side": "long"
+      },
+      {
+        "entry": 146.23308,
+        "entry_time": "2026-07-11 20:00:00+00:00",
+        "exit": 146.09541214026262,
+        "exit_time": "2026-07-11 20:00:00+00:00",
+        "pnl": -57.21076732484225,
+        "reason": "tp",
+        "side": "long"
+      },
+      {
+        "entry": 145.89290999999997,
+        "entry_time": "2026-07-13 00:45:00+00:00",
+        "exit": 145.75211522287074,
+        "exit_time": "2026-07-13 00:45:00+00:00",
+        "pnl": -57.56951557659707,
+        "reason": "tp",
+        "side": "long"
+      },
+      {
+        "entry": 137.25859499999999,
+        "entry_time": "2026-07-15 01:00:00+00:00",
+        "exit": 137.126072276885,
+        "exit_time": "2026-07-15 01:00:00+00:00",
+        "pnl": -57.24288971993839,
+        "reason": "tp",
+        "side": "long"
+      },
+      {
+        "entry": 140.73032999999998,
+        "entry_time": "2026-09-03 11:10:00+00:00",
+        "exit": 140.59554488057293,
+        "exit_time": "2026-09-03 11:10:00+00:00",
+        "pnl": -56.68117783330155,
+        "reason": "tp",
+        "side": "long"
+      },
+      {
+        "entry": 152.61627,
+        "entry_time": "2026-09-20 00:05:00+00:00",
+        "exit": 152.46373000000003,
+        "exit_time": "2026-09-20 00:05:00+00:00",
+        "pnl": -57.54940806834643,
+        "reason": "tp",
+        "side": "long"
+      },
+      {
+        "entry": 154.487205,
+        "entry_time": "2026-09-23 01:00:00+00:00",
+        "exit": 154.33479135439583,
+        "exit_time": "2026-09-23 01:00:00+00:00",
+        "pnl": -56.834502851558014,
+        "reason": "tp",
+        "side": "long"
+      },
+      {
+        "entry": 154.507215,
+        "entry_time": "2026-09-23 09:10:00+00:00",
+        "exit": 154.35729138848308,
+        "exit_time": "2026-09-23 09:10:00+00:00",
+        "pnl": -56.03386444200379,
+        "reason": "tp",
+        "side": "long"
+      },
+      {
+        "entry": 148.74433499999998,
+        "entry_time": "2026-09-27 00:15:00+00:00",
+        "exit": 148.5992279615741,
+        "exit_time": "2026-09-27 00:15:00+00:00",
+        "pnl": -55.849890331026074,
+        "reason": "tp",
+        "side": "long"
+      },
+      {
+        "entry": 148.74433499999998,
+        "entry_time": "2026-09-27 01:40:00+00:00",
+        "exit": 148.5962887218939,
+        "exit_time": "2026-09-27 01:40:00+00:00",
+        "pnl": -56.07398902118005,
+        "reason": "tp",
+        "side": "long"
+      },
+      {
+        "entry": 148.74433499999998,
+        "entry_time": "2026-09-27 02:05:00+00:00",
+        "exit": 148.59740727835288,
+        "exit_time": "2026-09-27 02:05:00+00:00",
+        "pnl": -55.52823456574352,
+        "reason": "tp",
+        "side": "long"
+      },
+      {
+        "entry": 149.17454999999998,
+        "entry_time": "2026-10-02 02:20:00+00:00",
+        "exit": 149.03082430787725,
+        "exit_time": "2026-10-02 02:45:00+00:00",
+        "pnl": -54.52204071255017,
+        "reason": "tp",
+        "side": "long"
+      },
+      {
+        "entry": 159.23958,
+        "entry_time": "2026-10-04 17:35:00+00:00",
+        "exit": 159.08217592846066,
+        "exit_time": "2026-10-04 17:35:00+00:00",
+        "pnl": -54.89073972762167,
+        "reason": "tp",
+        "side": "long"
+      },
+      {
+        "entry": 164.04198,
+        "entry_time": "2026-10-11 01:25:00+00:00",
+        "exit": 163.88499738322392,
+        "exit_time": "2026-10-11 01:25:00+00:00",
+        "pnl": -53.698879623597286,
+        "reason": "tp",
+        "side": "long"
+      }
+    ]
+  },
+  "timeframe": "5m"
+}

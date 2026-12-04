@@ -1,0 +1,163 @@
+{
+  "cmd": "python code/vrun.py run --strategy hmatrend --tf 1h --symbol ARBUSDT --params '{\"card\": \"ARBUSDT\", \"mode\": \"hermes\"}' --cut-ts 2026-11-14T00:00:00+00:00",
+  "core": {
+    "cut_ts": "2026-11-14T00:00:00+00:00",
+    "engine_sha256": "320604478ae18c6ed39a4292a7c56855adcd59ef328e6b32cdb8076e3c720d07",
+    "engine_version": "hmatrend-1",
+    "inputs": [
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1h\\ARBUSDT_1h.csv",
+        "1b1b6518f50a848c42ed3527c42c51235b53dd1f7153dbfb15563c9870c63786",
+        17520
+      ],
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\ARBUSDT_funding.json",
+        "93377fe04f3ff6355ff4e7e8baef3103f5f9866d5ef812cd15bf2f3382f640b3",
+        3995
+      ]
+    ],
+    "params": {
+      "card": "ARBUSDT",
+      "mode": "hermes"
+    },
+    "strategy": "hmatrend"
+  },
+  "created_utc": "2026-11-14T22:36:57+00:00",
+  "inputs": [
+    {
+      "bars": 17520,
+      "cut_ts": "2026-11-14T00:00:00+00:00",
+      "end": "2026-11-02 13:00:00+00:00",
+      "gap_breach": false,
+      "max_gap_bars": 1.0,
+      "missing_bars": 0,
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1h\\ARBUSDT_1h.csv",
+      "sha256": "1b1b6518f50a848c42ed3527c42c51235b53dd1f7153dbfb15563c9870c63786",
+      "start": "2024-11-02 14:00:00+00:00"
+    },
+    {
+      "bars": 3995,
+      "cut_ts": "2026-11-14T00:00:00+00:00",
+      "end": "2026-11-13 16:00:00+00:00",
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\ARBUSDT_funding.json",
+      "sha256": "93377fe04f3ff6355ff4e7e8baef3103f5f9866d5ef812cd15bf2f3382f640b3",
+      "start": "2023-03-23 08:00:00.001000+00:00"
+    }
+  ],
+  "metrics": {
+    "adapter": "hmatrend",
+    "atr_p": 14,
+    "bars": 3000,
+    "best5_share_pct": -121.5509341049763,
+    "bh_return_pct": -35.92077087794432,
+    "boot_ci_hi": 19.532413689796908,
+    "boot_ci_lo": -62.73638537445561,
+    "boot_t_stat": -1.1801039318533113,
+    "claim_is_n_trades": 68,
+    "claim_is_pf": 0.7806764092672637,
+    "claim_is_return_pct": -19.591448175457106,
+    "claim_n_klines": 3000,
+    "claim_oos_bh_return_pct": 36.220472440944874,
+    "claim_oos_excess_pct": -6.906865054968971,
+    "claim_oos_n_trades": 28,
+    "claim_oos_pf": 2.2843495109875707,
+    "claim_oos_return_pct": 29.313607385975903,
+    "cost_bp_roundtrip": 0.0,
+    "cost_drag_pp": 9.947598300641403e-14,
+    "engine_version": "hmatrend-1",
+    "entry_rule": "hma_rising (declared)",
+    "excess_return_pct": 7.38669358936648,
+    "exit_rule": "hma_falling (declared; exit_below sensitivity available)",
+    "fee_bps_per_side": 0.0,
+    "fill_model": "next_open_stop_first_gap_through",
+    "final_equity": 7146.592271142216,
+    "funding_charged": false,
+    "funding_model": "none (hermes convention, declared)",
+    "funding_paid": 0.0,
+    "gross_loss": 10454.380362175358,
+    "gross_profit": 7600.972633317574,
+    "hma_p": 34,
+    "max_dd_pct": 37.651376864687556,
+    "mode": "hermes",
+    "n_losses": 78,
+    "n_trades": 114,
+    "n_wins": 36,
+    "oos_n_trades": 37,
+    "oos_profit_factor": 1.1267104404747976,
+    "oos_return_pct": 3.7251574237224396,
+    "pnl_identity_resid": 0.0,
+    "profit_factor": 0.727061037574106,
+    "reconstruction": "MEASURED: next-open fills 100%, stop=entry-3.0*ATR14(signal) exact (18/18), zero fees, long-only, full-equity compounding. DECLARED: entry=hma_rising, exit=hma_falling (source engine's exact exit predicate not recoverable from the 247-trade sample; 'close<hma' kept as exit_below sensitivity; zero-pnl same-bar quirk not reproduced). See code/_hma_trend_parity.py.",
+    "return_pct": -28.53407728857784,
+    "sizing": "100% equity per trade, compounding",
+    "slippage_bps_per_side": 0.0,
+    "split_date_utc": "2026-03-29",
+    "split_idx": 2100,
+    "stop_mult": 3.0,
+    "strategy": "HMA(34) Trend (declared reconstruction of the hermes pack)",
+    "symbol": "ARBUSDT",
+    "thirds_green": 2,
+    "timeframe": "1h",
+    "win_rate_pct": 31.57894736842105,
+    "window_end_utc": "2026-05-05",
+    "window_start_utc": "2026-01-01",
+    "zero_cost_n_trades": 114,
+    "zero_cost_pf": 0.727061037574107,
+    "zero_cost_return_pct": -28.53407728857774
+  },
+  "params": {
+    "card": "ARBUSDT",
+    "mode": "hermes"
+  },
+  "provenance": {
+    "adapter": "hmatrend",
+    "declared_spec": true,
+    "engine_files": [
+      "hma_trend_engine.py",
+      "hma_backtest_oos_consolidado.json",
+      "hma_backtest_is_oos_all_pairs.json",
+      "hma_backtest_results.json",
+      "hma_backtest_all_pairs.json",
+      "hma_backtest_OOS_JUPUSDT.json",
+      "jup_1h_2026.json",
+      "MANIFEST.json"
+    ],
+    "engine_sha256": "320604478ae18c6ed39a4292a7c56855adcd59ef328e6b32cdb8076e3c720d07",
+    "engine_version": "hmatrend-1",
+    "harness_sha256": "14f36ed5db2542835563746b8eeab824cee5cbd425837d5f9ec939c574398179",
+    "parity_tool": "code/_hma_trend_parity.py",
+    "source": "code/hma_trend_sources/ (external hermes session outputs)"
+  },
+  "run_id": "ad4b85891b38412e",
+  "schema": "bt-artifact/1",
+  "strategy": "hmatrend",
+  "symbol": "ARBUSDT",
+  "tables": [
+    {
+      "kind": "thirds",
+      "t1_n": 38,
+      "t1_pf": 0.337,
+      "t1_pnl": -3490.39,
+      "t2_n": 37,
+      "t2_pf": 1.1707,
+      "t2_pnl": 366.66,
+      "t3_n": 39,
+      "t3_pf": 1.0889,
+      "t3_pnl": 270.32
+    },
+    {
+      "cost_drag_pp": 0.0,
+      "kind": "zero_cost_control",
+      "pf": 0.7271,
+      "return_pct": -28.5341
+    },
+    {
+      "kind": "split",
+      "oos_n": 37,
+      "oos_pf": 1.1267,
+      "oos_return_pct": 3.7252,
+      "split_date_utc": "2026-03-29"
+    }
+  ],
+  "timeframe": "1h"
+}

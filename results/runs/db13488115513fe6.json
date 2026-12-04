@@ -1,0 +1,261 @@
+{
+  "cmd": "python code/vrun.py run --strategy qsf --tf 5m --symbol HYPEUSDT --params '{\"strat\": \"QS-048\", \"variant\": \"long-only\"}'",
+  "core": {
+    "engine_sha256": "ff323e0e119ffd66eea28bab88b52e854c6c193e51fdabe8e58db445d0ae3bd2",
+    "engine_version": "qs-1",
+    "inputs": [
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_5m_taker\\HYPEUSDT_5m.csv",
+        "f56ff8d118f1919168943aeb881cae83cebbaf25b35f16249c216c0324ee181e",
+        144904
+      ],
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\HYPEUSDT_funding.json",
+        "035c99395409f66492c65ab0db42eba47970f085208dc3a872bdc4f7f13907e8",
+        3100
+      ]
+    ],
+    "params": {
+      "strat": "QS-048",
+      "variant": "long-only"
+    },
+    "strategy": "qsf"
+  },
+  "created_utc": "2026-10-30T23:24:14+00:00",
+  "inputs": [
+    {
+      "bars": 144904,
+      "end": "2026-10-15 13:45:00+00:00",
+      "gap_breach": false,
+      "max_gap_bars": 1.0,
+      "missing_bars": 0,
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_5m_taker\\HYPEUSDT_5m.csv",
+      "sha256": "f56ff8d118f1919168943aeb881cae83cebbaf25b35f16249c216c0324ee181e",
+      "start": "2025-05-30 10:30:00+00:00"
+    },
+    {
+      "bars": 3100,
+      "end": "2026-10-29 16:00:00+00:00",
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\HYPEUSDT_funding.json",
+      "sha256": "035c99395409f66492c65ab0db42eba47970f085208dc3a872bdc4f7f13907e8",
+      "start": "2025-05-30 12:00:00.006000+00:00"
+    }
+  ],
+  "metrics": {
+    "bars": 144904,
+    "bh_return_pct": 111.95,
+    "costs_primary": "base(14bps RT)",
+    "dsr_method": "PSR(N=1); grid-DSR pending calibrate pass",
+    "dsr_psr": 0.0515,
+    "execution_sensitive": false,
+    "exp_adverse_bps": -24.85,
+    "exp_base_bps": -19.07,
+    "exp_gate_bps": -16.98,
+    "exp_lb95_bps": -36.04,
+    "exp_t": -2.093,
+    "fold_exp_bps": [
+      -44.54,
+      1.83,
+      -50.21,
+      -10.51,
+      -18.13
+    ],
+    "fold_n": [
+      8,
+      9,
+      5,
+      2,
+      6
+    ],
+    "folds_profitable": 1,
+    "funding_paid": 3.46,
+    "gates": {
+      "g1_data": true,
+      "g2_causality": true,
+      "g3_implementation": true,
+      "g4_econ": false,
+      "g5_stat": false,
+      "g6_robust": false,
+      "g7_oper": true
+    },
+    "holdout_exp_bps": -45.17199511639799,
+    "holdout_n": 2,
+    "holdout_pf": 0.0,
+    "max_dd_pct": -25.13,
+    "max_leverage": 3.0,
+    "n_daily_halts": 0,
+    "n_funding_events": 9,
+    "n_gap_stop_fills": 0,
+    "n_holdout": 2,
+    "n_months": 17,
+    "n_null_seeded": 7,
+    "n_oos": 32,
+    "n_review_halt": 1,
+    "n_stop_fills": 64,
+    "n_target_fills": 0,
+    "n_trades": 106,
+    "n_train": 47,
+    "n_val": 27,
+    "null_exp_bps": -3.72,
+    "null_n": 138,
+    "null_pf": 0.9109973378019143,
+    "null_sharpe": -0.0011,
+    "p95_dd_pct": -31.22,
+    "pf": 0.6144015140101071,
+    "pf_adverse": 0.5061923306620564,
+    "pf_gate": 0.6569432960729843,
+    "plan_note": "",
+    "pos_month_frac": 0.235,
+    "return_adverse_pct": -20.32,
+    "return_base_pct": -18.1,
+    "return_gate_pct": -16.93,
+    "return_stress_pct": -22.2,
+    "sharpe_bar": -0.0043,
+    "strategy_id": "QS-048",
+    "strategy_name": "Trade-flow exhaustion",
+    "symbol": "HYPEUSDT",
+    "timeframe": "5m",
+    "train_exp_bps": -9.372588553281897,
+    "truncated_to": 68.9,
+    "val_exp_bps": -28.501222548899634,
+    "variant": "long-only",
+    "verdict": "REJECT",
+    "warmup": 1500,
+    "win_rate": 27.358490566037734,
+    "worst_month_pct": -7.48
+  },
+  "params": {
+    "strat": "QS-048",
+    "variant": "long-only"
+  },
+  "provenance": {
+    "adapter": "qs",
+    "catalog_source": "Downloads/100 strategies-claude.zip (strategy_catalog_100.json, QS-001..010)",
+    "engine_files": [
+      "qs_engine.py",
+      "qs_strats.py",
+      "qs_flow_strats.py",
+      "qs_run.py"
+    ],
+    "engine_sha256": "ff323e0e119ffd66eea28bab88b52e854c6c193e51fdabe8e58db445d0ae3bd2",
+    "engine_version": "qs-1",
+    "harness_sha256": "f1106cb053cca6c0e34272e82c5a5912d00467316b00398e244cd129f929cd48"
+  },
+  "run_id": "db13488115513fe6",
+  "schema": "bt-artifact/1",
+  "strategy": "qsf",
+  "symbol": "HYPEUSDT",
+  "tables": [
+    {
+      "exp_bps": -44.54446488205333,
+      "k": 0,
+      "kind": "fold",
+      "n": 8,
+      "pf": 0.0
+    },
+    {
+      "exp_bps": 1.8310500423389147,
+      "k": 1,
+      "kind": "fold",
+      "n": 9,
+      "pf": 1.1071378796335278
+    },
+    {
+      "exp_bps": -50.206548607062054,
+      "k": 2,
+      "kind": "fold",
+      "n": 5,
+      "pf": 0.0
+    },
+    {
+      "exp_bps": -10.507069882347805,
+      "k": 3,
+      "kind": "fold",
+      "n": 2,
+      "pf": 0.5776715908987583
+    },
+    {
+      "exp_bps": -18.129066885406218,
+      "k": 4,
+      "kind": "fold",
+      "n": 6,
+      "pf": 0.45704559800973293
+    },
+    {
+      "bars": 144904,
+      "bh_return_pct": 111.95,
+      "costs_primary": "base(14bps RT)",
+      "dsr_method": "PSR(N=1); grid-DSR pending calibrate pass",
+      "dsr_psr": 0.0515,
+      "execution_sensitive": false,
+      "exp_adverse_bps": -24.85,
+      "exp_base_bps": -19.07,
+      "exp_gate_bps": -16.98,
+      "exp_lb95_bps": -36.04,
+      "exp_t": -2.093,
+      "fold_exp_bps": [
+        -44.54,
+        1.83,
+        -50.21,
+        -10.51,
+        -18.13
+      ],
+      "fold_n": [
+        8,
+        9,
+        5,
+        2,
+        6
+      ],
+      "folds_profitable": 1,
+      "funding_paid": 3.46,
+      "holdout_exp_bps": -45.17199511639799,
+      "holdout_n": 2,
+      "holdout_pf": 0.0,
+      "kind": "summary",
+      "max_dd_pct": -25.13,
+      "max_leverage": 3.0,
+      "n_daily_halts": 0,
+      "n_funding_events": 9,
+      "n_gap_stop_fills": 0,
+      "n_holdout": 2,
+      "n_months": 17,
+      "n_null_seeded": 7,
+      "n_oos": 32,
+      "n_review_halt": 1,
+      "n_stop_fills": 64,
+      "n_target_fills": 0,
+      "n_trades": 106,
+      "n_train": 47,
+      "n_val": 27,
+      "null_exp_bps": -3.72,
+      "null_n": 138,
+      "null_pf": 0.9109973378019143,
+      "null_sharpe": -0.0011,
+      "p95_dd_pct": -31.22,
+      "pf": 0.6144015140101071,
+      "pf_adverse": 0.5061923306620564,
+      "pf_gate": 0.6569432960729843,
+      "plan_note": "",
+      "pos_month_frac": 0.235,
+      "return_adverse_pct": -20.32,
+      "return_base_pct": -18.1,
+      "return_gate_pct": -16.93,
+      "return_stress_pct": -22.2,
+      "sharpe_bar": -0.0043,
+      "strategy_id": "QS-048",
+      "strategy_name": "Trade-flow exhaustion",
+      "symbol": "HYPEUSDT",
+      "timeframe": "5m",
+      "train_exp_bps": -9.372588553281897,
+      "truncated_to": 68.9,
+      "val_exp_bps": -28.501222548899634,
+      "variant": "long-only",
+      "verdict": "REJECT",
+      "warmup": 1500,
+      "win_rate": 27.358490566037734,
+      "worst_month_pct": -7.48
+    }
+  ],
+  "timeframe": "5m"
+}

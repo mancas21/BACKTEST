@@ -1,0 +1,152 @@
+{
+  "cmd": "python code/vrun.py run --strategy hmatrend --tf 1h --symbol JUPUSDT --params '{\"card\": \"JUPUSDT\"}' --cut-ts 2026-11-14T00:00:00+00:00",
+  "core": {
+    "cut_ts": "2026-11-14T00:00:00+00:00",
+    "engine_sha256": "320604478ae18c6ed39a4292a7c56855adcd59ef328e6b32cdb8076e3c720d07",
+    "engine_version": "hmatrend-1",
+    "inputs": [
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1h\\JUPUSDT_1h.csv",
+        "940da24b8416a793a3940be27b52869a7e0ab941d886e245b08b12c4c22c563d",
+        24053
+      ],
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\JUPUSDT_funding.json",
+        "b82b3ebf53aa201f3242b8766a73a7a3542ef27e4e1d4269fa9801bb30f6e8fa",
+        4643
+      ]
+    ],
+    "params": {
+      "card": "JUPUSDT"
+    },
+    "strategy": "hmatrend"
+  },
+  "created_utc": "2026-11-14T22:34:42+00:00",
+  "inputs": [
+    {
+      "bars": 24053,
+      "cut_ts": "2026-11-14T00:00:00+00:00",
+      "end": "2026-10-29 22:00:00+00:00",
+      "gap_breach": false,
+      "max_gap_bars": 1.0,
+      "missing_bars": 0,
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1h\\JUPUSDT_1h.csv",
+      "sha256": "940da24b8416a793a3940be27b52869a7e0ab941d886e245b08b12c4c22c563d",
+      "start": "2024-01-31 18:00:00+00:00"
+    },
+    {
+      "bars": 4643,
+      "cut_ts": "2026-11-14T00:00:00+00:00",
+      "end": "2026-11-13 20:00:00.002000+00:00",
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\JUPUSDT_funding.json",
+      "sha256": "b82b3ebf53aa201f3242b8766a73a7a3542ef27e4e1d4269fa9801bb30f6e8fa",
+      "start": "2024-10-01 00:00:00+00:00"
+    }
+  ],
+  "metrics": {
+    "adapter": "hmatrend",
+    "atr_p": 14,
+    "bars": 24053,
+    "best5_share_pct": -136.47599558263494,
+    "bh_return_pct": -62.3035873109991,
+    "boot_ci_hi": 11.088541706714667,
+    "boot_ci_lo": -24.671447716210064,
+    "boot_t_stat": -0.8598895239096591,
+    "cost_bp_roundtrip": 11.0,
+    "cost_drag_pp": 49.17369993243244,
+    "engine_version": "hmatrend-1",
+    "entry_rule": "hma_rising (declared)",
+    "excess_return_pct": -6.960586504843498,
+    "exit_rule": "hma_falling (declared; exit_below sensitivity available)",
+    "fee_bps_per_side": 5.0,
+    "fill_model": "next_open_stop_first_gap_through",
+    "final_equity": 3073.5826184157404,
+    "funding_charged": true,
+    "funding_model": "real settlements on open notional",
+    "funding_paid": -206.75807085916801,
+    "gross_loss": 73441.69910626474,
+    "gross_profit": 66515.28172468048,
+    "hma_p": 34,
+    "max_dd_pct": 88.41752845790872,
+    "mode": "repo",
+    "n_losses": 624,
+    "n_trades": 912,
+    "n_wins": 288,
+    "oos_n_trades": 273,
+    "oos_profit_factor": 1.1074018910436783,
+    "oos_return_pct": 9.417258984945883,
+    "pnl_identity_resid": 0.0,
+    "profit_factor": 0.9056882198277814,
+    "reconstruction": "MEASURED: next-open fills 100%, stop=entry-3.0*ATR14(signal) exact (18/18), zero fees, long-only, full-equity compounding. DECLARED: entry=hma_rising, exit=hma_falling (source engine's exact exit predicate not recoverable from the 247-trade sample; 'close<hma' kept as exit_below sensitivity; zero-pnl same-bar quirk not reproduced). See code/_hma_trend_parity.py.",
+    "return_pct": -69.2641738158426,
+    "sizing": "100% equity per trade, compounding",
+    "slippage_bps_per_side": 0.5,
+    "split_date_utc": "2026-01-02",
+    "split_idx": 16837,
+    "stop_mult": 3.0,
+    "strategy": "HMA(34) Trend (declared reconstruction of the hermes pack)",
+    "symbol": "JUPUSDT",
+    "thirds_green": 1,
+    "timeframe": "1h",
+    "win_rate_pct": 31.57894736842105,
+    "window_end_utc": "2026-10-29",
+    "window_start_utc": "2024-01-31",
+    "zero_cost_n_trades": 912,
+    "zero_cost_pf": 0.9797721371368279,
+    "zero_cost_return_pct": -20.090473883410155
+  },
+  "params": {
+    "card": "JUPUSDT"
+  },
+  "provenance": {
+    "adapter": "hmatrend",
+    "declared_spec": true,
+    "engine_files": [
+      "hma_trend_engine.py",
+      "hma_backtest_oos_consolidado.json",
+      "hma_backtest_is_oos_all_pairs.json",
+      "hma_backtest_results.json",
+      "hma_backtest_all_pairs.json",
+      "hma_backtest_OOS_JUPUSDT.json",
+      "jup_1h_2026.json",
+      "MANIFEST.json"
+    ],
+    "engine_sha256": "320604478ae18c6ed39a4292a7c56855adcd59ef328e6b32cdb8076e3c720d07",
+    "engine_version": "hmatrend-1",
+    "harness_sha256": "14f36ed5db2542835563746b8eeab824cee5cbd425837d5f9ec939c574398179",
+    "parity_tool": "code/_hma_trend_parity.py",
+    "source": "code/hma_trend_sources/ (external hermes session outputs)"
+  },
+  "run_id": "30ef63651b4760db",
+  "schema": "bt-artifact/1",
+  "strategy": "hmatrend",
+  "symbol": "JUPUSDT",
+  "tables": [
+    {
+      "kind": "thirds",
+      "t1_n": 305,
+      "t1_pf": 0.8672,
+      "t1_pnl": -5898.51,
+      "t2_n": 303,
+      "t2_pf": 0.8959,
+      "t2_pnl": -2030.49,
+      "t3_n": 304,
+      "t3_pf": 1.1052,
+      "t3_pnl": 1002.58
+    },
+    {
+      "cost_drag_pp": 49.1737,
+      "kind": "zero_cost_control",
+      "pf": 0.9798,
+      "return_pct": -20.0905
+    },
+    {
+      "kind": "split",
+      "oos_n": 273,
+      "oos_pf": 1.1074,
+      "oos_return_pct": 9.4173,
+      "split_date_utc": "2026-01-02"
+    }
+  ],
+  "timeframe": "1h"
+}

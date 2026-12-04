@@ -1,0 +1,159 @@
+{
+  "cmd": "python code/vrun.py run --strategy pack100 --tf 5m --symbol SPXUSDT --params '{\"strat\": \"C39-5m\"}'",
+  "core": {
+    "engine_sha256": "b0b5bbcbb5d83b9bcd35c1688fe6ad3461cf17c3a41012d7f8e9247892a7ae7b",
+    "engine_version": "pack100-1",
+    "inputs": [
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1m\\SPXUSDT_1m.csv",
+        "9bbbc37b973929c3cb8d7c1652cc14d473484b6b1326faba7709e7c58e9eb93e",
+        149228
+      ],
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\SPXUSDT_funding.json",
+        "2ff16616fc4fe947a0fa18634e79f59b0ac7b1ec80af0952f05ba5e54b73faaa",
+        4124
+      ]
+    ],
+    "params": {
+      "strat": "C39-5m"
+    },
+    "strategy": "pack100"
+  },
+  "created_utc": "2026-10-29T23:27:29+00:00",
+  "inputs": [
+    {
+      "bars": 149228,
+      "end": "2026-10-01 13:49:00+00:00",
+      "gap_breach": false,
+      "max_gap_bars": 1.0,
+      "missing_bars": 0,
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1m\\SPXUSDT_1m.csv",
+      "sha256": "9bbbc37b973929c3cb8d7c1652cc14d473484b6b1326faba7709e7c58e9eb93e",
+      "start": "2026-06-19 22:42:00+00:00"
+    },
+    {
+      "bars": 4124,
+      "end": "2026-10-29 16:00:00+00:00",
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\SPXUSDT_funding.json",
+      "sha256": "2ff16616fc4fe947a0fa18634e79f59b0ac7b1ec80af0952f05ba5e54b73faaa",
+      "start": "2024-12-10 16:00:00+00:00"
+    }
+  ],
+  "metrics": {
+    "alpha_basis": "daily",
+    "alpha_bps_per_bar": -31.772,
+    "alpha_t": -0.948,
+    "bars": 29846,
+    "bh_return_pct": 18.894636536890808,
+    "breakeven_side_cost_bps": 0.0,
+    "buckets_green_frac": 0.0,
+    "buckets_scored": 4,
+    "buckets_worst_pct": null,
+    "conc_top5pct_net_pct": -1.22,
+    "cost_bps_per_side": 5.5,
+    "cost_share_strict_gross": 0.1289,
+    "effective_n": 139.9,
+    "expectancy_bps": -15.202,
+    "expectancy_lb95_bps": -47.322,
+    "expectancy_lb_method": "moving_block",
+    "folds_pf_gt1_frac": 0.4,
+    "folds_purged_trades": 1,
+    "funding_charged": true,
+    "funding_paid": -2.5993568355726024,
+    "g1v2_lb_pos": false,
+    "g2v2_n": true,
+    "g3v2_split_folds": false,
+    "g4v2_buckets": false,
+    "g5v2_alpha_t": false,
+    "g6v2_conc": false,
+    "g8_cost": false,
+    "g9v2_dd": false,
+    "is_pair": false,
+    "leverage_declared": 1.0,
+    "liquidated_trades": 0,
+    "liquidation_threshold_move_pct": 99.5,
+    "longest_underwater_bars": 29792,
+    "mae_median_pct": 1.095,
+    "mae_p95_pct": 2.302,
+    "max_dd_pct": 41.26,
+    "n_bar_obs": 29845,
+    "n_trades": 200,
+    "net_without_best_month_pct": -57.66,
+    "net_without_best_week_pct": -57.0,
+    "p95_max_dd_pct": 67.1,
+    "pack_cost_bps_per_side": [
+      5.0,
+      0.5
+    ],
+    "pack_pf": 0.8374,
+    "pack_ret_pct": -30.938611021825157,
+    "pf_at_2x_cost": 0.7436,
+    "pf_pct": 0.8374,
+    "policy_hash": "6bc4e74936a26a1e",
+    "pre_registered": false,
+    "prompt_code": "C39-5m",
+    "prompt_num": 39,
+    "return_pct": -30.938611021825157,
+    "split_n_oos": 72,
+    "split_pf_is": 0.9064,
+    "split_pf_oos": 0.7333,
+    "split_purged": 0,
+    "sr_per_bar": -0.00433,
+    "strategy_id": "C39-5m",
+    "strategy_name": "previous-day high/low breakout",
+    "symbol": "SPXUSDT",
+    "timeframe": "5m",
+    "v1": {
+      "g1_pf": false,
+      "g2_n": true,
+      "g3_halves": false,
+      "g4_years": false,
+      "g5_beats_bh": false,
+      "g6_conc": false,
+      "green_years": 0,
+      "is_pf": 0.8417,
+      "n_years": 1,
+      "os_pf": 0.7034,
+      "years_map": {
+        "2026": -3093.86
+      }
+    },
+    "v1_pass": false,
+    "v2_pass": false,
+    "versions": {
+      "numpy": "2.4.6",
+      "pandas": "3.0.5",
+      "python": "3.12.9"
+    },
+    "zero_cost_pf": 0.9505
+  },
+  "params": {
+    "strat": "C39-5m"
+  },
+  "provenance": {
+    "adapter": "pack100",
+    "engine_files": [
+      "pack100_engine.py",
+      "pack100_strats.py",
+      "pack100_strats2.py",
+      "pack100_strats3.py",
+      "pack50_core.py",
+      "pack50b_engine.py",
+      "pack50b_strats.py",
+      "pack50d_engine.py",
+      "pack50d_strats.py",
+      "gate2.py"
+    ],
+    "engine_sha256": "b0b5bbcbb5d83b9bcd35c1688fe6ad3461cf17c3a41012d7f8e9247892a7ae7b",
+    "engine_version": "pack100-1",
+    "harness_sha256": "e95c985574680c5c931e6c8f52ef22d128da884a7242b649d61482f226ab5208",
+    "pack_source": "Downloads/strategy_prompts_100-sonnet-claude.md"
+  },
+  "run_id": "6d4215360caea685",
+  "schema": "bt-artifact/1",
+  "strategy": "pack100",
+  "symbol": "SPXUSDT",
+  "tables": [],
+  "timeframe": "5m"
+}

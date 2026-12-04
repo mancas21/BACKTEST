@@ -1,0 +1,189 @@
+{
+  "cmd": "python code/vrun.py run --strategy scalpwave --tf 5m --symbol BTCUSDT --cut-ts 2026-11-11T00:00:00+00:00",
+  "core": {
+    "cut_ts": "2026-11-11T00:00:00+00:00",
+    "engine_sha256": "68d25770bef3d6db87411c735dcbb34a99bccdea67ca675a11feb9b05b64bc83",
+    "engine_version": "scalpwave-1",
+    "inputs": [
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_5m\\BTCUSDT_5m.csv",
+        "92bf90d6da8b40d47564a9b781bc4de30c04169b924542a62b8e40af9d490a72",
+        753481
+      ]
+    ],
+    "params": {},
+    "strategy": "scalpwave"
+  },
+  "created_utc": "2026-11-11T18:01:44+00:00",
+  "inputs": [
+    {
+      "bars": 753481,
+      "cut_ts": "2026-11-11T00:00:00+00:00",
+      "end": "2026-11-06 23:55:00+00:00",
+      "gap_breach": false,
+      "max_gap_bars": 1.0,
+      "missing_bars": 0,
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_5m\\BTCUSDT_5m.csv",
+      "sha256": "92bf90d6da8b40d47564a9b781bc4de30c04169b924542a62b8e40af9d490a72",
+      "start": "2019-09-08 17:55:00+00:00"
+    }
+  ],
+  "metrics": {
+    "commission_gross_pct": 39.60086033666068,
+    "cost_bp_roundtrip": 11.0,
+    "drag_pp": 12.923775562152954,
+    "fees_paid_usdt": 7839.941159336048,
+    "gross_loss_usdt": 29797.401028224576,
+    "gross_profit_usdt": 19797.40109857711,
+    "max_dd_pct": -99.99999977292998,
+    "n_trades": 15512,
+    "profit_factor": 0.6644002636278478,
+    "ret_zero_pct": -87.07622373431295,
+    "return_pct": -99.9999992964659,
+    "signal_gate_pass": 29057,
+    "signal_rows": 61399,
+    "win_rate": 31.07271789582259
+  },
+  "params": {},
+  "provenance": {
+    "adapter": "scalpwave",
+    "engine_files": [
+      "scalp_wave_engine.py"
+    ],
+    "engine_sha256": "68d25770bef3d6db87411c735dcbb34a99bccdea67ca675a11feb9b05b64bc83",
+    "engine_version": "scalpwave-1",
+    "fill_model": "taker_next_open",
+    "funding_charged": false,
+    "gate_cost_mode": "repo",
+    "gate_rt_cost_bps": 11.0,
+    "harness_sha256": "010ebb7d2c93e3746023f90ed95872dbf2439ca26580c7d4acc9645f86a36432",
+    "note": "kline-only NATIVE signals; the pack carries no funding input, so funding is not charged (declared limit)",
+    "regime_filter": false,
+    "signal_source": "scalp_wave1 v1.1.0 WAVE_1 (IND-04/06/07a)"
+  },
+  "run_id": "e5e63789aa7b881b",
+  "schema": "bt-artifact/1",
+  "strategy": "scalpwave",
+  "symbol": "BTCUSDT",
+  "tables": [
+    {
+      "commission_gross_pct": 39.60086033666068,
+      "cost": "repo",
+      "id": "repo",
+      "kind": "cost",
+      "maxDD_pct": -99.99999977292998,
+      "n": 15512,
+      "net_pct": -99.9999992964659,
+      "pf": 0.6644002636278478,
+      "win_rate_pct": 31.07271789582259
+    },
+    {
+      "commission_gross_pct": 0.0,
+      "cost": "zero",
+      "id": "zero",
+      "kind": "cost",
+      "maxDD_pct": -98.24676376372345,
+      "n": 15469,
+      "net_pct": -87.07622373431295,
+      "pf": 0.9273602674536866,
+      "win_rate_pct": 31.50817764561381
+    },
+    {
+      "commission_gross_pct": 28.541621978926806,
+      "family": "IND-04",
+      "id": "IND-04:VWAP_EXT_DN",
+      "kind": "family",
+      "maxDD_pct": -98.73755608807345,
+      "n": 3935,
+      "net_pct": -98.704176936197,
+      "pf": 0.7333596122866015,
+      "signal": "VWAP_EXT_DN",
+      "win_rate_pct": 29.961880559085134
+    },
+    {
+      "commission_gross_pct": 32.52120617712296,
+      "family": "IND-04",
+      "id": "IND-04:VWAP_EXT_UP",
+      "kind": "family",
+      "maxDD_pct": -99.85317684619066,
+      "n": 3744,
+      "net_pct": -99.518279400255,
+      "pf": 0.6222119766872637,
+      "signal": "VWAP_EXT_UP",
+      "win_rate_pct": 28.819444444444443
+    },
+    {
+      "commission_gross_pct": 71.32293644796908,
+      "family": "IND-06",
+      "id": "IND-06:SWEEP_BEAR",
+      "kind": "family",
+      "maxDD_pct": -91.01910174744958,
+      "n": 951,
+      "net_pct": -73.10537456935052,
+      "pf": 0.49790036657754494,
+      "signal": "SWEEP_BEAR",
+      "win_rate_pct": 24.81598317560463
+    },
+    {
+      "commission_gross_pct": 60.37508231486475,
+      "family": "IND-06",
+      "id": "IND-06:SWEEP_BULL",
+      "kind": "family",
+      "maxDD_pct": -84.71980748126262,
+      "n": 1223,
+      "net_pct": -84.62733975103833,
+      "pf": 0.5056127425708367,
+      "signal": "SWEEP_BULL",
+      "win_rate_pct": 23.058053965658218
+    },
+    {
+      "commission_gross_pct": 38.298926295412144,
+      "family": "IND-07a",
+      "id": "IND-07a:BURST_DN",
+      "kind": "family",
+      "maxDD_pct": -99.57832197099852,
+      "n": 4278,
+      "net_pct": -98.61405195270355,
+      "pf": 0.753889896463932,
+      "signal": "BURST_DN",
+      "win_rate_pct": 33.75409069658719
+    },
+    {
+      "commission_gross_pct": 42.20480423176399,
+      "family": "IND-07a",
+      "id": "IND-07a:BURST_UP",
+      "kind": "family",
+      "maxDD_pct": -97.92107477797809,
+      "n": 4065,
+      "net_pct": -97.87880784704181,
+      "pf": 0.7044306680337917,
+      "signal": "BURST_UP",
+      "win_rate_pct": 34.95694956949569
+    },
+    {
+      "commission_gross_pct": 52.10178895413535,
+      "family": "IND-07a",
+      "id": "IND-07a:SQZ_REL_LONG",
+      "kind": "family",
+      "maxDD_pct": -96.13276339993128,
+      "n": 2472,
+      "net_pct": -96.12773342800196,
+      "pf": 0.5840442917160737,
+      "signal": "SQZ_REL_LONG",
+      "win_rate_pct": 31.1084142394822
+    },
+    {
+      "commission_gross_pct": 53.3751548653883,
+      "family": "IND-07a",
+      "id": "IND-07a:SQZ_REL_SHORT",
+      "kind": "family",
+      "maxDD_pct": -98.64500102582153,
+      "n": 2418,
+      "net_pct": -95.94781259304395,
+      "pf": 0.5601766387582957,
+      "signal": "SQZ_REL_SHORT",
+      "win_rate_pct": 30.893300248138956
+    }
+  ],
+  "timeframe": "5m"
+}

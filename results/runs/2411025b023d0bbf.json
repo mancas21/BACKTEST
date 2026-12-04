@@ -1,0 +1,178 @@
+{
+  "cmd": "python code/vrun.py run --strategy hmatrend --tf 1h --symbol JUPUSDT --params '{\"card\": \"JUPUSDT\", \"mode\": \"hermes\"}' --cut-ts 2026-11-14T00:00:00+00:00",
+  "core": {
+    "cut_ts": "2026-11-14T00:00:00+00:00",
+    "engine_sha256": "320604478ae18c6ed39a4292a7c56855adcd59ef328e6b32cdb8076e3c720d07",
+    "engine_version": "hmatrend-1",
+    "inputs": [
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1h\\JUPUSDT_1h.csv",
+        "940da24b8416a793a3940be27b52869a7e0ab941d886e245b08b12c4c22c563d",
+        24053
+      ],
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\JUPUSDT_funding.json",
+        "b82b3ebf53aa201f3242b8766a73a7a3542ef27e4e1d4269fa9801bb30f6e8fa",
+        4643
+      ]
+    ],
+    "params": {
+      "card": "JUPUSDT",
+      "mode": "hermes"
+    },
+    "strategy": "hmatrend"
+  },
+  "created_utc": "2026-11-14T22:36:38+00:00",
+  "inputs": [
+    {
+      "bars": 24053,
+      "cut_ts": "2026-11-14T00:00:00+00:00",
+      "end": "2026-10-29 22:00:00+00:00",
+      "gap_breach": false,
+      "max_gap_bars": 1.0,
+      "missing_bars": 0,
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1h\\JUPUSDT_1h.csv",
+      "sha256": "940da24b8416a793a3940be27b52869a7e0ab941d886e245b08b12c4c22c563d",
+      "start": "2024-01-31 18:00:00+00:00"
+    },
+    {
+      "bars": 4643,
+      "cut_ts": "2026-11-14T00:00:00+00:00",
+      "end": "2026-11-13 20:00:00.002000+00:00",
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\JUPUSDT_funding.json",
+      "sha256": "b82b3ebf53aa201f3242b8766a73a7a3542ef27e4e1d4269fa9801bb30f6e8fa",
+      "start": "2024-10-01 00:00:00+00:00"
+    }
+  ],
+  "metrics": {
+    "adapter": "hmatrend",
+    "atr_p": 14,
+    "bars": 3000,
+    "best5_share_pct": 181.3475143604975,
+    "bh_return_pct": 1.4308426073131875,
+    "boot_ci_hi": 94.2863954611004,
+    "boot_ci_lo": -40.373680465542805,
+    "boot_t_stat": 0.7457163370754006,
+    "claim_full_bars": 7618,
+    "claim_full_bh_return_pct": 37.127659574468055,
+    "claim_full_max_dd_pct": 16.8951981270288,
+    "claim_full_money_pf": 2.1708686771332837,
+    "claim_full_n_trades": 247,
+    "claim_full_pf": 2.2533102439160366,
+    "claim_full_return_pct": 890.4849073911234,
+    "claim_is_n_trades": 64,
+    "claim_is_pf": 1.6760198550531087,
+    "claim_is_return_pct": 38.36090572845469,
+    "claim_n_klines": 3000,
+    "claim_oos_bh_return_pct": 36.19718309859155,
+    "claim_oos_excess_pct": 4.019874060969116,
+    "claim_oos_n_trades": 29,
+    "claim_oos_pf": 3.014411092522347,
+    "claim_oos_return_pct": 40.21705715956067,
+    "cost_bp_roundtrip": 0.0,
+    "cost_drag_pp": 1.1368683772161603e-13,
+    "engine_version": "hmatrend-1",
+    "entry_rule": "hma_rising (declared)",
+    "excess_return_pct": 27.42994076801277,
+    "exit_rule": "hma_falling (declared; exit_below sensitivity available)",
+    "fee_bps_per_side": 0.0,
+    "fill_model": "next_open_stop_first_gap_through",
+    "final_equity": 12886.078337532595,
+    "funding_charged": false,
+    "funding_model": "none (hermes convention, declared)",
+    "funding_paid": 0.0,
+    "gross_loss": 13678.421933167956,
+    "gross_profit": 16564.50027070055,
+    "hma_p": 34,
+    "max_dd_pct": 25.23395532270053,
+    "mode": "hermes",
+    "n_losses": 76,
+    "n_trades": 111,
+    "n_wins": 35,
+    "oos_n_trades": 36,
+    "oos_profit_factor": 1.6260304744938008,
+    "oos_return_pct": 25.653404539042896,
+    "parity_avg_hold_declared_bars": 12.746575342465754,
+    "parity_avg_hold_source_bars": 12.919028340080972,
+    "parity_declared_trades": 292,
+    "parity_shared_entry_exit_pairs": 0,
+    "parity_source_exit_trades": 229,
+    "parity_source_hold_bars": 2970,
+    "parity_source_stop_trades": 18,
+    "parity_source_trades": 247,
+    "pnl_identity_resid": 0.0,
+    "profit_factor": 1.2109949781951326,
+    "reconstruction": "MEASURED: next-open fills 100%, stop=entry-3.0*ATR14(signal) exact (18/18), zero fees, long-only, full-equity compounding. DECLARED: entry=hma_rising, exit=hma_falling (source engine's exact exit predicate not recoverable from the 247-trade sample; 'close<hma' kept as exit_below sensitivity; zero-pnl same-bar quirk not reproduced). See code/_hma_trend_parity.py.",
+    "return_pct": 28.86078337532596,
+    "sizing": "100% equity per trade, compounding",
+    "slippage_bps_per_side": 0.0,
+    "split_date_utc": "2026-03-29",
+    "split_idx": 2100,
+    "stop_mult": 3.0,
+    "strategy": "HMA(34) Trend (declared reconstruction of the hermes pack)",
+    "symbol": "JUPUSDT",
+    "thirds_green": 2,
+    "timeframe": "1h",
+    "win_rate_pct": 31.53153153153153,
+    "window_end_utc": "2026-05-05",
+    "window_start_utc": "2026-01-01",
+    "zero_cost_n_trades": 111,
+    "zero_cost_pf": 1.2109949781951337,
+    "zero_cost_return_pct": 28.860783375326072
+  },
+  "params": {
+    "card": "JUPUSDT",
+    "mode": "hermes"
+  },
+  "provenance": {
+    "adapter": "hmatrend",
+    "declared_spec": true,
+    "engine_files": [
+      "hma_trend_engine.py",
+      "hma_backtest_oos_consolidado.json",
+      "hma_backtest_is_oos_all_pairs.json",
+      "hma_backtest_results.json",
+      "hma_backtest_all_pairs.json",
+      "hma_backtest_OOS_JUPUSDT.json",
+      "jup_1h_2026.json",
+      "MANIFEST.json"
+    ],
+    "engine_sha256": "320604478ae18c6ed39a4292a7c56855adcd59ef328e6b32cdb8076e3c720d07",
+    "engine_version": "hmatrend-1",
+    "harness_sha256": "14f36ed5db2542835563746b8eeab824cee5cbd425837d5f9ec939c574398179",
+    "parity_tool": "code/_hma_trend_parity.py",
+    "source": "code/hma_trend_sources/ (external hermes session outputs)"
+  },
+  "run_id": "2411025b023d0bbf",
+  "schema": "bt-artifact/1",
+  "strategy": "hmatrend",
+  "symbol": "JUPUSDT",
+  "tables": [
+    {
+      "kind": "thirds",
+      "t1_n": 36,
+      "t1_pf": 0.7099,
+      "t1_pnl": -1526.4,
+      "t2_n": 37,
+      "t2_pf": 1.5027,
+      "t2_pnl": 1998.16,
+      "t3_n": 38,
+      "t3_pf": 1.5435,
+      "t3_pnl": 2414.31
+    },
+    {
+      "cost_drag_pp": 0.0,
+      "kind": "zero_cost_control",
+      "pf": 1.211,
+      "return_pct": 28.8608
+    },
+    {
+      "kind": "split",
+      "oos_n": 36,
+      "oos_pf": 1.626,
+      "oos_return_pct": 25.6534,
+      "split_date_utc": "2026-03-29"
+    }
+  ],
+  "timeframe": "1h"
+}

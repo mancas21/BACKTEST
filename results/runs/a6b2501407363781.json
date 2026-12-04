@@ -1,0 +1,100 @@
+{
+  "cmd": "python code/vrun.py run --strategy p100screen --tf 5m --symbol JUPUSDT --params '{\"id\": 43, \"segment\": \"DEV\"}' --cut-ts 2026-11-12T00:00:00+00:00",
+  "core": {
+    "cut_ts": "2026-11-12T00:00:00+00:00",
+    "engine_sha256": "109ec7bce51af874ff1e736d35ff290f0530e5e42f90a971efa35fe03f0cba70",
+    "engine_version": "p100-screen-1",
+    "inputs": [
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_5m_taker\\JUPUSDT_5m.csv",
+        "722f7b9b7ed17feef30e84758e6941b299ef409614b48dea9579cee5d3979112",
+        210240
+      ]
+    ],
+    "params": {
+      "id": 43,
+      "segment": "DEV"
+    },
+    "strategy": "p100screen"
+  },
+  "created_utc": "2026-11-12T16:58:42+00:00",
+  "inputs": [
+    {
+      "bars": 210240,
+      "cut_ts": "2026-11-12T00:00:00+00:00",
+      "end": "2026-10-15 13:40:00+00:00",
+      "gap_breach": false,
+      "max_gap_bars": 1.0,
+      "missing_bars": 0,
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_5m_taker\\JUPUSDT_5m.csv",
+      "sha256": "722f7b9b7ed17feef30e84758e6941b299ef409614b48dea9579cee5d3979112",
+      "start": "2024-10-15 13:45:00+00:00"
+    }
+  ],
+  "metrics": {
+    "bh_return_pct": -36.617842876165106,
+    "boot_ci_hi": -0.08507505635411314,
+    "boot_ci_lo": -0.21162644922247859,
+    "boot_mean_r": -0.14890612090928268,
+    "boot_n": 2000,
+    "boot_t_stat": -4.5813377926754555,
+    "cost_bp_roundtrip": 11.0,
+    "excess_pct": -63.35033164031427,
+    "fees_paid_usdt": 12432.779552245294,
+    "final_equity": 3.18254835206183,
+    "funding_charged": true,
+    "funding_paid_usdt": -10.371223794439095,
+    "gross_loss_usdt": 50591.814317721095,
+    "gross_profit_usdt": 40584.62564227869,
+    "init_equity": 10000.0,
+    "max_dd_pct": -99.97488227661034,
+    "n_exits_end": 0,
+    "n_exits_reverse": 0,
+    "n_exits_signal": 3926,
+    "n_exits_stop": 782,
+    "n_exits_target": 0,
+    "n_exits_time": 0,
+    "n_periods_green": 0,
+    "n_settlements": 4574,
+    "n_signals": 157462,
+    "n_skipped_gap_entries": 0,
+    "n_trades": 4708,
+    "net_without_top5_pct": -196.64860550673117,
+    "pack_conventions": false,
+    "period1_pct": -85.57884134951954,
+    "period2_pct": -95.35038552961744,
+    "period3_pct": -95.25367020334441,
+    "pf_without_top5": 0.611303511924359,
+    "pnl_identity_resid": 3.456079866737127e-11,
+    "profit_factor": 0.8021974738324985,
+    "return_pct": -99.96817451647938,
+    "segment": "DEV",
+    "strategy_id": 43,
+    "symbol": "JUPUSDT",
+    "timeframe": "5m",
+    "top5_pnl_share": null,
+    "win_rate": 15.293118096856414
+  },
+  "params": {
+    "id": 43,
+    "segment": "DEV"
+  },
+  "provenance": {
+    "adapter": "p100screen",
+    "engine_files": [
+      "p100_screen_engine.py"
+    ],
+    "engine_sha256": "109ec7bce51af874ff1e736d35ff290f0530e5e42f90a971efa35fe03f0cba70",
+    "engine_version": "p100-screen-1",
+    "fill_model": "taker_next_open",
+    "harness_sha256": "17d372ff1b0b76a80832ead660342654a6e3dfa6b5f72fa13afd695aee868862",
+    "note": "the pack's signal, the repo's execution (next open, stop first, gap fills at the open, 11 bps RT per leg, funding at the real settlements); the accounting invariant is asserted inside the artifact",
+    "signal_source": "code/prompts100/backtest100_strategies.py (verbatim)"
+  },
+  "run_id": "a6b2501407363781",
+  "schema": "bt-artifact/1",
+  "strategy": "p100screen",
+  "symbol": "JUPUSDT",
+  "tables": [],
+  "timeframe": "5m"
+}

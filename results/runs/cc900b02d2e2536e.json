@@ -1,0 +1,178 @@
+{
+  "cmd": "python code/vrun.py run --strategy tspider --tf 1d --symbol SPY --params '{\"slug\": \"sma-crossover-long-daily-strategy\"}' --cut-ts 2026-11-27T00:00:00+00:00",
+  "core": {
+    "cut_ts": "2026-11-27T00:00:00+00:00",
+    "engine_sha256": "072485df17dc170484b00d0fbc81930371aa26f69d73fa98500d309400c03d53",
+    "engine_version": "tspider-1",
+    "inputs": [
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\alpaca_1d\\SPY_1d.csv",
+        "59fafa110786e3bcaebfc7f7f04cef4d47eae32349cff4c7d5096cc73fb1f852",
+        2722
+      ]
+    ],
+    "params": {
+      "slug": "sma-crossover-long-daily-strategy"
+    },
+    "strategy": "tspider"
+  },
+  "created_utc": "2026-11-27T20:51:57+00:00",
+  "inputs": [
+    {
+      "bars": 2722,
+      "cut_ts": "2026-11-27T00:00:00+00:00",
+      "end": "2026-10-29 04:00:00+00:00",
+      "gap_breach": false,
+      "max_gap_bars": 4.0,
+      "missing_bars": 1230,
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\alpaca_1d\\SPY_1d.csv",
+      "sha256": "59fafa110786e3bcaebfc7f7f04cef4d47eae32349cff4c7d5096cc73fb1f852",
+      "start": "2016-01-04 05:00:00+00:00"
+    }
+  ],
+  "metrics": {
+    "adapter": "tspider",
+    "boot_ci_hi": null,
+    "boot_ci_lo": null,
+    "boot_mean_r": 0.0,
+    "boot_n": 2000,
+    "boot_small_sample": true,
+    "boot_t_stat": 0.0,
+    "boot_trades_n": 4,
+    "buy_hold_pct": 350.7616592453714,
+    "conc_top5_share_pct": 100.00000000000003,
+    "conventions": "tspider-declared (see tspider_engine docstring)",
+    "cost_bp_roundtrip": 1.2,
+    "cost_source": "declared-equities",
+    "engine_version": "tspider-1",
+    "exit_kinds": [],
+    "family": "tspider_store",
+    "fee_bps_per_side": 0.1,
+    "fees_paid_usdt": 1.128065144317081,
+    "fill_model": "taker_next_open (repo Book conventions)",
+    "final_equity": 22357.224477974487,
+    "funding_charged": false,
+    "funding_covers_bars": null,
+    "funding_model": "n/a (equities, no funding)",
+    "funding_paid_usdt": 0.0,
+    "gross_loss_usdt": 658.8238742498457,
+    "gross_profit_usdt": 13016.048352224328,
+    "init_equity": 10000.0,
+    "max_dd_pct": -33.794164971639404,
+    "n_bars": 2722,
+    "n_exits_end": 1,
+    "n_exits_reverse": 0,
+    "n_exits_signal": 0,
+    "n_exits_stop": 0,
+    "n_exits_target": 0,
+    "n_exits_time": 0,
+    "n_periods_green": 3,
+    "n_settlements": 0,
+    "n_signals": 0,
+    "n_skipped_gap_entries": 0,
+    "n_trades": 4,
+    "net_without_top5_pct": -1.8189894035458565e-14,
+    "period1_pct": 4.232892854059345,
+    "period2_pct": 24.20681380263847,
+    "period3_pct": 73.22895241176933,
+    "pf_without_top5": null,
+    "pnl_identity_resid": 3.637978807091713e-12,
+    "profit_factor": 19.756491622354677,
+    "repo11_net_pct": 121.97101584828064,
+    "repo11_pf": 19.024374860446922,
+    "return_pct": 123.57224477974489,
+    "side": "long",
+    "sizing": "1x equity per position, no leverage",
+    "slippage_bps_per_side": 0.5,
+    "slug": "sma-crossover-long-daily-strategy",
+    "special": null,
+    "strategy": "sma-crossover-long-daily-strategy",
+    "symbol": "SPY",
+    "tf": "1d",
+    "title": "SMA Crossover Long Daily Strategy",
+    "top5_pnl_share": 100.00000000000003,
+    "win_rate": 75.0,
+    "window": [
+      "2016-01-04 05:00:00+00:00",
+      "2026-10-29 04:00:00+00:00"
+    ],
+    "zero_cost_net_pct": 123.67805436931998,
+    "zero_cost_pf": 19.804736884614663
+  },
+  "params": {
+    "slug": "sma-crossover-long-daily-strategy"
+  },
+  "provenance": {
+    "adapter": "tspider",
+    "engine_files": [
+      "tspider_engine.py",
+      "p100_screen_engine.py",
+      "specs.json",
+      "matrix.json",
+      "cells.json"
+    ],
+    "engine_sha256": "072485df17dc170484b00d0fbc81930371aa26f69d73fa98500d309400c03d53",
+    "engine_version": "tspider-1",
+    "harness_sha256": "53a7d8cf5bb9db723e55c6b1ae05e376d3193f30aeeaffad3f5638a0ac0162d4"
+  },
+  "run_id": "cc900b02d2e2536e",
+  "schema": "bt-artifact/1",
+  "strategy": "tspider",
+  "symbol": "SPY",
+  "tables": [
+    {
+      "kind": "trades_v2",
+      "rows": [
+        {
+          "cost_ret": 0.00011605385522352952,
+          "entry_time": "2019-03-27 04:00:00+00:00",
+          "exit_reason": "condition",
+          "exit_time": "2020-03-31 04:00:00+00:00",
+          "funding_ret": 0.0,
+          "gross_ret": -0.0657696276891323,
+          "mae": 0.2077081844883702,
+          "net_ret": -0.06588568154435584,
+          "side": 1,
+          "symbol": "SPY"
+        },
+        {
+          "cost_ret": 0.00014467704668635667,
+          "entry_time": "2020-07-07 04:00:00+00:00",
+          "exit_reason": "condition",
+          "exit_time": "2022-03-16 04:00:00+00:00",
+          "funding_ret": 0.0,
+          "gross_ret": 0.41128753883327596,
+          "mae": 0.014877459440800838,
+          "net_ret": 0.4111428617865896,
+          "side": 1,
+          "symbol": "SPY"
+        },
+        {
+          "cost_ret": 0.00014058270075856865,
+          "entry_time": "2023-01-27 05:00:00+00:00",
+          "exit_reason": "condition",
+          "exit_time": "2025-04-16 04:00:00+00:00",
+          "funding_ret": 0.0,
+          "gross_ret": 0.34304787137328224,
+          "mae": 0.05698849320761577,
+          "net_ret": 0.3429072886725236,
+          "side": 1,
+          "symbol": "SPY"
+        },
+        {
+          "cost_ret": 0.00013579017166333532,
+          "entry_time": "2025-06-30 04:00:00+00:00",
+          "exit_reason": "end_of_data",
+          "exit_time": "2026-10-29 04:00:00+00:00",
+          "funding_ret": 0.0,
+          "gross_ret": 0.2631717208202669,
+          "mae": 0.0037926675094817654,
+          "net_ret": 0.2630359306486036,
+          "side": 1,
+          "symbol": "SPY"
+        }
+      ]
+    }
+  ],
+  "timeframe": "1d"
+}

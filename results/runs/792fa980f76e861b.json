@@ -1,0 +1,79 @@
+{
+  "cmd": "python code/vrun.py run --strategy sax --tf 15m --symbol XRPUSDT",
+  "core": {
+    "engine_sha256": "e991efc36515ade5f54f70a0bd6514955c47dd520a10f7a1ba02eead29a2e7b3",
+    "engine_version": "3.0.0",
+    "inputs": [
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_15m\\XRPUSDT_15m.csv",
+        "6f181faf19f8f14cdffa81b9e5f2034557c112257b10bd17fc11f4d05f554ab7",
+        237068
+      ]
+    ],
+    "params": {},
+    "strategy": "sax"
+  },
+  "created_utc": "2026-10-10T19:29:00+00:00",
+  "inputs": [
+    {
+      "bars": 237068,
+      "end": "2026-10-10 19:00:00+00:00",
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_15m\\XRPUSDT_15m.csv",
+      "sha256": "6f181faf19f8f14cdffa81b9e5f2034557c112257b10bd17fc11f4d05f554ab7",
+      "start": "2020-01-06 08:15:00+00:00"
+    }
+  ],
+  "metrics": {
+    "avg_loss": -4.655719433216778,
+    "avg_win": 6.6606021116773375,
+    "expectancy_R": -0.23874437580973387,
+    "fees": 7727.92223950673,
+    "final_equity": 0.12266719172106949,
+    "flag": "OK",
+    "max_dd_pct": -99.99878142803831,
+    "n_trades": 12602.0,
+    "net_pnl": -9999.877332808259,
+    "profit_factor": 0.7412517280031515,
+    "reasons": {
+      "SL": 8301,
+      "TIME": 5,
+      "TP": 4296
+    },
+    "return_pct": -99.99877332808279,
+    "win_rate": 0.3412950325345183
+  },
+  "params": {},
+  "provenance": {
+    "adapter": "sax",
+    "conventions": {
+      "ema_rma_seed": "SMA of the first n values. VERIFY against a TradingView value",
+      "entry": "market fill at open[k+1], slippage against us; one position at a time",
+      "equity_curve": "realized equity per bar; drawdown computed on it",
+      "exit_active": "SL/TP active from the fill bar onward, intrabar",
+      "fees": "fee_pct % of notional on every fill, entry and exit",
+      "gap_fill": "bar opens beyond SL/TP -> exit at the open",
+      "levels": "SL = close[k] -/+ ATR[k]*sl_mult, TP = close[k] +/- ATR[k]*tp_mult, fixed at signal",
+      "precedence_at_open": "gap-through SL/TP at the open beats the time stop",
+      "signal": "decided at close of confirmed bar k; requires flat, cooldown and market alive",
+      "sizing": "qty = min(E*risk%/(ATR*sl_mult), E*max_notional/close); E = realized equity at signal close",
+      "slippage": "slip_ticks against us on market fills only (entry, time stop); none on SL/TP",
+      "stdev": "population (ddof=0), as Pine ta.stdev",
+      "stop_fill": "at the SL/TP price, or at the open when the bar gaps through it",
+      "tie_rule": "SL before TP when both are touched in the same bar",
+      "time_stop": "requested at close of bar j when j - fill_bar >= max_bars; market exit at open[j+1]",
+      "trade_unit": "one round trip per position; R = pnl / (qty * ATR*sl_mult at signal)"
+    },
+    "engine_files": [
+      "sax_engine-claude.py"
+    ],
+    "engine_sha256": "e991efc36515ade5f54f70a0bd6514955c47dd520a10f7a1ba02eead29a2e7b3",
+    "engine_version": "3.0.0",
+    "harness_sha256": "b5b6d40d0ae34424d67d5138a293cc473f7ba79b06a0e161e88c366133c4ad7e"
+  },
+  "run_id": "792fa980f76e861b",
+  "schema": "bt-artifact/1",
+  "strategy": "sax",
+  "symbol": "XRPUSDT",
+  "tables": null,
+  "timeframe": "15m"
+}

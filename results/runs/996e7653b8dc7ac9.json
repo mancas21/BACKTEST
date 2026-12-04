@@ -1,0 +1,74 @@
+{
+  "cmd": "python code/vrun.py run --strategy sax --tf 1h --symbol NEARUSDT ",
+  "core": {
+    "engine_sha256": "e991efc36515ade5f54f70a0bd6514955c47dd520a10f7a1ba02eead29a2e7b3",
+    "engine_version": "3.0.0",
+    "inputs": [
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1h\\NEARUSDT_1h.csv",
+        "66173b280a989621f6d43a65d3d8151d65134705317c442e0339561f7eb09eb1",
+        52473
+      ]
+    ],
+    "params": {},
+    "strategy": "sax"
+  },
+  "created_utc": "2026-10-10T18:39:23+00:00",
+  "inputs": [
+    {
+      "bars": 52473,
+      "end": "2026-10-10 16:00:00+00:00",
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1h\\NEARUSDT_1h.csv",
+      "sha256": "66173b280a989621f6d43a65d3d8151d65134705317c442e0339561f7eb09eb1",
+      "start": "2020-10-15 08:00:00+00:00"
+    }
+  ],
+  "metrics": {
+    "avg_loss": -81.12065233192239,
+    "avg_win": 140.41992994111152,
+    "expectancy_R": -0.04401834178664283,
+    "fees": 13314.74344863518,
+    "final_equity": 2210.14894270834,
+    "flag": "OK",
+    "max_dd_pct": -84.9048112705346,
+    "n_trades": 2939.0,
+    "net_pnl": -7789.851057291624,
+    "profit_factor": 0.9494057093266357,
+    "reasons": {
+      "SL": 1898,
+      "TP": 1041
+    },
+    "return_pct": -77.8985105729166,
+    "win_rate": 0.3542021095610752
+  },
+  "params": {},
+  "provenance": {
+    "adapter": "sax",
+    "engine": "C:\\Users\\Lenovo\\Downloads\\sax_engine-claude.py",
+    "engine_sha256": "e991efc36515ade5f54f70a0bd6514955c47dd520a10f7a1ba02eead29a2e7b3",
+    "engine_version": "3.0.0",
+    "execution_conventions": {
+      "ema_rma_seed": "SMA of the first n values. VERIFY against a TradingView value",
+      "entry": "market fill at open[k+1], slippage against us; one position at a time",
+      "equity_curve": "realized equity per bar; drawdown computed on it",
+      "exit_active": "SL/TP active from the fill bar onward, intrabar",
+      "fees": "fee_pct % of notional on every fill, entry and exit",
+      "gap_fill": "bar opens beyond SL/TP -> exit at the open",
+      "levels": "SL = close[k] -/+ ATR[k]*sl_mult, TP = close[k] +/- ATR[k]*tp_mult, fixed at signal",
+      "precedence_at_open": "gap-through SL/TP at the open beats the time stop",
+      "signal": "decided at close of confirmed bar k; requires flat, cooldown and market alive",
+      "sizing": "qty = min(E*risk%/(ATR*sl_mult), E*max_notional/close); E = realized equity at signal close",
+      "slippage": "slip_ticks against us on market fills only (entry, time stop); none on SL/TP",
+      "stdev": "population (ddof=0), as Pine ta.stdev",
+      "stop_fill": "at the SL/TP price, or at the open when the bar gaps through it",
+      "tie_rule": "SL before TP when both are touched in the same bar",
+      "time_stop": "requested at close of bar j when j - fill_bar >= max_bars; market exit at open[j+1]",
+      "trade_unit": "one round trip per position; R = pnl / (qty * ATR*sl_mult at signal)"
+    }
+  },
+  "run_id": "996e7653b8dc7ac9",
+  "schema": "bt-artifact/1",
+  "strategy": "sax",
+  "symbol": "NEARUSDT",
+  "timeframe": "1h"
+}

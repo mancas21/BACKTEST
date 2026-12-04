@@ -1,0 +1,109 @@
+{
+  "cmd": "python code/vrun.py run --strategy p100screen --tf 1h --symbol HYPEUSDT --params '{\"id\": 60, \"segment\": \"OOS\"}' --cut-ts 2026-11-19T00:00:00+00:00",
+  "core": {
+    "cut_ts": "2026-11-19T00:00:00+00:00",
+    "engine_sha256": "8250db6cca5413b6c79ae0266206a67ac27b3a115ecdff8c1592daeebc817050",
+    "engine_version": "p100-screen-1",
+    "inputs": [
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1h\\HYPEUSDT_1h.csv",
+        "8a0b06f6b19d38be030945a685a8c0bce143e3d23354bfc71b305b1d15860599",
+        12614
+      ]
+    ],
+    "params": {
+      "id": 60,
+      "segment": "OOS"
+    },
+    "strategy": "p100screen"
+  },
+  "created_utc": "2026-11-19T18:51:20+00:00",
+  "inputs": [
+    {
+      "bars": 12614,
+      "cut_ts": "2026-11-19T00:00:00+00:00",
+      "end": "2026-11-06 23:00:00+00:00",
+      "gap_breach": false,
+      "max_gap_bars": 1.0,
+      "missing_bars": 0,
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1h\\HYPEUSDT_1h.csv",
+      "sha256": "8a0b06f6b19d38be030945a685a8c0bce143e3d23354bfc71b305b1d15860599",
+      "start": "2025-05-30 10:00:00+00:00"
+    }
+  ],
+  "metrics": {
+    "bh_return_pct": 71.19449165468252,
+    "boot_ci_hi": 0.47204020110145517,
+    "boot_ci_lo": -0.05341742695619026,
+    "boot_mean_r": 0.17169658998066914,
+    "boot_n": 2000,
+    "boot_t_stat": 1.0968003688656283,
+    "cost_bp_roundtrip": 11.0,
+    "excess_pct": -47.656061679205486,
+    "fees_paid_usdt": 633.7566835717927,
+    "final_equity": 12353.842997547703,
+    "funding_charged": true,
+    "funding_paid_usdt": 80.46408026676437,
+    "gross_loss_usdt": 6846.680069536072,
+    "gross_profit_usdt": 9280.987147350548,
+    "init_equity": 10000.0,
+    "max_dd_pct": -13.163134495965867,
+    "n_exits_end": 0,
+    "n_exits_reverse": 0,
+    "n_exits_signal": 105,
+    "n_exits_stop": 36,
+    "n_exits_target": 0,
+    "n_exits_time": 0,
+    "n_periods_green": 2,
+    "n_settlements": 3149,
+    "n_signals": 4980,
+    "n_skipped_gap_entries": 0,
+    "n_trades": 141,
+    "net_without_top5_pct": -15.454557109430871,
+    "pack_conventions": false,
+    "pack_cost_constant": 5.5e-05,
+    "pack_cost_per_side_bps": 0.55,
+    "pack_cost_roundtrip_bps": 2.2,
+    "period1_pct": -3.1120071274077787,
+    "period2_pct": 18.75944396423779,
+    "period3_pct": 8.160582021593887,
+    "pf_without_top5": 0.7742766281983139,
+    "pnl_identity_resid": -7.73070496506989e-12,
+    "profit_factor": 1.3555456152604228,
+    "return_pct": 23.538429975477037,
+    "segment": "OOS",
+    "strategy_id": 60,
+    "symbol": "HYPEUSDT",
+    "timeframe": "1h",
+    "top5_pnl_share": 163.48647321563885,
+    "win_rate": 36.17021276595745
+  },
+  "params": {
+    "id": 60,
+    "segment": "OOS"
+  },
+  "provenance": {
+    "adapter": "p100screen",
+    "engine_files": [
+      "p100_screen_engine.py",
+      "backtest100_strategies.py",
+      "backtest100_engine.py",
+      "backtest100_pairs_engine.py",
+      "backtest100_funding_strategies.py",
+      "pairs_signals.py",
+      "MANIFEST.json"
+    ],
+    "engine_sha256": "8250db6cca5413b6c79ae0266206a67ac27b3a115ecdff8c1592daeebc817050",
+    "engine_version": "p100-screen-1",
+    "fill_model": "taker_next_open",
+    "harness_sha256": "9a67368e24fff1cd6d9fe039973ff6fb6e3b0b478107e68d0988dcdc470ae2c0",
+    "note": "the pack's signal, the repo's execution (next open, stop first, gap fills at the open, 11 bps RT per leg, funding at the real settlements); the accounting invariant is asserted inside the artifact",
+    "signal_source": "code/prompts100/backtest100_strategies.py (verbatim)"
+  },
+  "run_id": "8b3e47991d26bf9c",
+  "schema": "bt-artifact/1",
+  "strategy": "p100screen",
+  "symbol": "HYPEUSDT",
+  "tables": [],
+  "timeframe": "1h"
+}

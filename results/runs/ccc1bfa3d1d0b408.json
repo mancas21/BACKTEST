@@ -1,0 +1,151 @@
+{
+  "cmd": "python code/vrun.py run --strategy pack50c --tf 3m --symbol BTCUSDT --params '{\"strat\": 22}'",
+  "core": {
+    "engine_sha256": "80ce1f1fb788d67ffdd07e4cca41c3aa22d3489a1a650ef7c790b52fd945495b",
+    "engine_version": "pack50c-1",
+    "inputs": [
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1m_taker\\BTCUSDT_1m.csv",
+        "3edad7e7f34b3199f3029208b974486553fb7af6f2d2c312c21e3ce1abcf031a",
+        1051200
+      ],
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\BTCUSDT_funding.json",
+        "7a3f630036745d317d353e0ed7317093215f6b062e2c41555e6fba00e2b1a1c4",
+        7731
+      ]
+    ],
+    "params": {
+      "strat": 22
+    },
+    "strategy": "pack50c"
+  },
+  "created_utc": "2026-10-27T22:46:35+00:00",
+  "inputs": [
+    {
+      "bars": 1051200,
+      "end": "2026-10-14 22:13:00+00:00",
+      "gap_breach": false,
+      "max_gap_bars": 1.0,
+      "missing_bars": 0,
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1m_taker\\BTCUSDT_1m.csv",
+      "sha256": "3edad7e7f34b3199f3029208b974486553fb7af6f2d2c312c21e3ce1abcf031a",
+      "start": "2024-10-14 22:14:00+00:00"
+    },
+    {
+      "bars": 7731,
+      "end": "2026-10-01 16:00:00.003000+00:00",
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\BTCUSDT_funding.json",
+      "sha256": "7a3f630036745d317d353e0ed7317093215f6b062e2c41555e6fba00e2b1a1c4",
+      "start": "2019-09-10 08:00:00+00:00"
+    }
+  ],
+  "metrics": {
+    "alpha_basis": "daily",
+    "alpha_t": -77.316,
+    "bars": 350401,
+    "bh_return_pct": 23.88445870730367,
+    "breakeven_side_cost_bps": 0.0,
+    "buckets_green_frac": 0.0,
+    "buckets_scored": 25,
+    "buckets_worst_pct": -318.85,
+    "conc_top5pct_net_pct": -31.2,
+    "cost_bps_per_side": 5.5,
+    "cost_share_strict_gross": 12.2459,
+    "effective_n": 3235.7,
+    "expectancy_bps": -7.982,
+    "expectancy_lb95_bps": -8.448,
+    "expectancy_lb_method": "moving_block",
+    "folds_pf_gt1_frac": 0.0,
+    "folds_purged_trades": 0,
+    "funding_charged": true,
+    "funding_paid": 0.7552766502029628,
+    "g1v2_lb_pos": false,
+    "g2v2_n": true,
+    "g3v2_split_folds": false,
+    "g4v2_buckets": false,
+    "g5v2_alpha_t": false,
+    "g6v2_conc": false,
+    "g8_cost": false,
+    "g9v2_dd": false,
+    "leverage_declared": 1.0,
+    "liquidated_trades": 0,
+    "liquidation_threshold_move_pct": 99.5,
+    "longest_underwater_bars": 350361,
+    "mae_median_pct": 0.064,
+    "mae_p95_pct": 0.306,
+    "max_dd_pct": 100.0,
+    "n_bar_obs": 350400,
+    "n_trades": 38724,
+    "net_without_best_month_pct": -3090.84,
+    "net_without_best_week_pct": -3090.84,
+    "p95_max_dd_pct": 100.0,
+    "pack_cost_bps_per_side": [
+      5.0,
+      2.0
+    ],
+    "pack_pf": 0.0064,
+    "pack_ret_pct": -100.0,
+    "pf_at_2x_cost": 0.0028,
+    "pf_pct": 0.0092,
+    "plan_note": "stop at the 20-bar support/resistance, target the opposite extreme; atr trail close-cross",
+    "policy_hash": "6bc4e74936a26a1e",
+    "pre_registered": false,
+    "prompt_code": "Q22",
+    "return_pct": -100.0,
+    "split_n_oos": 11790,
+    "split_pf_is": 0.0092,
+    "split_pf_oos": 0.0192,
+    "split_purged": 0,
+    "sr_per_bar": -0.28829,
+    "strategy_id": 22,
+    "strategy_name": "Bollinger breakout, S/R",
+    "symbol": "BTCUSDT",
+    "timeframe": "3m",
+    "v1": {
+      "g1_pf": false,
+      "g2_n": true,
+      "g3_halves": false,
+      "g4_years": false,
+      "g5_beats_bh": false,
+      "g6_conc": false,
+      "green_years": 0,
+      "is_pf": 0.0101,
+      "n_years": 3,
+      "os_pf": 0.0191,
+      "years_map": {
+        "2024": -9995.26,
+        "2025": -4.74,
+        "2026": -0.0
+      }
+    },
+    "versions": {
+      "numpy": "2.4.6",
+      "pandas": "3.0.5",
+      "python": "3.12.9"
+    },
+    "zero_cost_pf": 0.1479
+  },
+  "params": {
+    "strat": 22
+  },
+  "provenance": {
+    "adapter": "pack50c",
+    "engine_files": [
+      "pack50c_engine.py",
+      "pack50_core.py",
+      "pack50b_engine.py",
+      "pack50c_strats.py",
+      "gate2.py"
+    ],
+    "engine_sha256": "80ce1f1fb788d67ffdd07e4cca41c3aa22d3489a1a650ef7c790b52fd945495b",
+    "engine_version": "pack50c-1",
+    "harness_sha256": "4968db845293b727e464bab60c794e4426e1ae1e064c9055eae52840d0d8be51"
+  },
+  "run_id": "ccc1bfa3d1d0b408",
+  "schema": "bt-artifact/1",
+  "strategy": "pack50c",
+  "symbol": "BTCUSDT",
+  "tables": [],
+  "timeframe": "3m"
+}

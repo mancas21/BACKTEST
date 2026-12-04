@@ -1,0 +1,135 @@
+{
+  "cmd": "python code/vrun.py run --strategy pack20 --tf 1d --symbol HYPEUSDT --params '{\"id\": 16}' --cut-ts 2026-11-14T00:00:00+00:00",
+  "core": {
+    "cut_ts": "2026-11-14T00:00:00+00:00",
+    "engine_sha256": "dd89ed4d84fd718152db2c1738aae1067504208a744a1461980874f9526f1577",
+    "engine_version": "pack20-1",
+    "inputs": [
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1d\\HYPEUSDT_1d.csv",
+        "50ccf1cb31fa9babd19b3692b10f6a44c04ef89b8839be6725737ecf5dc16605",
+        317
+      ]
+    ],
+    "params": {
+      "id": 16
+    },
+    "strategy": "pack20"
+  },
+  "created_utc": "2026-11-14T15:01:51+00:00",
+  "inputs": [
+    {
+      "bars": 317,
+      "cut_ts": "2026-11-14T00:00:00+00:00",
+      "end": "2026-11-13 00:00:00+00:00",
+      "gap_breach": false,
+      "max_gap_bars": 1.0,
+      "missing_bars": 0,
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1d\\HYPEUSDT_1d.csv",
+      "sha256": "50ccf1cb31fa9babd19b3692b10f6a44c04ef89b8839be6725737ecf5dc16605",
+      "start": "2026-01-01 00:00:00+00:00"
+    }
+  ],
+  "metrics": {
+    "bars": 317,
+    "bh_return_pct": 181.70674210278167,
+    "boot_ci_hi": -22.64442318225715,
+    "boot_ci_lo": -842.2518829568731,
+    "boot_ci_units": "bps of entry cash per trade",
+    "boot_draws": 10000,
+    "boot_seed": 20261108,
+    "conc_net_without_top5_pct": -28.128820500664002,
+    "cost_bp_roundtrip": 11.0,
+    "drag_pp": 0.6433988782718814,
+    "equity_model": "realized-cash (no mark-to-market; maxDD understated)",
+    "fee_bps_per_side": 5.0,
+    "fill_model": "taker_next_open_brackets_intrabar",
+    "funding_charged": false,
+    "funding_model": "none (declared; engine has no funding ledger)",
+    "gap_fill": "bracket fills AT THE LEVEL even when the open gaps through (pack convention, optimistic on gap bars)",
+    "ins_profit_factor": 0.16638288308899862,
+    "max_dd_pct": -32.231302363739125,
+    "max_hold_bars": 192,
+    "n_periods_green": 0,
+    "n_trades": 8,
+    "oos_n_trades": 4,
+    "oos_profit_factor": 0.17643753126577313,
+    "oos_return_pct": -16.364912199039782,
+    "pack_cost_ret_pct": -31.223872095792572,
+    "pack_default_cost_bp_roundtrip": 14.0,
+    "pf_no_losses": false,
+    "profit_factor": 0.17078185504081667,
+    "return_pct": -31.04929823848962,
+    "sizing": "full-equity compounding, 1x, one position at a time",
+    "slippage_bps_per_side": 0.5,
+    "strategy_id": 16,
+    "strategy_name": "16_ttm_squeeze",
+    "thirds_map_pct": {
+      "t1": -1.7602,
+      "t2": -16.0805,
+      "t3": -16.3649
+    },
+    "win_rate_pct": 25.0,
+    "window_end": "2026-11-13 00:00:00+00:00",
+    "window_start": "2026-01-01 00:00:00+00:00",
+    "zero_cost_pf": 0.17868136866702006,
+    "zero_cost_ret_pct": -30.405899360217738
+  },
+  "params": {
+    "id": 16
+  },
+  "provenance": {
+    "adapter": "pack20",
+    "audit": "code/_pack20_audit.py ALL PASS before any real-data artifact",
+    "engine_files": [
+      "pack20_engine.py",
+      "pack20_wrap.py"
+    ],
+    "engine_sha256": "dd89ed4d84fd718152db2c1738aae1067504208a744a1461980874f9526f1577",
+    "engine_version": "pack20-1",
+    "executor": "the pack's own run_backtest, verbatim",
+    "funding": "not charged (declared)",
+    "harness_sha256": "0bc79561715eab5694d48e858455650d37cc6462c124905ad84fb15df97a7943",
+    "source": "Downloads/strategy_pack_20.py (byte-identical copy, sha256 48aecbdddd21f874...)"
+  },
+  "run_id": "6e7931cf04cc81c4",
+  "schema": "bt-artifact/1",
+  "strategy": "pack20",
+  "symbol": "HYPEUSDT",
+  "tables": [
+    {
+      "id": "repo",
+      "kind": "cost",
+      "n": 8,
+      "net_pct": -31.04929823848962,
+      "pf": 0.17078185504081667,
+      "pf_no_losses": false,
+      "win_rate_pct": 25.0
+    },
+    {
+      "id": "zero",
+      "kind": "cost",
+      "n": 8,
+      "net_pct": -30.405899360217738,
+      "pf": 0.17868136866702006,
+      "pf_no_losses": false,
+      "win_rate_pct": 25.0
+    },
+    {
+      "id": "pack_default",
+      "kind": "cost",
+      "n": 8,
+      "net_pct": -31.223872095792572,
+      "pf": 0.16866843859348762,
+      "pf_no_losses": false,
+      "win_rate_pct": 25.0
+    },
+    {
+      "id": "year_2026",
+      "kind": "year",
+      "pnl": -0.31049298238489625,
+      "year": 2026
+    }
+  ],
+  "timeframe": "1d"
+}

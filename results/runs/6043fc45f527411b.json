@@ -1,0 +1,134 @@
+{
+  "cmd": "python code/vrun.py run --strategy smqe11 --tf 1h --symbol BTCUSDT --params '{\"cost_mode\": \"pine\"}' --cut-ts 2026-11-06T00:00:00+00:00",
+  "core": {
+    "cut_ts": "2026-11-06T00:00:00+00:00",
+    "engine_sha256": "1477066497d33937fa5682eaba88e391d4ac593f91627b5363e3c18a73f9e5fd",
+    "engine_version": "smqe11-1",
+    "inputs": [
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1h\\BTCUSDT_1h.csv",
+        "4637f6fee8629cc2a01be427420af80569dbbdde2ffb405b559fedb29c9d4ee5",
+        62687
+      ],
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\BTCUSDT_funding.json",
+        "6bc8c972abfe54aec532ecfc0d21de5bee73a72c7c409ff052d077a85b455a90",
+        7815
+      ]
+    ],
+    "params": {
+      "cost_mode": "pine"
+    },
+    "strategy": "smqe11"
+  },
+  "created_utc": "2026-11-06T19:59:51+00:00",
+  "inputs": [
+    {
+      "bars": 62687,
+      "cut_ts": "2026-11-06T00:00:00+00:00",
+      "end": "2026-11-02 15:00:00+00:00",
+      "gap_breach": false,
+      "max_gap_bars": 1.0,
+      "missing_bars": 0,
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1h\\BTCUSDT_1h.csv",
+      "sha256": "4637f6fee8629cc2a01be427420af80569dbbdde2ffb405b559fedb29c9d4ee5",
+      "start": "2019-09-08 17:00:00+00:00"
+    },
+    {
+      "bars": 7815,
+      "cut_ts": "2026-11-06T00:00:00+00:00",
+      "end": "2026-10-29 16:00:00+00:00",
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\BTCUSDT_funding.json",
+      "sha256": "6bc8c972abfe54aec532ecfc0d21de5bee73a72c7c409ff052d077a85b455a90",
+      "start": "2019-09-10 08:00:00+00:00"
+    }
+  ],
+  "metrics": {
+    "bars": 62687,
+    "best5_share_pct": -46.12027606422107,
+    "bh_oos_pct": 36.24301270768457,
+    "bh_return_pct": 674.829,
+    "cost_bp_roundtrip": 12.0,
+    "cost_mode": "pine",
+    "drag_pp": 11.245881056432282,
+    "equity_final": 8341.257241315192,
+    "excess_pp": -691.416427586848,
+    "expectancy_r": -0.1799308603214768,
+    "fill_mode": "stop",
+    "funding_model": "off (declared)",
+    "funding_paid": 0.0,
+    "gate_all": false,
+    "gate_conc": true,
+    "gate_n": true,
+    "gate_net": false,
+    "gate_oos": false,
+    "gate_pf": false,
+    "gate_thirds": false,
+    "max_dd_pct": 20.634634340009548,
+    "n_flip": 1,
+    "n_funding_events": 0,
+    "n_periods_green": 1,
+    "n_stop": 66,
+    "n_tp1": 64,
+    "n_tp2": 31,
+    "n_trades": 98,
+    "n_zero": 98,
+    "net_without_best5_pct": -24.237594981855107,
+    "oos_n_trades": 28,
+    "oos_profit_factor": 0.5539707164848523,
+    "oos_return_pct": -7.795104252868345,
+    "oos_split_bar": 43880,
+    "pf_zero": 0.8866666692730686,
+    "profit_factor": 0.6873084948448264,
+    "ret_zero_pct": -5.341546530415798,
+    "return_pct": -16.58742758684808,
+    "thirds_net_pct": [
+      2.8411694457141756,
+      -9.985553110607725,
+      -9.894294557300153
+    ],
+    "win_rate": 32.6530612244898
+  },
+  "params": {
+    "cost_mode": "pine"
+  },
+  "provenance": {
+    "adapter": "smqe11",
+    "confluence_gates": "all OFF (shipped baseline)",
+    "engine_files": [
+      "smqe11_engine.py",
+      "smqe_engine.py",
+      "smqe_v1_1_strategy.pine"
+    ],
+    "engine_sha256": "1477066497d33937fa5682eaba88e391d4ac593f91627b5363e3c18a73f9e5fd",
+    "engine_version": "smqe11-1",
+    "funding": "off (declared)",
+    "harness_sha256": "10011e534f8183cf655b66ea6483a04d09ae4227ad40c5d814fb39301188cf08",
+    "source_of_record": "code/smqe_v1_1_strategy.pine"
+  },
+  "run_id": "6043fc45f527411b",
+  "schema": "bt-artifact/1",
+  "strategy": "smqe11",
+  "symbol": "BTCUSDT",
+  "tables": [
+    {
+      "drag_pp": 11.245881056432282,
+      "id": "pine",
+      "kind": "cost",
+      "maxDD_pct": 20.634634340009548,
+      "n": 98,
+      "pf": 0.6873084948448264,
+      "ret_pct": -16.58742758684808,
+      "wr_pct": 32.6530612244898
+    },
+    {
+      "flip": 1,
+      "id": "exits",
+      "kind": "exits",
+      "stop": 66,
+      "tp1": 64,
+      "tp2": 31
+    }
+  ],
+  "timeframe": "1h"
+}

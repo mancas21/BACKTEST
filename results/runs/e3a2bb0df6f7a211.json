@@ -1,0 +1,119 @@
+{
+  "cmd": "python code/vrun.py run --strategy p100screen --tf 15m --symbol ETHUSDT --params '{\"id\": 89, \"segment\": \"OOS\"}' --cut-ts 2026-11-12T00:00:00+00:00",
+  "core": {
+    "cut_ts": "2026-11-12T00:00:00+00:00",
+    "engine_sha256": "03564f99df80ff4a69b1e8e9e0db757fef7240c3f9418cf066bb72fe86f4a49a",
+    "engine_version": "p100-screen-1",
+    "inputs": [
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_15m\\ETHUSDT_15m.csv",
+        "9d5e233cfbc944e1cfbcb444bc8ffec2a6d72a3ef17a0ee12f93090f34ceda4d",
+        243900
+      ],
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_15m\\BTCUSDT_15m.csv",
+        "6516f53b0e4545bc8fe59c056ff0092767e2ae719f92a41d83269dc5ac46986c",
+        251540
+      ]
+    ],
+    "params": {
+      "id": 89,
+      "segment": "OOS"
+    },
+    "strategy": "p100screen"
+  },
+  "created_utc": "2026-11-12T17:35:28+00:00",
+  "inputs": [
+    {
+      "bars": 243900,
+      "cut_ts": "2026-11-12T00:00:00+00:00",
+      "end": "2026-11-10 22:30:00+00:00",
+      "gap_breach": false,
+      "max_gap_bars": 1.0,
+      "missing_bars": 0,
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_15m\\ETHUSDT_15m.csv",
+      "sha256": "9d5e233cfbc944e1cfbcb444bc8ffec2a6d72a3ef17a0ee12f93090f34ceda4d",
+      "start": "2019-11-27 07:45:00+00:00"
+    },
+    {
+      "bars": 251540,
+      "cut_ts": "2026-11-12T00:00:00+00:00",
+      "end": "2026-11-10 22:30:00+00:00",
+      "gap_breach": false,
+      "max_gap_bars": 1.0,
+      "missing_bars": 0,
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_15m\\BTCUSDT_15m.csv",
+      "sha256": "6516f53b0e4545bc8fe59c056ff0092767e2ae719f92a41d83269dc5ac46986c",
+      "start": "2019-09-08 17:45:00+00:00"
+    }
+  ],
+  "metrics": {
+    "bh_return_pct": -46.231062146863,
+    "boot_ci_hi": -2.1202375555722788,
+    "boot_ci_lo": -4.5694672209890195,
+    "boot_mean_r": -3.344293029300257,
+    "boot_n": 2000,
+    "boot_t_stat": -10.335363840876301,
+    "cost_bp_roundtrip": 11.0,
+    "cost_on_real_notional_usdt": 13221531.725413267,
+    "excess_pct": 8087.841851739376,
+    "fees_paid_usdt": -3652358.656551217,
+    "final_equity": 814161.0789592513,
+    "funding_charged": true,
+    "funding_paid_usdt": 2535769.52873616,
+    "gross_loss_usdt": 557816.7776075763,
+    "gross_profit_usdt": 3897747.3853029883,
+    "implied_notional_x_max": 2550281.186094069,
+    "implied_notional_x_median": 1401788.1390593045,
+    "init_equity": 10000.0,
+    "max_dd_pct": -1899.749289768947,
+    "n_exits_end": 0,
+    "n_exits_reverse": 0,
+    "n_exits_signal": 109,
+    "n_exits_stop": 0,
+    "n_exits_target": 0,
+    "n_exits_time": 0,
+    "n_periods_green": 1,
+    "n_settlements": 0,
+    "n_signals": 35994,
+    "n_skipped_gap_entries": 0,
+    "n_trades": 109,
+    "net_without_top5_pct": 20715.980008082704,
+    "pack_conventions": false,
+    "period1_pct": 4206.7647649694345,
+    "period2_pct": -574.8858681604073,
+    "period3_pct": 0.0,
+    "pf_without_top5": 4.713760653978818,
+    "pnl_identity_resid": -9.313225746154785e-10,
+    "profit_factor": 6.987504753837022,
+    "return_pct": 8041.610789592512,
+    "segment": "OOS",
+    "strategy_id": 89,
+    "symbol": "ETHUSDT",
+    "timeframe": "15m",
+    "top5_pnl_share": 37.9748191164458,
+    "win_rate": 49.54128440366973
+  },
+  "params": {
+    "id": 89,
+    "segment": "OOS"
+  },
+  "provenance": {
+    "adapter": "p100screen",
+    "engine_files": [
+      "p100_screen_engine.py"
+    ],
+    "engine_sha256": "03564f99df80ff4a69b1e8e9e0db757fef7240c3f9418cf066bb72fe86f4a49a",
+    "engine_version": "p100-screen-1",
+    "fill_model": "taker_next_open",
+    "harness_sha256": "4270c4843d0dcae51f4b148a1410785a4f34f0c61be5e1a3e3ef75966e019a01",
+    "note": "the pack's signal, the repo's execution (next open, stop first, gap fills at the open, 11 bps RT per leg, funding at the real settlements); the accounting invariant is asserted inside the artifact",
+    "signal_source": "code/prompts100/backtest100_strategies.py (verbatim)"
+  },
+  "run_id": "e3a2bb0df6f7a211",
+  "schema": "bt-artifact/1",
+  "strategy": "p100screen",
+  "symbol": "ETHUSDT",
+  "tables": [],
+  "timeframe": "15m"
+}

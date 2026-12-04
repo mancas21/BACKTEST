@@ -1,0 +1,161 @@
+{
+  "cmd": "python code/vrun.py run --strategy pack100 --tf 15m --symbol ETHUSDT --params '{\"strat\": \"F68-15m\"}'",
+  "core": {
+    "engine_sha256": "6b380445f282eb7ae24e487fde29e541e7df700fdb6d06157ad1c31ee119fc7e",
+    "engine_version": "pack100-1",
+    "inputs": [
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_15m_taker\\ETHUSDT_15m.csv",
+        "6bf400a9987d6603ad224d2d4573f1f258792abc59d84654d448be1110846857",
+        70080
+      ],
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\ETHUSDT_funding.json",
+        "27b15928a3b084dc74c4818804fc3d6b9997eda9139492b41653b7a39d30b625",
+        7582
+      ]
+    ],
+    "params": {
+      "strat": "F68-15m"
+    },
+    "strategy": "pack100"
+  },
+  "created_utc": "2026-10-29T23:22:33+00:00",
+  "inputs": [
+    {
+      "bars": 70080,
+      "end": "2026-10-14 21:45:00+00:00",
+      "gap_breach": false,
+      "max_gap_bars": 1.0,
+      "missing_bars": 0,
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_15m_taker\\ETHUSDT_15m.csv",
+      "sha256": "6bf400a9987d6603ad224d2d4573f1f258792abc59d84654d448be1110846857",
+      "start": "2024-10-14 22:00:00+00:00"
+    },
+    {
+      "bars": 7582,
+      "end": "2026-10-29 16:00:00+00:00",
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\ETHUSDT_funding.json",
+      "sha256": "27b15928a3b084dc74c4818804fc3d6b9997eda9139492b41653b7a39d30b625",
+      "start": "2019-11-27 08:00:00+00:00"
+    }
+  ],
+  "metrics": {
+    "alpha_basis": "daily",
+    "alpha_bps_per_bar": 266.433,
+    "alpha_t": 5.686,
+    "bars": 70080,
+    "bh_return_pct": -7.516885757861869,
+    "breakeven_side_cost_bps": 66.99,
+    "buckets_green_frac": 1.0,
+    "buckets_scored": 24,
+    "buckets_worst_pct": 2.85,
+    "conc_top5pct_net_pct": 13.02,
+    "cost_bps_per_side": 5.5,
+    "cost_share_strict_gross": 0.1225,
+    "effective_n": 132.9,
+    "expectancy_bps": 122.717,
+    "expectancy_lb95_bps": 105.524,
+    "expectancy_lb_method": "moving_block",
+    "folds_pf_gt1_frac": 1.0,
+    "folds_purged_trades": 0,
+    "funding_charged": true,
+    "funding_paid": -25446147.02847592,
+    "g1v2_lb_pos": true,
+    "g2v2_n": true,
+    "g3v2_split_folds": true,
+    "g4v2_buckets": true,
+    "g5v2_alpha_t": true,
+    "g6v2_conc": true,
+    "g8_cost": true,
+    "g9v2_dd": true,
+    "is_pair": false,
+    "leverage_declared": 1.0,
+    "liquidated_trades": 0,
+    "liquidation_threshold_move_pct": 99.5,
+    "longest_underwater_bars": 3623,
+    "mae_median_pct": 0.187,
+    "mae_p95_pct": 0.835,
+    "max_dd_pct": 5.19,
+    "n_bar_obs": 70079,
+    "n_trades": 1340,
+    "net_without_best_month_pct": 1340.93,
+    "net_without_best_week_pct": 1508.34,
+    "p95_max_dd_pct": 8.06,
+    "pack_cost_bps_per_side": [
+      5.0,
+      0.5
+    ],
+    "pack_pf": 23.8148,
+    "pack_ret_pct": 1092609445.786991,
+    "pf_at_2x_cost": 16.4732,
+    "pf_pct": 23.8148,
+    "policy_hash": "6bc4e74936a26a1e",
+    "pre_registered": false,
+    "prompt_code": "F68-15m",
+    "prompt_num": 68,
+    "return_pct": 1092609445.786991,
+    "split_n_oos": 504,
+    "split_pf_is": 25.1719,
+    "split_pf_oos": 21.2227,
+    "split_purged": 0,
+    "sr_per_bar": 0.09085,
+    "strategy_id": "F68-15m",
+    "strategy_name": "order-block retest",
+    "symbol": "ETHUSDT",
+    "timeframe": "15m",
+    "v1": {
+      "g1_pf": true,
+      "g2_n": true,
+      "g3_halves": true,
+      "g4_years": true,
+      "g5_beats_bh": true,
+      "g6_conc": true,
+      "green_years": 3,
+      "is_pf": 28.5284,
+      "n_years": 3,
+      "os_pf": 18.7984,
+      "years_map": {
+        "2024": 48267.97,
+        "2025": 260948541.14,
+        "2026": 108999947769.59
+      }
+    },
+    "v1_pass": true,
+    "v2_pass": true,
+    "versions": {
+      "numpy": "2.4.6",
+      "pandas": "3.0.5",
+      "python": "3.12.9"
+    },
+    "zero_cost_pf": 34.0617
+  },
+  "params": {
+    "strat": "F68-15m"
+  },
+  "provenance": {
+    "adapter": "pack100",
+    "engine_files": [
+      "pack100_engine.py",
+      "pack100_strats.py",
+      "pack100_strats2.py",
+      "pack100_strats3.py",
+      "pack50_core.py",
+      "pack50b_engine.py",
+      "pack50b_strats.py",
+      "pack50d_engine.py",
+      "pack50d_strats.py",
+      "gate2.py"
+    ],
+    "engine_sha256": "6b380445f282eb7ae24e487fde29e541e7df700fdb6d06157ad1c31ee119fc7e",
+    "engine_version": "pack100-1",
+    "harness_sha256": "e95c985574680c5c931e6c8f52ef22d128da884a7242b649d61482f226ab5208",
+    "pack_source": "Downloads/strategy_prompts_100-sonnet-claude.md"
+  },
+  "run_id": "fe247a9ce68ba561",
+  "schema": "bt-artifact/1",
+  "strategy": "pack100",
+  "symbol": "ETHUSDT",
+  "tables": [],
+  "timeframe": "15m"
+}

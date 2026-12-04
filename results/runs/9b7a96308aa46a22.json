@@ -1,0 +1,157 @@
+{
+  "cmd": "python code/vrun.py run --strategy fvgup --tf 15m --symbol ETHFINE --params '{\"card\": \"ETHFINE\"}' --cut-ts 2026-11-13T00:00:00+00:00",
+  "core": {
+    "cut_ts": "2026-11-13T00:00:00+00:00",
+    "engine_sha256": "a82102a0dcb56f5608e75a43a78ed4d118c4a430e52364aa556f40a145bf94c9",
+    "engine_version": "fvgup-1",
+    "inputs": [
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_15m\\ETHUSDT_15m.csv",
+        "9d5e233cfbc944e1cfbcb444bc8ffec2a6d72a3ef17a0ee12f93090f34ceda4d",
+        243900
+      ],
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1m\\ETHUSDT_1m.csv",
+        "128d70b3f760e438aeac1a5701bbedc2c8a485a71e00a269bb176397c4eee808",
+        1972190
+      ]
+    ],
+    "params": {
+      "card": "ETHFINE"
+    },
+    "strategy": "fvgup"
+  },
+  "created_utc": "2026-11-13T18:25:39+00:00",
+  "inputs": [
+    {
+      "bars": 243900,
+      "cut_ts": "2026-11-13T00:00:00+00:00",
+      "end": "2026-11-10 22:30:00+00:00",
+      "gap_breach": false,
+      "max_gap_bars": 1.0,
+      "missing_bars": 0,
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_15m\\ETHUSDT_15m.csv",
+      "sha256": "9d5e233cfbc944e1cfbcb444bc8ffec2a6d72a3ef17a0ee12f93090f34ceda4d",
+      "start": "2019-11-27 07:45:00+00:00"
+    },
+    {
+      "bars": 1972190,
+      "cut_ts": "2026-11-13T00:00:00+00:00",
+      "end": "2026-10-01 13:49:00+00:00",
+      "gap_breach": false,
+      "max_gap_bars": 1.0,
+      "missing_bars": 0,
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1m\\ETHUSDT_1m.csv",
+      "sha256": "128d70b3f760e438aeac1a5701bbedc2c8a485a71e00a269bb176397c4eee808",
+      "start": "2023-01-01 00:00:00+00:00"
+    }
+  ],
+  "metrics": {
+    "bh_return_pct": 124.78920883187783,
+    "breakeven_win_rate": 62.16945435883255,
+    "card": "ETHFINE",
+    "certifiable": true,
+    "conc_net_without_top5_pct": -6.634776103236881,
+    "conc_top5_share_pct": null,
+    "cost_rt_maker_bps": 10.5,
+    "cost_rt_taker_bps": 11.0,
+    "engine_stats": {
+      "ambiguous": 0,
+      "coarse_bars": 13,
+      "fine_bars": 131411,
+      "liquidity_blocks": 0,
+      "session_blocks": 629,
+      "session_cancels": 24
+    },
+    "entry_fees_total_usdt": 261.01864253499,
+    "expectancy_r": -0.06394896803989879,
+    "fee_maker": 0.0005,
+    "fee_taker": 0.0005,
+    "fees_total_usdt": 522.0733667128418,
+    "fill_model": "maker_limit_1m_resolved",
+    "fine_pct_usable": 99.99010835159484,
+    "flag": "FAIL-GATES:green_years_frac,conc_top5_lt_100,net_without_top5_pos,beats_bh",
+    "funding_model": "pack constant 1.0 bp per 8h (longs pay) \u2014 approximation, declared",
+    "funding_total_usdt": -1.2589516512863272,
+    "green_years": 1,
+    "halves": [
+      -2.454797,
+      -1.308319
+    ],
+    "is_n": 18,
+    "is_pf": 0.7427824411162489,
+    "is_return_pct": -2.678327563390648,
+    "max_dd_pct": -5.354298904590871,
+    "n_bars_15m": 131424,
+    "n_bars_1m": 1971360,
+    "n_event_only_trades": 0,
+    "n_trades": 34,
+    "n_vector_only_trades": 0,
+    "n_years": 4,
+    "oos_n": 16,
+    "oos_pf": 1.024293500692415,
+    "oos_return_pct": -1.0816420466877918,
+    "open_position_residual": 0.0,
+    "parity_event_n": 34,
+    "parity_ok": true,
+    "parity_vector_n": 34,
+    "pnl_identity_resid": -2.2737367544323206e-12,
+    "profit_factor": 0.8604126493483065,
+    "profit_factor_ex_cost": 1.7029929996134985,
+    "return_pct": -3.7309996930047773,
+    "sessions_on": true,
+    "sharpe_annualised": -0.6000093026802916,
+    "slip_bps": 0.5,
+    "start_equity": 10000.0,
+    "symbol": "ETHUSDT",
+    "thirds": [
+      -2.839157,
+      0.165529,
+      -1.081642
+    ],
+    "tick_size": 0.01,
+    "win_rate": 58.8235294117647,
+    "window_end": "2026-10-01",
+    "window_start": "2023-01-01"
+  },
+  "params": {
+    "card": "ETHFINE"
+  },
+  "provenance": {
+    "conventions": {
+      "certifiability": "fine cells: maker limit fills resolved on the 1m tape -> certifiable per the fill-model rule; coarse cell: 15m same-bar convention -> declared NOT certifiable comparison",
+      "costs": "repo regime injected by caller: fee 5 bps + slip 0.5 bps per side = 11 bps RT on taker exits / 10.5 maker; charged on every fill; entries/targets maker, stop/time/gap taker",
+      "fine_integrity": "FineData aggregates the 1m tape per 15m bar and compares OHLC vs the 15m bar (tol 0.5 bps); fine_strict demands 15 complete matching minutes",
+      "funding": "pack's own constant-rate model (1 bp per 8h, longs pay / shorts receive), billed per 8h boundary while held \u2014 an approximation declared in the pre-registration; real per-settlement funding files are NOT wired (engine not editable)",
+      "invariant": "eq_final - start == sum(pnl) - sum(funding) - sum(entry*qty*fee_maker): the pack charges the ENTRY fee at open OUTSIDE the trade pnl (the fees column includes it, pnl does not) and funding per 8h boundary outside pnl; partial/exit fees are netted inside pnl. residual asserted <= 1e-6 of equity; if a position is open at the last bar (the pack does not force-close) the mark residual is declared as open_position_residual, never assumed zero",
+      "parity": "MEASURED, FAILED, DECLARED: parity_check_v2's simple-mode engines disagree on the real slice (the vector restarts a zone's touch sequence from its event-jump position; the event engine walks every bar and saw touches the vector skipped). The divergence is measured trade-by-trade (parity_divergence table) and this artifact publishes the EVENT engine only -- the pack's dual-engine verification does NOT hold until the author reconciles the re-arm semantics",
+      "pf_ex_cost": "per-trade decomposition gross = pnl + fees + funding from the SAME run \u2014 decision-identical by construction (a zero-fee re-run would move the pack's break-even stop and thus decisions)",
+      "sessions": "SessionContext: London 02:00-05:00 + NY-AM 08:30-11:00 America/New_York, weekends skipped, pending orders cancelled at the first blocked bar; risk logic never session-gated (pack rule)",
+      "strategy": "ICT 4H FVG -> 15M FVG entry: a 4H FVG zone (point-in-time map, knowable at 4H close) is touched on 15m; a 15m FVG confirming within max_wait must print; LIMIT order at the 15m FVG proximal edge (expiry 8 bars), stop beyond the FVG + 0.25 ATR, TP 2R, BE at 1R, 50% partial at 1R, trail from 2R (ATR 2), 24h time stop, one trade per 4H zone",
+      "window": "both inputs sliced to [2023-01-01, 2026-10-01) = the 1m coverage; every 15m bar is 1m-resolvable"
+    },
+    "engine_files": [
+      "fvgup_engine.py",
+      "fvg_system.py",
+      "fvg_upgrades.py"
+    ],
+    "engine_sha256": "a82102a0dcb56f5608e75a43a78ed4d118c4a430e52364aa556f40a145bf94c9",
+    "engine_version": "fvgup-1",
+    "harness_sha256": "02c6900ffdfcfbb804e03481b488a95d623e0e419ecae78be9a8ffd348c02f62",
+    "pre_registration": "results/fvgup_pre_registration.md",
+    "sources_of_record": [
+      "code/fvg_system.py",
+      "code/fvg_upgrades.py"
+    ]
+  },
+  "run_id": "9b7a96308aa46a22",
+  "schema": "bt-artifact/1",
+  "strategy": "fvgup",
+  "symbol": "ETHFINE",
+  "tables": {
+    "gates": [
+      [
+        "pf_ex_cost_gt_1.2",
+        ">1.2",
+        1.7029929996134985,
+        

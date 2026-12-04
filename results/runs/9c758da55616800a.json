@@ -1,0 +1,152 @@
+{
+  "cmd": "python code/vrun.py run --strategy hmatrend --tf 1h --symbol HYPEUSDT --params '{\"card\": \"HYPEUSDT\"}' --cut-ts 2026-11-14T00:00:00+00:00",
+  "core": {
+    "cut_ts": "2026-11-14T00:00:00+00:00",
+    "engine_sha256": "e220e0eb5384f8bb59c3222a44325a9a68cbed9d2155e32f8729c064cc88e599",
+    "engine_version": "hmatrend-1",
+    "inputs": [
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1h\\HYPEUSDT_1h.csv",
+        "8a0b06f6b19d38be030945a685a8c0bce143e3d23354bfc71b305b1d15860599",
+        12614
+      ],
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\HYPEUSDT_funding.json",
+        "6e977009ad04f32a11e5eab0ce5ef0c7c3d3e23b972123a27c6ed99a9229f1d4",
+        3191
+      ]
+    ],
+    "params": {
+      "card": "HYPEUSDT"
+    },
+    "strategy": "hmatrend"
+  },
+  "created_utc": "2026-11-14T22:15:01+00:00",
+  "inputs": [
+    {
+      "bars": 12614,
+      "cut_ts": "2026-11-14T00:00:00+00:00",
+      "end": "2026-11-06 23:00:00+00:00",
+      "gap_breach": false,
+      "max_gap_bars": 1.0,
+      "missing_bars": 0,
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1h\\HYPEUSDT_1h.csv",
+      "sha256": "8a0b06f6b19d38be030945a685a8c0bce143e3d23354bfc71b305b1d15860599",
+      "start": "2025-05-30 10:00:00+00:00"
+    },
+    {
+      "bars": 3191,
+      "cut_ts": "2026-11-14T00:00:00+00:00",
+      "end": "2026-11-13 20:00:00.002000+00:00",
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\HYPEUSDT_funding.json",
+      "sha256": "6e977009ad04f32a11e5eab0ce5ef0c7c3d3e23b972123a27c6ed99a9229f1d4",
+      "start": "2025-05-30 12:00:00.006000+00:00"
+    }
+  ],
+  "metrics": {
+    "adapter": "hmatrend",
+    "atr_p": 14,
+    "bars": 12614,
+    "best5_share_pct": -86.64309376026112,
+    "bh_return_pct": 135.0857245444481,
+    "boot_ci_hi": 5.626285263217631,
+    "boot_ci_lo": -28.6905893253396,
+    "boot_t_stat": -1.3204732531545433,
+    "cost_bp_roundtrip": 11.0,
+    "cost_drag_pp": 36.4362923750091,
+    "engine_version": "hmatrend-1",
+    "entry_rule": "hma_rising (declared)",
+    "excess_return_pct": -189.41410093053955,
+    "exit_rule": "hma_falling (declared; exit_below sensitivity available)",
+    "fee_bps_per_side": 5.0,
+    "fill_model": "next_open_stop_first_gap_through",
+    "final_equity": 4567.162361390857,
+    "funding_charged": true,
+    "funding_model": "real settlements on open notional",
+    "funding_paid": 379.81589461944367,
+    "gross_loss": 31685.588326103134,
+    "gross_profit": 26252.75068749399,
+    "hma_p": 34,
+    "max_dd_pct": 86.48576301597822,
+    "mode": "repo",
+    "n_losses": 316,
+    "n_trades": 474,
+    "n_wins": 158,
+    "oos_n_trades": 126,
+    "oos_profit_factor": 0.9787225982749908,
+    "oos_return_pct": -1.3413673771821413,
+    "pnl_identity_resid": 0.0,
+    "profit_factor": 0.8285391584749753,
+    "reconstruction": "MEASURED: next-open fills 100%, stop=entry-3.0*ATR14(signal) exact (18/18), zero fees, long-only, full-equity compounding. DECLARED: entry=hma_rising, exit=hma_falling OR close<hma (source engine's exact exit predicate not recoverable from the 247-trade sample; zero-pnl same-bar quirk not reproduced). See code/_hma_trend_parity.py.",
+    "return_pct": -54.32837638609143,
+    "sizing": "100% equity per trade, compounding",
+    "slippage_bps_per_side": 0.5,
+    "split_date_utc": "2026-06-02",
+    "split_idx": 8829,
+    "stop_mult": 3.0,
+    "strategy": "HMA(34) Trend (declared reconstruction of the hermes pack)",
+    "symbol": "HYPEUSDT",
+    "thirds_green": 1,
+    "timeframe": "1h",
+    "win_rate_pct": 33.33333333333333,
+    "window_end_utc": "2026-11-06",
+    "window_start_utc": "2025-05-30",
+    "zero_cost_n_trades": 474,
+    "zero_cost_pf": 0.9528006986590295,
+    "zero_cost_return_pct": -17.89208401108232
+  },
+  "params": {
+    "card": "HYPEUSDT"
+  },
+  "provenance": {
+    "adapter": "hmatrend",
+    "declared_spec": true,
+    "engine_files": [
+      "hma_trend_engine.py",
+      "hma_backtest_oos_consolidado.json",
+      "hma_backtest_is_oos_all_pairs.json",
+      "hma_backtest_results.json",
+      "hma_backtest_all_pairs.json",
+      "hma_backtest_OOS_JUPUSDT.json",
+      "jup_1h_2026.json",
+      "MANIFEST.json"
+    ],
+    "engine_sha256": "e220e0eb5384f8bb59c3222a44325a9a68cbed9d2155e32f8729c064cc88e599",
+    "engine_version": "hmatrend-1",
+    "harness_sha256": "14f36ed5db2542835563746b8eeab824cee5cbd425837d5f9ec939c574398179",
+    "parity_tool": "code/_hma_trend_parity.py",
+    "source": "code/hma_trend_sources/ (external hermes session outputs)"
+  },
+  "run_id": "9c758da55616800a",
+  "schema": "bt-artifact/1",
+  "strategy": "hmatrend",
+  "symbol": "HYPEUSDT",
+  "tables": [
+    {
+      "kind": "thirds",
+      "t1_n": 170,
+      "t1_pf": 0.6541,
+      "t1_pnl": -6658.08,
+      "t2_n": 164,
+      "t2_pf": 0.9578,
+      "t2_pnl": -229.78,
+      "t3_n": 140,
+      "t3_pf": 1.2079,
+      "t3_pnl": 1455.02
+    },
+    {
+      "cost_drag_pp": 36.4363,
+      "kind": "zero_cost_control",
+      "pf": 0.9528,
+      "return_pct": -17.8921
+    },
+    {
+      "kind": "split",
+      "oos_n": 126,
+      "oos_pf": 0.9787,
+      "oos_return_pct": -1.3414,
+      "split_date_utc": "2026-06-02"
+    }
+  ],
+  "timeframe": "1h"
+}

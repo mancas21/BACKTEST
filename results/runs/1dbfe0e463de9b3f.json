@@ -1,0 +1,119 @@
+{
+  "cmd": "python code/vrun.py run --strategy p100screen --tf 1h --symbol SUIUSDT --params '{\"id\": 86, \"segment\": \"DEV\"}' --cut-ts 2026-11-12T00:00:00+00:00",
+  "core": {
+    "cut_ts": "2026-11-12T00:00:00+00:00",
+    "engine_sha256": "03564f99df80ff4a69b1e8e9e0db757fef7240c3f9418cf066bb72fe86f4a49a",
+    "engine_version": "p100-screen-1",
+    "inputs": [
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1h\\SUIUSDT_1h.csv",
+        "2d3880abaca9a763bac9a3eb234aac3b9c7e271904b7288a24368a0e19adb605",
+        30696
+      ],
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1h\\JUPUSDT_1h.csv",
+        "940da24b8416a793a3940be27b52869a7e0ab941d886e245b08b12c4c22c563d",
+        24053
+      ]
+    ],
+    "params": {
+      "id": 86,
+      "segment": "DEV"
+    },
+    "strategy": "p100screen"
+  },
+  "created_utc": "2026-11-12T17:34:48+00:00",
+  "inputs": [
+    {
+      "bars": 30696,
+      "cut_ts": "2026-11-12T00:00:00+00:00",
+      "end": "2026-11-02 15:00:00+00:00",
+      "gap_breach": false,
+      "max_gap_bars": 1.0,
+      "missing_bars": 0,
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1h\\SUIUSDT_1h.csv",
+      "sha256": "2d3880abaca9a763bac9a3eb234aac3b9c7e271904b7288a24368a0e19adb605",
+      "start": "2023-05-03 16:00:00+00:00"
+    },
+    {
+      "bars": 24053,
+      "cut_ts": "2026-11-12T00:00:00+00:00",
+      "end": "2026-10-29 22:00:00+00:00",
+      "gap_breach": false,
+      "max_gap_bars": 1.0,
+      "missing_bars": 0,
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1h\\JUPUSDT_1h.csv",
+      "sha256": "940da24b8416a793a3940be27b52869a7e0ab941d886e245b08b12c4c22c563d",
+      "start": "2024-01-31 18:00:00+00:00"
+    }
+  ],
+  "metrics": {
+    "bh_return_pct": 137.31886696279037,
+    "boot_ci_hi": 0.009844387930597756,
+    "boot_ci_lo": -0.005555959804546128,
+    "boot_mean_r": 0.0022709305434233168,
+    "boot_n": 2000,
+    "boot_t_stat": 0.4199827261258835,
+    "cost_bp_roundtrip": 11.0,
+    "cost_on_real_notional_usdt": 0.4218336079188334,
+    "excess_pct": -136.9921310065195,
+    "fees_paid_usdt": 80.39017261018206,
+    "final_equity": 10032.67359562709,
+    "funding_charged": true,
+    "funding_paid_usdt": 0.0030502656374385493,
+    "gross_loss_usdt": 172.30745513202,
+    "gross_profit_usdt": 204.98410102474475,
+    "implied_notional_x_max": 1.067938800915899,
+    "implied_notional_x_median": 0.011759940674310238,
+    "init_equity": 10000.0,
+    "max_dd_pct": -0.5188860303286136,
+    "n_exits_end": 1,
+    "n_exits_reverse": 0,
+    "n_exits_signal": 144,
+    "n_exits_stop": 0,
+    "n_exits_target": 0,
+    "n_exits_time": 0,
+    "n_periods_green": 2,
+    "n_settlements": 0,
+    "n_signals": 14597,
+    "n_skipped_gap_entries": 0,
+    "n_trades": 145,
+    "net_without_top5_pct": -0.8824990044689659,
+    "pack_conventions": false,
+    "period1_pct": 0.2684020695602696,
+    "period2_pct": 0.1584708686180214,
+    "period3_pct": -0.10013444822619677,
+    "pf_without_top5": 0.4878346942140111,
+    "pnl_identity_resid": 2.2168933355715126e-12,
+    "profit_factor": 1.1896415095196449,
+    "return_pct": 0.3267359562708849,
+    "segment": "DEV",
+    "strategy_id": 86,
+    "symbol": "SUIUSDT",
+    "timeframe": "1h",
+    "top5_pnl_share": 370.0702536503139,
+    "win_rate": 44.13793103448276
+  },
+  "params": {
+    "id": 86,
+    "segment": "DEV"
+  },
+  "provenance": {
+    "adapter": "p100screen",
+    "engine_files": [
+      "p100_screen_engine.py"
+    ],
+    "engine_sha256": "03564f99df80ff4a69b1e8e9e0db757fef7240c3f9418cf066bb72fe86f4a49a",
+    "engine_version": "p100-screen-1",
+    "fill_model": "taker_next_open",
+    "harness_sha256": "4270c4843d0dcae51f4b148a1410785a4f34f0c61be5e1a3e3ef75966e019a01",
+    "note": "the pack's signal, the repo's execution (next open, stop first, gap fills at the open, 11 bps RT per leg, funding at the real settlements); the accounting invariant is asserted inside the artifact",
+    "signal_source": "code/prompts100/backtest100_strategies.py (verbatim)"
+  },
+  "run_id": "1dbfe0e463de9b3f",
+  "schema": "bt-artifact/1",
+  "strategy": "p100screen",
+  "symbol": "SUIUSDT",
+  "tables": [],
+  "timeframe": "1h"
+}

@@ -1,0 +1,151 @@
+{
+  "cmd": "python code/vrun.py run --strategy pack50d --tf 5m --symbol JUPUSDT --params '{\"strat\": 15}'",
+  "core": {
+    "engine_sha256": "c65bb18479072e033fd9fe6646552ec7197474f16ca1bfdd48e96a86d50720df",
+    "engine_version": "pack50d-1",
+    "inputs": [
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_5m_taker\\JUPUSDT_5m.csv",
+        "722f7b9b7ed17feef30e84758e6941b299ef409614b48dea9579cee5d3979112",
+        210240
+      ],
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\JUPUSDT_funding.json",
+        "42c6509156d5d0e39ba99bae56d779936099771956c46afdaf7e662d0d8b85d3",
+        4539
+      ]
+    ],
+    "params": {
+      "strat": 15
+    },
+    "strategy": "pack50d"
+  },
+  "created_utc": "2026-10-28T00:17:27+00:00",
+  "inputs": [
+    {
+      "bars": 210240,
+      "end": "2026-10-15 13:40:00+00:00",
+      "gap_breach": false,
+      "max_gap_bars": 1.0,
+      "missing_bars": 0,
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_5m_taker\\JUPUSDT_5m.csv",
+      "sha256": "722f7b9b7ed17feef30e84758e6941b299ef409614b48dea9579cee5d3979112",
+      "start": "2024-10-15 13:45:00+00:00"
+    },
+    {
+      "bars": 4539,
+      "end": "2026-10-27 12:00:00.004000+00:00",
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\JUPUSDT_funding.json",
+      "sha256": "42c6509156d5d0e39ba99bae56d779936099771956c46afdaf7e662d0d8b85d3",
+      "start": "2024-10-01 00:00:00+00:00"
+    }
+  ],
+  "metrics": {
+    "alpha_basis": "daily",
+    "alpha_t": -5.559,
+    "bars": 210240,
+    "bh_return_pct": -67.24618299342472,
+    "breakeven_side_cost_bps": 0.0,
+    "buckets_green_frac": 0.12,
+    "buckets_scored": 25,
+    "buckets_worst_pct": -54.04,
+    "conc_top5pct_net_pct": -14.06,
+    "cost_bps_per_side": 5.5,
+    "cost_share_strict_gross": 0.1441,
+    "effective_n": 4683.0,
+    "expectancy_bps": -11.493,
+    "expectancy_lb95_bps": -16.178,
+    "expectancy_lb_method": "moving_block",
+    "folds_pf_gt1_frac": 0.0,
+    "folds_purged_trades": 1,
+    "funding_charged": true,
+    "funding_paid": 18.527828592559054,
+    "g1v2_lb_pos": false,
+    "g2v2_n": true,
+    "g3v2_split_folds": false,
+    "g4v2_buckets": false,
+    "g5v2_alpha_t": false,
+    "g6v2_conc": false,
+    "g8_cost": false,
+    "g9v2_dd": false,
+    "is_pair": false,
+    "leverage_declared": 1.0,
+    "liquidated_trades": 0,
+    "liquidation_threshold_move_pct": 99.5,
+    "longest_underwater_bars": 205612,
+    "mae_median_pct": 0.843,
+    "mae_p95_pct": 2.146,
+    "max_dd_pct": 99.77,
+    "n_bar_obs": 210239,
+    "n_trades": 4683,
+    "net_without_best_month_pct": -553.37,
+    "net_without_best_week_pct": -576.56,
+    "p95_max_dd_pct": 99.96,
+    "pack_cost_bps_per_side": [
+      5.0,
+      2.0
+    ],
+    "pack_pf": 0.792,
+    "pack_ret_pct": -99.93790302839103,
+    "pf_at_2x_cost": 0.6989,
+    "pf_pct": 0.8304,
+    "policy_hash": "6bc4e74936a26a1e",
+    "pre_registered": false,
+    "prompt_code": "P15",
+    "return_pct": -99.74635273773524,
+    "split_n_oos": 1475,
+    "split_pf_is": 0.8301,
+    "split_pf_oos": 0.8312,
+    "split_purged": 0,
+    "sr_per_bar": -0.0117,
+    "strategy_id": 15,
+    "strategy_name": "z-score reversion",
+    "symbol": "JUPUSDT",
+    "timeframe": "5m",
+    "v1": {
+      "g1_pf": false,
+      "g2_n": true,
+      "g3_halves": false,
+      "g4_years": false,
+      "g5_beats_bh": false,
+      "g6_conc": false,
+      "green_years": 0,
+      "is_pf": 0.8527,
+      "n_years": 3,
+      "os_pf": 0.8094,
+      "years_map": {
+        "2024": -3516.56,
+        "2025": -6239.23,
+        "2026": -218.84
+      }
+    },
+    "versions": {
+      "numpy": "2.4.6",
+      "pandas": "3.0.5",
+      "python": "3.12.9"
+    },
+    "zero_cost_pf": 0.992
+  },
+  "params": {
+    "strat": 15
+  },
+  "provenance": {
+    "adapter": "pack50d",
+    "engine_files": [
+      "pack50d_engine.py",
+      "pack50_core.py",
+      "pack50b_engine.py",
+      "pack50d_strats.py",
+      "gate2.py"
+    ],
+    "engine_sha256": "c65bb18479072e033fd9fe6646552ec7197474f16ca1bfdd48e96a86d50720df",
+    "engine_version": "pack50d-1",
+    "harness_sha256": "b3dfaf4545e61332508e09eaded0cf7c76ea425783a2dbb24684dfc614812fb9"
+  },
+  "run_id": "4ccc79929bcbe1b8",
+  "schema": "bt-artifact/1",
+  "strategy": "pack50d",
+  "symbol": "JUPUSDT",
+  "tables": [],
+  "timeframe": "5m"
+}

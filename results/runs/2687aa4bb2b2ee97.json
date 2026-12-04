@@ -1,0 +1,261 @@
+{
+  "cmd": "python code/vrun.py run --strategy qsf --tf 15m --symbol ETHUSDT --params '{\"strat\": \"QS-043\", \"variant\": \"long-only\"}'",
+  "core": {
+    "engine_sha256": "607f45f034a28c581d9f1f7edda4be3baadf33ed1b8bd5947e412f4650cc179a",
+    "engine_version": "qs-1",
+    "inputs": [
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_15m_taker\\ETHUSDT_15m.csv",
+        "6bf400a9987d6603ad224d2d4573f1f258792abc59d84654d448be1110846857",
+        70080
+      ],
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\ETHUSDT_funding.json",
+        "27b15928a3b084dc74c4818804fc3d6b9997eda9139492b41653b7a39d30b625",
+        7582
+      ]
+    ],
+    "params": {
+      "strat": "QS-043",
+      "variant": "long-only"
+    },
+    "strategy": "qsf"
+  },
+  "created_utc": "2026-10-31T22:07:51+00:00",
+  "inputs": [
+    {
+      "bars": 70080,
+      "end": "2026-10-14 21:45:00+00:00",
+      "gap_breach": false,
+      "max_gap_bars": 1.0,
+      "missing_bars": 0,
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_15m_taker\\ETHUSDT_15m.csv",
+      "sha256": "6bf400a9987d6603ad224d2d4573f1f258792abc59d84654d448be1110846857",
+      "start": "2024-10-14 22:00:00+00:00"
+    },
+    {
+      "bars": 7582,
+      "end": "2026-10-29 16:00:00+00:00",
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\ETHUSDT_funding.json",
+      "sha256": "27b15928a3b084dc74c4818804fc3d6b9997eda9139492b41653b7a39d30b625",
+      "start": "2019-11-27 08:00:00+00:00"
+    }
+  ],
+  "metrics": {
+    "bars": 70080,
+    "bh_return_pct": -10.05,
+    "costs_primary": "base(14bps RT)",
+    "dsr_method": "PSR(N=1); grid-DSR pending calibrate pass",
+    "dsr_psr": 0.0,
+    "execution_sensitive": false,
+    "exp_adverse_bps": -33.62,
+    "exp_base_bps": -26.89,
+    "exp_gate_bps": -23.84,
+    "exp_lb95_bps": -40.48,
+    "exp_t": -4.555,
+    "fold_exp_bps": [
+      -38.15,
+      null,
+      -11.15,
+      -1.89,
+      -57.94
+    ],
+    "fold_n": [
+      3,
+      0,
+      3,
+      2,
+      1
+    ],
+    "folds_profitable": 0,
+    "funding_paid": 1.85,
+    "gates": {
+      "g1_data": true,
+      "g2_causality": true,
+      "g3_implementation": true,
+      "g4_econ": false,
+      "g5_stat": false,
+      "g6_robust": false,
+      "g7_oper": true
+    },
+    "holdout_exp_bps": -49.11895145842817,
+    "holdout_n": 16,
+    "holdout_pf": 0.025444010787247857,
+    "max_dd_pct": -11.48,
+    "max_leverage": 3.0,
+    "n_daily_halts": 0,
+    "n_funding_events": 3,
+    "n_gap_stop_fills": 0,
+    "n_holdout": 16,
+    "n_months": 24,
+    "n_null_seeded": 7,
+    "n_oos": 25,
+    "n_review_halt": 0,
+    "n_stop_fills": 3,
+    "n_target_fills": 0,
+    "n_trades": 45,
+    "n_train": 13,
+    "n_val": 7,
+    "null_exp_bps": -20.48,
+    "null_n": 45,
+    "null_pf": 0.5113356873851695,
+    "null_sharpe": -0.0061,
+    "p95_dd_pct": -16.29,
+    "pf": 0.1994365518211976,
+    "pf_adverse": 0.13015075319957445,
+    "pf_gate": 0.23899909553090135,
+    "plan_note": "",
+    "pos_month_frac": 0.083,
+    "return_adverse_pct": -14.06,
+    "return_base_pct": -11.41,
+    "return_gate_pct": -10.18,
+    "return_stress_pct": -16.67,
+    "sharpe_bar": -0.0155,
+    "strategy_id": "QS-043",
+    "strategy_name": "Aggressive buy/sell trade-flow imbalance",
+    "symbol": "ETHUSDT",
+    "timeframe": "15m",
+    "train_exp_bps": -12.259624065861242,
+    "truncated_to": 33.3,
+    "val_exp_bps": -7.8792986940822995,
+    "variant": "long-only",
+    "verdict": "REJECT",
+    "warmup": 1500,
+    "win_rate": 22.22222222222222,
+    "worst_month_pct": -2.54
+  },
+  "params": {
+    "strat": "QS-043",
+    "variant": "long-only"
+  },
+  "provenance": {
+    "adapter": "qs",
+    "catalog_source": "Downloads/100 strategies-claude.zip (strategy_catalog_100.json, QS-001..010)",
+    "engine_files": [
+      "qs_engine.py",
+      "qs_strats.py",
+      "qs_flow_strats.py",
+      "qs_run.py"
+    ],
+    "engine_sha256": "607f45f034a28c581d9f1f7edda4be3baadf33ed1b8bd5947e412f4650cc179a",
+    "engine_version": "qs-1",
+    "harness_sha256": "b76132cf08cbe4a30f7bf047d26b9aaf076a03c1771957e3c9451ad86f016362"
+  },
+  "run_id": "2687aa4bb2b2ee97",
+  "schema": "bt-artifact/1",
+  "strategy": "qsf",
+  "symbol": "ETHUSDT",
+  "tables": [
+    {
+      "exp_bps": -38.15089378955022,
+      "k": 0,
+      "kind": "fold",
+      "n": 3,
+      "pf": 0.02090297996564986
+    },
+    {
+      "exp_bps": null,
+      "k": 1,
+      "kind": "fold",
+      "n": 0,
+      "pf": null
+    },
+    {
+      "exp_bps": -11.153034469419072,
+      "k": 2,
+      "kind": "fold",
+      "n": 3,
+      "pf": 0.11829412019790565
+    },
+    {
+      "exp_bps": -1.888785411207619,
+      "k": 3,
+      "kind": "fold",
+      "n": 2,
+      "pf": 0.9304941102762813
+    },
+    {
+      "exp_bps": -57.93629426223221,
+      "k": 4,
+      "kind": "fold",
+      "n": 1,
+      "pf": 0.0
+    },
+    {
+      "bars": 70080,
+      "bh_return_pct": -10.05,
+      "costs_primary": "base(14bps RT)",
+      "dsr_method": "PSR(N=1); grid-DSR pending calibrate pass",
+      "dsr_psr": 0.0,
+      "execution_sensitive": false,
+      "exp_adverse_bps": -33.62,
+      "exp_base_bps": -26.89,
+      "exp_gate_bps": -23.84,
+      "exp_lb95_bps": -40.48,
+      "exp_t": -4.555,
+      "fold_exp_bps": [
+        -38.15,
+        null,
+        -11.15,
+        -1.89,
+        -57.94
+      ],
+      "fold_n": [
+        3,
+        0,
+        3,
+        2,
+        1
+      ],
+      "folds_profitable": 0,
+      "funding_paid": 1.85,
+      "holdout_exp_bps": -49.11895145842817,
+      "holdout_n": 16,
+      "holdout_pf": 0.025444010787247857,
+      "kind": "summary",
+      "max_dd_pct": -11.48,
+      "max_leverage": 3.0,
+      "n_daily_halts": 0,
+      "n_funding_events": 3,
+      "n_gap_stop_fills": 0,
+      "n_holdout": 16,
+      "n_months": 24,
+      "n_null_seeded": 7,
+      "n_oos": 25,
+      "n_review_halt": 0,
+      "n_stop_fills": 3,
+      "n_target_fills": 0,
+      "n_trades": 45,
+      "n_train": 13,
+      "n_val": 7,
+      "null_exp_bps": -20.48,
+      "null_n": 45,
+      "null_pf": 0.5113356873851695,
+      "null_sharpe": -0.0061,
+      "p95_dd_pct": -16.29,
+      "pf": 0.1994365518211976,
+      "pf_adverse": 0.13015075319957445,
+      "pf_gate": 0.23899909553090135,
+      "plan_note": "",
+      "pos_month_frac": 0.083,
+      "return_adverse_pct": -14.06,
+      "return_base_pct": -11.41,
+      "return_gate_pct": -10.18,
+      "return_stress_pct": -16.67,
+      "sharpe_bar": -0.0155,
+      "strategy_id": "QS-043",
+      "strategy_name": "Aggressive buy/sell trade-flow imbalance",
+      "symbol": "ETHUSDT",
+      "timeframe": "15m",
+      "train_exp_bps": -12.259624065861242,
+      "truncated_to": 33.3,
+      "val_exp_bps": -7.8792986940822995,
+      "variant": "long-only",
+      "verdict": "REJECT",
+      "warmup": 1500,
+      "win_rate": 22.22222222222222,
+      "worst_month_pct": -2.54
+    }
+  ],
+  "timeframe": "15m"
+}

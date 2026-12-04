@@ -1,0 +1,152 @@
+{
+  "cmd": "python code/vrun.py run --strategy hmatrend --tf 1h --symbol BTCUSDT --params '{\"card\": \"BTCUSDT\"}' --cut-ts 2026-11-14T00:00:00+00:00",
+  "core": {
+    "cut_ts": "2026-11-14T00:00:00+00:00",
+    "engine_sha256": "320604478ae18c6ed39a4292a7c56855adcd59ef328e6b32cdb8076e3c720d07",
+    "engine_version": "hmatrend-1",
+    "inputs": [
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1h\\BTCUSDT_1h.csv",
+        "4637f6fee8629cc2a01be427420af80569dbbdde2ffb405b559fedb29c9d4ee5",
+        62687
+      ],
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\BTCUSDT_funding.json",
+        "7fa095c7c0fa574bacb061137419b020e47110a0c9a069e36dce57bbcad259a3",
+        7860
+      ]
+    ],
+    "params": {
+      "card": "BTCUSDT"
+    },
+    "strategy": "hmatrend"
+  },
+  "created_utc": "2026-11-14T22:34:56+00:00",
+  "inputs": [
+    {
+      "bars": 62687,
+      "cut_ts": "2026-11-14T00:00:00+00:00",
+      "end": "2026-11-02 15:00:00+00:00",
+      "gap_breach": false,
+      "max_gap_bars": 1.0,
+      "missing_bars": 0,
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1h\\BTCUSDT_1h.csv",
+      "sha256": "4637f6fee8629cc2a01be427420af80569dbbdde2ffb405b559fedb29c9d4ee5",
+      "start": "2019-09-08 17:00:00+00:00"
+    },
+    {
+      "bars": 7860,
+      "cut_ts": "2026-11-14T00:00:00+00:00",
+      "end": "2026-11-13 16:00:00+00:00",
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\BTCUSDT_funding.json",
+      "sha256": "7fa095c7c0fa574bacb061137419b020e47110a0c9a069e36dce57bbcad259a3",
+      "start": "2019-09-10 08:00:00+00:00"
+    }
+  ],
+  "metrics": {
+    "adapter": "hmatrend",
+    "atr_p": 14,
+    "bars": 62687,
+    "best5_share_pct": -289.7145263647328,
+    "bh_return_pct": 674.829,
+    "boot_ci_hi": 10.785660391055446,
+    "boot_ci_lo": -14.378064207029196,
+    "boot_t_stat": -0.2881761404922186,
+    "cost_bp_roundtrip": 11.0,
+    "cost_drag_pp": 1129.9524316858988,
+    "engine_version": "hmatrend-1",
+    "entry_rule": "hma_rising (declared)",
+    "excess_return_pct": -720.1390779908809,
+    "exit_rule": "hma_falling (declared; exit_below sensitivity available)",
+    "fee_bps_per_side": 5.0,
+    "fill_model": "next_open_stop_first_gap_through",
+    "final_equity": 5468.992200911906,
+    "funding_charged": true,
+    "funding_model": "real settlements on open notional",
+    "funding_paid": 6546.380555700952,
+    "gross_loss": 217742.87857302369,
+    "gross_profit": 213211.87077393557,
+    "hma_p": 34,
+    "max_dd_pct": 81.0361348554309,
+    "mode": "repo",
+    "n_losses": 1629,
+    "n_trades": 2406,
+    "n_wins": 777,
+    "oos_n_trades": 741,
+    "oos_profit_factor": 0.8921065836203107,
+    "oos_return_pct": -42.31488486327015,
+    "pnl_identity_resid": 0.0,
+    "profit_factor": 0.9791910172732994,
+    "reconstruction": "MEASURED: next-open fills 100%, stop=entry-3.0*ATR14(signal) exact (18/18), zero fees, long-only, full-equity compounding. DECLARED: entry=hma_rising, exit=hma_falling (source engine's exact exit predicate not recoverable from the 247-trade sample; 'close<hma' kept as exit_below sensitivity; zero-pnl same-bar quirk not reproduced). See code/_hma_trend_parity.py.",
+    "return_pct": -45.310077990880934,
+    "sizing": "100% equity per trade, compounding",
+    "slippage_bps_per_side": 0.5,
+    "split_date_utc": "2024-09-10",
+    "split_idx": 43880,
+    "stop_mult": 3.0,
+    "strategy": "HMA(34) Trend (declared reconstruction of the hermes pack)",
+    "symbol": "BTCUSDT",
+    "thirds_green": 1,
+    "timeframe": "1h",
+    "win_rate_pct": 32.294264339152114,
+    "window_end_utc": "2026-11-02",
+    "window_start_utc": "2019-09-08",
+    "zero_cost_n_trades": 2406,
+    "zero_cost_pf": 1.1114734121623269,
+    "zero_cost_return_pct": 1084.6423536950178
+  },
+  "params": {
+    "card": "BTCUSDT"
+  },
+  "provenance": {
+    "adapter": "hmatrend",
+    "declared_spec": true,
+    "engine_files": [
+      "hma_trend_engine.py",
+      "hma_backtest_oos_consolidado.json",
+      "hma_backtest_is_oos_all_pairs.json",
+      "hma_backtest_results.json",
+      "hma_backtest_all_pairs.json",
+      "hma_backtest_OOS_JUPUSDT.json",
+      "jup_1h_2026.json",
+      "MANIFEST.json"
+    ],
+    "engine_sha256": "320604478ae18c6ed39a4292a7c56855adcd59ef328e6b32cdb8076e3c720d07",
+    "engine_version": "hmatrend-1",
+    "harness_sha256": "14f36ed5db2542835563746b8eeab824cee5cbd425837d5f9ec939c574398179",
+    "parity_tool": "code/_hma_trend_parity.py",
+    "source": "code/hma_trend_sources/ (external hermes session outputs)"
+  },
+  "run_id": "93f107d4bc20d3e7",
+  "schema": "bt-artifact/1",
+  "strategy": "hmatrend",
+  "symbol": "BTCUSDT",
+  "tables": [
+    {
+      "kind": "thirds",
+      "t1_n": 766,
+      "t1_pf": 1.0254,
+      "t1_pnl": 2933.94,
+      "t2_n": 817,
+      "t2_pf": 0.975,
+      "t2_pnl": -1393.93,
+      "t3_n": 823,
+      "t3_pf": 0.8693,
+      "t3_pnl": -6071.01
+    },
+    {
+      "cost_drag_pp": 1129.9524,
+      "kind": "zero_cost_control",
+      "pf": 1.1115,
+      "return_pct": 1084.6424
+    },
+    {
+      "kind": "split",
+      "oos_n": 741,
+      "oos_pf": 0.8921,
+      "oos_return_pct": -42.3149,
+      "split_date_utc": "2024-09-10"
+    }
+  ],
+  "timeframe": "1h"
+}

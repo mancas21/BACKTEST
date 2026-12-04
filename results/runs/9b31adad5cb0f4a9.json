@@ -1,0 +1,143 @@
+{
+  "cmd": "python code/vrun.py run --strategy p100screen --tf 1h --symbol ETHUSDT --params '{\"id\": 26, \"segment\": \"OOS\"}' --cut-ts 2026-11-21T00:00:00+00:00",
+  "core": {
+    "cut_ts": "2026-11-21T00:00:00+00:00",
+    "engine_sha256": "f55ba63d9a73f35be6700894b65a1663761f8d229551296211b629978a3993c8",
+    "engine_version": "p100-screen-1",
+    "inputs": [
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1h\\ETHUSDT_1h.csv",
+        "a6cc18ad467225970a6166f88bcaac59387872544b6fabcc3ad9672f274d1ece",
+        60777
+      ],
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\ETHUSDT_funding.json",
+        "b4d417372c5380e4aa9d33b7056576b6b538af283ee10f27c2dd9a0e12e61957",
+        7629
+      ],
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\results\\cost_model_2026-10-25.json",
+        "8774be12b2efba8a696529d431c1f1756c990ebf9a726cc059fbc212bbe5a0ea",
+        0
+      ]
+    ],
+    "params": {
+      "id": 26,
+      "segment": "OOS"
+    },
+    "strategy": "p100screen"
+  },
+  "created_utc": "2026-11-21T13:43:59+00:00",
+  "inputs": [
+    {
+      "bars": 60777,
+      "cut_ts": "2026-11-21T00:00:00+00:00",
+      "end": "2026-11-02 15:00:00+00:00",
+      "gap_breach": false,
+      "max_gap_bars": 1.0,
+      "missing_bars": 0,
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1h\\ETHUSDT_1h.csv",
+      "sha256": "a6cc18ad467225970a6166f88bcaac59387872544b6fabcc3ad9672f274d1ece",
+      "start": "2019-11-27 07:00:00+00:00"
+    },
+    {
+      "bars": 7629,
+      "cut_ts": "2026-11-21T00:00:00+00:00",
+      "end": "2026-11-14 08:00:00.001000+00:00",
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\ETHUSDT_funding.json",
+      "sha256": "b4d417372c5380e4aa9d33b7056576b6b538af283ee10f27c2dd9a0e12e61957",
+      "start": "2019-11-27 08:00:00+00:00"
+    },
+    {
+      "bars": 0,
+      "end": "",
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\results\\cost_model_2026-10-25.json",
+      "sha256": "8774be12b2efba8a696529d431c1f1756c990ebf9a726cc059fbc212bbe5a0ea",
+      "start": ""
+    }
+  ],
+  "metrics": {
+    "bh_return_pct": -40.66868586647171,
+    "boot_ci_hi": 0.45747936511212944,
+    "boot_ci_lo": -0.27823849493620884,
+    "boot_mean_r": 0.05186851429913742,
+    "boot_n": 2000,
+    "boot_small_sample": false,
+    "boot_t_stat": 0.26478510596464366,
+    "boot_trades_n": 183,
+    "conc_top5_share_pct": 1694.1648436763296,
+    "cost_bp_roundtrip": 11.0,
+    "cost_source": "repo default",
+    "cost_symbols_resolved": [
+      "ETHUSDT"
+    ],
+    "excess_pct": 43.84204711798316,
+    "fee_bps_per_side": 5.0,
+    "fees_paid_usdt": 975.2545318661272,
+    "final_equity": 10317.336125151145,
+    "funding_charged": true,
+    "funding_paid_usdt": 72.86383561423466,
+    "gross_loss_usdt": 11211.802254890177,
+    "gross_profit_usdt": 11602.002215655535,
+    "init_equity": 10000.0,
+    "max_dd_pct": -23.285968160390226,
+    "n_exits_end": 0,
+    "n_exits_reverse": 125,
+    "n_exits_signal": 0,
+    "n_exits_stop": 58,
+    "n_exits_target": 0,
+    "n_exits_time": 0,
+    "n_periods_green": 2,
+    "n_settlements": 7593,
+    "n_signals": 183,
+    "n_skipped_gap_entries": 0,
+    "n_trades": 183,
+    "net_without_top5_pct": -62.20430594560185,
+    "pack_conventions": false,
+    "pack_cost_constant": 5.5e-05,
+    "pack_cost_per_side_bps": 0.55,
+    "pack_cost_roundtrip_bps": 2.2,
+    "period1_pct": 8.119798996829841,
+    "period2_pct": 8.939788218453204,
+    "period3_pct": -12.661010753107394,
+    "pf_without_top5": 0.4451890558587884,
+    "pnl_identity_resid": 2.0804691303055733e-11,
+    "profit_factor": 1.034802608170793,
+    "return_pct": 3.1733612515114418,
+    "segment": "OOS",
+    "slippage_bps_per_side": 0.5,
+    "strategy_id": 26,
+    "symbol": "ETHUSDT",
+    "timeframe": "1h",
+    "top5_pnl_share": 1694.1648436763296,
+    "win_rate": 22.404371584699454
+  },
+  "params": {
+    "id": 26,
+    "segment": "OOS"
+  },
+  "provenance": {
+    "adapter": "p100screen",
+    "engine_files": [
+      "p100_screen_engine.py",
+      "backtest100_strategies.py",
+      "backtest100_engine.py",
+      "backtest100_pairs_engine.py",
+      "backtest100_funding_strategies.py",
+      "pairs_signals.py",
+      "MANIFEST.json"
+    ],
+    "engine_sha256": "f55ba63d9a73f35be6700894b65a1663761f8d229551296211b629978a3993c8",
+    "engine_version": "p100-screen-1",
+    "fill_model": "taker_next_open",
+    "harness_sha256": "6c3dc6d8c424211e86741ab563690c49847a858947d25f93d017134d588e85d5",
+    "note": "the pack's signal, the repo's execution (next open, stop first, gap fills at the open, 11 bps RT per leg, funding at the real settlements); the accounting invariant is asserted inside the artifact",
+    "signal_source": "code/prompts100/backtest100_strategies.py (verbatim)"
+  },
+  "run_id": "9b31adad5cb0f4a9",
+  "schema": "bt-artifact/1",
+  "strategy": "p100screen",
+  "symbol": "ETHUSDT",
+  "tables": [],
+  "timeframe": "1h"
+}

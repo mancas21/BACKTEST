@@ -1,0 +1,152 @@
+{
+  "cmd": "python code/vrun.py run --strategy pack50d --tf 1h --symbol ETHUSDT --params '{\"strat\": 8}'",
+  "core": {
+    "engine_sha256": "40ed227aef0a2cb905b0f66c35c81e9111ee08518cba2a2c69a948a173bdfc3a",
+    "engine_version": "pack50d-1",
+    "inputs": [
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1h_taker\\ETHUSDT_1h.csv",
+        "63099238cc308265c55a3a038d477c662e154e18feed5192a6d25934739b5e2d",
+        17520
+      ],
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\ETHUSDT_funding.json",
+        "5fec57e8b961f5183af452fe2d2dd9cf68622036fdffcb3fbfc7558da39e1999",
+        7498
+      ]
+    ],
+    "params": {
+      "strat": 8
+    },
+    "strategy": "pack50d"
+  },
+  "created_utc": "2026-10-28T00:06:23+00:00",
+  "inputs": [
+    {
+      "bars": 17520,
+      "end": "2026-10-14 21:00:00+00:00",
+      "gap_breach": false,
+      "max_gap_bars": 1.0,
+      "missing_bars": 0,
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1h_taker\\ETHUSDT_1h.csv",
+      "sha256": "63099238cc308265c55a3a038d477c662e154e18feed5192a6d25934739b5e2d",
+      "start": "2024-10-14 22:00:00+00:00"
+    },
+    {
+      "bars": 7498,
+      "end": "2026-10-01 16:00:00.003000+00:00",
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\ETHUSDT_funding.json",
+      "sha256": "5fec57e8b961f5183af452fe2d2dd9cf68622036fdffcb3fbfc7558da39e1999",
+      "start": "2019-11-27 08:00:00+00:00"
+    }
+  ],
+  "metrics": {
+    "alpha_basis": "daily",
+    "alpha_t": 1.399,
+    "bars": 17520,
+    "bh_return_pct": -7.516885757861869,
+    "breakeven_side_cost_bps": 14.65,
+    "buckets_green_frac": 0.68,
+    "buckets_scored": 25,
+    "buckets_worst_pct": -14.73,
+    "conc_top5pct_net_pct": -0.58,
+    "cost_bps_per_side": 5.5,
+    "cost_share_strict_gross": 0.0816,
+    "effective_n": 522.0,
+    "expectancy_bps": 18.035,
+    "expectancy_lb95_bps": -5.352,
+    "expectancy_lb_method": "moving_block",
+    "folds_pf_gt1_frac": 1.0,
+    "folds_purged_trades": 0,
+    "funding_charged": true,
+    "funding_paid": -310.3522602819593,
+    "g1v2_lb_pos": false,
+    "g2v2_n": true,
+    "g3v2_split_folds": false,
+    "g4v2_buckets": true,
+    "g5v2_alpha_t": false,
+    "g6v2_conc": false,
+    "g8_cost": true,
+    "g9v2_dd": false,
+    "is_pair": false,
+    "leverage_declared": 1.0,
+    "liquidated_trades": 0,
+    "liquidation_threshold_move_pct": 99.5,
+    "longest_underwater_bars": 5084,
+    "mae_median_pct": 1.523,
+    "mae_p95_pct": 3.656,
+    "max_dd_pct": 31.8,
+    "n_bar_obs": 17519,
+    "n_trades": 522,
+    "net_without_best_month_pct": 70.79,
+    "net_without_best_week_pct": 74.43,
+    "p95_max_dd_pct": 59.36,
+    "pack_cost_bps_per_side": [
+      5.0,
+      2.0
+    ],
+    "pack_pf": 1.1389,
+    "pack_ret_pct": 83.90841189647571,
+    "pf_at_2x_cost": 1.0621,
+    "pf_pct": 1.1695,
+    "plan_note": "",
+    "policy_hash": "6bc4e74936a26a1e",
+    "pre_registered": false,
+    "prompt_code": "P08",
+    "return_pct": 115.02262350182914,
+    "split_n_oos": 152,
+    "split_pf_is": 1.278,
+    "split_pf_oos": 0.8542,
+    "split_purged": 0,
+    "sr_per_bar": 0.01201,
+    "strategy_id": 8,
+    "strategy_name": "Keltner breakout",
+    "symbol": "ETHUSDT",
+    "timeframe": "1h",
+    "v1": {
+      "g1_pf": false,
+      "g2_n": true,
+      "g3_halves": false,
+      "g4_years": true,
+      "g5_beats_bh": true,
+      "g6_conc": true,
+      "green_years": 3,
+      "is_pf": 1.2618,
+      "n_years": 3,
+      "os_pf": 0.8287,
+      "years_map": {
+        "2024": 1218.96,
+        "2025": 7339.95,
+        "2026": 2943.35
+      }
+    },
+    "versions": {
+      "numpy": "2.4.6",
+      "pandas": "3.0.5",
+      "python": "3.12.9"
+    },
+    "zero_cost_pf": 1.2912
+  },
+  "params": {
+    "strat": 8
+  },
+  "provenance": {
+    "adapter": "pack50d",
+    "engine_files": [
+      "pack50d_engine.py",
+      "pack50_core.py",
+      "pack50b_engine.py",
+      "pack50d_strats.py",
+      "gate2.py"
+    ],
+    "engine_sha256": "40ed227aef0a2cb905b0f66c35c81e9111ee08518cba2a2c69a948a173bdfc3a",
+    "engine_version": "pack50d-1",
+    "harness_sha256": "b3dfaf4545e61332508e09eaded0cf7c76ea425783a2dbb24684dfc614812fb9"
+  },
+  "run_id": "e16ef73cef45ba84",
+  "schema": "bt-artifact/1",
+  "strategy": "pack50d",
+  "symbol": "ETHUSDT",
+  "tables": [],
+  "timeframe": "1h"
+}

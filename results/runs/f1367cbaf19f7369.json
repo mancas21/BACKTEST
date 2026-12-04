@@ -1,0 +1,126 @@
+{
+  "cmd": "python code/vrun.py run --strategy pack50 --tf 30m --symbol HYPEUSDT --params '{\"strat\": 48}'",
+  "core": {
+    "engine_sha256": "95f293aa62970f228a8dc5a6a88778bf56a6d467d8c202b1122c30bfa41f10e6",
+    "engine_version": "pack50-1",
+    "inputs": [
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_15m_taker\\HYPEUSDT_15m.csv",
+        "0ecd18de917ccb3f844e5c5df1a8904aedc4bf84a086dddf1f089f72b984b39c",
+        48301
+      ],
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\HYPEUSDT_funding.json",
+        "caf99a523a09ae1bbab357902d096824b1e616ba51c6cb2e356fa09c40617a14",
+        2932
+      ]
+    ],
+    "params": {
+      "strat": 48
+    },
+    "strategy": "pack50"
+  },
+  "created_utc": "2026-10-27T14:35:54+00:00",
+  "inputs": [
+    {
+      "bars": 48301,
+      "end": "2026-10-15 13:30:00+00:00",
+      "gap_breach": false,
+      "max_gap_bars": 1.0,
+      "missing_bars": 0,
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_15m_taker\\HYPEUSDT_15m.csv",
+      "sha256": "0ecd18de917ccb3f844e5c5df1a8904aedc4bf84a086dddf1f089f72b984b39c",
+      "start": "2025-05-30 10:30:00+00:00"
+    },
+    {
+      "bars": 2932,
+      "end": "2026-10-01 16:00:00.003000+00:00",
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\HYPEUSDT_funding.json",
+      "sha256": "caf99a523a09ae1bbab357902d096824b1e616ba51c6cb2e356fa09c40617a14",
+      "start": "2025-05-30 12:00:00.006000+00:00"
+    }
+  ],
+  "metrics": {
+    "avg_trade_pct": -0.2776902783907538,
+    "bars": 24151,
+    "bh_max_dd_pct": 65.26136574347218,
+    "bh_oos_return_pct": 81.17254088919606,
+    "bh_return_pct": 135.56174558960078,
+    "conc_net_without_top5_pct": -91.99587636740128,
+    "conc_top5_share_pct": -13.562583717427046,
+    "cost_bp_roundtrip": 20.0,
+    "cost_swap_pp": 12.931000410042046,
+    "expectancy_R": 0.7747223083943847,
+    "fee_bps_per_side": 5.0,
+    "fees_paid": 2284.130832224559,
+    "final_equity": 1899.1032648296555,
+    "funding_charged": true,
+    "funding_paid": -0.8708763846037817,
+    "g1_pf": false,
+    "g2_n": true,
+    "g3_halves": false,
+    "g4_years": false,
+    "g5_beats_bh": false,
+    "g6_conc": false,
+    "green_years": 0,
+    "green_years_map": {
+      "2025": -5851.5706055017135,
+      "2026": -2249.3261296686237
+    },
+    "gross_edge_exists": false,
+    "is_n": 430,
+    "is_pf": 0.4927501579054711,
+    "is_ret_pct": -78.41168205774832,
+    "max_dd_pct": 81.22357908701059,
+    "n_trades": 575,
+    "n_years": 2,
+    "os_n": 145,
+    "os_pf": 0.8470148296601151,
+    "os_ret_pct": -2.5972852939550575,
+    "pf_no_losses": false,
+    "plan_note": "enters the bar that closes 30 min BEFORE the settlement, so the position is open when funding is charged",
+    "profit_factor": 0.5278078884675195,
+    "repo_cost_n": 575,
+    "repo_cost_pf": 0.6467060561508043,
+    "repo_cost_ret_pct": -68.0779669416614,
+    "return_pct": -81.00896735170345,
+    "slip_bps_per_side": 5.0,
+    "strategy_id": 48,
+    "strategy_name": "funding-reset scalp",
+    "symbol": "HYPEUSDT",
+    "timeframe": "30m",
+    "win_rate": 40.52173913043478,
+    "zero_cost_pf": 0.8252223191641666,
+    "zero_cost_ret_pct": -39.83468076445054,
+    "zero_cost_win_rate": 47.30434782608695
+  },
+  "params": {
+    "strat": 48
+  },
+  "provenance": {
+    "adapter": "pack50",
+    "engine_files": [
+      "pack50_engine.py",
+      "pack50_core.py",
+      "pack50_strats.py"
+    ],
+    "engine_sha256": "95f293aa62970f228a8dc5a6a88778bf56a6d467d8c202b1122c30bfa41f10e6",
+    "engine_version": "pack50-1",
+    "harness_sha256": "8acb02e4c635dcccf988479ff869f6ee7643bc5d7c152805e9a4ca406ad03050"
+  },
+  "run_id": "f1367cbaf19f7369",
+  "schema": "bt-artifact/1",
+  "strategy": "pack50",
+  "symbol": "HYPEUSDT",
+  "tables": [
+    {
+      "pnl": -5851.5706055017135,
+      "year": 2025
+    },
+    {
+      "pnl": -2249.3261296686237,
+      "year": 2026
+    }
+  ],
+  "timeframe": "30m"
+}

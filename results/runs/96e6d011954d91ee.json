@@ -1,0 +1,260 @@
+{
+  "cmd": "python code/vrun.py run --strategy qs --tf 15m --symbol SUIUSDT --params '{\"strat\": \"QS-001\", \"variant\": \"long-only\"}'",
+  "core": {
+    "engine_sha256": "3a3315517428686ebea01490730541e4d668ee8109a04d90f77eb8d397b21a12",
+    "engine_version": "qs-1",
+    "inputs": [
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_15m_taker\\SUIUSDT_15m.csv",
+        "e92c7e4d875f331a55e716f3167454d5412cb3ddd0dcc6eff9732c8018eb7bae",
+        70080
+      ],
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\SUIUSDT_funding.json",
+        "96d9e90af8ee92abf5abd474d978ff7e1f38b2e65bca9fe32713f591000d5df7",
+        3825
+      ]
+    ],
+    "params": {
+      "strat": "QS-001",
+      "variant": "long-only"
+    },
+    "strategy": "qs"
+  },
+  "created_utc": "2026-10-31T13:15:26+00:00",
+  "inputs": [
+    {
+      "bars": 70080,
+      "end": "2026-10-14 21:45:00+00:00",
+      "gap_breach": false,
+      "max_gap_bars": 1.0,
+      "missing_bars": 0,
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_15m_taker\\SUIUSDT_15m.csv",
+      "sha256": "e92c7e4d875f331a55e716f3167454d5412cb3ddd0dcc6eff9732c8018eb7bae",
+      "start": "2024-10-14 22:00:00+00:00"
+    },
+    {
+      "bars": 3825,
+      "end": "2026-10-29 16:00:00+00:00",
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\SUIUSDT_funding.json",
+      "sha256": "96d9e90af8ee92abf5abd474d978ff7e1f38b2e65bca9fe32713f591000d5df7",
+      "start": "2023-05-03 16:00:00.011000+00:00"
+    }
+  ],
+  "metrics": {
+    "bars": 70080,
+    "bh_return_pct": -49.26,
+    "costs_primary": "base(14bps RT)",
+    "dsr_method": "PSR(N=1); grid-DSR pending calibrate pass",
+    "dsr_psr": 0.788,
+    "execution_sensitive": false,
+    "exp_adverse_bps": 1.87,
+    "exp_base_bps": 4.19,
+    "exp_gate_bps": 5.25,
+    "exp_lb95_bps": -12.28,
+    "exp_t": 0.372,
+    "fold_exp_bps": [
+      -6.93,
+      -38.0,
+      -6.04,
+      -3.5,
+      -25.34
+    ],
+    "fold_n": [
+      12,
+      7,
+      13,
+      11,
+      9
+    ],
+    "folds_profitable": 0,
+    "funding_paid": 124.63,
+    "gates": {
+      "g1_data": true,
+      "g2_causality": true,
+      "g3_implementation": true,
+      "g4_econ": false,
+      "g5_stat": false,
+      "g6_robust": false,
+      "g7_oper": true
+    },
+    "holdout_exp_bps": -3.660754226084934,
+    "holdout_n": 56,
+    "holdout_pf": 0.898464497362608,
+    "max_dd_pct": -22.3,
+    "max_leverage": 0.812,
+    "n_daily_halts": 0,
+    "n_funding_events": 359,
+    "n_gap_stop_fills": 0,
+    "n_holdout": 56,
+    "n_months": 24,
+    "n_null_seeded": 7,
+    "n_oos": 108,
+    "n_review_halt": 0,
+    "n_stop_fills": 156,
+    "n_target_fills": 0,
+    "n_trades": 285,
+    "n_train": 113,
+    "n_val": 53,
+    "null_exp_bps": -18.15,
+    "null_n": 146,
+    "null_pf": 0.6913495223169801,
+    "null_sharpe": -0.0039,
+    "p95_dd_pct": -32.47,
+    "pf": 1.1408840289310234,
+    "pf_adverse": 1.0839903537420843,
+    "pf_gate": 1.1665809681269992,
+    "plan_note": "",
+    "pos_month_frac": 0.458,
+    "return_adverse_pct": 9.59,
+    "return_base_pct": 17.68,
+    "return_gate_pct": 21.52,
+    "return_stress_pct": -9.16,
+    "sharpe_bar": 0.003,
+    "strategy_id": "QS-001",
+    "strategy_name": "Moving-average trend continuation",
+    "symbol": "SUIUSDT",
+    "timeframe": "15m",
+    "train_exp_bps": 20.453261436416525,
+    "truncated_to": 33.3,
+    "val_exp_bps": -18.52584223047964,
+    "variant": "long-only",
+    "verdict": "FAIL",
+    "warmup": 1500,
+    "win_rate": 22.105263157894736,
+    "worst_month_pct": -6.37
+  },
+  "params": {
+    "strat": "QS-001",
+    "variant": "long-only"
+  },
+  "provenance": {
+    "adapter": "qs",
+    "catalog_source": "Downloads/100 strategies-claude.zip (strategy_catalog_100.json, QS-001..010)",
+    "engine_files": [
+      "qs_engine.py",
+      "qs_strats.py",
+      "qs_run.py"
+    ],
+    "engine_sha256": "3a3315517428686ebea01490730541e4d668ee8109a04d90f77eb8d397b21a12",
+    "engine_version": "qs-1",
+    "harness_sha256": "f1106cb053cca6c0e34272e82c5a5912d00467316b00398e244cd129f929cd48"
+  },
+  "run_id": "96e6d011954d91ee",
+  "schema": "bt-artifact/1",
+  "strategy": "qs",
+  "symbol": "SUIUSDT",
+  "tables": [
+    {
+      "exp_bps": -6.927637782011543,
+      "k": 0,
+      "kind": "fold",
+      "n": 12,
+      "pf": 0.8245904159426259
+    },
+    {
+      "exp_bps": -38.00316236959641,
+      "k": 1,
+      "kind": "fold",
+      "n": 7,
+      "pf": 0.008810998643679388
+    },
+    {
+      "exp_bps": -6.037710798247656,
+      "k": 2,
+      "kind": "fold",
+      "n": 13,
+      "pf": 0.7819495662605627
+    },
+    {
+      "exp_bps": -3.4980872242945966,
+      "k": 3,
+      "kind": "fold",
+      "n": 11,
+      "pf": 0.8593599550062885
+    },
+    {
+      "exp_bps": -25.344469215984734,
+      "k": 4,
+      "kind": "fold",
+      "n": 9,
+      "pf": 0.3360668219744252
+    },
+    {
+      "bars": 70080,
+      "bh_return_pct": -49.26,
+      "costs_primary": "base(14bps RT)",
+      "dsr_method": "PSR(N=1); grid-DSR pending calibrate pass",
+      "dsr_psr": 0.788,
+      "execution_sensitive": false,
+      "exp_adverse_bps": 1.87,
+      "exp_base_bps": 4.19,
+      "exp_gate_bps": 5.25,
+      "exp_lb95_bps": -12.28,
+      "exp_t": 0.372,
+      "fold_exp_bps": [
+        -6.93,
+        -38.0,
+        -6.04,
+        -3.5,
+        -25.34
+      ],
+      "fold_n": [
+        12,
+        7,
+        13,
+        11,
+        9
+      ],
+      "folds_profitable": 0,
+      "funding_paid": 124.63,
+      "holdout_exp_bps": -3.660754226084934,
+      "holdout_n": 56,
+      "holdout_pf": 0.898464497362608,
+      "kind": "summary",
+      "max_dd_pct": -22.3,
+      "max_leverage": 0.812,
+      "n_daily_halts": 0,
+      "n_funding_events": 359,
+      "n_gap_stop_fills": 0,
+      "n_holdout": 56,
+      "n_months": 24,
+      "n_null_seeded": 7,
+      "n_oos": 108,
+      "n_review_halt": 0,
+      "n_stop_fills": 156,
+      "n_target_fills": 0,
+      "n_trades": 285,
+      "n_train": 113,
+      "n_val": 53,
+      "null_exp_bps": -18.15,
+      "null_n": 146,
+      "null_pf": 0.6913495223169801,
+      "null_sharpe": -0.0039,
+      "p95_dd_pct": -32.47,
+      "pf": 1.1408840289310234,
+      "pf_adverse": 1.0839903537420843,
+      "pf_gate": 1.1665809681269992,
+      "plan_note": "",
+      "pos_month_frac": 0.458,
+      "return_adverse_pct": 9.59,
+      "return_base_pct": 17.68,
+      "return_gate_pct": 21.52,
+      "return_stress_pct": -9.16,
+      "sharpe_bar": 0.003,
+      "strategy_id": "QS-001",
+      "strategy_name": "Moving-average trend continuation",
+      "symbol": "SUIUSDT",
+      "timeframe": "15m",
+      "train_exp_bps": 20.453261436416525,
+      "truncated_to": 33.3,
+      "val_exp_bps": -18.52584223047964,
+      "variant": "long-only",
+      "verdict": "FAIL",
+      "warmup": 1500,
+      "win_rate": 22.105263157894736,
+      "worst_month_pct": -6.37
+    }
+  ],
+  "timeframe": "15m"
+}

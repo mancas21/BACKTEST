@@ -1,0 +1,451 @@
+{
+  "cmd": "python code/vrun.py run --strategy cand7 --tf 1h --symbol SOLUSDT --params '{\"cand\": 2}'",
+  "core": {
+    "engine_sha256": "da7f38b153e8a5bbc48efc777532918e691133d81374e7391542d9bc75b5f994",
+    "engine_version": "cand7-1",
+    "inputs": [
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1h_taker\\SOLUSDT_1h.csv",
+        "99c891698c5a52c083b12724706685e8573a515379ee69dd2a03d315bbc8ab91",
+        17803
+      ],
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\SOLUSDT_funding.json",
+        "2b2849ba60ea93fa89d404153dd4c2883c350509e77c2257cddc1e42716126bb",
+        6701
+      ]
+    ],
+    "params": {
+      "cand": 2
+    },
+    "strategy": "cand7"
+  },
+  "created_utc": "2026-10-28T22:41:52+00:00",
+  "inputs": [
+    {
+      "bars": 17803,
+      "end": "2026-10-26 16:00:00+00:00",
+      "gap_breach": false,
+      "max_gap_bars": 1.0,
+      "missing_bars": 0,
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1h_taker\\SOLUSDT_1h.csv",
+      "sha256": "99c891698c5a52c083b12724706685e8573a515379ee69dd2a03d315bbc8ab91",
+      "start": "2024-10-14 22:00:00+00:00"
+    },
+    {
+      "bars": 6701,
+      "end": "2026-10-01 16:00:00.003000+00:00",
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\SOLUSDT_funding.json",
+      "sha256": "2b2849ba60ea93fa89d404153dd4c2883c350509e77c2257cddc1e42716126bb",
+      "start": "2020-09-13 16:00:00.004000+00:00"
+    }
+  ],
+  "metrics": {
+    "avg_mae_pct": -2.141852617677777,
+    "bh_return_pct": -34.94989722507709,
+    "breakeven_bps": 28.41796875,
+    "conc_net_without_top5_pct": -1.3689741575992467,
+    "conc_top5_share_pct": 285.07732123105956,
+    "expectancy_R": 1.5286473602336133,
+    "fails_v1": [
+      "G2",
+      "G4",
+      "G6"
+    ],
+    "fails_v2": [
+      "G1v2",
+      "G2v2",
+      "G3v2",
+      "G4v2",
+      "G5v2"
+    ],
+    "fees_paid": 17.41244995719299,
+    "funding_net_pct": 0.024338753221570128,
+    "funding_net_usdt": 2.4338753221570126,
+    "gate2": {
+      "alpha_bps_bar": 0.004139229244208717,
+      "alpha_t": 0.5663576758844118,
+      "best_month_net_pct": 0.10380470671027296,
+      "best_week_net_pct": 0.10380470671027296,
+      "beta": 0.0005148955402653992,
+      "block": 2,
+      "breakeven_bps": 28.41796875,
+      "bucket_rows": [],
+      "buckets": {
+        "green_frac": 0.0,
+        "n_buckets": 0,
+        "pass_floor": false,
+        "thin_buckets": 10,
+        "worst_pct": NaN
+      },
+      "conc5pct_net": 0.0010380470671027297,
+      "conc5pct_share": 86.06252419149625,
+      "cost_share": 0.08140978233570097,
+      "dd_p95": 2.2196256664975675,
+      "eff_n": 12.0,
+      "exp_lb_bps": -8.380202639823663,
+      "exp_obs_bps": 6.206570217383394,
+      "folds": [
+        {
+          "fold": 0,
+          "n": 3,
+          "no_losses": false,
+          "pf": 0.8403,
+          "purged": false
+        },
+        {
+          "fold": 1,
+          "n": 0,
+          "no_losses": false,
+          "pf": null,
+          "purged": true
+        },
+        {
+          "fold": 2,
+          "n": 3,
+          "no_losses": false,
+          "pf": 0.6271,
+          "purged": false
+        },
+        {
+          "fold": 3,
+          "n": 4,
+          "no_losses": false,
+          "pf": 3.9243,
+          "purged": false
+        },
+        {
+          "fold": 4,
+          "n": 2,
+          "no_losses": false,
+          "pf": 7.259,
+          "purged": false
+        }
+      ],
+      "folds_frac": 0.0,
+      "purged": 0,
+      "split": {
+        "n_is": 8,
+        "n_oos": 4,
+        "pass": false,
+        "pf_is": 1.1229,
+        "pf_oos": 3.3382,
+        "purged": 0
+      }
+    },
+    "gates_v1": {
+      "g1_pf": true,
+      "g2_n": false,
+      "g3_halves": true,
+      "g4_years": false,
+      "g5_beats_bh": true,
+      "g6_conc": false
+    },
+    "gates_v2": {
+      "g1v2_exp_lb": false,
+      "g2v2_n": false,
+      "g3v2_split": false,
+      "g4v2_buckets": false,
+      "g5v2_alpha": false,
+      "g6v2_conc": true,
+      "g8v2_cost": true,
+      "g9v2_dd": true
+    },
+    "green_years": 1,
+    "is_pf": 1.1423739618303663,
+    "max_dd_pct": 1.0591466414118222,
+    "n_fails_v1": 3,
+    "n_fails_v2": 5,
+    "n_is": 10,
+    "n_oos": 2,
+    "n_signals": 12,
+    "n_trades": 12,
+    "n_trades_fullsize": 12,
+    "n_trades_repo": 12,
+    "n_trades_zero": 12,
+    "n_years": 3,
+    "os_pf": 7.212725358685698,
+    "pf_no_losses": false,
+    "pf_pct": 1.5340091749202063,
+    "profit_factor": 1.5286473602336133,
+    "profit_factor_fullsize": 1.382687211516231,
+    "profit_factor_repo": 1.5815494595437185,
+    "profit_factor_stress": 1.4151136063326348,
+    "profit_factor_zero": 1.7764614921933612,
+    "return_fullsize_pct": 3.9998189955803065,
+    "return_pct": 0.7396768812587995,
+    "return_repo_pct": 0.7951279195576477,
+    "return_stress_pct": 0.5960520403936354,
+    "return_zero_pct": 0.9904014589423804,
+    "same_bar_stop_target": 0,
+    "win_rate": 50.0,
+    "years": {
+      "2024": -3.4209,
+      "2025": -0.2231,
+      "2026": 77.6117
+    }
+  },
+  "params": {
+    "cand": 2
+  },
+  "provenance": {
+    "adapter": "cand7",
+    "candidate": "C2",
+    "candidate_name": "absorption of forced flow",
+    "cost_bps_per_side": [
+      5.0,
+      2.0
+    ],
+    "engine_files": [
+      "cand7_engine.py",
+      "cand7_core.py",
+      "cand7_strats.py",
+      "gate2.py"
+    ],
+    "engine_sha256": "da7f38b153e8a5bbc48efc777532918e691133d81374e7391542d9bc75b5f994",
+    "engine_version": "cand7-1",
+    "funding_convention": "settlements in [entry,exit); at entry charged only if paying",
+    "harness_sha256": "67bcfb8a03e9bdc30666c5a001da00b1b7eb09bbf5606ddd162e91bb01248863",
+    "sizing": "0.5pct_risk_3x"
+  },
+  "run_id": "aa5af6ad1fb3d916",
+  "schema": "bt-artifact/1",
+  "strategy": "cand7",
+  "symbol": "SOLUSDT",
+  "tables": {
+    "cost_sensitivity": [
+      {
+        "cost": "declared_5.0_2.0",
+        "pf": 1.5286473602336133,
+        "return_pct": 0.7396768812587995
+      },
+      {
+        "cost": "repo_5.0_0.5",
+        "pf": 1.5815494595437185,
+        "return_pct": 0.7951279195576477
+      },
+      {
+        "cost": "stress_6.0_5.0",
+        "pf": 1.4151136063326348,
+        "return_pct": 0.5960520403936354
+      },
+      {
+        "cost": "zero",
+        "pf": 1.7764614921933612,
+        "return_pct": 0.9904014589423804
+      }
+    ],
+    "trades": [
+      {
+        "bars": 12,
+        "entry_px": 218.033598,
+        "entry_ts": 1733781600000,
+        "equity_after": 9996.579126283572,
+        "exit_px": 216.996592,
+        "exit_reason": "signal",
+        "exit_ts": 1733824800000,
+        "fees": 0.5732561306990003,
+        "funding": -0.11461164390378573,
+        "mae_pct": -6.436438296083158,
+        "n_funding": 2,
+        "pnl": -3.4208737164279204,
+        "qty": 2.6354774628353965,
+        "ret_pct": -0.034208737164279204,
+        "side": 1
+      },
+      {
+        "bars": 12,
+        "entry_px": 175.395072,
+        "entry_ts": 1736780400000,
+        "equity_after": 10042.691930793877,
+        "exit_px": 183.233346,
+        "exit_reason": "signal",
+        "exit_ts": 1736823600000,
+        "fees": 1.0786303974419513,
+        "funding": 0.04179379994765032,
+        "mae_pct": -0.5958388614248022,
+        "n_funding": 2,
+        "pnl": 46.11280451030506,
+        "qty": 6.0153091238963174,
+        "ret_pct": 0.4612858451653993,
+        "side": 1
+      },
+      {
+        "bars": 0,
+        "entry_px": 220.275936,
+        "entry_ts": 1737172800000,
+        "equity_after": 9990.995985255142,
+        "exit_px": 229.49324667440683,
+        "exit_reason": "stop",
+        "exit_ts": 1737172800000,
+        "fees": 1.2312413860414435,
+        "funding": 0.0,
+        "mae_pct": 0.0,
+        "n_funding": 0,
+        "pnl": -51.69594553873455,
+        "qty": 5.474992211428383,
+        "ret_pct": -0.5147618377122515,
+        "side": -1
+      },
+      {
+        "bars": 12,
+        "entry_px": 176.065206,
+        "entry_ts": 1753905600000,
+        "equity_after": 10027.7659017775,
+        "exit_px": 181.123768,
+        "exit_reason": "signal",
+        "exit_ts": 1753948800000,
+        "fees": 1.3452836700509694,
+        "funding": 0.010995707416651424,
+        "mae_pct": -0.7924370928802382,
+        "n_funding": 1,
+        "pnl": 36.769916522358564,
+        "qty": 7.532615886687305,
+        "ret_pct": 0.368030540464876,
+        "side": 1
+      },
+      {
+        "bars": 7,
+        "entry_px": 170.28405,
+        "entry_ts": 1754010000000,
+        "equity_after": 9974.805788152527,
+        "exit_px": 166.66415300960847,
+        "exit_reason": "stop",
+        "exit_ts": 1754035200000,
+        "fees": 2.355209492978525,
+        "funding": 0.0,
+        "mae_pct": -2.515825762894419,
+        "n_funding": 0,
+        "pnl": -52.960113624973104,
+        "qty": 13.979653085797066,
+        "ret_pct": -0.528134722566524,
+        "side": 1
+      },
+      {
+        "bars": 12,
+        "entry_px": 190.728138,
+        "entry_ts": 1760133600000,
+        "equity_after": 9968.943164151664,
+        "exit_px": 183.98319600000002,
+        "exit_reason": "signal",
+        "exit_ts": 1760176800000,
+        "fees": 0.18353962168275612,
+        "funding": 0.9284771788701993,
+        "mae_pct": -6.039034471148663,
+        "n_funding": 2,
+        "pnl": -5.8626240008631525,
+        "qty": 0.9796320795717169,
+        "ret_pct": -0.05877431726867728,
+        "side": 1
+      },
+      {
+        "bars": 12,
+        "entry_px": 127.465488,
+        "entry_ts": 1763712000000,
+        "equity_after": 9971.964517858769,
+        "exit_px": 128.014392,
+        "exit_reason": "signal",
+        "exit_ts": 1763755200000,
+        "fees": 0.896955954179353,
+        "funding": 0.06405146237774403,
+        "mae_pct": -4.640854628823132,
+        "n_funding": 2,
+        "pnl": 3.02135370710515,
+        "qty": 7.02173458183363,
+        "ret_pct": 0.030307663082782366,
+        "side": 1
+      },
+      {
+        "bars": 12,
+        "entry_px": 125.085012,
+        "entry_ts": 1764604800000,
+        "equity_after": 10013.431821726677,
+        "exit_px": 127.184558,
+        "exit_reason": "signal",
+        "exit_ts": 1764648000000,
+        "fees": 2.641169030198986,
+        "funding": 0.14553378755169885,
+        "mae_pct": -1.514979268659311,
+        "n_funding": 2,
+        "pnl": 41.46730386790919,
+        "qty": 20.939259778331458,
+        "ret_pct": 0.41583886298076456,
+        "side": 1
+      },
+      {
+        "bars": 12,
+        "entry_px": 126.17476,
+        "entry_ts": 1766365200000,
+        "equity_after": 9996.356030878378,
+        "exit_px": 126.93538199999999,
+        "exit_reason": "signal",
+        "exit_ts": 1766408400000,
+        "fees": 2.4510016749404513,
+        "funding": 0.10623488806709669,
+        "mae_pct": -0.12265527590463732,
+        "n_funding": 1,
+        "pnl": -17.075790848299672,
+        "qty": 19.367075973909028,
+        "ret_pct": -0.17052885716213112,
+        "side": -1
+      },
+      {
+        "bars": 12,
+        "entry_px": 101.87037,
+        "entry_ts": 1769886000000,
+        "equity_after": 10018.653174116802,
+        "exit_px": 104.98899800000001,
+        "exit_reason": "signal",
+        "exit_ts": 1769929200000,
+        "fees": 0.746761207116218,
+        "funding": 0.527443795554303,
+        "mae_pct": -1.5808031324515581,
+        "n_funding": 1,
+        "pnl": 22.29714323842371,
+        "qty": 7.219989254885648,
+        "ret_pct": 0.2230527121037771,
+        "side": 1
+      },
+      {
+        "bars": 12,
+        "entry_px": 80.876172,
+        "entry_ts": 1774825200000,
+        "equity_after": 10082.87110986361,
+        "exit_px": 83.863224,
+        "exit_reason": "signal",
+        "exit_ts": 1774868400000,
+        "fees": 1.8067844717452197,
+        "funding": 0.5035479800021878,
+        "mae_pct": -0.08181890705706296,
+        "n_funding": 2,
+        "pnl": 64.21793574680895,
+        "qty": 21.935062475829636,
+        "ret_pct": 0.6409837193757344,
+        "side": 1
+      },
+      {
+        "bars": 12,
+        "entry_px": 85.19703600000001,
+        "entry_ts": 1779062400000,
+        "equity_after": 10073.96768812588,
+        "exit_px": 84.913014,
+        "exit_reason": "signal",
+        "exit_ts": 1779105600000,
+        "fees": 2.102616920118115,
+        "funding": 0.22040836627326674,
+        "mae_pct": -1.3815457148063426,
+        "n_funding": 2,
+        "pnl": -8.903421737731428,
+        "qty": 24.720666652183276,
+        "ret_pct": -0.08830244521346324,
+        "side": 1
+      }
+    ],
+    "yearly_pnl": {
+      "2024": -3.4209,
+      "2025": -0.2231,
+      "2026": 77.6117
+    }
+  },
+  "timeframe": "1h"
+}

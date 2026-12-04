@@ -1,0 +1,192 @@
+{
+  "cmd": "python code/vrun.py run --strategy cbpack --tf 1h --symbol HYPEUSDT --params '{\"ids\": \"S02,S10\", \"mode\": \"wf\", \"test_bars\": 2160, \"train_bars\": 4320}'",
+  "core": {
+    "engine_sha256": "055b584de9aa23c2695934cc50ac0b612f9b374b0c1fa19600072a4fef4e1fde",
+    "engine_version": "cbpack-1",
+    "inputs": [
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1h_taker\\HYPEUSDT_1h.csv",
+        "a137c5491d3c202ef16bad744a8c1c5583fa01dc4519a7314755a29321d81ab8",
+        12075
+      ],
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\HYPEUSDT_funding.json",
+        "caf99a523a09ae1bbab357902d096824b1e616ba51c6cb2e356fa09c40617a14",
+        2932
+      ]
+    ],
+    "params": {
+      "ids": "S02,S10",
+      "mode": "wf",
+      "test_bars": 2160,
+      "train_bars": 4320
+    },
+    "strategy": "cbpack"
+  },
+  "created_utc": "2026-10-17T20:20:43+00:00",
+  "inputs": [
+    {
+      "bars": 12075,
+      "end": "2026-10-15 12:00:00+00:00",
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1h_taker\\HYPEUSDT_1h.csv",
+      "sha256": "a137c5491d3c202ef16bad744a8c1c5583fa01dc4519a7314755a29321d81ab8",
+      "start": "2025-05-30 10:00:00+00:00"
+    },
+    {
+      "bars": 2932,
+      "end": "2026-10-01 16:00:00.003000+00:00",
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\HYPEUSDT_funding.json",
+      "sha256": "caf99a523a09ae1bbab357902d096824b1e616ba51c6cb2e356fa09c40617a14",
+      "start": "2025-05-30 12:00:00.006000+00:00"
+    }
+  ],
+  "metrics": {
+    "bars": 12075,
+    "best_oos_id": "S10",
+    "best_oos_net_pct": 36.56833051621411,
+    "cost_bp_roundtrip": 14.0,
+    "fee_bps_per_side": 5.0,
+    "funding_attached": true,
+    "min_trades": 20,
+    "n_oos_positive": 2,
+    "n_strategies": 2,
+    "objective": "sharpe_annualised",
+    "oos_bh_mean_pct": 47.18252173843067,
+    "slippage_bps_per_side": 2.0,
+    "sum_folds_profitable": 3,
+    "test_bars": 2160,
+    "total_folds": 6,
+    "train_bars": 4320
+  },
+  "params": {
+    "ids": "S02,S10",
+    "mode": "wf",
+    "test_bars": 2160,
+    "train_bars": 4320
+  },
+  "provenance": {
+    "adapter": "cbpack",
+    "costs": {
+      "fee_bps": 5.0,
+      "slippage_bps": 2.0
+    },
+    "engine_files": [
+      "cbpack_engine.py"
+    ],
+    "engine_sha256": "055b584de9aa23c2695934cc50ac0b612f9b374b0c1fa19600072a4fef4e1fde",
+    "engine_version": "cbpack-1",
+    "flow": "taker_buy_base",
+    "harness_sha256": "5251044c312077e282651294b83efe968a983f9a77bb8a7b6495c3a5964b64ac",
+    "mode": "wf",
+    "source_file": "Downloads/strategy_pack.py"
+  },
+  "run_id": "52ef0460a7426e1c",
+  "schema": "bt-artifact/1",
+  "strategy": "cbpack",
+  "symbol": "HYPEUSDT",
+  "tables": [
+    {
+      "folds": 3,
+      "folds_profitable": 1,
+      "grid_combos": 12,
+      "id": "S02",
+      "kind": "summary",
+      "mean_test_net_%": 3.5156273148431727,
+      "mean_train_net_%": 8.148549057395853,
+      "min_trades": 20,
+      "name": "Donchian + Flow Breakout",
+      "objective": "sharpe_annualised",
+      "oos_net_%": 7.210711569652761,
+      "test_bars": 2160,
+      "train_bars": 4320
+    },
+    {
+      "fold": 0,
+      "id": "S02",
+      "kind": "fold",
+      "params": "m=24,n=96,z_thr=0.25",
+      "test_PF": 0.6909692643491357,
+      "test_buy_hold_%": -21.36129376221788,
+      "test_net_%": -4.654931690694298,
+      "test_trades": 24,
+      "train_net_%": 6.5342723292801885,
+      "train_obj": 0.7145945712244072
+    },
+    {
+      "fold": 1,
+      "id": "S02",
+      "kind": "fold",
+      "params": "m=12,n=48,z_thr=0.5",
+      "test_PF": 0.5413085196562007,
+      "test_buy_hold_%": 138.4398177779451,
+      "test_net_%": -10.659992490818881,
+      "test_trades": 40,
+      "train_net_%": 13.795932292130741,
+      "train_obj": 1.4352020161266454
+    },
+    {
+      "fold": 2,
+      "id": "S02",
+      "kind": "fold",
+      "params": "m=24,n=32,z_thr=0.5",
+      "test_PF": 2.544896955931355,
+      "test_buy_hold_%": 24.469041199564813,
+      "test_net_%": 25.861806126042698,
+      "test_trades": 30,
+      "train_net_%": 4.115442550776627,
+      "train_obj": 0.4553103184080124
+    },
+    {
+      "folds": 3,
+      "folds_profitable": 2,
+      "grid_combos": 9,
+      "id": "S10",
+      "kind": "summary",
+      "mean_test_net_%": 11.340733485241328,
+      "mean_train_net_%": 16.011249670879213,
+      "min_trades": 20,
+      "name": "Vol-Targeted Time-Series Momentum",
+      "objective": "sharpe_annualised",
+      "oos_net_%": 36.56833051621411,
+      "test_bars": 2160,
+      "train_bars": 4320
+    },
+    {
+      "fold": 0,
+      "id": "S10",
+      "kind": "fold",
+      "params": "lookback=168,thr=0.3",
+      "test_PF": 0.9040930791420964,
+      "test_buy_hold_%": -21.36129376221788,
+      "test_net_%": -1.4797811367010971,
+      "test_trades": 29,
+      "train_net_%": 15.152953728488372,
+      "train_obj": 1.4111755320764703
+    },
+    {
+      "fold": 1,
+      "id": "S10",
+      "kind": "fold",
+      "params": "lookback=84,thr=0.5",
+      "test_PF": 2.886153643045882,
+      "test_buy_hold_%": 138.4398177779451,
+      "test_net_%": 19.57749478024715,
+      "test_trades": 25,
+      "train_net_%": 10.302212327638326,
+      "train_obj": 1.0965947341561442
+    },
+    {
+      "fold": 2,
+      "id": "S10",
+      "kind": "fold",
+      "params": "lookback=84,thr=0.3",
+      "test_PF": 2.0807877184403347,
+      "test_buy_hold_%": 24.469041199564813,
+      "test_net_%": 15.924486812177928,
+      "test_trades": 39,
+      "train_net_%": 22.57858295651094,
+      "train_obj": 1.9703168513917368
+    }
+  ],
+  "timeframe": "1h"
+}

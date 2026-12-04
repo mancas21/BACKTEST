@@ -1,0 +1,195 @@
+{
+  "cmd": "python code/vrun.py run --strategy scalpwave --tf 1m --symbol HYPEUSDT --params '{\"slice_from\": \"2025-11-06\", \"slice_to\": \"2026-11-06\"}' --cut-ts 2026-11-11T00:00:00+00:00",
+  "core": {
+    "cut_ts": "2026-11-11T00:00:00+00:00",
+    "engine_sha256": "7d09036299417aff0be2500c41acdac5b290d88adb57a3a1ec078fd51c6f34c7",
+    "engine_version": "scalpwave-1",
+    "inputs": [
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1m\\HYPEUSDT_1m.csv",
+        "fb0dc745e998d15a831e87238421dfa4c67bfd6c3d5f3ce3ff8fcdc85e05bfa7",
+        704360
+      ]
+    ],
+    "params": {
+      "slice_from": "2025-11-06",
+      "slice_to": "2026-11-06"
+    },
+    "strategy": "scalpwave"
+  },
+  "created_utc": "2026-11-11T17:53:20+00:00",
+  "inputs": [
+    {
+      "bars": 704360,
+      "cut_ts": "2026-11-11T00:00:00+00:00",
+      "end": "2026-10-01 13:49:00+00:00",
+      "gap_breach": false,
+      "max_gap_bars": 1.0,
+      "missing_bars": 0,
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1m\\HYPEUSDT_1m.csv",
+      "sha256": "fb0dc745e998d15a831e87238421dfa4c67bfd6c3d5f3ce3ff8fcdc85e05bfa7",
+      "start": "2025-05-30 10:30:00+00:00"
+    }
+  ],
+  "metrics": {
+    "commission_gross_pct": 31.581433327849787,
+    "cost_bp_roundtrip": 11.0,
+    "drag_pp": 39.499586187095,
+    "fees_paid_usdt": 7230.245671618891,
+    "gross_loss_usdt": 32689.300703490808,
+    "gross_profit_usdt": 22893.975699459363,
+    "max_dd_pct": -99.3372368315304,
+    "n_trades": 2804,
+    "profit_factor": 0.700350732709757,
+    "ret_zero_pct": -58.45366385321126,
+    "return_pct": -97.95325004030626,
+    "signal_gate_pass": 7967,
+    "signal_rows": 19900,
+    "win_rate": 30.099857346647646
+  },
+  "params": {
+    "slice_from": "2025-11-06",
+    "slice_to": "2026-11-06"
+  },
+  "provenance": {
+    "adapter": "scalpwave",
+    "engine_files": [
+      "scalp_wave_engine.py"
+    ],
+    "engine_sha256": "7d09036299417aff0be2500c41acdac5b290d88adb57a3a1ec078fd51c6f34c7",
+    "engine_version": "scalpwave-1",
+    "fill_model": "taker_next_open",
+    "funding_charged": false,
+    "gate_cost_mode": "repo",
+    "gate_rt_cost_bps": 11.0,
+    "harness_sha256": "010ebb7d2c93e3746023f90ed95872dbf2439ca26580c7d4acc9645f86a36432",
+    "note": "kline-only NATIVE signals; the pack carries no funding input, so funding is not charged (declared limit)",
+    "regime_filter": false,
+    "signal_source": "scalp_wave1 v1.1.0 WAVE_1 (IND-04/06/07a)"
+  },
+  "run_id": "288c1368f4da2307",
+  "schema": "bt-artifact/1",
+  "strategy": "scalpwave",
+  "symbol": "HYPEUSDT",
+  "tables": [
+    {
+      "commission_gross_pct": 31.581433327849787,
+      "cost": "repo",
+      "id": "repo",
+      "kind": "cost",
+      "maxDD_pct": -99.3372368315304,
+      "n": 2804,
+      "net_pct": -97.95325004030626,
+      "pf": 0.700350732709757,
+      "win_rate_pct": 30.099857346647646
+    },
+    {
+      "commission_gross_pct": 0.0,
+      "cost": "zero",
+      "id": "zero",
+      "kind": "cost",
+      "maxDD_pct": -89.68500801496148,
+      "n": 2790,
+      "net_pct": -58.45366385321126,
+      "pf": 0.9156541477977161,
+      "win_rate_pct": 30.7168458781362
+    },
+    {
+      "commission_gross_pct": 19.830616687940623,
+      "family": "IND-04",
+      "id": "IND-04:VWAP_EXT_DN",
+      "kind": "family",
+      "maxDD_pct": -58.13629024852731,
+      "n": 744,
+      "net_pct": -52.0184099754095,
+      "pf": 0.8140205916677689,
+      "signal": "VWAP_EXT_DN",
+      "win_rate_pct": 31.451612903225808
+    },
+    {
+      "commission_gross_pct": 23.184297389184007,
+      "family": "IND-04",
+      "id": "IND-04:VWAP_EXT_UP",
+      "kind": "family",
+      "maxDD_pct": -94.91480956050914,
+      "n": 911,
+      "net_pct": -84.4221750376601,
+      "pf": 0.6692480874709018,
+      "signal": "VWAP_EXT_UP",
+      "win_rate_pct": 27.442371020856204
+    },
+    {
+      "commission_gross_pct": 108.19529731888406,
+      "family": "IND-06",
+      "id": "IND-06:SWEEP_BEAR",
+      "kind": "family",
+      "maxDD_pct": -74.239540173208,
+      "n": 218,
+      "net_pct": -22.881397102629066,
+      "pf": 0.43621663396393623,
+      "signal": "SWEEP_BEAR",
+      "win_rate_pct": 22.93577981651376
+    },
+    {
+      "commission_gross_pct": 102.85831481646836,
+      "family": "IND-06",
+      "id": "IND-06:SWEEP_BULL",
+      "kind": "family",
+      "maxDD_pct": -26.660639173335888,
+      "n": 257,
+      "net_pct": -26.035858238105337,
+      "pf": 0.45455422624244557,
+      "signal": "SWEEP_BULL",
+      "win_rate_pct": 25.291828793774318
+    },
+    {
+      "commission_gross_pct": 63.77879645423887,
+      "family": "IND-07a",
+      "id": "IND-07a:BURST_DN",
+      "kind": "family",
+      "maxDD_pct": -91.34985289901245,
+      "n": 950,
+      "net_pct": -74.05205377133053,
+      "pf": 0.5286318499234114,
+      "signal": "BURST_DN",
+      "win_rate_pct": 29.894736842105264
+    },
+    {
+      "commission_gross_pct": 58.75286251587394,
+      "family": "IND-07a",
+      "id": "IND-07a:BURST_UP",
+      "kind": "family",
+      "maxDD_pct": -59.41573757327825,
+      "n": 777,
+      "net_pct": -59.03793908207917,
+      "pf": 0.5725616947406708,
+      "signal": "BURST_UP",
+      "win_rate_pct": 33.07593307593308
+    },
+    {
+      "commission_gross_pct": 69.16096404623916,
+      "family": "IND-07a",
+      "id": "IND-07a:SQZ_REL_LONG",
+      "kind": "family",
+      "maxDD_pct": -33.24048069571056,
+      "n": 302,
+      "net_pct": -31.8725021968426,
+      "pf": 0.5277926371656243,
+      "signal": "SQZ_REL_LONG",
+      "win_rate_pct": 31.456953642384107
+    },
+    {
+      "commission_gross_pct": 65.91647804939983,
+      "family": "IND-07a",
+      "id": "IND-07a:SQZ_REL_SHORT",
+      "kind": "family",
+      "maxDD_pct": -78.19847698653813,
+      "n": 322,
+      "net_pct": -33.82303097722378,
+      "pf": 0.5463726181711525,
+      "signal": "SQZ_REL_SHORT",
+      "win_rate_pct": 31.366459627329192
+    }
+  ],
+  "timeframe": "1m"
+}

@@ -1,0 +1,194 @@
+{
+  "cmd": "python code/vrun.py run --strategy qsb --tf 15m --symbol BTCUSDT+ETHUSDT --params '{\"strat\": \"QS-019\", \"variant\": \"two-sided\"}'",
+  "core": {
+    "engine_sha256": "7a5870665f5da2f46f383921df2b478b4b250aa3b7e7afab0441c529cbc9d247",
+    "engine_version": "qsb-1",
+    "inputs": [
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_15m_taker\\BTCUSDT_15m.csv",
+        "0f99b5be27c1d04af2739647d1ba39852e05b7885cb712c953f7c410069dac8b",
+        70080
+      ],
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_15m_taker\\ETHUSDT_15m.csv",
+        "6bf400a9987d6603ad224d2d4573f1f258792abc59d84654d448be1110846857",
+        70080
+      ],
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\BTCUSDT_funding.json",
+        "7a0cdfef3e6926265753b7478f5cfccd6e44f03ca3553a0938b7c0b9f0613f87",
+        7815
+      ],
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\ETHUSDT_funding.json",
+        "27b15928a3b084dc74c4818804fc3d6b9997eda9139492b41653b7a39d30b625",
+        7582
+      ]
+    ],
+    "params": {
+      "strat": "QS-019",
+      "variant": "two-sided"
+    },
+    "strategy": "qsb"
+  },
+  "created_utc": "2026-10-31T21:19:01+00:00",
+  "inputs": [
+    {
+      "bars": 70080,
+      "end": "2026-10-14 21:45:00+00:00",
+      "gap_breach": false,
+      "max_gap_bars": 1.0,
+      "missing_bars": 0,
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_15m_taker\\BTCUSDT_15m.csv",
+      "sha256": "0f99b5be27c1d04af2739647d1ba39852e05b7885cb712c953f7c410069dac8b",
+      "start": "2024-10-14 22:00:00+00:00"
+    },
+    {
+      "bars": 70080,
+      "end": "2026-10-14 21:45:00+00:00",
+      "gap_breach": false,
+      "max_gap_bars": 1.0,
+      "missing_bars": 0,
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_15m_taker\\ETHUSDT_15m.csv",
+      "sha256": "6bf400a9987d6603ad224d2d4573f1f258792abc59d84654d448be1110846857",
+      "start": "2024-10-14 22:00:00+00:00"
+    },
+    {
+      "bars": 7815,
+      "end": "2026-10-29 16:00:00+00:00",
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\BTCUSDT_funding.json",
+      "sha256": "7a0cdfef3e6926265753b7478f5cfccd6e44f03ca3553a0938b7c0b9f0613f87",
+      "start": "2019-09-10 08:00:00+00:00"
+    },
+    {
+      "bars": 7582,
+      "end": "2026-10-29 16:00:00+00:00",
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\ETHUSDT_funding.json",
+      "sha256": "27b15928a3b084dc74c4818804fc3d6b9997eda9139492b41653b7a39d30b625",
+      "start": "2019-11-27 08:00:00+00:00"
+    }
+  ],
+  "metrics": {
+    "bars": 70080,
+    "bh_return_pct": 26.39,
+    "costs_primary": "base(14bps RT)",
+    "dsr_method": "PSR(N=1); grid-DSR pending calibrate pass",
+    "dsr_psr": 0.5927,
+    "execution_sensitive": true,
+    "exp_adverse_bps": -4.15,
+    "exp_base_bps": 3.86,
+    "exp_lb95_bps": -30.36,
+    "fold_exp_bps": [
+      -8.68,
+      -13.17,
+      -26.31,
+      50.26,
+      -44.23
+    ],
+    "fold_n": [
+      6,
+      5,
+      5,
+      4,
+      8
+    ],
+    "folds_profitable": 1,
+    "funding_paid": 0.0,
+    "gates": {
+      "g1_data": true,
+      "g2_causality": true,
+      "g3_implementation": true,
+      "g4_econ": false,
+      "g5_stat": false,
+      "g6_robust": false,
+      "g7_oper": true
+    },
+    "holdout_exp_bps": -36.098645649360996,
+    "max_dd_pct": -21.23,
+    "n_holdout": 22,
+    "n_months": 24,
+    "n_oos": 50,
+    "n_trades": 153,
+    "n_train": 56,
+    "null_exp_bps": -52.62,
+    "null_n": 149,
+    "null_pf": 0.39150691070503857,
+    "p95_dd_pct": -39.29,
+    "pf": 1.0316791083045922,
+    "plan_note": "QS-019 OU spread, BTC/ETH, beta+ADF+half-life retested every 100 bars on a 500-bar window; stop |z|>=3.5; exit z=0 or 3xHL",
+    "pos_month_frac": 0.417,
+    "return_adverse_pct": -9.07,
+    "return_base_pct": 2.78,
+    "sharpe_bar": 0.0009,
+    "strategy_id": "QS-019",
+    "strategy_name": "OU-process spread reversion (BTC/ETH)",
+    "symbol": "BTCUSDT+ETHUSDT",
+    "timeframe": "15m",
+    "variant": "two-sided",
+    "verdict": "FAIL",
+    "warmup": 1500,
+    "win_rate": 46.40522875816993,
+    "worst_month_pct": -13.08
+  },
+  "params": {
+    "strat": "QS-019",
+    "variant": "two-sided"
+  },
+  "provenance": {
+    "adapter": "qsb",
+    "engine_files": [
+      "qs_engine.py",
+      "qs_strats.py",
+      "qs_b_strats.py",
+      "qs_run.py",
+      "qs_pair_run.py",
+      "pack50_core.py"
+    ],
+    "engine_sha256": "7a5870665f5da2f46f383921df2b478b4b250aa3b7e7afab0441c529cbc9d247",
+    "engine_version": "qsb-1",
+    "harness_sha256": "b76132cf08cbe4a30f7bf047d26b9aaf076a03c1771957e3c9451ad86f016362",
+    "pair": "BTCUSDT+ETHUSDT (declared primary)"
+  },
+  "run_id": "4717acc1f249bdbe",
+  "schema": "bt-artifact/1",
+  "strategy": "qsb",
+  "symbol": "BTCUSDT+ETHUSDT",
+  "tables": [
+    {
+      "exp_bps": -8.682807495964068,
+      "k": 0,
+      "kind": "fold",
+      "n": 6,
+      "pf": 0.7052976922582554
+    },
+    {
+      "exp_bps": -13.16768001796246,
+      "k": 1,
+      "kind": "fold",
+      "n": 5,
+      "pf": 0.6199093445531272
+    },
+    {
+      "exp_bps": -26.30970028533789,
+      "k": 2,
+      "kind": "fold",
+      "n": 5,
+      "pf": 0.5998945554540518
+    },
+    {
+      "exp_bps": 50.2599593968913,
+      "k": 3,
+      "kind": "fold",
+      "n": 4,
+      "pf": 17.72959863302503
+    },
+    {
+      "exp_bps": -44.23282828215431,
+      "k": 4,
+      "kind": "fold",
+      "n": 8,
+      "pf": 0.21568751284147633
+    }
+  ],
+  "timeframe": "15m"
+}

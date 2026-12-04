@@ -1,0 +1,152 @@
+{
+  "cmd": "python code/vrun.py run --strategy hmatrend --tf 1h --symbol XRPUSDT --params '{\"card\": \"XRPUSDT\"}' --cut-ts 2026-11-14T00:00:00+00:00",
+  "core": {
+    "cut_ts": "2026-11-14T00:00:00+00:00",
+    "engine_sha256": "320604478ae18c6ed39a4292a7c56855adcd59ef328e6b32cdb8076e3c720d07",
+    "engine_version": "hmatrend-1",
+    "inputs": [
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1h\\XRPUSDT_1h.csv",
+        "9e44dc353bc6bd63b2d786fee8a942737b4528052563fac415b879c922f42632",
+        59816
+      ],
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\XRPUSDT_funding.json",
+        "a4470f6d1405effc248cad0ad2dcb123e9ef5919ca2f8df8cf171642a132fe3c",
+        7511
+      ]
+    ],
+    "params": {
+      "card": "XRPUSDT"
+    },
+    "strategy": "hmatrend"
+  },
+  "created_utc": "2026-11-14T22:35:45+00:00",
+  "inputs": [
+    {
+      "bars": 59816,
+      "cut_ts": "2026-11-14T00:00:00+00:00",
+      "end": "2026-11-02 15:00:00+00:00",
+      "gap_breach": false,
+      "max_gap_bars": 1.0,
+      "missing_bars": 0,
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1h\\XRPUSDT_1h.csv",
+      "sha256": "9e44dc353bc6bd63b2d786fee8a942737b4528052563fac415b879c922f42632",
+      "start": "2020-01-06 08:00:00+00:00"
+    },
+    {
+      "bars": 7511,
+      "cut_ts": "2026-11-14T00:00:00+00:00",
+      "end": "2026-11-13 16:00:00+00:00",
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\XRPUSDT_funding.json",
+      "sha256": "a4470f6d1405effc248cad0ad2dcb123e9ef5919ca2f8df8cf171642a132fe3c",
+      "start": "2020-01-06 08:00:00+00:00"
+    }
+  ],
+  "metrics": {
+    "adapter": "hmatrend",
+    "atr_p": 14,
+    "bars": 59816,
+    "best5_share_pct": -372.59622066585314,
+    "bh_return_pct": 511.7099461048506,
+    "boot_ci_hi": 9.836259990998947,
+    "boot_ci_lo": -13.16951309421494,
+    "boot_t_stat": -0.2889914121607428,
+    "cost_bp_roundtrip": 11.0,
+    "cost_drag_pp": 1323.8836773283624,
+    "engine_version": "hmatrend-1",
+    "entry_rule": "hma_rising (declared)",
+    "excess_return_pct": -551.7444741230237,
+    "exit_rule": "hma_falling (declared; exit_below sensitivity available)",
+    "fee_bps_per_side": 5.0,
+    "fill_model": "next_open_stop_first_gap_through",
+    "final_equity": 5996.547198182693,
+    "funding_charged": true,
+    "funding_model": "real settlements on open notional",
+    "funding_paid": 4570.989355470607,
+    "gross_loss": 167532.9125130371,
+    "gross_profit": 163529.4597112198,
+    "hma_p": 34,
+    "max_dd_pct": 87.78480727825595,
+    "mode": "repo",
+    "n_losses": 1576,
+    "n_trades": 2293,
+    "n_wins": 717,
+    "oos_n_trades": 676,
+    "oos_profit_factor": 1.093090875331379,
+    "oos_return_pct": 35.24013136013962,
+    "pnl_identity_resid": 0.0,
+    "profit_factor": 0.9761034847316598,
+    "reconstruction": "MEASURED: next-open fills 100%, stop=entry-3.0*ATR14(signal) exact (18/18), zero fees, long-only, full-equity compounding. DECLARED: entry=hma_rising, exit=hma_falling (source engine's exact exit predicate not recoverable from the 247-trade sample; 'close<hma' kept as exit_below sensitivity; zero-pnl same-bar quirk not reproduced). See code/_hma_trend_parity.py.",
+    "return_pct": -40.03452801817306,
+    "sizing": "100% equity per trade, compounding",
+    "slippage_bps_per_side": 0.5,
+    "split_date_utc": "2024-10-15",
+    "split_idx": 41871,
+    "stop_mult": 3.0,
+    "strategy": "HMA(34) Trend (declared reconstruction of the hermes pack)",
+    "symbol": "XRPUSDT",
+    "thirds_green": 1,
+    "timeframe": "1h",
+    "win_rate_pct": 31.269079808111645,
+    "window_end_utc": "2026-11-02",
+    "window_start_utc": "2020-01-06",
+    "zero_cost_n_trades": 2293,
+    "zero_cost_pf": 1.1371627404661728,
+    "zero_cost_return_pct": 1283.8491493101894
+  },
+  "params": {
+    "card": "XRPUSDT"
+  },
+  "provenance": {
+    "adapter": "hmatrend",
+    "declared_spec": true,
+    "engine_files": [
+      "hma_trend_engine.py",
+      "hma_backtest_oos_consolidado.json",
+      "hma_backtest_is_oos_all_pairs.json",
+      "hma_backtest_results.json",
+      "hma_backtest_all_pairs.json",
+      "hma_backtest_OOS_JUPUSDT.json",
+      "jup_1h_2026.json",
+      "MANIFEST.json"
+    ],
+    "engine_sha256": "320604478ae18c6ed39a4292a7c56855adcd59ef328e6b32cdb8076e3c720d07",
+    "engine_version": "hmatrend-1",
+    "harness_sha256": "14f36ed5db2542835563746b8eeab824cee5cbd425837d5f9ec939c574398179",
+    "parity_tool": "code/_hma_trend_parity.py",
+    "source": "code/hma_trend_sources/ (external hermes session outputs)"
+  },
+  "run_id": "0a481d64b12dfb13",
+  "schema": "bt-artifact/1",
+  "strategy": "hmatrend",
+  "symbol": "XRPUSDT",
+  "tables": [
+    {
+      "kind": "thirds",
+      "t1_n": 770,
+      "t1_pf": 0.9644,
+      "t1_pnl": -3265.88,
+      "t2_n": 768,
+      "t2_pf": 0.8928,
+      "t2_pnl": -3901.78,
+      "t3_n": 755,
+      "t3_pf": 1.0801,
+      "t3_pnl": 3164.21
+    },
+    {
+      "cost_drag_pp": 1323.8837,
+      "kind": "zero_cost_control",
+      "pf": 1.1372,
+      "return_pct": 1283.8491
+    },
+    {
+      "kind": "split",
+      "oos_n": 676,
+      "oos_pf": 1.0931,
+      "oos_return_pct": 35.2401,
+      "split_date_utc": "2024-10-15"
+    }
+  ],
+  "timeframe": "1h"
+}

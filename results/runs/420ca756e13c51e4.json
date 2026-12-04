@@ -1,0 +1,109 @@
+{
+  "cmd": "python code/vrun.py run --strategy p100screen --tf 5m --symbol ETHUSDT --params '{\"id\": 79, \"segment\": \"DEV\"}' --cut-ts 2026-11-19T00:00:00+00:00",
+  "core": {
+    "cut_ts": "2026-11-19T00:00:00+00:00",
+    "engine_sha256": "8250db6cca5413b6c79ae0266206a67ac27b3a115ecdff8c1592daeebc817050",
+    "engine_version": "p100-screen-1",
+    "inputs": [
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines\\ETHUSDT_5m.csv",
+        "834b568712fc59bd9b21970f61d00023b92551f177710cb894ef1fda240e3d04",
+        8640
+      ]
+    ],
+    "params": {
+      "id": 79,
+      "segment": "DEV"
+    },
+    "strategy": "p100screen"
+  },
+  "created_utc": "2026-11-19T15:42:20+00:00",
+  "inputs": [
+    {
+      "bars": 8640,
+      "cut_ts": "2026-11-19T00:00:00+00:00",
+      "end": "2026-09-17 13:00:00+00:00",
+      "gap_breach": false,
+      "max_gap_bars": 1.0,
+      "missing_bars": 0,
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines\\ETHUSDT_5m.csv",
+      "sha256": "834b568712fc59bd9b21970f61d00023b92551f177710cb894ef1fda240e3d04",
+      "start": "2026-08-18 13:05:00+00:00"
+    }
+  ],
+  "metrics": {
+    "bh_return_pct": 2737.5,
+    "boot_ci_hi": -0.9398343717286217,
+    "boot_ci_lo": -1.1811941370809302,
+    "boot_mean_r": -1.0602520891005782,
+    "boot_n": 2000,
+    "boot_t_stat": -17.544266311266206,
+    "cost_bp_roundtrip": 11.0,
+    "excess_pct": -2837.5,
+    "fees_paid_usdt": 15190.160424702684,
+    "final_equity": 1.3777253458714834e-69,
+    "funding_charged": true,
+    "funding_paid_usdt": -210.02965604476302,
+    "gross_loss_usdt": 24560.847230167863,
+    "gross_profit_usdt": 14350.81757412283,
+    "init_equity": 10000.0,
+    "max_dd_pct": -100.0,
+    "n_exits_end": 0,
+    "n_exits_reverse": 1117,
+    "n_exits_signal": 0,
+    "n_exits_stop": 12728,
+    "n_exits_target": 0,
+    "n_exits_time": 0,
+    "n_periods_green": 0,
+    "n_settlements": 7606,
+    "n_signals": 20693,
+    "n_skipped_gap_entries": 0,
+    "n_trades": 13845,
+    "net_without_top5_pct": -176.012459833154,
+    "pack_conventions": false,
+    "pack_cost_constant": 5.5e-05,
+    "pack_cost_per_side_bps": 0.55,
+    "pack_cost_roundtrip_bps": 2.2,
+    "period1_pct": -100.0,
+    "period2_pct": -100.0,
+    "period3_pct": -100.0,
+    "pf_without_top5": 0.2833616113333439,
+    "pnl_identity_resid": 2.6921043172478676e-10,
+    "profit_factor": 0.5842965203780044,
+    "return_pct": -100.0,
+    "segment": "DEV",
+    "strategy_id": 79,
+    "symbol": "ETHUSDT",
+    "timeframe": "5m",
+    "top5_pnl_share": null,
+    "win_rate": 7.858432647165041
+  },
+  "params": {
+    "id": 79,
+    "segment": "DEV"
+  },
+  "provenance": {
+    "adapter": "p100screen",
+    "engine_files": [
+      "p100_screen_engine.py",
+      "backtest100_strategies.py",
+      "backtest100_engine.py",
+      "backtest100_pairs_engine.py",
+      "backtest100_funding_strategies.py",
+      "pairs_signals.py",
+      "MANIFEST.json"
+    ],
+    "engine_sha256": "8250db6cca5413b6c79ae0266206a67ac27b3a115ecdff8c1592daeebc817050",
+    "engine_version": "p100-screen-1",
+    "fill_model": "taker_next_open",
+    "harness_sha256": "b418d8f268067120c5b37362d20cfc5f1596af3ad25cdf6fb512ec50fbab514f",
+    "note": "the pack's signal, the repo's execution (next open, stop first, gap fills at the open, 11 bps RT per leg, funding at the real settlements); the accounting invariant is asserted inside the artifact",
+    "signal_source": "code/prompts100/backtest100_strategies.py (verbatim)"
+  },
+  "run_id": "420ca756e13c51e4",
+  "schema": "bt-artifact/1",
+  "strategy": "p100screen",
+  "symbol": "ETHUSDT",
+  "tables": [],
+  "timeframe": "5m"
+}

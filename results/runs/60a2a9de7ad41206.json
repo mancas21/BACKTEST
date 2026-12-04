@@ -1,0 +1,150 @@
+{
+  "cmd": "python code/vrun.py run --strategy pack50c --tf 1m --symbol SOLUSDT --params '{\"strat\": 7}'",
+  "core": {
+    "engine_sha256": "87dc2c3619c84f176560daa6a196a5a834f0d8cc7471c856048ede1f79e3d90b",
+    "engine_version": "pack50c-1",
+    "inputs": [
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1m_taker\\SOLUSDT_1m.csv",
+        "62cba263ec961cb28bae52d06de11d88a3498d61e50b91c97d15aba495b5f5e6",
+        1051200
+      ],
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\SOLUSDT_funding.json",
+        "2b2849ba60ea93fa89d404153dd4c2883c350509e77c2257cddc1e42716126bb",
+        6701
+      ]
+    ],
+    "params": {
+      "strat": 7
+    },
+    "strategy": "pack50c"
+  },
+  "created_utc": "2026-10-27T21:47:00+00:00",
+  "inputs": [
+    {
+      "bars": 1051200,
+      "end": "2026-10-14 22:25:00+00:00",
+      "gap_breach": false,
+      "max_gap_bars": 1.0,
+      "missing_bars": 0,
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1m_taker\\SOLUSDT_1m.csv",
+      "sha256": "62cba263ec961cb28bae52d06de11d88a3498d61e50b91c97d15aba495b5f5e6",
+      "start": "2024-10-14 22:26:00+00:00"
+    },
+    {
+      "bars": 6701,
+      "end": "2026-10-01 16:00:00.003000+00:00",
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\SOLUSDT_funding.json",
+      "sha256": "2b2849ba60ea93fa89d404153dd4c2883c350509e77c2257cddc1e42716126bb",
+      "start": "2020-09-13 16:00:00.004000+00:00"
+    }
+  ],
+  "metrics": {
+    "alpha_t": -26.513,
+    "bars": 1051200,
+    "bh_return_pct": -33.34609738975046,
+    "breakeven_side_cost_bps": 0.0,
+    "buckets_green_frac": 0.0,
+    "buckets_scored": 25,
+    "buckets_worst_pct": -64.34,
+    "conc_top5pct_net_pct": -16.15,
+    "cost_bps_per_side": 5.5,
+    "cost_share_strict_gross": 0.4714,
+    "effective_n": 10005.0,
+    "expectancy_bps": -11.69,
+    "expectancy_lb95_bps": -12.544,
+    "expectancy_lb_method": "moving_block",
+    "folds_pf_gt1_frac": 0.0,
+    "folds_purged_trades": 1,
+    "funding_charged": true,
+    "funding_paid": -0.959722291474769,
+    "g1v2_lb_pos": false,
+    "g2v2_n": true,
+    "g3v2_split_folds": false,
+    "g4v2_buckets": false,
+    "g5v2_alpha_t": false,
+    "g6v2_conc": false,
+    "g8_cost": false,
+    "g9v2_dd": false,
+    "leverage_declared": 1.0,
+    "liquidated_trades": 0,
+    "liquidation_threshold_move_pct": 99.5,
+    "longest_underwater_bars": 1048775,
+    "mae_median_pct": 0.221,
+    "mae_p95_pct": 0.659,
+    "max_dd_pct": 100.0,
+    "n_bar_obs": 1051199,
+    "n_trades": 10005,
+    "net_without_best_month_pct": -1155.87,
+    "net_without_best_week_pct": -1172.2,
+    "p95_max_dd_pct": 100.0,
+    "pack_cost_bps_per_side": [
+      5.0,
+      2.0
+    ],
+    "pack_pf": 0.4359,
+    "pack_ret_pct": -99.99996255281975,
+    "pf_at_2x_cost": 0.2741,
+    "pf_pct": 0.5163,
+    "plan_note": "trailing emulated as a close-cross exit, one bar late (none)",
+    "policy_hash": "6bc4e74936a26a1e",
+    "pre_registered": false,
+    "prompt_code": "Q07",
+    "return_pct": -99.99924363034059,
+    "split_n_oos": 3104,
+    "split_pf_is": 0.5608,
+    "split_pf_oos": 0.3899,
+    "split_purged": 0,
+    "sr_per_bar": -0.02595,
+    "strategy_id": 7,
+    "strategy_name": "DI cross, ADX>25",
+    "symbol": "SOLUSDT",
+    "timeframe": "1m",
+    "v1": {
+      "g1_pf": false,
+      "g2_n": true,
+      "g3_halves": false,
+      "g4_years": false,
+      "g5_beats_bh": false,
+      "g6_conc": false,
+      "green_years": 0,
+      "is_pf": 0.6382,
+      "n_years": 3,
+      "os_pf": 0.4083,
+      "years_map": {
+        "2024": -6342.46,
+        "2025": -3646.8,
+        "2026": -10.67
+      }
+    },
+    "versions": {
+      "numpy": "2.4.6",
+      "pandas": "3.0.5",
+      "python": "3.12.9"
+    },
+    "zero_cost_pf": 0.9606
+  },
+  "params": {
+    "strat": 7
+  },
+  "provenance": {
+    "adapter": "pack50c",
+    "engine_files": [
+      "pack50c_engine.py",
+      "pack50_core.py",
+      "pack50b_engine.py",
+      "pack50c_strats.py",
+      "gate2.py"
+    ],
+    "engine_sha256": "87dc2c3619c84f176560daa6a196a5a834f0d8cc7471c856048ede1f79e3d90b",
+    "engine_version": "pack50c-1",
+    "harness_sha256": "4968db845293b727e464bab60c794e4426e1ae1e064c9055eae52840d0d8be51"
+  },
+  "run_id": "60a2a9de7ad41206",
+  "schema": "bt-artifact/1",
+  "strategy": "pack50c",
+  "symbol": "SOLUSDT",
+  "tables": [],
+  "timeframe": "1m"
+}

@@ -1,0 +1,152 @@
+{
+  "cmd": "python code/vrun.py run --strategy hmatrend --tf 1h --symbol ETHUSDT --params '{\"card\": \"ETHUSDT\"}' --cut-ts 2026-11-14T00:00:00+00:00",
+  "core": {
+    "cut_ts": "2026-11-14T00:00:00+00:00",
+    "engine_sha256": "e220e0eb5384f8bb59c3222a44325a9a68cbed9d2155e32f8729c064cc88e599",
+    "engine_version": "hmatrend-1",
+    "inputs": [
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1h\\ETHUSDT_1h.csv",
+        "a6cc18ad467225970a6166f88bcaac59387872544b6fabcc3ad9672f274d1ece",
+        60777
+      ],
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\ETHUSDT_funding.json",
+        "e22da8a3dab13e3b0dae694fdf5d49f6be7a5644f8025ec0ad7a61cf2d1463e9",
+        7627
+      ]
+    ],
+    "params": {
+      "card": "ETHUSDT"
+    },
+    "strategy": "hmatrend"
+  },
+  "created_utc": "2026-11-14T22:14:13+00:00",
+  "inputs": [
+    {
+      "bars": 60777,
+      "cut_ts": "2026-11-14T00:00:00+00:00",
+      "end": "2026-11-02 15:00:00+00:00",
+      "gap_breach": false,
+      "max_gap_bars": 1.0,
+      "missing_bars": 0,
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1h\\ETHUSDT_1h.csv",
+      "sha256": "a6cc18ad467225970a6166f88bcaac59387872544b6fabcc3ad9672f274d1ece",
+      "start": "2019-11-27 07:00:00+00:00"
+    },
+    {
+      "bars": 7627,
+      "cut_ts": "2026-11-14T00:00:00+00:00",
+      "end": "2026-11-13 16:00:00+00:00",
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\ETHUSDT_funding.json",
+      "sha256": "e22da8a3dab13e3b0dae694fdf5d49f6be7a5644f8025ec0ad7a61cf2d1463e9",
+      "start": "2019-11-27 08:00:00+00:00"
+    }
+  ],
+  "metrics": {
+    "adapter": "hmatrend",
+    "atr_p": 14,
+    "bars": 60777,
+    "best5_share_pct": 519.0555035964708,
+    "bh_return_pct": 1456.3904109589039,
+    "boot_ci_hi": 30.41034740646863,
+    "boot_ci_lo": -23.97521551236372,
+    "boot_t_stat": 0.15080446053093866,
+    "cost_bp_roundtrip": 11.0,
+    "cost_drag_pp": 3125.2370431571994,
+    "engine_version": "hmatrend-1",
+    "entry_rule": "hma_rising (declared)",
+    "excess_return_pct": -1408.0630716029818,
+    "exit_rule": "hma_falling (declared; exit_below sensitivity available)",
+    "fee_bps_per_side": 5.0,
+    "fill_model": "next_open_stop_first_gap_through",
+    "final_equity": 14832.7339355922,
+    "funding_charged": true,
+    "funding_model": "real settlements on open notional",
+    "funding_paid": 12644.218765423171,
+    "gross_loss": 468183.10914246645,
+    "gross_profit": 473015.8430780586,
+    "hma_p": 34,
+    "max_dd_pct": 69.28470692733914,
+    "mode": "repo",
+    "n_losses": 1532,
+    "n_trades": 2298,
+    "n_wins": 766,
+    "oos_n_trades": 707,
+    "oos_profit_factor": 0.982881072486203,
+    "oos_return_pct": -20.57401876284808,
+    "pnl_identity_resid": 0.0,
+    "profit_factor": 1.0103223158657815,
+    "reconstruction": "MEASURED: next-open fills 100%, stop=entry-3.0*ATR14(signal) exact (18/18), zero fees, long-only, full-equity compounding. DECLARED: entry=hma_rising, exit=hma_falling OR close<hma (source engine's exact exit predicate not recoverable from the 247-trade sample; zero-pnl same-bar quirk not reproduced). See code/_hma_trend_parity.py.",
+    "return_pct": 48.32733935592199,
+    "sizing": "100% equity per trade, compounding",
+    "slippage_bps_per_side": 0.5,
+    "split_date_utc": "2024-10-03",
+    "split_idx": 42543,
+    "stop_mult": 3.0,
+    "strategy": "HMA(34) Trend (declared reconstruction of the hermes pack)",
+    "symbol": "ETHUSDT",
+    "thirds_green": 2,
+    "timeframe": "1h",
+    "win_rate_pct": 33.33333333333333,
+    "window_end_utc": "2026-11-02",
+    "window_start_utc": "2019-11-27",
+    "zero_cost_n_trades": 2298,
+    "zero_cost_pf": 1.1125101102922466,
+    "zero_cost_return_pct": 3173.5643825131215
+  },
+  "params": {
+    "card": "ETHUSDT"
+  },
+  "provenance": {
+    "adapter": "hmatrend",
+    "declared_spec": true,
+    "engine_files": [
+      "hma_trend_engine.py",
+      "hma_backtest_oos_consolidado.json",
+      "hma_backtest_is_oos_all_pairs.json",
+      "hma_backtest_results.json",
+      "hma_backtest_all_pairs.json",
+      "hma_backtest_OOS_JUPUSDT.json",
+      "jup_1h_2026.json",
+      "MANIFEST.json"
+    ],
+    "engine_sha256": "e220e0eb5384f8bb59c3222a44325a9a68cbed9d2155e32f8729c064cc88e599",
+    "engine_version": "hmatrend-1",
+    "harness_sha256": "14f36ed5db2542835563746b8eeab824cee5cbd425837d5f9ec939c574398179",
+    "parity_tool": "code/_hma_trend_parity.py",
+    "source": "code/hma_trend_sources/ (external hermes session outputs)"
+  },
+  "run_id": "bf423479d667a69e",
+  "schema": "bt-artifact/1",
+  "strategy": "hmatrend",
+  "symbol": "ETHUSDT",
+  "tables": [
+    {
+      "kind": "thirds",
+      "t1_n": 764,
+      "t1_pf": 1.0599,
+      "t1_pnl": 12500.03,
+      "t2_n": 745,
+      "t2_pf": 1.0102,
+      "t2_pnl": 1264.22,
+      "t3_n": 789,
+      "t3_pf": 0.9339,
+      "t3_pnl": -8931.52
+    },
+    {
+      "cost_drag_pp": 3125.237,
+      "kind": "zero_cost_control",
+      "pf": 1.1125,
+      "return_pct": 3173.5644
+    },
+    {
+      "kind": "split",
+      "oos_n": 707,
+      "oos_pf": 0.9829,
+      "oos_return_pct": -20.574,
+      "split_date_utc": "2024-10-03"
+    }
+  ],
+  "timeframe": "1h"
+}

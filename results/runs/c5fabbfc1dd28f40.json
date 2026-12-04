@@ -1,0 +1,139 @@
+{
+  "cmd": "python code/vrun.py run --strategy emavwap50 --tf 1d --symbol BTCUSDT --params '{\"id\": 49}' --cut-ts 2026-11-25T00:00:00+00:00",
+  "core": {
+    "cut_ts": "2026-11-25T00:00:00+00:00",
+    "engine_sha256": "ade2fc18cde0b3f670bb847004e5a8e48ceab3771511cf38a789a80f0cf85647",
+    "engine_version": "emavwap50-1",
+    "inputs": [
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1d\\BTCUSDT_1d.csv",
+        "2e447b77405edbf63ff49da68093e2fedda4cfc32e27d983cc21f51f8b8dc318",
+        317
+      ],
+      [
+        "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\BTCUSDT_funding.json",
+        "cc6b25fe92735d03585a3b39544009092a56a8bfd5cdc28f0f9c4232b4b8f9ee",
+        7862
+      ]
+    ],
+    "params": {
+      "id": 49
+    },
+    "strategy": "emavwap50"
+  },
+  "created_utc": "2026-11-25T23:22:40+00:00",
+  "inputs": [
+    {
+      "bars": 317,
+      "cut_ts": "2026-11-25T00:00:00+00:00",
+      "end": "2026-11-13 00:00:00+00:00",
+      "gap_breach": false,
+      "max_gap_bars": 1.0,
+      "missing_bars": 0,
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_klines_1d\\BTCUSDT_1d.csv",
+      "sha256": "2e447b77405edbf63ff49da68093e2fedda4cfc32e27d983cc21f51f8b8dc318",
+      "start": "2026-01-01 00:00:00+00:00"
+    },
+    {
+      "bars": 7862,
+      "cut_ts": "2026-11-25T00:00:00+00:00",
+      "end": "2026-11-14 08:00:00.001000+00:00",
+      "path": "C:\\Users\\Lenovo\\Documents\\backtest-system\\data\\binance_funding\\BTCUSDT_funding.json",
+      "sha256": "cc6b25fe92735d03585a3b39544009092a56a8bfd5cdc28f0f9c4232b4b8f9ee",
+      "start": "2019-09-10 08:00:00+00:00"
+    }
+  ],
+  "metrics": {
+    "author_cost_ret_pct": -3.1641,
+    "bars": 317,
+    "bh_return_pct": -23.1083,
+    "boot_exp_lb": null,
+    "conc_top5_share_pct": 100.0,
+    "cost_bp_roundtrip": 11.0,
+    "cost_drag_pp": 0.5115,
+    "costs": "repo",
+    "fee_bps_per_side": 5.0,
+    "funding_charged": false,
+    "funding_paid": 0.0,
+    "max_dd_pct": -60.036,
+    "n_funding_events": 7862,
+    "n_trades": 5,
+    "net_pct": -3.2428,
+    "pnl_identity_resid": 0.0,
+    "profit_factor": 0.831628,
+    "row": 49,
+    "slippage_bps_per_side": 0.5,
+    "test_n": 3,
+    "test_net_pct": 10.0441,
+    "test_pf": 2.681652,
+    "timeframe": "1d",
+    "train_n": 2,
+    "train_net_pct": -13.2869,
+    "train_pf": 0.0,
+    "win_pct": 40.0,
+    "zero_cost_ret_pct": -2.7313
+  },
+  "params": {
+    "id": 49
+  },
+  "provenance": {
+    "adapter": "emavwap50",
+    "declared_tf": "1d",
+    "definition": "Downloads/EMA\u00d7VWAP 50-Strategy Suite-claude.md",
+    "engine_files": [
+      "emavwap50_engine.py"
+    ],
+    "engine_sha256": "ade2fc18cde0b3f670bb847004e5a8e48ceab3771511cf38a789a80f0cf85647",
+    "engine_version": "emavwap50-1",
+    "funding_file": "BTCUSDT_funding.json",
+    "harness_sha256": "59a99246a7e3245875cfc7dd0bc79e1bfd53d76aa809156b86999a3a088720ab",
+    "row": 49
+  },
+  "run_id": "c5fabbfc1dd28f40",
+  "schema": "bt-artifact/1",
+  "strategy": "emavwap50",
+  "symbol": "BTCUSDT",
+  "tables": [
+    {
+      "entry_i": 103,
+      "exit_i": 108,
+      "kind": "trade",
+      "pnl": -100.12258746316164,
+      "ret": -1.0012258746316163,
+      "side": 1
+    },
+    {
+      "entry_i": 148,
+      "exit_i": 163,
+      "kind": "trade",
+      "pnl": -1228.5655194027104,
+      "ret": -12.285655194027104,
+      "side": -1
+    },
+    {
+      "entry_i": 231,
+      "exit_i": 250,
+      "kind": "trade",
+      "pnl": 1210.9104424530212,
+      "ret": 12.109104424530212,
+      "side": 1
+    },
+    {
+      "entry_i": 303,
+      "exit_i": 307,
+      "kind": "trade",
+      "pnl": 390.7758010721922,
+      "ret": 3.907758010721922,
+      "side": -1
+    },
+    {
+      "entry_i": 308,
+      "exit_i": 308,
+      "kind": "trade",
+      "pnl": -597.2760258315976,
+      "ret": -5.972760258315976,
+      "side": 1
+    }
+  ],
+  "timeframe": "1d"
+}
