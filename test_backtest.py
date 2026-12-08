@@ -356,7 +356,31 @@ def test_metrics():
        not bt.verdict(dict(good, bootstrap=dict(good["bootstrap"], ci_low=-0.0001)), good)[6]["pass"])
 
 
+def test_guards():
+    from pathlib import Path
+    ok("a perp without a funding file cannot pass",
+       bt.funding_ok("BTCUSDT", Path("data/binance_klines_1h/BTCUSDT_1h.csv"), None) is False)
+    ok("a perp with its funding file is fine",
+       bt.funding_ok("BTCUSDT", Path("data/binance_klines_1h/BTCUSDT_1h.csv"), (np.array([1]), np.array([0.0]))))
+    ok("a stock needs no funding file",
+       bt.funding_ok("AAPL", Path("data/alpaca_1d/AAPL_1d.csv"), None))
+    from strategies import _funding_gate_long
+    raised = False
+    try:
+        _funding_gate_long(mk([1, 2], [1, 2], [1, 2], [1, 2], symbol="NOSUCHFUNDINGTEST"))
+    except FileNotFoundError:
+        raised = True
+    ok("the JUP funding gate raises when its file is missing (no silent open gate)", raised)
+    import feed_ws_server as F
+    ok("the feed serves only whitelisted symbols",
+       F.resolve_symbol("xrpusdt") == "XRPUSDT" and F.resolve_symbol("DOGEUSDT") == F.SYMBOL
+       and F.resolve_symbol(None) == F.SYMBOL and "DOGEUSDT" not in F.SYMBOLS)
+
+
 def test_real_data():
+    if bt.find_file("BTCUSDT", "1h") is None:
+        print("       skipped: no data/ in this checkout (run where the kline files live)")
+        return
     for name in ("hold_perp", "never", "ema_cross", "donchian", "rsi_reversion", "supertrend", "random"):
         ok(f"strategy {name} is registered", name in STRATEGIES)
     b = bt.load_bars("BTCUSDT", "1h")
@@ -425,7 +449,7 @@ def test_verdict_rejects_noise():
 
 if __name__ == "__main__":
     t0 = time.perf_counter()
-    for fn in (test_equivalence, test_known_answers, test_metrics, test_verdict_rejects_noise, test_real_data):
+    for fn in (test_equivalence, test_known_answers, test_metrics, test_verdict_rejects_noise, test_guards, test_real_data):
         t1 = time.perf_counter()
         before = len(PASSED)
         try:

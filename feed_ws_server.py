@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import os
 import threading
 import time
 import urllib.parse
@@ -21,7 +22,13 @@ from collections import deque
 SYMBOL = "XRPUSDT"
 POLL_SECONDS = 5.0
 FAPI = "https://fapi.binance.com"
-SYMBOLS = {SYMBOL}
+# Only these symbols are ever polled. The tunnel is public, so a client must not
+# be able to add symbols: each one costs four Binance REST calls every poll.
+ALLOWED_SYMBOLS = frozenset(
+    s.strip().upper() for s in os.environ.get("FEED_SYMBOLS", SYMBOL).split(",") if s.strip())
+SYMBOLS = set(ALLOWED_SYMBOLS)
+TRADES_LIMIT = 1000        # the REST cap; a 10 s window can exceed it on a busy symbol
+TAPE_WINDOW_MS = 10_000
 BUFFER: dict[str, deque] = {}
 LATEST: dict[str, dict] = {}
 
@@ -33,35 +40,45 @@ def get(path: str, params: dict):
         return json.loads(r.read().decode())
 
 
+def resolve_symbol(requested: str | None) -> str:
+    """Only whitelisted symbols are served; anything else gets the default."""
+    s = (requested or SYMBOL).upper()
+    return s if s in ALLOWED_SYMBOLS else SYMBOL
+
+
 def sample(symbol: str) -> dict | None:
     try:
-        trades = get("/fapi/v1/trades", {"symbol": symbol, "limit": "500"})
+        trades = get("/fapi/v1/trades", {"symbol": symbol, "limit": str(TRADES_LIMIT)})
         book = get("/fapi/v1/ticker/bookTicker", {"symbol": symbol})
         depth = get("/fapi/v1/depth", {"symbol": symbol, "limit": "20"})
         fund = get("/fapi/v1/fundingRate", {"symbol": symbol, "limit": "1"})
     except Exception:
         return None
     now_ms = int(time.time() * 1000)
-    recent = [t for t in trades if now_ms - int(t["time"]) <= 10_000]
+    recent = [t for t in trades if now_ms - int(t["time"]) <= TAPE_WINDOW_MS]
+    # If the capped list still reaches into the window, older trades in the
+    # window were cut off: the tape figures are then a lower bound, and say so.
+    oldest = min((int(t["time"]) for t in trades), default=now_ms)
+    tape_truncated = len(trades) >= TRADES_LIMIT and now_ms - oldest <= TAPE_WINDOW_MS
     buy = sum(float(t["qty"]) for t in recent if not t["isBuyerMaker"])
     sell = sum(float(t["qty"]) for t in recent if t["isBuyerMaker"])
     bid_qty, ask_qty = float(book["bidQty"]), float(book["askQty"])
     total = bid_qty + ask_qty
     bids, asks = depth.get("bids") or [], depth.get("asks") or []
-    return {
-        "type": "record",
-        "time": int(time.time()),
-        "data": {
-            "tape_delta_10s": round(buy - sell, 6),
-            "tape_rate": round(float(len(recent)) / 10.0, 4),
-            "book_imbalance_pct": round(100.0 * (bid_qty - ask_qty) / total, 4) if total else 0.0,
-            "bid_wall_px": float(bids[0][0]) if bids else float(book["bidPrice"]),
-            "bid_wall_vol": round(sum(float(x[1]) for x in bids[:5]), 6),
-            "ask_wall_px": float(asks[0][0]) if asks else float(book["askPrice"]),
-            "ask_wall_vol": round(sum(float(x[1]) for x in asks[:5]), 6),
-            "funding_rate": float(fund[-1]["fundingRate"]) if fund else 0.0,
-        },
+    data = {
+        "tape_delta_10s": round(buy - sell, 6),
+        "tape_rate": round(float(len(recent)) / 10.0, 4),
+        "tape_truncated": tape_truncated,
+        "book_imbalance_pct": round(100.0 * (bid_qty - ask_qty) / total, 4) if total else 0.0,
+        "bid_wall_px": float(bids[0][0]) if bids else float(book["bidPrice"]),
+        "bid_wall_vol": round(sum(float(x[1]) for x in bids[:5]), 6),
+        "ask_wall_px": float(asks[0][0]) if asks else float(book["askPrice"]),
+        "ask_wall_vol": round(sum(float(x[1]) for x in asks[:5]), 6),
     }
+    # No funding record means no funding figure: the key is omitted, not set to 0.
+    if fund:
+        data["funding_rate"] = float(fund[-1]["fundingRate"])
+    return {"type": "record", "time": int(time.time()), "data": data}
 
 
 def producer():
@@ -81,10 +98,7 @@ def stored(symbol: str):
 async def handler(ws):
     path = getattr(getattr(ws, "request", None), "path", "/feed")
     query = urllib.parse.parse_qs(urllib.parse.urlparse(path).query)
-    symbol = query.get("symbol", [SYMBOL])[0].upper()
-    if not symbol.isalnum():
-        symbol = SYMBOL
-    SYMBOLS.add(symbol)
+    symbol = resolve_symbol(query.get("symbol", [SYMBOL])[0])
     ask = None
     try:
         raw = await asyncio.wait_for(ws.recv(), timeout=2.0)
