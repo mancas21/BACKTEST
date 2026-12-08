@@ -377,6 +377,57 @@ def test_guards():
        and F.resolve_symbol(None) == F.SYMBOL and "DOGEUSDT" not in F.SYMBOLS)
 
 
+def trend_bars(rng, n):
+    """Upward-drifting bars with volume, so JUP entries (breakouts, VWAP, CVD) fire."""
+    c = 100.0 * np.exp(np.cumsum(rng.normal(0.002, 0.012, n)))
+    o = np.concatenate(([c[0]], c[:-1])) * (1.0 + rng.normal(0.0, 0.002, n))
+    hi = np.maximum(o, c) * (1.0 + np.abs(rng.normal(0.0, 0.004, n)))
+    lo = np.minimum(o, c) * (1.0 - np.abs(rng.normal(0.0, 0.004, n)))
+    deep = rng.random(n) < 0.05                                   # occasional deep intrabar wicks
+    lo = np.where(deep, np.minimum(lo, c * (1.0 - rng.uniform(0.02, 0.06, n))), lo)
+    vol = rng.uniform(100.0, 1000.0, n)
+    return bt.Bars("TESTUSDT", "1h", None, T0 + H * np.arange(n), o, hi, lo, c, vol, 0)
+
+
+def test_jup_trail_is_causal():
+    """The JUP trailing stop must decide each bar's exit from stops set by
+    earlier bars only: exit on bar i iff low[i] <= stop[i-1]. The old code
+    ratcheted with close[i] before checking low[i], so a bar could exit on a
+    stop its own close had just raised."""
+    import strategies as S
+    orig = S._funding_gate_long
+    S._funding_gate_long = lambda b, *a, **k: np.ones(len(b), dtype=bool)   # no funding file needed
+    try:
+        rng = np.random.default_rng(7)
+        b = trend_bars(rng, 4000)
+        p = S.jup_regime(b)
+        pos, stop, low = p["pos"], p["stop"], b.low
+        ok("JUP regime takes positions on the test data", pos.sum() > 0)
+        checked = exits = 0
+        for i in range(1, len(b)):
+            if pos[i - 1] == 1.0 and np.isfinite(stop[i - 1]):
+                checked += 1
+                hit = low[i] <= stop[i - 1]
+                exits += hit
+                ok(f"bar {i}: exit decided by the prior stop",
+                   (pos[i] == 0.0) == bool(hit), f"low={low[i]} prior_stop={stop[i-1]} pos={pos[i]}")
+        ok("causal exit check covered held bars", checked > 100, f"{checked} bars")
+        print(f"       held-bar exits checked: {exits} of {checked}")
+        # future independence: changing bars >= k must not change anything before k
+        k = 2500
+        b2 = trend_bars(np.random.default_rng(7), 4000)
+        for arr in (b2.close, b2.high, b2.low, b2.open, b2.volume):
+            arr[k:] = arr[k:] * 1.7 + 3.0
+        b2.high[k:] = np.maximum(b2.high[k:], b2.close[k:])
+        b2.low[k:] = np.minimum(b2.low[k:], b2.close[k:])
+        p2 = S.jup_regime(b2)
+        same_pos = np.array_equal(pos[:k], p2["pos"][:k], equal_nan=False)
+        same_stop = np.array_equal(stop[:k], p2["stop"][:k], equal_nan=True)
+        ok("changing future bars does not change past positions or stops", same_pos and same_stop)
+    finally:
+        S._funding_gate_long = orig
+
+
 def test_real_data():
     if bt.find_file("BTCUSDT", "1h") is None:
         print("       skipped: no data/ in this checkout (run where the kline files live)")
@@ -449,7 +500,7 @@ def test_verdict_rejects_noise():
 
 if __name__ == "__main__":
     t0 = time.perf_counter()
-    for fn in (test_equivalence, test_known_answers, test_metrics, test_verdict_rejects_noise, test_guards, test_real_data):
+    for fn in (test_equivalence, test_known_answers, test_metrics, test_verdict_rejects_noise, test_guards, test_jup_trail_is_causal, test_real_data):
         t1 = time.perf_counter()
         before = len(PASSED)
         try:

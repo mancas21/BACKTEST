@@ -205,18 +205,25 @@ def jup_regime(b, hh_n=30, cvd_n=96, vwap_n=48, fund_max=4e-5,
     stop_levels = np.full(n, np.nan)
     in_pos = False
     sl = np.nan
+    # Causal order within a bar: the stop in force on bar i is the one set by
+    # bars < i. Bar i's low is checked against that stop FIRST; only then does
+    # bar i's close ratchet the trail for the next bar. (The entry bar's close
+    # sets the initial stop; the position is first exposed to a stop check on
+    # the following bar.)
     for i in range(n):
-        if not in_pos:
-            if entry[i] and np.isfinite(a[i]):
-                in_pos = True
-                sl = close[i] - stop_atr * a[i]
         if in_pos:
-            cand = close[i] - trail_atr * a[i]
+            if low[i] <= sl:                    # stop from bars < i was hit
+                in_pos = False
+                stop_levels[i] = sl
+                continue
+            pos[i] = 1.0
+            cand = close[i] - trail_atr * a[i]  # ratchet with this bar's close
             if cand > sl:
                 sl = cand
             stop_levels[i] = sl
-            if low[i] <= sl:                    # trail touched: flat this bar
-                in_pos = False
-            else:
-                pos[i] = 1.0
+        elif entry[i] and np.isfinite(a[i]):
+            in_pos = True
+            sl = close[i] - stop_atr * a[i]
+            stop_levels[i] = sl
+            pos[i] = 1.0
     return {"pos": pos, "stop": stop_levels, "stop_dist": stop_atr * a}

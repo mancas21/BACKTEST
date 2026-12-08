@@ -190,9 +190,9 @@ def load_bars(symbol: str, tf: str, path: Path | None = None) -> Bars:
         keep = np.concatenate(([True], ts[1:] != ts[:-1]))
         ts, cols = ts[keep], [x[keep] for x in cols]
     o, h, l, c, v = cols
-    bad = (~np.isfinite(o + h + l + c)) | (h < np.maximum(o, c)) | (l > np.minimum(o, c)) | (l <= 0)
+    bad = (~np.isfinite(o + h + l + c + v)) | (h < np.maximum(o, c)) | (l > np.minimum(o, c)) | (l <= 0) | (v < 0)
     if bad.any():
-        raise ValueError(f"{path}: {int(bad.sum())} invalid bars (NaN, or high/low not around open/close)")
+        raise ValueError(f"{path}: {int(bad.sum())} invalid bars (NaN, non-positive price, negative volume, or high/low not around open/close)")
     step_ms = tf_minutes(tf) * 60_000
     jump = step_ms if (tf_minutes(tf) < 1440 or is_perp(symbol, path)) else 3 * 86_400_000   # stocks: weekends are not gaps
     gaps = int(np.count_nonzero(np.diff(ts) > jump)) if ts.size > 1 else 0
