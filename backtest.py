@@ -91,6 +91,7 @@ def find_file(symbol: str, tf: str) -> Path | None:
     for rel in (f"binance_klines_{tf}/{symbol}_{tf}.csv",
                 f"binance_klines_{tf}_taker/{symbol}_{tf}.csv",
                 f"binance_klines/{symbol}_{tf}.csv",
+                f"binance_klines_{tf}_ccxt/{symbol}_{tf}.csv",   # fetch_ccxt.py, only if no REST file
                 f"alpaca_1d/{symbol}_1d.csv",
                 f"alp_tf/{symbol}_{tf}.csv",
                 f"alp_5m/{symbol}_5m.csv"):
