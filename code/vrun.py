@@ -2772,6 +2772,17 @@ def run_fingrad(paths, params):
             out["tables"])
 
 
+def run_zlt(paths, params):
+    """Zero Lag Trend Signals (MTF) [AlgoAlpha] (Pine v5) port —
+    code/zlt_engine.py, 11 known answers ALL PASS before any real-data run
+    (results/zlt_audit_known_answers.txt)."""
+    m = _load_module(os.path.join(CODE, "zlt_engine.py"), "zlt_engine")
+    metrics, prov, tables = m.run_symbol(paths, dict(params))
+    return (metrics,
+            {"adapter": "zlt", "engine_version": "zlt-1"},
+            tables)
+
+
 def run_rsidiv(paths, params):
     """RSI Divergence: Out-of-Sample Optimizer [LuxAlgo] (Pine v6, CC
     BY-NC-SA 4.0) port — code/rsidiv_engine.py, known-answer audited by
@@ -4255,6 +4266,31 @@ ADAPTERS = {
             os.path.join(TF_DIR[tf][0], f"{sym}_{TF_DIR[tf][1]}.csv"),
         ],
         "run": run_rsidiv, "matrix": True, "needs_tf": True,
+        "matrix_dirs": {"1h": TF_DIR["1h"]},
+    },
+    "zlt": {
+        # Zero Lag Trend Signals (MTF) [AlgoAlpha] (Pine v5) — faithful port
+        # in code/zlt_engine.py: ZLEMA(close + close - close[lag]), ATR band
+        # highest(rma(tr,length),3*length)*mult, sticky trend on band
+        # crossovers; "trend" = stop-and-reverse on flips, "entry" =
+        # small-triangle pullback entries with flat on the opposite flip
+        # (--set mode=entry|trend, default trend). Signals on the closed bar,
+        # fills at the NEXT bar open, fee+slip per side, force close at the
+        # last close, equity<=0 => ruined. Warm-up 3*length-1 (Pine highest()
+        # na until its window fills). The Pine table's MTF filter is NOT
+        # ported (declared deviation — request.security repaints on history).
+        # Funding is NOT charged (declared, kline-only). Headline metrics =
+        # the script's own declared costs (fee 5.0 + slip 1.0 bps per side =
+        # 12.0 bps RT); repo-standard 11.0 bps RT and the zero-cost control
+        # run inside the same artifact. No lookahead anywhere.
+        # Audit: 11 known answers ALL PASS before any real-data artifact
+        # (results/zlt_audit_known_answers.txt).
+        "sources": [os.path.join(CODE, "zlt_engine.py")],
+        "version": "zlt-1",
+        "inputs": lambda tf, sym: [
+            os.path.join(TF_DIR[tf][0], f"{sym}_{TF_DIR[tf][1]}.csv"),
+        ],
+        "run": run_zlt, "matrix": True, "needs_tf": True,
         "matrix_dirs": {"1h": TF_DIR["1h"]},
     },
     "mtftopdown": {
