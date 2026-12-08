@@ -30,6 +30,8 @@ se dice "no medido".
 
 - **Costes**: 11 bps de ida y vuelta (5 de comisión + 0,5 de deslizamiento por
   lado). **Funding** cobrado en cada asentamiento mientras hay posición en un perp.
+  Un perp sin su fichero de funding no puede dar PASS (`funding_ok`), y
+  `jup_regime` falla si falta ese fichero: no hay puerta abierta en silencio.
 - **Veredicto**: ocho comprobaciones (función `verdict` de `backtest.py`):
   trades >= 30, profit factor > 1.2, retorno neto > 0, fuera de muestra (el
   último 30 % de los datos) con PF > 1 y neto > 0, verde en 2 de 3 tercios,

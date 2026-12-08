@@ -144,27 +144,24 @@ def dip_buy(b, drop=0.05, atr_n=14, atr_mult=3.0, max_bars=72):
 # -- JUP regime engine (ported from the MISTRAL derivation) --------------------
 def _funding_gate_long(b, threshold=4e-5, median_n=3):
     """Causal funding gate: median of last `median_n` settlements < threshold.
-    Only settlements known at the bar are used (merge_asof backward). Missing
-    funding file -> gate open (True), like the source strategy."""
+    Only settlements known at the bar are used (merge_asof backward).
+
+    A missing or unreadable funding file is an ERROR, not an open gate: the
+    gate used to pass silently, so a JUP result could be produced with no
+    funding filter at all. Bars before the first settlement stay open."""
     import json
     from pathlib import Path
-    n = len(b)
-    ok = np.ones(n, bool)
     p = Path(__file__).parent / "data" / "binance_funding" / f"{b.symbol}_funding.json"
-    if not p.exists():
-        return ok
-    try:
-        raw = json.loads(p.read_text())
-        f = pd.Series({int(x["t"]): float(x["r"]) for x in raw}).sort_index()
-        f3 = f.rolling(median_n, min_periods=1).median()
-        frm = pd.DataFrame({"ts": f3.index.values.astype("int64"), "v": f3.values})
-        al = pd.merge_asof(pd.DataFrame({"ts": b.ts.astype("int64")}), frm,
-                           on="ts", direction="backward")
-        v = al["v"].to_numpy()
-        ok = np.where(np.isnan(v), True, v < threshold)
-    except Exception:
-        pass
-    return ok
+    if not p.is_file():
+        raise FileNotFoundError(f"jup_regime needs the funding file {p}; without it the gate would be open")
+    raw = json.loads(p.read_text())
+    f = pd.Series({int(x["t"]): float(x["r"]) for x in raw}).sort_index()
+    f3 = f.rolling(median_n, min_periods=1).median()
+    frm = pd.DataFrame({"ts": f3.index.values.astype("int64"), "v": f3.values})
+    al = pd.merge_asof(pd.DataFrame({"ts": b.ts.astype("int64")}), frm,
+                       on="ts", direction="backward")
+    v = al["v"].to_numpy()
+    return np.where(np.isnan(v), True, v < threshold)
 
 
 @strategy

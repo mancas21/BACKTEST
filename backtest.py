@@ -224,6 +224,12 @@ def is_perp(symbol: str, path: Path) -> bool:
     return "binance" in str(path).lower()
 
 
+def funding_ok(symbol: str, path: Path, fund) -> bool:
+    """A perp run needs its funding file. Without it the costs are incomplete,
+    so the run cannot PASS, whatever the eight checks say."""
+    return not (is_perp(symbol, path) and fund is None)
+
+
 # =============================================================================
 # 2. SIMULATOR
 # =============================================================================
@@ -660,6 +666,7 @@ def run_cell(strategy: str, symbol: str, tf: str, params: dict | None = None, si
             "double": book(b, tr, fee_bps=2 * fee_bps, slip_bps=2 * slip_bps, **money)}
     m = summarize(sims["base"], b)
     checks = verdict(m, summarize(sims["double"], b))
+    fund_ok = funding_ok(symbol, b.path, fund)
     s = sims["base"]
     res = {
         "key": key, "created_utc": _utc(time.time() * 1000), "seconds": round(time.perf_counter() - t0, 3),
@@ -674,7 +681,8 @@ def run_cell(strategy: str, symbol: str, tf: str, params: dict | None = None, si
         "m": m,
         "nofee": {"net": sims["nofee"]["eq_final"] / CASH0 - 1.0, "pf": _pf(sims["nofee"]["pnl"])},
         "double": {"net": sims["double"]["eq_final"] / CASH0 - 1.0, "pf": _pf(sims["double"]["pnl"])},
-        "verdict": {"pass": all(x["pass"] for x in checks), "checks": checks},
+        "verdict": {"pass": all(x["pass"] for x in checks) and fund_ok, "checks": checks,
+                    "funding_ok": fund_ok},
         "trades": {"entry_ts": [_utc(x) for x in b.ts[s["eb"]]], "exit_ts": [_utc(x) for x in b.ts[s["xb"]]],
                    "side": s["side"], "entry": s["entry"], "exit": s["exit"], "qty": s["qty"],
                    "pnl": s["pnl"], "equity_after": s["eq_after"], "reason": s["reason"]},
@@ -788,6 +796,8 @@ def print_result(res: dict, cached: bool, path: Path) -> None:
             shown = pfs(m["oos"]) if name == "out of sample" else nu(v)
         print(f"  [{'PASS' if x['pass'] else 'FAIL'}] {name:<15} {shown:>12}   {x['rule']}")
     nb = sum(1 for x in res["verdict"]["checks"] if not x["pass"])
+    if not res["verdict"].get("funding_ok", True):
+        print("  [FAIL] funding file      perp run without binance_funding/<SYMBOL>_funding.json")
     print(f"VERDICT: {'PASS' if res['verdict']['pass'] else 'FAIL'}"
           + (f"  ({nb} of 8 checks failed)" if nb else ""))
     how = "loaded from file" if cached else f"computed in {res['seconds']} s"
