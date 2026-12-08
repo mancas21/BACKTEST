@@ -227,3 +227,21 @@ def jup_regime(b, hh_n=30, cvd_n=96, vwap_n=48, fund_max=4e-5,
             stop_levels[i] = sl
             pos[i] = 1.0
     return {"pos": pos, "stop": stop_levels, "stop_dist": stop_atr * a}
+
+
+# -- Keltner channel breakout (SPY daily, long-only), ported from keltner_spy_strategy.py --
+@strategy
+def keltner_spy(b, period=30, mult=1.1):
+    """Enter long when close > upper band (mid + mult*ATR); exit when close < midline
+    (SMA of typical price over `period`). ATR is Wilder with `period`. Decisions use the
+    bar's own close; the engine fills at the next open (the source filled at the signal
+    close). Reference point of the source: period=30, mult=1.1."""
+    high, low, close = b.high, b.low, b.close
+    tp = (high + low + close) / 3.0
+    mid = pd.Series(tp).rolling(int(period)).mean().to_numpy()
+    pc = np.concatenate(([np.nan], close[:-1]))
+    tr = np.fmax(high - low, np.fmax(np.abs(high - pc), np.abs(low - pc)))   # fmax ignores the NaN
+    atr = pd.Series(tr).ewm(alpha=1.0 / int(period), adjust=False, min_periods=int(period)).mean().to_numpy()
+    upper = mid + float(mult) * atr
+    state = np.where(close > upper, 1.0, np.where(close < mid, 0.0, np.nan))   # exit wins ties
+    return {"pos": np.nan_to_num(b.ffill(state), nan=0.0)}
