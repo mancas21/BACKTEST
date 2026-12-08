@@ -76,5 +76,8 @@ otro repositorio.
   barras de 5 minutos o más.
 - **Portar un Pine**: se copian sus constantes y sus reglas de ejecución a una
   función de `strategies.py`. Un puerto que da cero señales casi siempre es un bug.
+- **Stop del JUP (`jup_regime`).** El trailing se calcula de forma causal: la salida de la barra i
+  usa solo el stop fijado por barras anteriores. Al tocarse, la estrategia queda plana en esa barra y
+  no reentra hasta la siguiente señal de entrada (sin reentrada en la misma barra).
 - **Datos**: `data/` tiene los klines de Binance (perps), su funding y las
   acciones de Alpaca. `python backtest.py list` muestra qué hay.
