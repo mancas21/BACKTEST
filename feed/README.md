@@ -44,9 +44,12 @@ no está desplegada.
   `relief-pay-rim-march.trycloudflare.com` (rota si el túnel reinicia; ver
   Limitación abajo). El indicador debe apuntar a
   `wss://<hostname>/feed?symbol=` + símbolo.
-- Indicador recomendado: **TPO and Footprint Confluence Multi**,
-  `platform_uid=MHA2Rsh9HcFbrz8a67mY8`, v2 (URL del feed migrada al GCP el
-  2026-12-12; compile + `runtime_quick` OK). Expone `@param.str('symbol', ...)`
+- Indicadores: **TPO and Footprint Confluence Multi** (`platform_uid=MHA2Rsh9HcFbrz8a67mY8`,
+  **v4**panel principal: TPO + footprint POC + muros; la columna de footprint
+  delta saturaba el panel de precio) + compañero **Flow Delta Subpane**
+  (`platform_uid=lyazRLf1Z9MqikF3MHSvD`, v1, sub-panel propio: cinta 10s,
+  imbalance % y columnas de footprint delta). Ambos con la URL del feed en GCP
+  y compile + `runtime_quick` OK. Exponen `@param.str('symbol', ...)`
   y construye la URL del feed con `'.../feed?symbol=' + symbol`. Compila y pasa
   `runtime_quick` (9 líneas + 1 columna).
 - **Indie no expone el instrumento del chart**: `Context` solo da OHLCV, tiempo,
