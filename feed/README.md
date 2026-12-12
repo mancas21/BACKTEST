@@ -45,7 +45,8 @@ no está desplegada.
   Limitación abajo). El indicador debe apuntar a
   `wss://<hostname>/feed?symbol=` + símbolo.
 - Indicadores: **TPO and Footprint Confluence Multi** (`platform_uid=MHA2Rsh9HcFbrz8a67mY8`,
-  **v4**panel principal: TPO + footprint POC + muros; la columna de footprint
+  **v5** panel principal: TPO + footprint POC + muros (en `nan` sin record
+  real, para que los ceros históricos no estiren el eje); la columna de footprint
   delta saturaba el panel de precio) + compañero **Flow Delta Subpane**
   (`platform_uid=lyazRLf1Z9MqikF3MHSvD`, v1, sub-panel propio: cinta 10s,
   imbalance % y columnas de footprint delta). Ambos con la URL del feed en GCP
