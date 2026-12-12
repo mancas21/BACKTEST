@@ -69,7 +69,6 @@ def build_record(symbol: str, now_ms: int) -> dict | None:
     data = {
         "tape_delta_10s": round(buy - sell, 6),
         "tape_rate": round(len(recent) / 10.0, 4),
-        "tape_truncated": False,
         "book_imbalance_pct": round(100.0 * (bid_qty - ask_qty) / total, 4) if total else 0.0,
         "bid_wall_px": float(bids[0][0]) if bids else float(bid_px0),
         "bid_wall_vol": round(sum(float(x[1]) for x in bids[:5]), 6),
@@ -218,14 +217,17 @@ async def handler(ws):
             await ws.close()
             return
     last = 0
-    while True:
-        rec = dict(LATEST.get(symbol, {}))
-        if rec and rec.get("time", 0) > last:
-            await ws.send(json.dumps(rec, separators=(",", ":")))
-            last = rec["time"]
-        else:
-            await ws.send(json.dumps({"type": "heartbeat"}, separators=(",", ":")))
-        await asyncio.sleep(5)
+    try:
+        while True:
+            rec = dict(LATEST.get(symbol, {}))
+            if rec and rec.get("time", 0) > last:
+                await ws.send(json.dumps(rec, separators=(",", ":")))
+                last = rec["time"]
+            else:
+                await ws.send(json.dumps({"type": "heartbeat"}, separators=(",", ":")))
+            await asyncio.sleep(5)
+    except Exception:
+        return
 
 
 async def main():
