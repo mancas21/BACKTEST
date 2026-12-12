@@ -45,7 +45,8 @@ no está desplegada.
   Limitación abajo). El indicador debe apuntar a
   `wss://<hostname>/feed?symbol=` + símbolo.
 - Indicador recomendado: **TPO and Footprint Confluence Multi**,
-  `platform_uid=MHA2Rsh9HcFbrz8a67mY8`, v1. Expone `@param.str('symbol', ...)`
+  `platform_uid=MHA2Rsh9HcFbrz8a67mY8`, v2 (URL del feed migrada al GCP el
+  2026-12-12; compile + `runtime_quick` OK). Expone `@param.str('symbol', ...)`
   y construye la URL del feed con `'.../feed?symbol=' + symbol`. Compila y pasa
   `runtime_quick` (9 líneas + 1 columna).
 - **Indie no expone el instrumento del chart**: `Context` solo da OHLCV, tiempo,
