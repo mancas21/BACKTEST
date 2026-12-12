@@ -1,0 +1,19 @@
+[Unit]
+Description=indie-tunnel — Cloudflare quick tunnel for indie-feed (:8788)
+After=network-online.target indie-feed.service
+Wants=network-online.target
+Requires=indie-feed.service
+
+[Service]
+Type=simple
+User=Lenovo
+ExecStart=/usr/local/bin/cloudflared tunnel --url http://127.0.0.1:8788
+StandardOutput=append:/home/Lenovo/indie_tunnel.log
+StandardError=append:/home/Lenovo/indie_tunnel.log
+Restart=always
+RestartSec=5
+MemoryHigh=64M
+MemoryMax=128M
+
+[Install]
+WantedBy=multi-user.target

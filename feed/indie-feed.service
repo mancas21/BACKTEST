@@ -1,0 +1,18 @@
+[Unit]
+Description=indie-feed — derived-flow WebSocket feed for TakeProfit Indie (solo lectura)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=Lenovo
+WorkingDirectory=/opt/indie-feed
+Environment=FEED_SYMBOLS=BTCUSDT,ETHUSDT,SOLUSDT,SUIUSDT,JUPUSDT,HYPEUSDT,XRPUSDT,1000PEPEUSDT,ARBUSDT,NVDAUSDT,SPCXUSDT,XAUUSDT
+ExecStart=/opt/trading-engines/.venv/bin/python /opt/indie-feed/feed_ws_server.py
+Restart=always
+RestartSec=5
+MemoryHigh=96M
+MemoryMax=192M
+
+[Install]
+WantedBy=multi-user.target

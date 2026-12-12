@@ -8,8 +8,13 @@ datos de flujo que el workspace de TakeProfit no expone como fuente Indie:
 
 ## Arquitectura
 
-- **Origen:** Binance USDT-M REST público (`/fapi/v1/trades`, `bookTicker`,
-  `depth`, `fundingRate`). Sin claves, sin cuenta, sin órdenes.
+- **Origen (desde 2026-12-12):** streams WebSocket de Binance Futures
+  (`<symbol>@trade`, `@bookTicker`, `@depth20@100ms` vía endpoint combinado
+  `fstream.../stream?streams=`) — la REST de futuros devuelve **HTTP 451**
+  desde el egress GCP (us-central1) y los streams `markPrice` no entregan
+  datos ahí. El `funding_rate` se toma de **OKX público** como proxy declarado
+  (tasa del período vigente; no es la de Binance). Sin claves, sin cuenta,
+  sin órdenes. La versión REST original quedó en el historial de git.
 - **Servidor:** `feed_ws_server.py` en la VPS, `127.0.0.1:8788`, WebSocket.
   Publica un registro cada 5 s, mantiene un buffer de 1.000 para replay y
   responde `replay_done` a los tres tipos de petición del protocolo.
@@ -24,12 +29,21 @@ datos de flujo que el workspace de TakeProfit no expone como fuente Indie:
 `feed_server.py` es la variante SSE, conservada como referencia del protocolo;
 no está desplegada.
 
-## Estado operativo (2026-12-01)
+## Estado operativo (2026-12-12) — MIGRADO A GCP
 
-- Servicios systemd en `vps-japan`: `indie-feed.service` (activo) e
-  `indie-tunnel.service` (activo).
-- Verificado de extremo a extremo: el cliente WebSocket recibe `record` y
-  `heartbeat` con el esquema correcto.
+- El feed ya no corre en el Lightsail `vps-japan` (inalcanzable desde el
+  2026-12-10; su limpieza quedó aplazada por el usuario). Desde el 2026-12-12
+  corre en la **VM GCP del motor** (`instance-20261208-182832`, us-central1-c):
+  código en `/opt/indie-feed/feed_ws_server.py`, units versionadas en
+  `feed/indie-feed.service` + `feed/indie-tunnel.service`, `FEED_SYMBOLS` con
+  los 12 pares del scanner, techos de memoria 192M/128M.
+- Verificado de extremo a extremo el 2026-12-12: loopback y URL pública por
+  túnel devuelven `record`/`heartbeat` correctos para SOLUSDT y JUPUSDT
+  (cinta, muros, imbalance y funding OKX presentes).
+- Hostname del quick tunnel vigente al desplegar:
+  `relief-pay-rim-march.trycloudflare.com` (rota si el túnel reinicia; ver
+  Limitación abajo). El indicador debe apuntar a
+  `wss://<hostname>/feed?symbol=` + símbolo.
 - Indicador recomendado: **TPO and Footprint Confluence Multi**,
   `platform_uid=MHA2Rsh9HcFbrz8a67mY8`, v1. Expone `@param.str('symbol', ...)`
   y construye la URL del feed con `'.../feed?symbol=' + symbol`. Compila y pasa
@@ -45,6 +59,7 @@ no está desplegada.
 
 **Limitación importante:** un *quick tunnel* cambia de hostname al reiniciar.
 Si `indie-tunnel.service` se reinicia, hay que leer el nuevo `https://*.trycloudflare.com`
-de `/home/ubuntu/indie_tunnel.log` y actualizar la URL en el script. Para URL
-estable har falta un túnel nombrado con token de cuenta Cloudflare y un dominio
-enrutado; no se ha configurado para no meter credenciales en el chat.
+del log del VM (`/home/Lenovo/indie_tunnel.log`) y actualizar la URL en el
+script. Para URL estable har falta un túnel nombrado con token de cuenta
+Cloudflare y un dominio enrutado; no se ha configurado para no meter
+credenciales en el chat.
